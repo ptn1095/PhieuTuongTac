@@ -1,5 +1,5 @@
 /* ===== BÀI 5: BẢN QUYỀN NỘI DUNG THÔNG TIN ===== */
-const META = { key: 'bai5', num: 5, theme: 'lauda', path: 'xoanoc', ic: '©️', cd: 4, en: 'Bản quyền nội dung thông tin',
+const META = { key: 'bai5', num: 5, theme: 'lauda', ic: '©️', cd: 4, en: 'Bản quyền nội dung thông tin',
   title: 'Bài 5. Bản quyền nội dung thông tin', big: 'Bản quyền<br>nội dung<br>thông tin',
   st2: 'Chủ đề 4 • 5 hoạt động × 4 bước • 10 câu đố • giấy chứng nhận',
   hello: 'Trong lâu đài, mỗi bức tranh đều có chủ nhân – thông tin cũng có tác giả đấy!',

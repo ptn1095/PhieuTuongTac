@@ -1,5 +1,5 @@
 /* ===== BÀI 4: CÂY THƯ MỤC ===== */
-const META = { key: 'bai4', num: 4, theme: 'go', path: 'zigzag', ic: '🌳', cd: 3, en: 'Cây thư mục',
+const META = { key: 'bai4', num: 4, theme: 'go', ic: '🌳', cd: 3, en: 'Cây thư mục',
   title: 'Bài 4. Cây thư mục', big: 'Cây<br>thư mục',
   st2: 'Chủ đề 3 • 5 hoạt động × 4 bước • 10 câu đố • giấy chứng nhận',
   hello: 'Giữa rừng tre, ta trồng một "cây thư mục" thật ngăn nắp nhé!',

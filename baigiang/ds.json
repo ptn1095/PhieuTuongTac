@@ -1,6 +1,6 @@
 [
-  { "link": "clicklearn-tin5/", "ten": "ClickLearn Tin học 5", "ic": "🌳", "mon": "Tin học 5", "mau": "#2F9B4A",
-    "mota": "Tin học 5 (Kết nối tri thức): Bài 4. Cây thư mục, Bài 5. Bản quyền nội dung thông tin (đang cập nhật thêm). Mỗi bài 5 hoạt động × 4 bước hiện dần, 10 câu đố, tranh bìa, giấy chứng nhận; phong cách và lối đi zoom so le.",
+  { "link": "clicklearn-tin5/", "ten": "ClickLearn Tin học 5", "ic": "💻", "mon": "Tin học 5", "mau": "#2F9B4A",
+    "mota": "Tin học 5 (Kết nối tri thức): đủ 18 bài (có 8A, 8B, 9A, 9B), 6 chủ đề – từ máy tính, website, cây thư mục, bản quyền, soạn thảo, đồ hoạ đến lập trình Scratch (tuần tự, lặp, rẽ nhánh, biến, biểu thức). Mỗi bài 5 hoạt động × 4 bước hiện dần, 10 câu đố, tranh bìa, giấy chứng nhận; 9 phong cách và 4 lối đi zoom so le.",
     "ds": "clicklearn-tin5/ds.js" },
   { "link": "clicklearn-tin3/", "ten": "ClickLearn Tin học 3", "ic": "🧠", "mon": "Tin học 3", "mau": "#1E9BD7",
     "mota": "Tin học 3 (Kết nối tri thức): đủ 16 bài, 6 chủ đề. Mỗi bài 5 hoạt động × 4 bước hiện dần, 10 câu đố, tranh bìa, giấy chứng nhận. Giao diện xen kẽ 9 phong cách (thêm Màu sắc), lối đi zoom đổi lần lượt: zigzag, xoắn ốc, cầu vồng, vòng elip.",
