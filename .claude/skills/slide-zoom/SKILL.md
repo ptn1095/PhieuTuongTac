@@ -131,7 +131,7 @@ Cách dùng:
 - Thêm phong cách mới: viết `theme_<khoá>.css` (biến `--fh --fb --ink --bink --board --panel --plq --title-fx…`) + `theme_<khoá>.js` (đối tượng `TH`: `bgs, crown, edge, deco(), acc, cert{…, bg(W,H)}`), khai báo trong `INFO` và `ORDER` của `phongcach.js`.
 - Trang chủ app (`index.html`) có bảng `TL`/`THN` tên, biểu tượng, màu của từng phong cách; thêm phong cách thì thêm vào đó.
 
-## 8. Khuôn chung tiểu học `_khuonzoom` (ClickLearn Tin học 3, 4) và lối đi zoom
+## 8. Khuôn chung tiểu học `_khuonzoom` (ClickLearn Tin học 3, 4, 5) và lối đi zoom
 - Khuôn dùng chung: `baigiang/_khuonzoom/` (khuon.html, chung.css, cert.js, hinh.js, trangchu.html, taotrang.js). Mỗi app chỉ có `_nguon/build.js` gọi
   `require('../../_khuonzoom/taotrang.js')({ dir: __dirname, app: 'Tin học 3', skey: 'cl3', lop: '3A1', sub: '…', cds: [tên 6 chủ đề] })`
   và các tệp `baiN.js` (hoặc `bai12a.js`, `bai12b.js`). Build sinh luôn `ds.js` và **trang chủ app** (`index.html`) – không sửa tay.
@@ -140,3 +140,10 @@ Cách dùng:
 - Hình thêm cho tiểu học trong `hinh.js`: `monitor, casePC, desk` (máy tính để bàn), `mouseI` (chuột, tô nút trái/phải), `kbd` (bàn phím, tô phím), `finger`, `folder, fileI, treeD` (cây thư mục), `browser`, `traffic, umbrella, rain, speaker, printer, headset, slideT, cursor, sprite, stageB, pinI`.
 - Không đặt tên hằng trùng tên có sẵn trong khuôn (`TOP`, `target`, `star`, `svg`, `go`…): trang sẽ báo lỗi. Chạy `HIENHET=1 node tools/kiem_tra_zoom.js baigiang/<app>/<bài> <thư-mục-ảnh>` để chụp bảng 4 bước đã hiện hết đáp án.
 
+
+## 9. Nút "🧮 Tính điểm" và Google Sheet bài giảng
+- Khuôn `_khuonzoom` (Tin học 3, 4, 5) có nút **🧮 Tính điểm** ở khung Về đích: học sinh làm hết câu → bấm Tính điểm → điền họ tên, lớp → điểm (thang 10), xếp loại, nhận xét hiện ra và được gửi về Google Sheet "Bài giảng zoom slide". **Chỉ khi đã Tính điểm và đạt** thì nút 🎓 Nhận chứng nhận mới mở khoá; giấy dùng đúng tên/lớp đã gửi.
+- Địa chỉ nhận kết quả nằm ở `baigiang/nopbai.js` (`window.NOP_BAI_GIANG = '<địa chỉ /exec>'`). Để trống thì điểm chỉ lưu trên máy; mất mạng thì máy tự gửi lại lần sau.
+- Mã bài gửi đi: `tin<số lớp>-<META.key>` (vd `tin5-bai4`), bộ bài = tên app (vd `Tin học 5`).
+- Mã Apps Script của Sheet: `tools/BaiGiang.gs` (trang DuLieu, các trang "Lớp …", TongHop, "NX tháng MM-YYYY" tự tạo ngày 1 hằng tháng gộp bài giảng + phiếu bài tập + bài tập thường xuyên khối 9). Cách cài ghi ở đầu tệp.
+- Nhận xét trong khuôn (`nhanXet`) phải giống hệt `nhanXet_` trong BaiGiang.gs.
