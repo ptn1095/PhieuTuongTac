@@ -2,7 +2,7 @@
   {
     "khoi": "khoi-3",
     "mon": "Tin học 3",
-    "ten": "Phiếu đánh giá năng lực số – Học kì 1",
+    "ten": "Phiếu đánh giá năng lực số (Miền 3) – Học kì 1",
     "lop": [
       "3A4",
       "3A5",
@@ -17,7 +17,7 @@
   {
     "khoi": "khoi-5",
     "mon": "Tin học 5",
-    "ten": "Phiếu đánh giá năng lực số – Học kì 1",
+    "ten": "Phiếu đánh giá năng lực số (Miền 3) – Học kì 1",
     "lop": [
       "5A1"
     ],
@@ -26,6 +26,34 @@
     "phut": 20,
     "link": "phieu/nls5-danh-gia-nang-luc-so-hk1/",
     "ma": "NLS 5 - Miền 3 HK1"
+  },
+  {
+    "khoi": "khoi-3",
+    "mon": "Tin học 3",
+    "ten": "Phiếu đánh giá năng lực số (Miền 1, 2, 4, 5) – Học kì 1",
+    "lop": [
+      "3A4",
+      "3A5",
+      "3A6"
+    ],
+    "ngay": "2026-12-01",
+    "soCau": 40,
+    "phut": 20,
+    "link": "phieu/nls3-mien-1-2-4-5-hk1/",
+    "ma": "NLS 3 - Miền 1245 HK1"
+  },
+  {
+    "khoi": "khoi-5",
+    "mon": "Tin học 5",
+    "ten": "Phiếu đánh giá năng lực số (Miền 1, 2, 4, 5) – Học kì 1",
+    "lop": [
+      "5A1"
+    ],
+    "ngay": "2026-12-01",
+    "soCau": 40,
+    "phut": 20,
+    "link": "phieu/nls5-mien-1-2-4-5-hk1/",
+    "ma": "NLS 5 - Miền 1245 HK1"
   },
   {
     "khoi": "khoi-5",

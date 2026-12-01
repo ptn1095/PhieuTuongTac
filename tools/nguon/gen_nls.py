@@ -352,7 +352,7 @@ def main():
     bang = []
     for lop, slug, ds_bai, ds_lop, khoi, mon in PHIEU:
         cfg = {
-            'web': {'khoi': khoi, 'mon': mon, 'ten': 'Phiếu đánh giá năng lực số – Học kì 1', 'ngay': NGAY},
+            'web': {'khoi': khoi, 'mon': mon, 'ten': 'Phiếu đánh giá năng lực số (Miền 3) – Học kì 1', 'ngay': NGAY},
             'ma': f'NLS {lop} - Miền 3 HK1',
             'mon': f'TIN HỌC {lop} – ĐÁNH GIÁ NĂNG LỰC SỐ',
             'tieuDe': 'Phiếu đánh giá năng lực số – Sáng tạo nội dung số (Học kì 1)',

@@ -1,0 +1,510 @@
+{
+ "web": {
+  "khoi": "khoi-3",
+  "mon": "Tin học 3",
+  "ten": "Phiếu đánh giá năng lực số (Miền 1, 2, 4, 5) – Học kì 1",
+  "ngay": "2026-12-01"
+ },
+ "ma": "NLS 3 - Miền 1245 HK1",
+ "mon": "TIN HỌC 3 – ĐÁNH GIÁ NĂNG LỰC SỐ",
+ "tieuDe": "Phiếu đánh giá năng lực số – Thông tin, giao tiếp, an toàn, giải quyết vấn đề (Học kì 1)",
+ "lop": [
+  "3A4",
+  "3A5",
+  "3A6"
+ ],
+ "tron": true,
+ "xemDapAn": false,
+ "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec",
+ "guiA": null,
+ "bai": [
+  {
+   "loai": "abcd",
+   "yc": "<b>Em tìm kiếm thông tin.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Thấy trời có nhiều mây đen, em quyết định mang áo mưa. Thông tin giúp em ra quyết định là:",
+     "lc": [
+      "Trời có nhiều mây đen",
+      "Hôm nay là thứ Hai",
+      "Em thích màu xanh",
+      "Cặp sách của em rất nặng"
+     ],
+     "da": "Trời có nhiều mây đen",
+     "cot": 2
+    },
+    {
+     "text": "Muốn xem tin tức, video trên Internet, máy tính của em cần:",
+     "lc": [
+      "Được kết nối Internet",
+      "Có thêm một chiếc loa",
+      "Có máy in",
+      "Tắt màn hình đi"
+     ],
+     "da": "Được kết nối Internet",
+     "cot": 2
+    },
+    {
+     "text": "Em muốn tìm hiểu về loài chim cánh cụt (thức ăn, nơi sống, hình ảnh). Em tìm ở đâu được nhiều thông tin nhất?",
+     "lc": [
+      "Trang web về động vật trên Internet, có bố mẹ hoặc thầy cô hướng dẫn",
+      "Trong hộp bút của em",
+      "Trên chiếc đồng hồ treo tường",
+      "Trên chiếc máy tính đang tắt"
+     ],
+     "da": "Trang web về động vật trên Internet, có bố mẹ hoặc thầy cô hướng dẫn",
+     "cot": 1
+    },
+    {
+     "text": "Em chuẩn bị giới thiệu về con mèo trước lớp. <b>Trước khi</b> tìm trên Internet, em nên làm gì?",
+     "lc": [
+      "Ghi ra những điều cần tìm: mèo ăn gì, sống ở đâu, có đặc điểm gì",
+      "Mở thật nhiều trang web bất kì",
+      "Xem phim hoạt hình trước cho vui",
+      "Chép lại tất cả những gì nhìn thấy"
+     ],
+     "da": "Ghi ra những điều cần tìm: mèo ăn gì, sống ở đâu, có đặc điểm gì",
+     "cot": 1
+    },
+    {
+     "text": "Trang tin thiếu nhi có rất nhiều bài. Em chỉ cần biết <b>thời tiết ngày mai</b> để chuẩn bị đi dã ngoại. Em làm gì?",
+     "lc": [
+      "Chọn đọc mục thời tiết, bỏ qua các tin không liên quan",
+      "Đọc hết mọi bài trên trang",
+      "Xem quảng cáo đồ chơi",
+      "Tắt máy vì có quá nhiều tin"
+     ],
+     "da": "Chọn đọc mục thời tiết, bỏ qua các tin không liên quan",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em đánh giá thông tin.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Ý nào <b>đúng</b> về thông tin trên Internet?",
+     "lc": [
+      "Có thông tin không chính xác hoặc không phù hợp với em",
+      "Mọi thông tin đều chính xác",
+      "Mọi thông tin đều phù hợp với trẻ em",
+      "Trên Internet chỉ có chữ, không có hình ảnh"
+     ],
+     "da": "Có thông tin không chính xác hoặc không phù hợp với em",
+     "cot": 1
+    },
+    {
+     "text": "Thông tin nào <b>phù hợp</b> với học sinh lớp 3?",
+     "lc": [
+      "Video hướng dẫn vẽ con mèo cho thiếu nhi",
+      "Phim có cảnh đánh nhau, bạo lực",
+      "Trò chơi dành cho người lớn",
+      "Quảng cáo mời mua hàng trên mạng"
+     ],
+     "da": "Video hướng dẫn vẽ con mèo cho thiếu nhi",
+     "cot": 1
+    },
+    {
+     "text": "Đang xem Internet, em gặp hình ảnh đáng sợ. Em nên:",
+     "lc": [
+      "Đóng lại ngay và báo bố mẹ, thầy cô",
+      "Xem tiếp cho biết",
+      "Gửi cho bạn cùng xem",
+      "Giấu, không nói với ai"
+     ],
+     "da": "Đóng lại ngay và báo bố mẹ, thầy cô",
+     "cot": 1
+    },
+    {
+     "text": "Bạn Nam đọc trên mạng: “Uống nước đá giúp cao nhanh gấp đôi”. Nam nên làm gì?",
+     "lc": [
+      "Hỏi thầy cô, bố mẹ hoặc xem sách để kiểm tra lại",
+      "Tin ngay vì thông tin có trên mạng",
+      "Kể cho cả lớp cùng làm theo",
+      "Uống thật nhiều nước đá"
+     ],
+     "da": "Hỏi thầy cô, bố mẹ hoặc xem sách để kiểm tra lại",
+     "cot": 1
+    },
+    {
+     "text": "Hai trang web ghi khác nhau: con nhện có 6 chân, con nhện có 8 chân. Em làm thế nào?",
+     "lc": [
+      "Đối chiếu với sách hoặc hỏi thầy cô để biết thông tin đúng",
+      "Chọn trang có hình đẹp hơn",
+      "Chọn trang em mở ra trước",
+      "Ghi cả hai, không cần kiểm tra"
+     ],
+     "da": "Đối chiếu với sách hoặc hỏi thầy cô để biết thông tin đúng",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em sắp xếp và lưu thông tin.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Vì sao cần sắp xếp đồ vật, thông tin một cách hợp lí?",
+     "lc": [
+      "Để tìm kiếm nhanh và dễ dàng hơn",
+      "Để đồ vật nhiều lên",
+      "Để khó tìm hơn",
+      "Vì sắp xếp cho vui, không có ích"
+     ],
+     "da": "Để tìm kiếm nhanh và dễ dàng hơn",
+     "cot": 2
+    },
+    {
+     "text": "Trong máy tính, bài vẽ hay bài viết của em được lưu thành:",
+     "lc": [
+      "Tệp",
+      "Chuột",
+      "Bàn phím",
+      "Loa"
+     ],
+     "da": "Tệp",
+     "cot": 4
+    },
+    {
+     "text": "Thư mục trong máy tính dùng để:",
+     "lc": [
+      "Chứa các tệp và các thư mục khác",
+      "Gõ chữ vào máy tính",
+      "Phát ra âm thanh",
+      "Bật, tắt màn hình"
+     ],
+     "da": "Chứa các tệp và các thư mục khác",
+     "cot": 2
+    },
+    {
+     "text": "Ổ đĩa D có thư mục <b>Hoc tap</b>, trong đó có thư mục <b>Toan</b> và <b>Tieng Viet</b>. Em vừa vẽ xong bức tranh <b>Con meo.png</b> cho môn Mĩ thuật. Lưu thế nào để dễ tìm nhất?",
+     "lc": [
+      "Tạo thư mục My thuat trong Hoc tap rồi lưu tranh vào đó",
+      "Lưu vào thư mục Toan",
+      "Lưu vào thư mục Tieng Viet",
+      "Không cần lưu, tắt máy luôn"
+     ],
+     "da": "Tạo thư mục My thuat trong Hoc tap rồi lưu tranh vào đó",
+     "cot": 1
+    },
+    {
+     "text": "Em vẽ sơ đồ hình cây cho các đồ vật: bút chì, thước kẻ, áo, quần, quả bóng, cầu lông. Cách chia nhóm nào hợp lí?",
+     "lc": [
+      "Đồ dùng học tập (bút chì, thước kẻ) – Quần áo (áo, quần) – Đồ chơi thể thao (quả bóng, cầu lông)",
+      "Nhóm 1 (bút chì, áo) – Nhóm 2 (thước kẻ, quả bóng) – Nhóm 3 (quần, cầu lông)",
+      "Một nhóm duy nhất có tất cả đồ vật",
+      "Mỗi đồ vật là một nhóm riêng, không có nhóm chung"
+     ],
+     "da": "Đồ dùng học tập (bút chì, thước kẻ) – Quần áo (áo, quần) – Đồ chơi thể thao (quả bóng, cầu lông)",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em ứng xử văn minh khi dùng máy tính.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Khi dùng máy tính ở phòng máy, em nên:",
+     "lc": [
+      "Chỉ mở bài của mình, không tự ý xem hay sửa bài của bạn",
+      "Xóa bài của bạn ngồi bên cạnh",
+      "Đổi hình nền máy của bạn để trêu",
+      "Mở xem bài của các bạn khi bạn đi vắng"
+     ],
+     "da": "Chỉ mở bài của mình, không tự ý xem hay sửa bài của bạn",
+     "cot": 1
+    },
+    {
+     "text": "Khi nhắn tin hỏi bài thầy cô qua máy tính, em viết thế nào?",
+     "lc": [
+      "Lời lẽ lễ phép, có chào hỏi, xưng hô đúng",
+      "Viết tắt khó hiểu, không chào hỏi",
+      "Dùng từ ngữ thô lỗ",
+      "Gửi liên tục thật nhiều tin giống nhau"
+     ],
+     "da": "Lời lẽ lễ phép, có chào hỏi, xưng hô đúng",
+     "cot": 1
+    },
+    {
+     "text": "Bạn gửi cho em một bức ảnh trêu chọc một bạn khác trong lớp. Em nên:",
+     "lc": [
+      "Không gửi tiếp và kể với thầy cô hoặc bố mẹ",
+      "Gửi cho cả lớp cùng cười",
+      "Viết thêm lời chế giễu",
+      "Sửa ảnh cho buồn cười hơn"
+     ],
+     "da": "Không gửi tiếp và kể với thầy cô hoặc bố mẹ",
+     "cot": 1
+    },
+    {
+     "text": "Em muốn dùng bức tranh bạn Lan vẽ trên máy tính để trang trí bài của nhóm. Em làm gì?",
+     "lc": [
+      "Hỏi xin phép Lan và ghi tên Lan là người vẽ",
+      "Tự lấy dùng, không cần hỏi",
+      "Lấy dùng và ghi tên mình là người vẽ",
+      "Xóa tên Lan khỏi bức tranh"
+     ],
+     "da": "Hỏi xin phép Lan và ghi tên Lan là người vẽ",
+     "cot": 1
+    },
+    {
+     "text": "Trong nhóm học tập trên mạng, một bạn trả lời sai. Em ứng xử thế nào?",
+     "lc": [
+      "Nhẹ nhàng góp ý và giải thích lại cho bạn",
+      "Chê bạn kém trước cả nhóm",
+      "Rủ các bạn khác chế giễu",
+      "Im lặng rồi nói xấu bạn sau"
+     ],
+     "da": "Nhẹ nhàng góp ý và giải thích lại cho bạn",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em giữ gìn máy tính.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Cách tắt máy tính <b>đúng</b> là:",
+     "lc": [
+      "Nháy Start → chọn Power → chọn Shut down",
+      "Rút dây điện ra khỏi ổ cắm",
+      "Chỉ cần tắt màn hình",
+      "Nhấn giữ nút nguồn thật lâu mỗi lần tắt"
+     ],
+     "da": "Nháy Start → chọn Power → chọn Shut down",
+     "cot": 1
+    },
+    {
+     "text": "Việc nào giúp máy tính dùng bền lâu?",
+     "lc": [
+      "Giữ tay khô, sạch; không để đồ ăn, nước uống gần máy",
+      "Vừa ăn bánh vừa gõ phím",
+      "Đập mạnh lên bàn phím",
+      "Để cốc nước ngay cạnh bàn phím"
+     ],
+     "da": "Giữ tay khô, sạch; không để đồ ăn, nước uống gần máy",
+     "cot": 1
+    },
+    {
+     "text": "Việc nào <b>nguy hiểm</b>, em không được làm?",
+     "lc": [
+      "Tự cắm, rút dây điện khi tay ướt",
+      "Ngồi đúng tư thế khi dùng máy",
+      "Báo thầy cô khi máy có vấn đề",
+      "Tắt máy đúng cách sau khi dùng"
+     ],
+     "da": "Tự cắm, rút dây điện khi tay ướt",
+     "cot": 2
+    },
+    {
+     "text": "Máy tính ở phòng máy bỗng có mùi khét và khói nhẹ. Em làm gì?",
+     "lc": [
+      "Ngừng dùng, đứng xa máy và báo ngay thầy cô",
+      "Tiếp tục làm bài cho xong",
+      "Tự mở thân máy ra xem",
+      "Đổ nước vào máy cho nguội"
+     ],
+     "da": "Ngừng dùng, đứng xa máy và báo ngay thầy cô",
+     "cot": 1
+    },
+    {
+     "text": "Làm bài xong, em chuẩn bị tắt máy. Việc cần làm <b>trước</b> để không mất bài là:",
+     "lc": [
+      "Lưu bài, đóng phần mềm rồi mới tắt máy",
+      "Tắt máy luôn cho nhanh",
+      "Rút dây điện",
+      "Tắt màn hình rồi đi về"
+     ],
+     "da": "Lưu bài, đóng phần mềm rồi mới tắt máy",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em bảo vệ sức khỏe khi dùng máy tính.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Tư thế ngồi <b>đúng</b> khi dùng máy tính là:",
+     "lc": [
+      "Lưng thẳng, mắt nhìn thẳng màn hình, hai chân đặt ngay ngắn trên sàn",
+      "Cúi sát mặt vào màn hình",
+      "Nằm bò ra bàn",
+      "Ngồi vắt chân lên ghế"
+     ],
+     "da": "Lưng thẳng, mắt nhìn thẳng màn hình, hai chân đặt ngay ngắn trên sàn",
+     "cot": 1
+    },
+    {
+     "text": "Khoảng cách từ mắt đến màn hình nên là:",
+     "lc": [
+      "Từ 50 cm đến 80 cm",
+      "Khoảng 5 cm",
+      "Khoảng 10 cm",
+      "Khoảng 3 mét"
+     ],
+     "da": "Từ 50 cm đến 80 cm",
+     "cot": 2
+    },
+    {
+     "text": "Ánh sáng trong phòng khi dùng máy tính nên thế nào?",
+     "lc": [
+      "Không chiếu thẳng vào màn hình và không chiếu thẳng vào mắt",
+      "Tắt hết đèn, chỉ để ánh sáng màn hình",
+      "Đèn chiếu thẳng vào mắt",
+      "Nắng chiếu thẳng vào màn hình"
+     ],
+     "da": "Không chiếu thẳng vào màn hình và không chiếu thẳng vào mắt",
+     "cot": 1
+    },
+    {
+     "text": "Dùng máy tính một lúc lâu, em thấy mỏi mắt. Em nên:",
+     "lc": [
+      "Nghỉ giải lao, nhìn ra xa, đứng dậy vận động",
+      "Dụi mắt thật mạnh rồi làm tiếp",
+      "Đưa mắt sát vào màn hình",
+      "Tăng độ sáng màn hình lên cao nhất"
+     ],
+     "da": "Nghỉ giải lao, nhìn ra xa, đứng dậy vận động",
+     "cot": 1
+    },
+    {
+     "text": "Ở nhà, cách dùng máy tính và Internet nào là hợp lí?",
+     "lc": [
+      "Thống nhất với bố mẹ thời gian dùng, xen kẽ nghỉ ngơi và vận động",
+      "Dùng đến tận khuya",
+      "Dùng cả ngày, bỏ cả bữa ăn",
+      "Vừa ăn cơm vừa xem"
+     ],
+     "da": "Thống nhất với bố mẹ thời gian dùng, xen kẽ nghỉ ngơi và vận động",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em xử lí sự cố khi dùng chuột, bàn phím.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Khi đặt tay lên bàn phím, hai ngón trỏ đặt lên hai phím có gai là:",
+     "lc": [
+      "F và J",
+      "A và ;",
+      "G và H",
+      "D và K"
+     ],
+     "da": "F và J",
+     "cot": 4
+    },
+    {
+     "text": "Phím cách (Space) được gõ bằng ngón nào?",
+     "lc": [
+      "Ngón cái",
+      "Ngón út",
+      "Ngón trỏ",
+      "Ngón giữa"
+     ],
+     "da": "Ngón cái",
+     "cot": 4
+    },
+    {
+     "text": "Em gõ sai một chữ ngay bên trái con trỏ soạn thảo. Em nhấn phím nào để xóa chữ đó?",
+     "lc": [
+      "Backspace",
+      "Enter",
+      "Phím cách (Space)",
+      "Shift"
+     ],
+     "da": "Backspace",
+     "cot": 2
+    },
+    {
+     "text": "Em đẩy chuột nhưng con trỏ trên màn hình không di chuyển. Em làm gì trước tiên?",
+     "lc": [
+      "Kiểm tra dây chuột đã cắm chắc chưa; nếu vẫn không được thì báo thầy cô",
+      "Đập chuột xuống bàn",
+      "Rút dây điện máy tính",
+      "Đổi sang máy của bạn mà không nói"
+     ],
+     "da": "Kiểm tra dây chuột đã cắm chắc chưa; nếu vẫn không được thì báo thầy cô",
+     "cot": 1
+    },
+    {
+     "text": "Em gõ “meo con” nhưng màn hình lại hiện “MEO CON”. Em làm gì?",
+     "lc": [
+      "Nhấn phím Caps Lock để tắt chữ in hoa rồi gõ lại",
+      "Tắt máy tính",
+      "Gõ mạnh tay hơn",
+      "Xin đổi bàn phím mới"
+     ],
+     "da": "Nhấn phím Caps Lock để tắt chữ in hoa rồi gõ lại",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "abcd",
+   "yc": "<b>Em chọn thiết bị, phần mềm phù hợp.</b> Chọn đáp án đúng.",
+   "cau": [
+    {
+     "text": "Em muốn gõ chữ vào máy tính. Em dùng bộ phận nào?",
+     "lc": [
+      "Bàn phím",
+      "Màn hình",
+      "Loa",
+      "Thân máy"
+     ],
+     "da": "Bàn phím",
+     "cot": 4
+    },
+    {
+     "text": "Bộ phận nào hiển thị kết quả làm việc của máy tính?",
+     "lc": [
+      "Màn hình",
+      "Chuột",
+      "Bàn phím",
+      "Phím cách"
+     ],
+     "da": "Màn hình",
+     "cot": 4
+    },
+    {
+     "text": "Loại máy tính nào gọn nhẹ, có màn hình cảm ứng, dùng ngón tay chạm để điều khiển?",
+     "lc": [
+      "Máy tính bảng",
+      "Máy tính để bàn",
+      "Máy tính có chuột rời",
+      "Máy tính có bàn phím rời"
+     ],
+     "da": "Máy tính bảng",
+     "cot": 2
+    },
+    {
+     "text": "Em muốn luyện gõ bàn phím bằng 10 ngón cho nhanh và đúng. Em chọn phần mềm nào?",
+     "lc": [
+      "Phần mềm luyện gõ bàn phím",
+      "Phần mềm vẽ tranh",
+      "Phần mềm xem phim",
+      "Máy tính bỏ túi"
+     ],
+     "da": "Phần mềm luyện gõ bàn phím",
+     "cot": 2
+    },
+    {
+     "text": "Gia đình em muốn gọi video (có hình và tiếng) cho bà ở xa. Thiết bị nào phù hợp nhất?",
+     "lc": [
+      "Điện thoại thông minh hoặc máy tính bảng có kết nối Internet",
+      "Máy tính bỏ túi",
+      "Chiếc đài chỉ nghe được",
+      "Đồng hồ treo tường"
+     ],
+     "da": "Điện thoại thông minh hoặc máy tính bảng có kết nối Internet",
+     "cot": 1
+    }
+   ]
+  }
+ ]
+}
