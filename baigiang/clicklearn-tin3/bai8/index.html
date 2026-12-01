@@ -828,8 +828,8 @@ addFrame('result', 'title', 1345, 770, 0.2, 2, 'result board', `${TOP('Về đí
   <div style="position:absolute;left:70px;top:150px;width:500px;height:500px">${ILL.trophy()}</div>
   <div style="position:absolute;left:610px;top:80px;right:60px">
     <div class="bigtitle" style="position:static;font-size:104px">Về đích!</div>
-    <div id="rStars" style="font-size:100px;letter-spacing:8px;line-height:1.05">★★★</div>
-    <div style="font-weight:800;font-size:60px;color:var(--bink)">Đạt <span id="rScore">0</span> / ${Object.keys(QUIZ).length} ⭐</div>
+    <div id="rDiem" style="display:none"><div id="rStars" style="font-size:100px;letter-spacing:8px;line-height:1.05">★★★</div>
+    <div style="font-weight:800;font-size:60px;color:var(--bink)">Đạt <span id="rScore">0</span> / ${Object.keys(QUIZ).length} ⭐</div></div>
     <div id="rMsg" style="font-weight:600;font-size:36px;color:var(--bink);margin-top:8px;line-height:1.25"></div>
   </div>
   <div style="position:absolute;left:610px;top:600px;display:flex;flex-wrap:wrap;gap:22px;width:940px">
@@ -837,8 +837,7 @@ addFrame('result', 'title', 1345, 770, 0.2, 2, 'result board', `${TOP('Về đí
     <button class="btn" data-act="cert" id="bCert" style="background:linear-gradient(180deg,#93D655,#5CAE2E)">🎓 Nhận chứng nhận</button>
     <button class="btn" data-act="redo" style="background:linear-gradient(180deg,#FFB547,#E8890C)">🔁 Làm lại</button>
     <button class="btn" data-act="wrong" style="background:linear-gradient(180deg,#5FD3F5,#1982C4)">🔎 Xem câu sai</button>
-    <button class="btn" data-act="home" style="background:linear-gradient(180deg,#3FC9BA,#1C7C73)">🗺️ Tổng quan</button>
-    <button class="btn" data-act="app" style="background:linear-gradient(180deg,#B06BFF,#6A3FC7)">🏠 Về App</button></div>`, GV(TH.gr));
+</div>`, GV(TH.gr));
 PATH.push('result');
 document.getElementById('scT').textContent = Object.keys(QUIZ).length;
 document.querySelectorAll('.nQ').forEach(e => e.textContent = Object.keys(QUIZ).length);
@@ -941,22 +940,24 @@ function choose(id, n) {
   if (ok) { sfx.correct(); burst(80); bitMood('happy'); say(PRAISE[Math.floor(Math.random()*PRAISE.length)] + ' Bấm ▶ để đi tiếp nhé!', 3500); }
   else { sfx.buzz(); bitMood('sad'); say('Ối, chưa đúng rồi! Đọc lời giải màu vàng nha 💡', 3500); }
 }
-function showResult() {
+function veKQ() {   // điểm chỉ hiện ở khung Về đích sau khi đã bấm 🧮 Tính điểm
   const s = score(), T = Object.keys(QUIZ).length, pct = s/T, done = Object.keys(ans).length;
   const st = pct >= .8 ? 3 : pct >= .5 ? 2 : s > 0 ? 1 : 0;
   document.getElementById('rScore').textContent = s; document.getElementById('sc').textContent = s;
   document.getElementById('rStars').innerHTML = '<span style="color:#FFCF2F;-webkit-text-stroke:4px #9C5A00">★</span>'.repeat(st) + `<span style="color:${TH.off[0]};-webkit-text-stroke:4px ${TH.off[1]}">★</span>`.repeat(3 - st);
-  const pass = s >= PASS;
-  document.getElementById('rMsg').textContent = pass ? 'Chúc mừng! Em đủ điều kiện nhận giấy chứng nhận 🎓' :
-    done < T ? `Em mới trả lời ${done}/${T} câu. Cần ${PASS} ⭐ để nhận chứng nhận – quay lại làm nốt nhé!` :
+  document.getElementById('rDiem').style.display = daNop ? '' : 'none';
+  document.getElementById('rMsg').textContent = done < T ? `Em mới trả lời ${done}/${T} câu. Quay lại làm nốt rồi bấm “🧮 Tính điểm” nhé!` :
+    !daNop ? 'Em đã làm xong tất cả các câu! Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô 🧮' :
+    daNop.dat ? 'Chúc mừng! Bấm “🎓 Nhận chứng nhận” để lấy giấy chứng nhận của em 🎓' :
     `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${PASS - s}). Bấm “Làm lại” để thử lần nữa nhé!`;
-  if (pass && !daNop) document.getElementById('rMsg').textContent = 'Em đã đủ điểm! Bấm “🧮 Tính điểm” để gửi kết quả cho cô và mở khoá giấy chứng nhận 🎓';
   khoaCert();
-  saveBest(s, done);
+}
+function showResult() {
+  veKQ(); saveBest(score(), Object.keys(ans).length);
   setTimeout(() => { sfx.tada(); burst(180); }, 900);
 }
 function reset() {
-  daNop = null; khoaCert();
+  daNop = null; veKQ();
   Object.keys(ans).forEach(k => delete ans[k]);
   Object.keys(QUIZ).forEach(renderQuiz);
   document.getElementById('sc').textContent = 0;
@@ -980,7 +981,7 @@ function bitMood(m) { bitEl.classList.remove('happy', 'sad'); void bitEl.offsetW
 function sayFor(id) {
   if (id === 'overview') return say('Đây là bản đồ toàn bài! Bấm vào chủ đề nào cũng được, hoặc bấm ▶ để đi lần lượt.');
   if (id === 'title') return say('Xin chào! Mình là Bít 🤖 ' + META.hello + '');
-  if (id === 'result') return say(score() >= PASS ? 'Giỏi quá! Bấm “🧮 Tính điểm”, điền tên, lớp để gửi cô và nhận chứng nhận nha 🎓' : `Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để gửi kết quả cho cô nhé!`, 5000);
+  if (id === 'result') return say(daNop ? (daNop.dat ? 'Giỏi quá! Bấm “🎓 Nhận chứng nhận” nha 🎓' : 'Bấm “Làm lại” để thử lần nữa nhé!') : 'Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô nhé!', 5000);
   if (id === 'recap') return say('Ôn nhanh ' + NT + ' hoạt động nè! Bấm vào thẻ nào để xem lại nội dung đó.');
   const q = QUIZ[id];
   if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!`) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
@@ -1128,9 +1129,7 @@ let certURL = '';
 let daNop = null;   // { ten, lop, sao, dat } sau khi bấm Tính điểm
 const SHOW = id => ['cForm', 'cKq', 'cView'].forEach(k => $(k).style.display = k === id ? '' : 'none');
 function khoaCert() {
-  const ok = !!(daNop && daNop.dat), c = document.getElementById('bCert');
-  c.classList.toggle('lock', !ok);
-  c.innerHTML = ok ? '🎓 Nhận chứng nhận' : score() >= PASS ? '🔒 Tính điểm trước' : `🔒 Cần ${PASS} ⭐`;
+  document.getElementById('bCert').style.display = daNop && daNop.dat ? '' : 'none';
 }
 function openCalc() {
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
@@ -1187,7 +1186,7 @@ async function tinhDiem() {
   if (r && r.ok) { kq = { ...kq, ...r }; gui = '✅ Đã gửi kết quả cho cô.'; }
   else { choGui(q); gui = NOP_URL() ? '📶 Chưa gửi được (mạng yếu) – máy sẽ tự gửi lại cho cô sau.' : '💾 Đã lưu kết quả trên máy.'; }
   $('cMake').disabled = false; $('cErr').textContent = '';
-  daNop = { ten: name, lop: cls, sao, dat }; khoaCert();
+  daNop = { ten: name, lop: cls, sao, dat }; veKQ();
   $('kqTen').textContent = name + ' – lớp ' + cls;
   $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
   $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${sao}/${tong} ⭐)`;

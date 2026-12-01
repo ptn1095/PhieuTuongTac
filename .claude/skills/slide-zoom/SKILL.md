@@ -142,7 +142,7 @@ Cách dùng:
 
 
 ## 9. Nút "🧮 Tính điểm" và Google Sheet bài giảng
-- Khuôn `_khuonzoom` (Tin học 3, 4, 5) có nút **🧮 Tính điểm** ở khung Về đích: học sinh làm hết câu → bấm Tính điểm → điền họ tên, lớp → điểm (thang 10), xếp loại, nhận xét hiện ra và được gửi về Google Sheet "Bài giảng zoom slide". **Chỉ khi đã Tính điểm và đạt** thì nút 🎓 Nhận chứng nhận mới mở khoá; giấy dùng đúng tên/lớp đã gửi.
+- Khuôn `_khuonzoom` (Tin học 3, 4, 5) có nút **🧮 Tính điểm** ở khung Về đích: học sinh làm hết câu → bấm Tính điểm → điền họ tên, lớp → điểm (thang 10), xếp loại, nhận xét hiện ra và được gửi về Google Sheet "Bài giảng zoom slide". Khung Về đích **chưa hiện điểm** cho tới khi bấm Tính điểm; nút 🎓 Nhận chứng nhận **chỉ xuất hiện sau khi Tính điểm và đạt**; giấy dùng đúng tên/lớp đã gửi. Khung Về đích chỉ có các nút: Tính điểm, (Nhận chứng nhận), Làm lại, Xem câu sai – không có Tổng quan, Về App (thanh công cụ đã có).
 - Địa chỉ nhận kết quả nằm ở `baigiang/nopbai.js` (`window.NOP_BAI_GIANG = '<địa chỉ /exec>'`). Để trống thì điểm chỉ lưu trên máy; mất mạng thì máy tự gửi lại lần sau.
 - Mã bài gửi đi: `tin<số lớp>-<META.key>` (vd `tin5-bai4`), bộ bài = tên app (vd `Tin học 5`).
 - Mã Apps Script của Sheet: `tools/BaiGiang.gs` (trang DuLieu, các trang "Lớp …", TongHop, "NX tháng MM-YYYY" tự tạo ngày 1 hằng tháng gộp bài giảng + phiếu bài tập + bài tập thường xuyên khối 9). Cách cài ghi ở đầu tệp.
