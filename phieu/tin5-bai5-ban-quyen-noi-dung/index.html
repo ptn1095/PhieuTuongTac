@@ -199,6 +199,7 @@ select.thieu,input.thieu{border-color:#F28C28;background:#FFF3E6;outline:2px sol
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="../../assets/js/giao.js"></script>
+<script src="../../assets/js/bangtinh.js"></script>
 <script>
 const PHIEU = {"web": {"khoi": "khoi-5", "mon": "Tin học 5", "ten": "Bài 5: Bản quyền nội dung thông tin", "ngay": "2026-11-11", "chuaGiao": true}, "ma": "Tin 5 - Bài 5 Bản quyền", "mon": "TIN HỌC 5 – KẾT NỐI TRI THỨC", "tieuDe": "Phiếu bài tập – Bài 5: Bản quyền nội dung thông tin", "lop": ["5A1", "5A2", "5A3", "5A4", "5A5", "5A6"], "tron": true, "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec", "guiA": null, "bai": [{"loai": "ds", "yc": "Đúng hay sai?", "cau": [{"text": "Tác giả là người sở hữu nội dung thông tin do mình tạo ra.", "da": "Đ"}, {"text": "Tác giả có quyền cho phép hoặc không cho phép người khác sử dụng nội dung của mình.", "da": "Đ"}, {"text": "Nội dung thông tin chỉ có thể ở dạng chữ (văn bản).", "da": "S"}, {"text": "Một nội dung thông tin bắt buộc phải có đủ cả chữ, hình ảnh và âm thanh.", "da": "S"}, {"text": "Bài viết, bức ảnh, bài hát, đoạn video… đều là những nội dung thông tin có bản quyền.", "da": "Đ"}, {"text": "Thông tin đăng trên Internet thì ai cũng được tự do lấy dùng mà không cần ghi nguồn.", "da": "S"}]}, {"loai": "noidot", "yc": "Nối mỗi <b>tình huống<\/b> với <b>cách ghi nguồn<\/b> phù hợp.", "lc": ["Ảnh: Nguyễn Văn A", "Thơ: Xuân Quỳnh", "Phỏng theo truyện Cây khế", "Nguồn: địa chỉ trang web"], "cau": [{"text": "Em dùng bức ảnh do chú Nguyễn Văn A chụp trên báo tường của lớp.", "da": "Ảnh: Nguyễn Văn A"}, {"text": "Em chép một bài thơ của nhà thơ Xuân Quỳnh lên báo tường.", "da": "Thơ: Xuân Quỳnh"}, {"text": "Em kể lại câu chuyện Cây khế theo lời văn của mình.", "da": "Phỏng theo truyện Cây khế"}, {"text": "Em lấy thông tin về loài voi từ một trang web.", "da": "Nguồn: địa chỉ trang web"}]}, {"loai": "nhieu", "yc": "Chọn tất cả các việc làm <b>tôn trọng bản quyền<\/b>.", "cau": [{"text": "Việc làm nào thể hiện em tôn trọng bản quyền nội dung thông tin?", "cot": 1, "lc": ["Ghi tên tác giả bên dưới bức ảnh em sử dụng.", "Xin phép bạn trước khi dùng bức tranh bạn vẽ cho bài thuyết trình của nhóm.", "Ghi rõ nguồn trang web khi dùng thông tin tìm được trên Internet.", "Chép bài văn của bạn rồi ghi tên mình vào để nộp.", "Cắt bỏ tên tác giả trên bức ảnh rồi đăng lên mạng."], "da": ["Ghi tên tác giả bên dưới bức ảnh em sử dụng.", "Xin phép bạn trước khi dùng bức tranh bạn vẽ cho bài thuyết trình của nhóm.", "Ghi rõ nguồn trang web khi dùng thông tin tìm được trên Internet."]}]}, {"loai": "abcd", "yc": "Chọn đáp án đúng.", "cot": 1, "cau": [{"text": "Vì sao khi đăng bài trên báo tường cần ghi tên tác giả?", "lc": ["Để cho biết ai là người sở hữu nội dung đó.", "Để bài báo dài hơn.", "Để trang trí cho đẹp.", "Vì cô giáo thích tên đẹp."], "da": "Để cho biết ai là người sở hữu nội dung đó."}, {"text": "Nội dung thông tin có thể ở những dạng nào?", "lc": ["Chữ, hình ảnh, âm thanh hoặc đa phương tiện.", "Chỉ ở dạng chữ.", "Chỉ ở dạng hình ảnh.", "Chỉ ở dạng âm thanh."], "da": "Chữ, hình ảnh, âm thanh hoặc đa phương tiện."}, {"text": "Bạn Minh muốn dùng một bài hát của nhạc sĩ cho video của lớp. Bạn Minh nên làm gì?", "lc": ["Ghi rõ tên bài hát, tên tác giả; xin phép nếu cần.", "Dùng luôn, không cần ghi gì.", "Nói đó là bài hát do Minh sáng tác.", "Sửa vài câu rồi ghi tên Minh."], "da": "Ghi rõ tên bài hát, tên tác giả; xin phép nếu cần."}]}], "slug": "tin5-bai5-ban-quyen-noi-dung"};
 </script>
@@ -281,10 +282,12 @@ P.bai.forEach((b,bi)=>{
       '</ol><button type="button" class="sx-ok">✓ Em xếp xong</button>';}
   else if(b.loai==='traloi'){b.cau.forEach((c,ci)=>{const l=ABC[ci];
     h+='<div class="c-chon" style="align-items:flex-start"><span class="lt">'+l+')</span><div class="grow">'+c.text.replace('{}',()=>sel('b'+n+'_'+l,c.lc||lc,c.da,'B'+n+'.'+l))+'</div></div>';});}
+  else if(b.loai==='bangtinh'&&window.BangTinh){h+=BangTinh.html(b,n,(k,da,lab)=>{ANS[k]=da;LAB[k]=lab;});}
   if(b.hinh) h='<div class="hinhbai"><div class="hinh'+(b.khungHinh?' hinhkhung':'')+'">'+b.hinh+'</div><div class="ds-cau">'+h+'</div></div>';
   html+='<section><div class="bai"><span class="badge" style="background:'+mau+'">Bài '+n+'</span><span class="yc">'+b.yc+'</span></div>'+h+'</section>';
 });
 $('noidung').innerHTML=html;
+if(window.BangTinh)BangTinh.khoiDong(P,KT);
 const sels=[...document.querySelectorAll('[data-k]')];
 const dung=s=>{const k=s.dataset.k;return KT[k]?KT[k](s.value):s.value===ANS[k];};
 const BG=new Image();BG.src='../../assets/bg.jpg';
@@ -375,13 +378,14 @@ function nhanXet(d){
   if(d>=5)return 'Đạt yêu cầu. Em đọc lại bài trong sách để nắm chắc hơn.';
   return 'Em cần cố gắng hơn. Hãy đọc lại bài và hỏi thầy cô khi chưa hiểu nhé.';}
 function tinh(){
+  if(window.BangTinh)BangTinh.dongSua();
   let thieu=0;sels.forEach(s=>{if(!s.value)thieu++;});
   const ten=$('ten').value.trim(),lop=$('lop').value;let d=0;const det=[];
   sels.forEach(s=>{const ok=dung(s);if(ok)d++;det.push(LAB[s.dataset.k]+' '+(ok?'Đ':'S'));});
   const n=sels.length,diem=Math.round(d/n*20)/2,diemTxt=String(diem).replace('.',','),nx=nhanXet(diem);
   const chiTiet='Đúng '+d+'/'+n+' câu. '+nx+'\nChi tiết: '+det.join('; ');
   let url='';
-  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')});url=P.guiB+'?'+q.toString();}
+  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')+(window.BangTinh&&BangTinh.BAI.length?'; ‖ Công thức em gõ – '+BangTinh.congThuc()+' ‖':'')});url=P.guiB+'?'+q.toString();}
   else if(P.guiA){const A=P.guiA,q=new URLSearchParams();if(A.phieu)q.set(A.phieu,P.ma||P.tieuDe);q.set(A.ten,ten);q.set(A.lop,lop);q.set(A.diem,diemTxt);
     q.set(A.chiTiet,(A.phieu?'':'['+(P.ma||P.tieuDe)+'] ')+chiTiet);q.set('submit','Submit');url=A.url+'?'+q.toString();}
   return {du:!thieu&&!!ten&&!!lop,thieu,ten,lop,d,n,diem,nx,det,url};
@@ -466,7 +470,7 @@ function xemLai(r){
   hop.innerHTML='Em làm sai <b>'+sai.length+' câu</b> (tô đỏ). '+(XEM_DA?'Đáp án đúng được ghi <b style="color:#1E7E3A">màu xanh</b> ngay cạnh câu sai.':'Em xem lại các câu đó nhé.')+
     '<br><button type="button" id="denSai">Xem câu sai đầu tiên ↑</button>';
   hop.classList.remove('hidden');
-  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s).scrollIntoView({behavior:'smooth',block:'center'});};
+  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s).scrollIntoView({behavior:'smooth',block:'center'});};
   NOI.forEach(v=>v());fit();
 }
 // ---- Lưu "em đã làm phiếu này" trên máy để trang chủ hiện dấu ✓
@@ -513,7 +517,7 @@ function tienDo(){
 document.addEventListener('change',tienDo);
 $('check').addEventListener('click',tienDo);
 $('tdDen').addEventListener('click',()=>{const s=sels.find(x=>!x.value);if(!s)return;
-  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s;
+  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s;
   el.scrollIntoView({behavior:'smooth',block:'center'});
   if(el===s)setTimeout(()=>s.focus({preventScroll:true}),400);});
 // ---- Nút Trở về: chưa nộp mà đã làm dở thì hỏi lại; về trang chủ là bài bị xóa

@@ -38,9 +38,16 @@ def kiem_tra(slug, P):
         assert w["mo"] <= w["dong"], f"{slug}: ngày mở phải trước ngày đóng"
     assert P.get("lop"), f"{slug}: thiếu danh sách lớp"
     assert P.get("guiB") or P.get("guiA"), f"{slug}: thiếu nơi nhận điểm (guiB hoặc guiA)"
-    LOAI = {"chon", "noi", "noidot", "ds", "thutu", "dien", "traloi", "abcd", "nhieu", "go", "sapxep"}
+    LOAI = {"chon", "noi", "noidot", "ds", "thutu", "dien", "traloi", "abcd", "nhieu", "go", "sapxep", "bangtinh"}
     for i, b in enumerate(P["bai"], 1):
         assert b.get("loai") in LOAI, f"{slug}: Bài {i}: loai '{b.get('loai')}' không có; dùng một trong {sorted(LOAI)}"
+        if b["loai"] == "bangtinh":
+            nv = b.get("nhiemVu") or []
+            assert nv, f"{slug}: Bài {i}: bảng tính cần danh sách nhiemVu (ô học sinh phải điền)"
+            for t in nv:
+                assert re.fullmatch(r"[A-Z]{1,2}\d+", t.get("o", "")), f"{slug}: Bài {i}: ô nhiệm vụ '{t.get('o')}' phải viết dạng F26"
+                assert str(t.get("dapAn", "")).startswith("="), f"{slug}: Bài {i} ô {t.get('o')}: dapAn phải là công thức bắt đầu bằng ="
+            continue
         if b["loai"] == "sapxep":
             assert len(b["cau"]) >= 2, f"{slug}: Bài {i}: sắp xếp cần ít nhất 2 mục"
             continue
@@ -86,14 +93,15 @@ def main():
         ghi(os.path.join(thu_muc, "index.html"), engine.replace("/*__PHIEU__*/", js))
         w = P["web"]
         # Số ô chấm điểm (mỗi chỗ trống của dạng dien là 1 câu) và thời gian làm ước tính
-        so_o = sum(sum(c["text"].count("{}") for c in b["cau"]) if b["loai"] in ("dien", "go") else len(b["cau"]) for b in P["bai"])
-        phut = max(5, -(-so_o * 30 // 60 // 5) * 5)
+        so_o = sum(len(b["nhiemVu"]) if b["loai"] == "bangtinh" else sum(c["text"].count("{}") for c in b["cau"]) if b["loai"] in ("dien", "go") else len(b["cau"]) for b in P["bai"])
+        giay = so_o * 30 + sum(60 * len(b["nhiemVu"]) for b in P["bai"] if b["loai"] == "bangtinh")  # ô bảng tính: ~1,5 phút/ô
+        phut = max(5, -(-giay // 60 // 5) * 5)
         # Một phiếu có thể hiện ở nhiều khối: mỗi khối một dòng trong phieu.json
         for k in (w["khoi"] if isinstance(w["khoi"], list) else [w["khoi"]]):
             ds.append({"khoi": k, "mon": w.get("mon") or P.get("mon", ""), "ten": w.get("ten") or P["tieuDe"],
                        "lop": P["lop"], "ngay": w["ngay"], "soCau": so_o, "phut": phut, "link": f"phieu/{slug}/", "ma": P.get("ma") or P["tieuDe"],
                        **{k: w[k] for k in ("mo", "dong", "hienTruoc", "chuaGiao") if w.get(k)}})
-        so_cau = sum(len(b["cau"]) for b in P["bai"])
+        so_cau = sum(len(b.get("cau") or b.get("nhiemVu") or []) for b in P["bai"])
         print(f"OK  phieu/{slug}/  ({len(P['bai'])} bài, {so_cau} mục)")
 
     # Giữ lại các phiếu cũ trỏ ra ngoài (không có thư mục trong phieu/)

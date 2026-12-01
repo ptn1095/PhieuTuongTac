@@ -199,6 +199,7 @@ select.thieu,input.thieu{border-color:#F28C28;background:#FFF3E6;outline:2px sol
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="../../assets/js/giao.js"></script>
+<script src="../../assets/js/bangtinh.js"></script>
 <script>
 const PHIEU = {"web": {"khoi": "khoi-3", "mon": "Tin học 3", "ten": "Bài 10: Bảo vệ thông tin khi dùng máy tính", "ngay": "2026-11-11", "chuaGiao": true}, "ma": "Tin 3 - Bài 10 Bảo vệ thông tin", "mon": "TIN HỌC 3 – KẾT NỐI TRI THỨC", "tieuDe": "Phiếu bài tập – Bài 10: Bảo vệ thông tin khi dùng máy tính", "lop": ["3A1", "3A2", "3A3", "3A4", "3A5", "3A6"], "tron": true, "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec", "guiA": null, "bai": [{"loai": "abcd", "yc": "Khoanh vào đáp án đúng.", "cot": 1, "cau": [{"text": "Thông tin nào dưới đây có thể được lưu trữ trong máy tính?", "lc": ["Ảnh, video của gia đình em", "Mùi thơm của bông hoa", "Vị ngọt của chiếc kẹo", "Hơi ấm của chiếc chăn"], "da": "Ảnh, video của gia đình em"}, {"text": "Thông tin trong máy tính có thể được trao đổi nhờ:", "lc": ["Thẻ nhớ USB hoặc Internet", "Bút chì và thước kẻ", "Chiếc quạt điện", "Bình nước uống"], "da": "Thẻ nhớ USB hoặc Internet"}, {"text": "Một người lạ nhắn tin hỏi địa chỉ nhà em. Em nên làm gì?", "lc": ["Không trả lời và báo ngay cho bố mẹ, thầy cô", "Gửi ngay địa chỉ nhà cho người đó", "Gửi thêm số điện thoại của bố mẹ", "Hẹn gặp người đó để nói chuyện"], "da": "Không trả lời và báo ngay cho bố mẹ, thầy cô"}, {"text": "Vì sao không nên đưa thông tin cá nhân cho người lạ trên mạng?", "lc": ["Người xấu có thể lợi dụng để gây hại cho em và gia đình", "Vì thông tin đó quá dài", "Vì máy tính sẽ bị hết pin", "Vì Internet sẽ bị chậm"], "da": "Người xấu có thể lợi dụng để gây hại cho em và gia đình"}]}, {"loai": "nhieu", "yc": "Chọn <b>tất cả<\/b> các đáp án đúng.", "cau": [{"text": "Những thông tin nào là <b>thông tin cá nhân<\/b> cần giữ bí mật với người lạ?", "cot": 2, "lc": ["🏠 Địa chỉ nhà", "📞 Số điện thoại", "🔑 Mật khẩu", "🌤️ Hôm nay trời nắng"], "da": ["🏠 Địa chỉ nhà", "📞 Số điện thoại", "🔑 Mật khẩu"]}]}, {"loai": "chon", "yc": "Việc nào <b>nên làm<\/b>, việc nào <b>không nên làm<\/b> khi dùng máy tính?", "lc": ["Nên làm", "Không nên làm"], "cau": [{"text": "Hỏi ý kiến bố mẹ trước khi gửi ảnh của mình lên mạng", "da": "Nên làm"}, {"text": "Mở tin nhắn, đường link lạ do người không quen gửi đến", "da": "Không nên làm"}, {"text": "Cho bạn bè biết mật khẩu của mình", "da": "Không nên làm"}, {"text": "Báo cho thầy cô khi thấy tin nhắn đáng ngờ", "da": "Nên làm"}, {"text": "Đăng cả họ tên, trường lớp, địa chỉ nhà lên mạng", "da": "Không nên làm"}]}, {"loai": "ds", "yc": "Đúng hay sai?", "cau": [{"text": "Thông tin của em và gia đình có thể được lưu trữ trong máy tính.", "da": "Đ"}, {"text": "Người lạ khen em trên mạng thì em có thể tin và kể hết chuyện gia đình.", "da": "S"}, {"text": "Em cần giữ bí mật mật khẩu của mình.", "da": "Đ"}]}], "slug": "tin3-bai10-bao-ve-thong-tin"};
 </script>
@@ -281,10 +282,12 @@ P.bai.forEach((b,bi)=>{
       '</ol><button type="button" class="sx-ok">✓ Em xếp xong</button>';}
   else if(b.loai==='traloi'){b.cau.forEach((c,ci)=>{const l=ABC[ci];
     h+='<div class="c-chon" style="align-items:flex-start"><span class="lt">'+l+')</span><div class="grow">'+c.text.replace('{}',()=>sel('b'+n+'_'+l,c.lc||lc,c.da,'B'+n+'.'+l))+'</div></div>';});}
+  else if(b.loai==='bangtinh'&&window.BangTinh){h+=BangTinh.html(b,n,(k,da,lab)=>{ANS[k]=da;LAB[k]=lab;});}
   if(b.hinh) h='<div class="hinhbai"><div class="hinh'+(b.khungHinh?' hinhkhung':'')+'">'+b.hinh+'</div><div class="ds-cau">'+h+'</div></div>';
   html+='<section><div class="bai"><span class="badge" style="background:'+mau+'">Bài '+n+'</span><span class="yc">'+b.yc+'</span></div>'+h+'</section>';
 });
 $('noidung').innerHTML=html;
+if(window.BangTinh)BangTinh.khoiDong(P,KT);
 const sels=[...document.querySelectorAll('[data-k]')];
 const dung=s=>{const k=s.dataset.k;return KT[k]?KT[k](s.value):s.value===ANS[k];};
 const BG=new Image();BG.src='../../assets/bg.jpg';
@@ -375,13 +378,14 @@ function nhanXet(d){
   if(d>=5)return 'Đạt yêu cầu. Em đọc lại bài trong sách để nắm chắc hơn.';
   return 'Em cần cố gắng hơn. Hãy đọc lại bài và hỏi thầy cô khi chưa hiểu nhé.';}
 function tinh(){
+  if(window.BangTinh)BangTinh.dongSua();
   let thieu=0;sels.forEach(s=>{if(!s.value)thieu++;});
   const ten=$('ten').value.trim(),lop=$('lop').value;let d=0;const det=[];
   sels.forEach(s=>{const ok=dung(s);if(ok)d++;det.push(LAB[s.dataset.k]+' '+(ok?'Đ':'S'));});
   const n=sels.length,diem=Math.round(d/n*20)/2,diemTxt=String(diem).replace('.',','),nx=nhanXet(diem);
   const chiTiet='Đúng '+d+'/'+n+' câu. '+nx+'\nChi tiết: '+det.join('; ');
   let url='';
-  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')});url=P.guiB+'?'+q.toString();}
+  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')+(window.BangTinh&&BangTinh.BAI.length?'; ‖ Công thức em gõ – '+BangTinh.congThuc()+' ‖':'')});url=P.guiB+'?'+q.toString();}
   else if(P.guiA){const A=P.guiA,q=new URLSearchParams();if(A.phieu)q.set(A.phieu,P.ma||P.tieuDe);q.set(A.ten,ten);q.set(A.lop,lop);q.set(A.diem,diemTxt);
     q.set(A.chiTiet,(A.phieu?'':'['+(P.ma||P.tieuDe)+'] ')+chiTiet);q.set('submit','Submit');url=A.url+'?'+q.toString();}
   return {du:!thieu&&!!ten&&!!lop,thieu,ten,lop,d,n,diem,nx,det,url};
@@ -466,7 +470,7 @@ function xemLai(r){
   hop.innerHTML='Em làm sai <b>'+sai.length+' câu</b> (tô đỏ). '+(XEM_DA?'Đáp án đúng được ghi <b style="color:#1E7E3A">màu xanh</b> ngay cạnh câu sai.':'Em xem lại các câu đó nhé.')+
     '<br><button type="button" id="denSai">Xem câu sai đầu tiên ↑</button>';
   hop.classList.remove('hidden');
-  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s).scrollIntoView({behavior:'smooth',block:'center'});};
+  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s).scrollIntoView({behavior:'smooth',block:'center'});};
   NOI.forEach(v=>v());fit();
 }
 // ---- Lưu "em đã làm phiếu này" trên máy để trang chủ hiện dấu ✓
@@ -513,7 +517,7 @@ function tienDo(){
 document.addEventListener('change',tienDo);
 $('check').addEventListener('click',tienDo);
 $('tdDen').addEventListener('click',()=>{const s=sels.find(x=>!x.value);if(!s)return;
-  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s;
+  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s;
   el.scrollIntoView({behavior:'smooth',block:'center'});
   if(el===s)setTimeout(()=>s.focus({preventScroll:true}),400);});
 // ---- Nút Trở về: chưa nộp mà đã làm dở thì hỏi lại; về trang chủ là bài bị xóa

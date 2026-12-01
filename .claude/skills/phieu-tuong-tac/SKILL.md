@@ -127,6 +127,7 @@ Mỗi ô chọn là 1 câu chấm điểm. Nhãn `B<số bài>.<số/chữ>` hi�
 | `nhieu` | **Chọn nhiều đáp án đúng** (ô vuông bật/tắt) | Giống `abcd` nhưng `da: [các phương án đúng]`. Chấm cả câu: đúng khi chọn đủ và không chọn thừa |
 | `go` | **Gõ đáp án** (chữ hoặc số) | `cau:[{text có "{}", da: "7" hoặc ["Hà Nội","Ha Noi"]}]` (nhiều cách viết được chấp nhận). Nhiều chỗ gõ trong 1 câu: `da: ["x", ["y","yy"]]` theo thứ tự. Không phân biệt hoa thường, khoảng trắng thừa; số "3,5" = "3.5". `boDau: true` (ở câu hoặc bài) để chấp nhận gõ không dấu |
 | `sapxep` | **Kéo thả sắp xếp** (giữ ☰ để kéo, hoặc bấm ▲▼) | `cau:[{text}]` ghi **theo đúng thứ tự**; trang tự xáo. Mỗi mục là 1 câu chấm (đúng vị trí) |
+| `bangtinh` | **Bảng tính mini kiểu Excel**: em gõ công thức vào ô, ra kết quả ngay | Xem mục 4b. Mỗi ô trong `nhiemVu` là 1 câu chấm |
 
 - Chọn dạng theo cách làm trên giấy của cô:
   - "Khoanh tròn đáp án A/B/C/D" → `abcd`. Số cột: phương án ngắn (≤ 14 ký tự) thì 4; ≤ 30 ký tự thì 2; dài hơn thì 1.
@@ -139,6 +140,23 @@ Mỗi ô chọn là 1 câu chấm điểm. Nhãn `B<số bài>.<số/chữ>` hi�
 - Trộn thứ tự các lựa chọn trong `lc` để đáp án không luôn ở cùng một vị trí.
 - **Trộn mỗi lần mở** (chống nhìn bài): thêm `"tron": true` ở đầu config → phương án của `abcd`/`nhieu` và ô thả xuống được xáo lại mỗi lần em mở phiếu. Thứ tự **câu** không đổi (để thống kê "câu sai nhiều nhất" đúng). Câu có phương án kiểu "Cả A và B" thì thêm `"giuThuTu": true` cho câu đó.
 - Các phương án không được chồng lấn nhau hoặc làm lộ đáp án.
+
+## 4b. Dạng `bangtinh` – Bảng tính mini (Tin học 9, phần bảng tính)
+Lưới kiểu Excel mang dấu ấn Cô Thùy Tin (thanh tiêu đề xanh Excel, chữ ký "Cô Thùy Tin", dải lệnh Chèn hàm / $ F4 / Sao chép / Dán / Hoàn tác / Xoá, thanh ƒx, thẻ trang tính, thanh trạng thái đếm/tổng vùng chọn). Mã nằm trong `assets/js/bangtinh.js` (engine tự nạp).
+- Em bấm ô màu cam, gõ `=COUNTIF(...)`, Enter. Đang gõ công thức: bấm/kéo chuột trên lưới để chèn địa chỉ (tô màu như Excel), F4 đổi `$`, gợi ý tên hàm + cú pháp. Sao chép: Ctrl+C/Ctrl+V, kéo ô vuông cam, Ctrl+D; Ctrl+Z hoàn tác. Nhận cả `;` và `,`; tự đóng ngoặc, tự viết hoa. Ô dữ liệu bị khoá.
+- Hàm có: SUM, AVERAGE, MAX, MIN, COUNT, COUNTA, COUNTBLANK, COUNTIF, COUNTIFS, SUMIF, SUMIFS, AVERAGEIF, IF, AND, OR, NOT, ROUND, ABS, LEN, UPPER, LOWER (+ - * / ^ & so sánh, %). Thêm hàm: sửa `HAM` và `CU_PHAP` trong `bangtinh.js`.
+- **Chấm:** đúng khi ô có công thức (bắt đầu `=`), có dùng hàm `ham` (nếu ghi) và kết quả bằng kết quả của `dapAn` tính trên dữ liệu gốc. Gõ thẳng số / sai hàm / lỗi → sai, kèm nhận xét ngắn ở thẻ nhiệm vụ sau khi nộp.
+- **Gửi điểm:** như mọi phiếu (nhãn `B1.F26 Đ; …`); cuối ô chi tiết thêm `‖ Công thức em gõ – B1.F26: =COUNTIF(...) | … ‖` (dấu `;` trong công thức đổi thành `,` để trang tổng hợp đọc đúng).
+```json
+{"loai":"bangtinh","yc":"…","tenTrang":"HKPD","tenTep":"HoiKhoePhuDong.xlsx","soCot":6,"soHang":38,
+ "doRong":{"A":36,"B":196,"C":50,"D":72,"E":100,"F":120},
+ "bang":[{"o":"A3","hang":[["STT","Họ và tên",…],[1,"Nguyễn Minh Anh",…]]}],
+ "duLieu":[["A1","DANH SÁCH …","tieude"],["B26","Bóng bàn","dk"],["F25","Số VĐV","th2"]],
+ "nhiemVu":[{"o":"F26","nhan":"Số VĐV thi môn Bóng bàn","dapAn":"=COUNTIF($E$4:$E$23,B26)","ham":"COUNTIF"}],
+ "meo":"<ul><li>…</li></ul>"}
+```
+- `bang`: khối dữ liệu từ ô `o`, hàng đầu là tiêu đề (kiểu `th`, bỏ bằng `"dau":false`), các hàng sau sọc xen kẽ. `duLieu`: từng ô `[ô, nội dung, kiểu]`. Kiểu ô: `tieude`, `th` (xanh), `th2` (cam), `dl`, `dam` (đậm), `dk` (ô điều kiện). Mọi ô dữ liệu đều khoá.
+- Tổng bề rộng cột ≤ 585px để vừa tờ phiếu. Số thập phân ghi `"8,5"`. Ví dụ đầy đủ: `phieu/tin9-bai10a-countif-bang-tinh/config.json`.
 
 ## 5. Hành vi cố định của trang
 Đã có sẵn trong `tools/engine.html`, không làm khác đi.

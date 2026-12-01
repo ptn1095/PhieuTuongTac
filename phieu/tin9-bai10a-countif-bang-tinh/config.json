@@ -1,0 +1,389 @@
+{
+ "web": {
+  "khoi": "khoi-9",
+  "mon": "Tin học 9",
+  "ten": "Bài 10a: Hàm COUNTIF – làm trên bảng tính",
+  "ngay": "2026-12-01"
+ },
+ "ma": "Tin 9 - Bài 10a COUNTIF (bảng tính)",
+ "mon": "TIN HỌC 9 – PHẦN MỀM BẢNG TÍNH",
+ "tieuDe": "Bài 10a – Sử dụng hàm COUNTIF",
+ "lop": [
+  "9A1",
+  "9A2",
+  "9A3",
+  "9A4",
+  "9A5",
+  "9A6",
+  "9A7",
+  "9A8",
+  "9A9",
+  "9A10"
+ ],
+ "xemDapAn": false,
+ "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec",
+ "guiA": null,
+ "bai": [
+  {
+   "loai": "bangtinh",
+   "yc": "Làm trực tiếp trên bảng tính: dùng <b>hàm COUNTIF</b> để điền 10 ô màu cam ở cột F. Mẹo: làm ô F26 rồi sao chép xuống F27:F30.",
+   "tenTrang": "HKPD",
+   "tenTep": "HoiKhoePhuDong.xlsx",
+   "soCot": 6,
+   "soHang": 38,
+   "doRong": {
+    "A": 36,
+    "B": 196,
+    "C": 50,
+    "D": 72,
+    "E": 100,
+    "F": 120
+   },
+   "bang": [
+    {
+     "o": "A3",
+     "hang": [
+      [
+       "STT",
+       "Họ và tên",
+       "Lớp",
+       "Giới tính",
+       "Môn thi đấu",
+       "Điểm vòng loại"
+      ],
+      [
+       1,
+       "Nguyễn Minh Anh",
+       "9A1",
+       "Nữ",
+       "Cầu lông",
+       "8,5"
+      ],
+      [
+       2,
+       "Trần Quốc Bảo",
+       "9A2",
+       "Nam",
+       "Bóng bàn",
+       7
+      ],
+      [
+       3,
+       "Lê Thu Hà",
+       "9A1",
+       "Nữ",
+       "Cờ vua",
+       9
+      ],
+      [
+       4,
+       "Phạm Đức Huy",
+       "9A3",
+       "Nam",
+       "Điền kinh",
+       "6,5"
+      ],
+      [
+       5,
+       "Hoàng Gia Khánh",
+       "9A4",
+       "Nam",
+       "Bóng bàn",
+       8
+      ],
+      [
+       6,
+       "Vũ Ngọc Linh",
+       "9A2",
+       "Nữ",
+       "Bơi lội",
+       "9,5"
+      ],
+      [
+       7,
+       "Đặng Tuấn Minh",
+       "9A1",
+       "Nam",
+       "Cờ vua",
+       "4,5"
+      ],
+      [
+       8,
+       "Bùi Phương Nhi",
+       "9A3",
+       "Nữ",
+       "Cầu lông",
+       "7,5"
+      ],
+      [
+       9,
+       "Đỗ Hoàng Phúc",
+       "9A4",
+       "Nam",
+       "Điền kinh",
+       8
+      ],
+      [
+       10,
+       "Ngô Thanh Tâm",
+       "9A2",
+       "Nữ",
+       "Cầu lông",
+       6
+      ],
+      [
+       11,
+       "Dương Minh Quân",
+       "9A1",
+       "Nam",
+       "Bơi lội",
+       9
+      ],
+      [
+       12,
+       "Lý Khánh Vy",
+       "9A4",
+       "Nữ",
+       "Cờ vua",
+       "8,5"
+      ],
+      [
+       13,
+       "Mai Đức Thắng",
+       "9A3",
+       "Nam",
+       "Bóng bàn",
+       5
+      ],
+      [
+       14,
+       "Trịnh Bảo Ngọc",
+       "9A2",
+       "Nữ",
+       "Điền kinh",
+       7
+      ],
+      [
+       15,
+       "Phan Anh Tuấn",
+       "9A1",
+       "Nam",
+       "Cầu lông",
+       "9,5"
+      ],
+      [
+       16,
+       "Hồ Thị Yến",
+       "9A3",
+       "Nữ",
+       "Bơi lội",
+       4
+      ],
+      [
+       17,
+       "Cao Minh Đức",
+       "9A4",
+       "Nam",
+       "Cờ vua",
+       10
+      ],
+      [
+       18,
+       "Tạ Quỳnh Chi",
+       "9A1",
+       "Nữ",
+       "Bóng bàn",
+       8
+      ],
+      [
+       19,
+       "Kiều Văn Long",
+       "9A2",
+       "Nam",
+       "Điền kinh",
+       "3,5"
+      ],
+      [
+       20,
+       "Lâm Hải Yến",
+       "9A4",
+       "Nữ",
+       "Cầu lông",
+       "6,5"
+      ]
+     ]
+    }
+   ],
+   "duLieu": [
+    [
+     "A1",
+     "DANH SÁCH VẬN ĐỘNG VIÊN DỰ HỘI KHOẺ PHÙ ĐỔNG CẤP TRƯỜNG",
+     "tieude"
+    ],
+    [
+     "B25",
+     "Môn thi đấu",
+     "th2"
+    ],
+    [
+     "C25",
+     " ",
+     "th2"
+    ],
+    [
+     "D25",
+     " ",
+     "th2"
+    ],
+    [
+     "E25",
+     " ",
+     "th2"
+    ],
+    [
+     "F25",
+     "Số VĐV",
+     "th2"
+    ],
+    [
+     "B26",
+     "Bóng bàn",
+     "dk"
+    ],
+    [
+     "B27",
+     "Cầu lông",
+     "dk"
+    ],
+    [
+     "B28",
+     "Cờ vua",
+     "dk"
+    ],
+    [
+     "B29",
+     "Điền kinh",
+     "dk"
+    ],
+    [
+     "B30",
+     "Bơi lội",
+     "dk"
+    ],
+    [
+     "B32",
+     "Thống kê khác",
+     "th2"
+    ],
+    [
+     "C32",
+     " ",
+     "th2"
+    ],
+    [
+     "D32",
+     " ",
+     "th2"
+    ],
+    [
+     "E32",
+     " ",
+     "th2"
+    ],
+    [
+     "F32",
+     "Kết quả",
+     "th2"
+    ],
+    [
+     "B33",
+     "Số VĐV nam",
+     "dam"
+    ],
+    [
+     "B34",
+     "Số VĐV nữ",
+     "dam"
+    ],
+    [
+     "B35",
+     "Số VĐV đạt từ 8 điểm trở lên",
+     "dam"
+    ],
+    [
+     "B36",
+     "Số VĐV dưới 5 điểm",
+     "dam"
+    ],
+    [
+     "B37",
+     "Số VĐV của lớp 9A1",
+     "dam"
+    ]
+   ],
+   "nhiemVu": [
+    {
+     "o": "F26",
+     "nhan": "Số VĐV thi môn Bóng bàn",
+     "dapAn": "=COUNTIF($E$4:$E$23,B26)",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F27",
+     "nhan": "Số VĐV thi môn Cầu lông",
+     "dapAn": "=COUNTIF($E$4:$E$23,B27)",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F28",
+     "nhan": "Số VĐV thi môn Cờ vua",
+     "dapAn": "=COUNTIF($E$4:$E$23,B28)",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F29",
+     "nhan": "Số VĐV thi môn Điền kinh",
+     "dapAn": "=COUNTIF($E$4:$E$23,B29)",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F30",
+     "nhan": "Số VĐV thi môn Bơi lội",
+     "dapAn": "=COUNTIF($E$4:$E$23,B30)",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F33",
+     "nhan": "Số VĐV nam",
+     "dapAn": "=COUNTIF(D4:D23,\"Nam\")",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F34",
+     "nhan": "Số VĐV nữ",
+     "dapAn": "=COUNTIF(D4:D23,\"Nữ\")",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F35",
+     "nhan": "Số VĐV đạt từ 8 điểm trở lên",
+     "dapAn": "=COUNTIF(F4:F23,\">=8\")",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F36",
+     "nhan": "Số VĐV dưới 5 điểm",
+     "dapAn": "=COUNTIF(F4:F23,\"<5\")",
+     "ham": "COUNTIF"
+    },
+    {
+     "o": "F37",
+     "nhan": "Số VĐV của lớp 9A1",
+     "dapAn": "=COUNTIF(C4:C23,\"9A1\")",
+     "ham": "COUNTIF"
+    }
+   ],
+   "meo": "<ul><li>Cú pháp: <code>=COUNTIF(vùng; điều kiện)</code> – dùng dấu <code>;</code> hay <code>,</code> đều được.</li><li>Điều kiện là chữ hoặc phép so sánh thì đặt trong ngoặc kép: <code>\"Nam\"</code>, <code>\"&gt;=8\"</code>.</li><li>Điều kiện có thể là một ô: <code>=COUNTIF(E4:E23;B26)</code>.</li><li>Muốn sao chép công thức xuống mà vùng không bị chạy: cố định vùng bằng dấu $ – <code>$E$4:$E$23</code> (nhấn <b>F4</b> khi đang gõ).</li><li>Đang gõ công thức, em có thể <b>bấm hoặc kéo chuột</b> trên bảng để chọn vùng; kéo <b>ô vuông cam</b> ở góc ô để sao chép xuống.</li></ul>"
+  }
+ ]
+}

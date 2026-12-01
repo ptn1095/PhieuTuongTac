@@ -56,6 +56,28 @@
     "ma": "NLS 5 - Miền 1245 HK1"
   },
   {
+    "khoi": "khoi-9",
+    "mon": "Tin học 9",
+    "ten": "Bài 10a: Hàm COUNTIF – làm trên bảng tính",
+    "lop": [
+      "9A1",
+      "9A2",
+      "9A3",
+      "9A4",
+      "9A5",
+      "9A6",
+      "9A7",
+      "9A8",
+      "9A9",
+      "9A10"
+    ],
+    "ngay": "2026-12-01",
+    "soCau": 10,
+    "phut": 15,
+    "link": "phieu/tin9-bai10a-countif-bang-tinh/",
+    "ma": "Tin 9 - Bài 10a COUNTIF (bảng tính)"
+  },
+  {
     "khoi": "khoi-5",
     "mon": "Công nghệ 5",
     "ten": "Bài 6: Sử dụng tủ lạnh",

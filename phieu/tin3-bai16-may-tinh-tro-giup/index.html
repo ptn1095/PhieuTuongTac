@@ -199,6 +199,7 @@ select.thieu,input.thieu{border-color:#F28C28;background:#FFF3E6;outline:2px sol
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="../../assets/js/giao.js"></script>
+<script src="../../assets/js/bangtinh.js"></script>
 <script>
 const PHIEU = {"web": {"khoi": "khoi-3", "mon": "Tin học 3", "ten": "Bài 16: Công việc của em và sự trợ giúp của máy tính", "ngay": "2026-11-11", "chuaGiao": true}, "ma": "Tin 3 - Bài 16 Máy tính trợ giúp", "mon": "TIN HỌC 3 – KẾT NỐI TRI THỨC", "tieuDe": "Phiếu bài tập – Bài 16: Công việc của em và sự trợ giúp của máy tính", "lop": ["3A1", "3A2", "3A3", "3A4", "3A5", "3A6"], "tron": true, "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec", "guiA": null, "bai": [{"loai": "abcd", "yc": "Khoanh vào đáp án đúng.", "cot": 1, "cau": [{"text": "Khi làm một công việc lớn, em có thể:", "lc": ["Chia thành những việc nhỏ hơn, có việc làm được trên máy tính", "Làm tất cả mọi việc trên máy tính", "Không bao giờ dùng máy tính", "Nhờ máy tính tự nghĩ ra ý tưởng thay em"], "da": "Chia thành những việc nhỏ hơn, có việc làm được trên máy tính"}, {"text": "Để giới thiệu ý tưởng trồng hoa trước lớp học bằng máy tính, em dùng phần mềm:", "lc": ["Trình chiếu", "Nghe nhạc", "Trò chơi đua xe", "Máy tính bỏ túi"], "da": "Trình chiếu"}, {"text": "Muốn trang chiếu sinh động hơn, em có thể:", "lc": ["Chèn thêm hình ảnh minh họa", "Xóa hết chữ trên trang chiếu", "Tắt màn hình máy tính", "Không lưu tệp trình chiếu"], "da": "Chèn thêm hình ảnh minh họa"}]}, {"loai": "sapxep", "yc": "Sắp xếp các việc nhỏ khi làm một bài trình chiếu cho đúng thứ tự.", "cau": [{"text": "💡 Nêu ý tưởng"}, {"text": "📝 Chuẩn bị nội dung"}, {"text": "🖥️ Tạo các trang chiếu"}, {"text": "✅ Hoàn thiện sản phẩm"}]}, {"loai": "chon", "yc": "Việc nào <b>cần làm trên máy tính<\/b>, việc nào <b>không cần máy tính<\/b>?", "lc": ["Cần máy tính", "Không cần máy tính"], "cau": [{"text": "Nêu ý tưởng cùng các bạn trong nhóm", "da": "Không cần máy tính"}, {"text": "Tạo các trang chiếu trong phần mềm trình chiếu", "da": "Cần máy tính"}, {"text": "Chèn hình ảnh vào trang chiếu", "da": "Cần máy tính"}, {"text": "Đi quan sát bồn hoa trước lớp học", "da": "Không cần máy tính"}]}, {"loai": "sapxep", "yc": "Sắp xếp các bước thực hành làm bài trình chiếu đề xuất trồng hoa trước lớp học.", "cau": [{"text": "Mở phần mềm trình chiếu"}, {"text": "Tạo 6 trang chiếu theo gợi ý"}, {"text": "Chèn hình ảnh minh họa"}, {"text": "Trình chiếu toàn màn hình và lưu tệp"}]}], "slug": "tin3-bai16-may-tinh-tro-giup"};
 </script>
@@ -281,10 +282,12 @@ P.bai.forEach((b,bi)=>{
       '</ol><button type="button" class="sx-ok">✓ Em xếp xong</button>';}
   else if(b.loai==='traloi'){b.cau.forEach((c,ci)=>{const l=ABC[ci];
     h+='<div class="c-chon" style="align-items:flex-start"><span class="lt">'+l+')</span><div class="grow">'+c.text.replace('{}',()=>sel('b'+n+'_'+l,c.lc||lc,c.da,'B'+n+'.'+l))+'</div></div>';});}
+  else if(b.loai==='bangtinh'&&window.BangTinh){h+=BangTinh.html(b,n,(k,da,lab)=>{ANS[k]=da;LAB[k]=lab;});}
   if(b.hinh) h='<div class="hinhbai"><div class="hinh'+(b.khungHinh?' hinhkhung':'')+'">'+b.hinh+'</div><div class="ds-cau">'+h+'</div></div>';
   html+='<section><div class="bai"><span class="badge" style="background:'+mau+'">Bài '+n+'</span><span class="yc">'+b.yc+'</span></div>'+h+'</section>';
 });
 $('noidung').innerHTML=html;
+if(window.BangTinh)BangTinh.khoiDong(P,KT);
 const sels=[...document.querySelectorAll('[data-k]')];
 const dung=s=>{const k=s.dataset.k;return KT[k]?KT[k](s.value):s.value===ANS[k];};
 const BG=new Image();BG.src='../../assets/bg.jpg';
@@ -375,13 +378,14 @@ function nhanXet(d){
   if(d>=5)return 'Đạt yêu cầu. Em đọc lại bài trong sách để nắm chắc hơn.';
   return 'Em cần cố gắng hơn. Hãy đọc lại bài và hỏi thầy cô khi chưa hiểu nhé.';}
 function tinh(){
+  if(window.BangTinh)BangTinh.dongSua();
   let thieu=0;sels.forEach(s=>{if(!s.value)thieu++;});
   const ten=$('ten').value.trim(),lop=$('lop').value;let d=0;const det=[];
   sels.forEach(s=>{const ok=dung(s);if(ok)d++;det.push(LAB[s.dataset.k]+' '+(ok?'Đ':'S'));});
   const n=sels.length,diem=Math.round(d/n*20)/2,diemTxt=String(diem).replace('.',','),nx=nhanXet(diem);
   const chiTiet='Đúng '+d+'/'+n+' câu. '+nx+'\nChi tiết: '+det.join('; ');
   let url='';
-  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')});url=P.guiB+'?'+q.toString();}
+  if(P.guiB){const q=new URLSearchParams({phieu:P.ma||P.tieuDe,ten,lop,diem:diemTxt,dung:d+'/'+n,nhanxet:nx,chitiet:det.join('; ')+(window.BangTinh&&BangTinh.BAI.length?'; ‖ Công thức em gõ – '+BangTinh.congThuc()+' ‖':'')});url=P.guiB+'?'+q.toString();}
   else if(P.guiA){const A=P.guiA,q=new URLSearchParams();if(A.phieu)q.set(A.phieu,P.ma||P.tieuDe);q.set(A.ten,ten);q.set(A.lop,lop);q.set(A.diem,diemTxt);
     q.set(A.chiTiet,(A.phieu?'':'['+(P.ma||P.tieuDe)+'] ')+chiTiet);q.set('submit','Submit');url=A.url+'?'+q.toString();}
   return {du:!thieu&&!!ten&&!!lop,thieu,ten,lop,d,n,diem,nx,det,url};
@@ -466,7 +470,7 @@ function xemLai(r){
   hop.innerHTML='Em làm sai <b>'+sai.length+' câu</b> (tô đỏ). '+(XEM_DA?'Đáp án đúng được ghi <b style="color:#1E7E3A">màu xanh</b> ngay cạnh câu sai.':'Em xem lại các câu đó nhé.')+
     '<br><button type="button" id="denSai">Xem câu sai đầu tiên ↑</button>';
   hop.classList.remove('hidden');
-  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s).scrollIntoView({behavior:'smooth',block:'center'});};
+  $('denSai').onclick=()=>{const s=sai[0];(s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s).scrollIntoView({behavior:'smooth',block:'center'});};
   NOI.forEach(v=>v());fit();
 }
 // ---- Lưu "em đã làm phiếu này" trên máy để trang chủ hiện dấu ✓
@@ -513,7 +517,7 @@ function tienDo(){
 document.addEventListener('change',tienDo);
 $('check').addEventListener('click',tienDo);
 $('tdDen').addEventListener('click',()=>{const s=sels.find(x=>!x.value);if(!s)return;
-  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')):s;
+  const el=s.classList.contains('an')?(s.closest('.opts')||s.closest('.noi2')||(s.closest('.bt')&&s.closest('.bt').querySelector('[data-o="'+s.dataset.btO+'"]'))):s;
   el.scrollIntoView({behavior:'smooth',block:'center'});
   if(el===s)setTimeout(()=>s.focus({preventScroll:true}),400);});
 // ---- Nút Trở về: chưa nộp mà đã làm dở thì hỏi lại; về trang chủ là bài bị xóa
