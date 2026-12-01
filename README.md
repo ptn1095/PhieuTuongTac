@@ -41,6 +41,8 @@ thuvien/              Thư viện bài giảng (giá sách) – tự đọc baig
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
 |---|---|---|---|---|---|---|
+| Khối 3 | Tin học 3 | Phiếu đánh giá năng lực số – Học kì 1 | 3A4, 3A5, 3A6 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls3-danh-gia-nang-luc-so-hk1/) |
+| Khối 5 | Tin học 5 | Phiếu đánh giá năng lực số – Học kì 1 | 5A1 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls5-danh-gia-nang-luc-so-hk1/) |
 | Khối 5 | Công nghệ 5 | Bài 6: Sử dụng tủ lạnh | 5A1, 5A2, 5A3, 5A4, 5A5, 5A6 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn5-bai6-su-dung-tu-lanh/) |
 | Khối 5 | Công nghệ 5 | Bài 5: Sử dụng điện thoại | 5A1, 5A2, 5A3, 5A4, 5A5, 5A6 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn5-bai5-su-dung-dien-thoai/) |
 | Khối 5 | Công nghệ 5 | Bài 4: Thiết kế sản phẩm | 5A1, 5A2, 5A3, 5A4, 5A5, 5A6 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn5-bai4-thiet-ke-san-pham/) |
