@@ -148,7 +148,11 @@ const tidy = v => v.replace(/\s+/g, ' ').trim();
 const nameCase = v => tidy(v).split(' ').map(w => w ? w[0].toLocaleUpperCase('vi') + w.slice(1).toLocaleLowerCase('vi') : w).join(' ');
 const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-const who = () => ({ name: get('btName'), cls: get('btClass') });
+// tên/lớp chỉ nhớ trong lần mở này (máy dùng chung): mở lại trang là phải điền lại
+try { localStorage.removeItem('btName'); localStorage.removeItem('btClass'); } catch (e) {}
+const getS = k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const setS = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+const who = () => ({ name: getS('btName'), cls: getS('btClass') });
 const prog = key => { const w = who(); try { return JSON.parse(get('cnv:' + w.name + '|' + w.cls + ':' + key) || '{}'); } catch (e) { return {}; } };
 
 function robot() {
@@ -266,7 +270,7 @@ function saveWho() {
   const n = nameCase($('iName').value), c = tidy($('iClass').value).toUpperCase();
   if (n.length < 2) { $('err').textContent = 'Em hãy điền họ và tên nhé!'; $('iName').focus(); return; }
   if (!c) { $('err').textContent = 'Em hãy điền lớp nhé!'; $('iClass').focus(); return; }
-  set('btName', n); set('btClass', c); $('err').textContent = ''; render(); burst(120);
+  setS('btName', n); setS('btClass', c); $('err').textContent = ''; render(); burst(120);
 }
 $('bSave').onclick = saveWho;
 ['iName', 'iClass'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') saveWho(); }));

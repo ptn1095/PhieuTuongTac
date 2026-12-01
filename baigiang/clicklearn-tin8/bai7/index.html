@@ -6,7 +6,8 @@
 <title>Bài 7. Trình bày dữ liệu bằng biểu đồ – ClickLearn Tin học 8 – Cô Thùy Tin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@500;600;700;800&family=Baloo+2:wght@500;600;700;800&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@500;600;700;800&family=Baloo+2:wght@500;600;700;800&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="../../nopbai.js"></script>
 <style>
 /* ===== PHONG CÁCH VŨ TRỤ ===== */
 :root{--fh:'Chakra Petch';--fhw:700;--fb:'Exo 2';--fs:35px;--ink:#1B1F4B;--bink:#EAF2FF;--rad:36px;--big:108px;
@@ -210,16 +211,25 @@ code{font-family:inherit;background:var(--code-bg);color:var(--code-ink);border-
 
 <div id="certBox">
   <div class="cpanel" id="cForm">
-    <h2>🎓 Nhận giấy chứng nhận</h2>
-    <p>Em đạt <b id="cScore">0</b>/<span class="nQ">20</span> ⭐. Điền họ tên và lớp để nhận giấy chứng nhận nhé!</p>
+    <h2>🧮 Tính điểm</h2>
+    <p>Em đạt <b id="cScore">0</b>/<span class="nQ">20</span> ⭐. Điền đúng họ tên và lớp để cô nhận được điểm của em nhé!</p>
     <label for="cName">Họ và tên</label><input id="cName" maxlength="40" autocomplete="name" placeholder="VD: Nguyễn Văn An">
     <label for="cClass">Lớp</label><input id="cClass" maxlength="12" placeholder="VD: 8A1">
     <div class="err" id="cErr"></div>
-    <div class="row"><button class="btn" id="cMake" style="background:#8338EC">✨ Tạo chứng nhận</button><button class="btn" id="cClose1" style="background:#8E8EA8">Đóng</button></div>
+    <div class="row"><button class="btn" id="cMake" style="background:#8338EC">🧮 Tính điểm</button><button class="btn" id="cClose1" style="background:#8E8EA8">Đóng</button></div>
+  </div>
+  <div class="cpanel" id="cKq" style="display:none">
+    <h2>📋 Kết quả của em</h2>
+    <div id="kqTen" style="font-weight:700;font-size:19px"></div>
+    <div id="kqDiem" style="font-family:var(--fh);font-weight:800;font-size:clamp(46px,9vw,72px);line-height:1.1;color:var(--acc-p,var(--accent))"></div>
+    <div id="kqLoai" style="font-weight:800;font-size:22px"></div>
+    <p id="kqNx" style="margin:8px 0 6px"></p>
+    <div id="kqGui" style="font-size:15px;font-weight:600;opacity:.85;margin-bottom:12px"></div>
+    <div class="row"><button class="btn" id="kqCert" style="background:#2DA44E">🎓 Nhận chứng nhận</button><button class="btn" id="kqRedo" style="background:#FF7F11">🔁 Làm lại</button><button class="btn" id="kqClose" style="background:#8E8EA8">Đóng</button></div>
   </div>
   <div class="cpanel wide" id="cView" style="display:none">
     <img id="certImg" alt="Giấy chứng nhận">
-    <div class="row"><button class="btn" id="cSave" style="background:#2DA44E">⬇️ Tải ảnh</button><button class="btn" id="cPrint" style="background:#1982C4">🖨️ In</button><button class="btn" id="cEdit" style="background:#FF7F11">✏️ Sửa tên</button><button class="btn" id="cClose2" style="background:#8E8EA8">Đóng</button></div>
+    <div class="row"><button class="btn" id="cSave" style="background:#2DA44E">⬇️ Tải ảnh</button><button class="btn" id="cPrint" style="background:#1982C4">🖨️ In</button><button class="btn" id="cClose2" style="background:#8E8EA8">Đóng</button></div>
   </div>
 </div>
 <div id="printArea"><img id="printImg" alt=""></div>
@@ -644,7 +654,9 @@ const LCOL = ['#E5392C', '#1982C4', '#4C9B22', '#E8890C'];
 const PASS = META.pass || 8;
 const PRAISE = ['Giỏi quá! 🎉', 'Chính xác luôn! ⭐', 'Siêu đỉnh! 🚀', 'Tuyệt vời! 💯', 'Đúng rồi, quá xịn! ✨'];
 /* ---- học sinh & tiến độ ClickLearn Tin học 8 ---- */
-const who = () => { try { return { name: localStorage.getItem('btName') || '', cls: localStorage.getItem('btClass') || '' }; } catch (e) { return { name: '', cls: '' }; } };
+// tên/lớp chỉ nhớ trong lần mở này (máy dùng chung ở phòng máy): mỗi lần mở lại học sinh tự điền
+try { localStorage.removeItem('btName'); localStorage.removeItem('btClass'); } catch (e) {}
+const who = () => { try { return { name: sessionStorage.getItem('btName') || '', cls: sessionStorage.getItem('btClass') || '' }; } catch (e) { return { name: '', cls: '' }; } };
 function saveBest(sc, done) {
   try { const w = who(), k = 'cl8:' + w.name + '|' + w.cls + ':' + META.key, old = JSON.parse(localStorage.getItem(k) || '{}');
     if (sc > (old.best || 0) || (sc === (old.best || 0) && done > (old.done || 0))) localStorage.setItem(k, JSON.stringify({ best: sc, done, at: Date.now() })); } catch (e) {}
@@ -755,16 +767,15 @@ addFrame('result', 'title', 1345, 770, 0.2, 2, 'result board', `${TOP('Về đí
   <div style="position:absolute;left:70px;top:150px;width:500px;height:500px">${ILL.trophy()}</div>
   <div style="position:absolute;left:610px;top:80px;right:60px">
     <div class="bigtitle" style="position:static;font-size:104px">Về đích!</div>
-    <div id="rStars" style="font-size:100px;letter-spacing:8px;line-height:1.05">★★★</div>
-    <div style="font-weight:800;font-size:60px;color:var(--bink)">Đạt <span id="rScore">0</span> / ${Object.keys(QUIZ).length} ⭐</div>
+    <div id="rDiem" style="display:none"><div id="rStars" style="font-size:100px;letter-spacing:8px;line-height:1.05">★★★</div>
+    <div style="font-weight:800;font-size:60px;color:var(--bink)">Đạt <span id="rScore">0</span> / ${Object.keys(QUIZ).length} ⭐</div></div>
     <div id="rMsg" style="font-weight:600;font-size:36px;color:var(--bink);margin-top:8px;line-height:1.25"></div>
   </div>
   <div style="position:absolute;left:610px;top:600px;display:flex;flex-wrap:wrap;gap:22px;width:940px">
+    <button class="btn" data-act="calc" id="bCalc" style="background:linear-gradient(180deg,#FF6FA8,#D6336C)">🧮 Tính điểm</button>
     <button class="btn" data-act="cert" id="bCert" style="background:linear-gradient(180deg,#93D655,#5CAE2E)">🎓 Nhận chứng nhận</button>
     <button class="btn" data-act="redo" style="background:linear-gradient(180deg,#FFB547,#E8890C)">🔁 Làm lại</button>
-    <button class="btn" data-act="wrong" style="background:linear-gradient(180deg,#5FD3F5,#1982C4)">🔎 Xem câu sai</button>
-    <button class="btn" data-act="home" style="background:linear-gradient(180deg,#3FC9BA,#1C7C73)">🗺️ Tổng quan</button>
-    <button class="btn" data-act="app" style="background:linear-gradient(180deg,#B06BFF,#6A3FC7)">🏠 Về App</button></div>`);
+    <button class="btn" data-act="wrong" style="background:linear-gradient(180deg,#5FD3F5,#1982C4)">🔎 Xem câu sai</button></div>`);
 PATH.push('result');
 document.getElementById('scT').textContent = Object.keys(QUIZ).length;
 document.querySelectorAll('.nQ').forEach(e => e.textContent = Object.keys(QUIZ).length);
@@ -867,21 +878,24 @@ function choose(id, n) {
   if (ok) { sfx.correct(); burst(80); bitMood('happy'); say(PRAISE[Math.floor(Math.random()*PRAISE.length)] + ' Bấm ▶ để đi tiếp nhé!', 3500); }
   else { sfx.buzz(); bitMood('sad'); say('Ối, chưa đúng rồi! Đọc lời giải màu vàng nha 💡', 3500); }
 }
-function showResult() {
+function veKQ() {   // điểm chỉ hiện ở khung Về đích sau khi đã bấm 🧮 Tính điểm
   const s = score(), T = Object.keys(QUIZ).length, pct = s/T, done = Object.keys(ans).length;
   const st = pct >= .8 ? 3 : pct >= .5 ? 2 : s > 0 ? 1 : 0;
   document.getElementById('rScore').textContent = s; document.getElementById('sc').textContent = s;
   document.getElementById('rStars').innerHTML = '<span style="color:#FFCF2F;-webkit-text-stroke:4px #9C5A00">★</span>'.repeat(st) + `<span style="color:${TH.off[0]};-webkit-text-stroke:4px ${TH.off[1]}">★</span>`.repeat(3 - st);
-  const pass = s >= PASS;
-  document.getElementById('rMsg').textContent = pass ? 'Chúc mừng! Em đủ điều kiện nhận giấy chứng nhận 🎓' :
-    done < T ? `Em mới trả lời ${done}/${T} câu. Cần ${PASS} ⭐ để nhận chứng nhận – quay lại làm nốt nhé!` :
+  document.getElementById('rDiem').style.display = daNop ? '' : 'none';
+  document.getElementById('rMsg').textContent = done < T ? `Em mới trả lời ${done}/${T} câu. Quay lại làm nốt rồi bấm “🧮 Tính điểm” nhé!` :
+    !daNop ? 'Em đã làm xong tất cả các câu! Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô 🧮' :
+    daNop.dat ? 'Chúc mừng! Bấm “🎓 Nhận chứng nhận” để lấy giấy chứng nhận của em 🎓' :
     `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${PASS - s}). Bấm “Làm lại” để thử lần nữa nhé!`;
-  document.getElementById('bCert').classList.toggle('lock', !pass);
-  document.getElementById('bCert').innerHTML = pass ? '🎓 Nhận chứng nhận' : `🔒 Cần ${PASS} ⭐`;
-  saveBest(s, done);
+  khoaCert();
+}
+function showResult() {
+  veKQ(); saveBest(score(), Object.keys(ans).length); 
   setTimeout(() => { sfx.tada(); burst(180); }, 900);
 }
 function reset() {
+  daNop = null; veKQ();
   Object.keys(ans).forEach(k => delete ans[k]);
   Object.keys(QUIZ).forEach(renderQuiz);
   document.getElementById('sc').textContent = 0;
@@ -905,7 +919,7 @@ function bitMood(m) { bitEl.classList.remove('happy', 'sad'); void bitEl.offsetW
 function sayFor(id) {
   if (id === 'overview') return say('Đây là bản đồ toàn bài! Bấm vào chủ đề nào cũng được, hoặc bấm ▶ để đi lần lượt.');
   if (id === 'title') return say('Xin chào! Mình là Bít 🤖 ' + META.hello + '');
-  if (id === 'result') return say(score() >= PASS ? 'Giỏi quá! Bấm “Nhận chứng nhận” rồi điền tên, lớp nha 🎓' : `Về đích rồi! 🏆 Cần ${PASS} ⭐ để nhận chứng nhận đó.`, 5000);
+  if (id === 'result') return say(daNop ? (daNop.dat ? 'Giỏi quá! Bấm “🎓 Nhận chứng nhận” nha 🎓' : 'Bấm “Làm lại” để thử lần nữa nhé!') : 'Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô nhé!', 5000);
   if (id === 'recap') return say('Ôn nhanh ' + NT + ' hoạt động nè! Bấm vào thẻ nào để xem lại nội dung đó.');
   const q = QUIZ[id];
   if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!`) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
@@ -1012,7 +1026,8 @@ stage.addEventListener('click', e => {
   else if (b.dataset.act === 'home') go(0);
   else if (b.dataset.act === 'app') location.href = '../';
   else if (b.dataset.act.startsWith('goto:')) goId(b.dataset.act.slice(5));
-  else if (b.dataset.act === 'cert') { if (score() >= PASS) openCert(); else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ mới nhận được chứng nhận. Làm lại các câu sai nhé!`); } }
+  else if (b.dataset.act === 'calc') openCalc();
+  else if (b.dataset.act === 'cert') { if (daNop && daNop.dat) openCert(); else if (score() >= PASS) { sfx.buzz(); say('Em bấm “🧮 Tính điểm” trước để gửi kết quả cho cô nhé, xong sẽ mở khoá chứng nhận!'); } else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ mới nhận được chứng nhận. Làm lại các câu sai nhé!`); } }
   else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && ans[id] !== QUIZ[id].q.a); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
 });
 // hiện dần câu hỏi / đáp án trong bảng 4 bước (S4Q) trước khi bay sang khung kế
@@ -1026,7 +1041,7 @@ document.getElementById('bHome').onclick = () => { sfx.pop(); go(0); };
 document.getElementById('bSfx').onclick = e => { sfxOn = !sfxOn; e.currentTarget.classList.toggle('off', !sfxOn); e.currentTarget.textContent = sfxOn ? '🔊' : '🔈'; };
 document.getElementById('bFull').onclick = () => { const d = document; if (!d.fullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen || (() => {})).call(d.documentElement); else d.exitFullscreen(); };
 addEventListener('keydown', e => {
-  if (document.getElementById('certBox').classList.contains('show')) { if (e.key === 'Escape') closeCert(); else if (e.key === 'Enter' && document.getElementById('cForm').style.display !== 'none') makeCert(); return; }
+  if (document.getElementById('certBox').classList.contains('show')) { if (e.key === 'Escape') closeCert(); else if (e.key === 'Enter' && document.getElementById('cForm').style.display !== 'none') tinhDiem(); return; }
   if (document.getElementById('start').style.display !== 'none') { if (e.key === 'Enter' || e.key === ' ') begin(); return; }
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); forward(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); sfx.pop(); go(step - 1); }
@@ -1048,26 +1063,87 @@ addEventListener('resize', () => { sizeCv(); fly(curId, true); });
    ========================================================= */
 const cBox = document.getElementById('certBox'), $ = id => document.getElementById(id);
 let certURL = '';
-function openCert() {
-  try { $('cName').value = localStorage.getItem('btName') || ''; $('cClass').value = localStorage.getItem('btClass') || ''; } catch (e) {}
+const TEN_BAI = document.title.split(' – ')[0];
+const THU_MUC = (() => { const g = location.pathname.split('/').filter(Boolean); if (/\.html?$/.test(g[g.length - 1] || '')) g.pop(); return decodeURIComponent(g.pop() || ''); })();
+const BO_BAI = 'Tin học 8', MA_BAI = 'tin8-' + THU_MUC;
+/* ---- 🧮 TÍNH ĐIỂM = GỬI KẾT QUẢ CHO CÔ (Google Sheet), đạt mới mở khoá chứng nhận ---- */
+let daNop = null;   // { ten, lop, sao, dat } sau khi bấm Tính điểm
+const SHOW = id => ['cForm', 'cKq', 'cView'].forEach(k => $(k).style.display = k === id ? '' : 'none');
+function khoaCert() {
+  document.getElementById('bCert').style.display = daNop && daNop.dat ? '' : 'none';
+  document.getElementById('bCalc').style.display = daNop ? 'none' : '';   // đã gửi điểm thì ẩn nút Tính điểm (muốn gửi lại phải Làm lại)
+}
+function openCalc() {
+  if (daNop) return daNop.dat ? openCert() : say('Em đã gửi điểm rồi. Bấm “Làm lại” để làm bài lần nữa nhé!');
+  const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
+  if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
+  $('cName').value = ''; $('cClass').value = '';   // lần nào cũng tự điền họ tên, lớp
   $('cScore').textContent = score(); $('cErr').textContent = '';
-  $('cForm').style.display = ''; $('cView').style.display = 'none';
-  cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
+  SHOW('cForm'); cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
+}
+function openCert() {
+  if (!(daNop && daNop.dat)) return openCalc();
+  cBox.classList.add('show'); makeCert();
 }
 function closeCert() { cBox.classList.remove('show'); }
 const tidy = v => v.replace(/\s+/g, ' ').trim();
 function nameCase(v) { return tidy(v).split(' ').map(w => w ? w[0].toLocaleUpperCase('vi') + w.slice(1).toLocaleLowerCase('vi') : w).join(' '); }
-async function makeCert() {
-  const name = nameCase($('cName').value), cls = tidy($('cClass').value).toUpperCase();
-  if (name.length < 2) { $('cErr').textContent = 'Em hãy điền họ và tên nhé!'; $('cName').focus(); sfx.buzz(); return; }
+function nhanXet(sao, tong, dat) {   // giống hệt Apps Script BaiGiang.gs
+  const r = tong ? sao / tong : 0, diem = Math.round(r * 100) / 10;
+  if (!dat) return { diem, loai: 'Chưa đạt', nhanxet: 'Chưa đạt chứng nhận – em xem lại câu sai và làm lại bài nhé.' };
+  if (r >= 1) return { diem, loai: 'Xuất sắc tuyệt đối', nhanxet: 'Xuất sắc tuyệt đối! Em nắm vững toàn bộ kiến thức bài học.' };
+  if (r >= 0.9) return { diem, loai: 'Xuất sắc', nhanxet: 'Xuất sắc! Em hiểu bài rất tốt.' };
+  return { diem, loai: 'Hoàn thành tốt', nhanxet: 'Hoàn thành tốt. Em xem lại câu sai để nhớ bài hơn.' };
+}
+const NOP_URL = () => (window.NOP_BAI_GIANG || '').trim();
+const QKEY = 'nopBaiGiangCho';
+function guiJSONP(q, hen = 15000) {
+  return new Promise(res => {
+    const u = NOP_URL(); if (!u) return res(null);
+    const cb = 'nop' + Date.now() + Math.floor(Math.random()*1e4), sc = document.createElement('script');
+    const xong = v => { clearTimeout(t); delete window[cb]; sc.remove(); res(v); };
+    const t = setTimeout(() => xong(null), hen);
+    window[cb] = v => xong(v); sc.onerror = () => xong(null);
+    sc.src = u + (u.includes('?') ? '&' : '?') + new URLSearchParams({ ...q, cb });
+    document.head.appendChild(sc);
+  });
+}
+function choGui(q) { try { const a = JSON.parse(localStorage.getItem(QKEY) || '[]'); a.push(q); localStorage.setItem(QKEY, JSON.stringify(a.slice(-50))); } catch (e) {} }
+async function guiLai() {   // gửi lại các kết quả chưa gửi được (mất mạng…)
+  let a = []; try { a = JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) {}
+  if (!a.length || !NOP_URL()) return;
+  const con = [];
+  for (const q of a) { const r = await guiJSONP(q); if (!(r && r.ok)) con.push(q); }
+  try { localStorage.setItem(QKEY, JSON.stringify(con)); } catch (e) {}
+}
+async function tinhDiem() {
+  const name = nameCase($('cName').value), cls = tidy($('cClass').value).toUpperCase().replace(/\s+/g, '');
+  if (name.split(' ').length < 2) { $('cErr').textContent = 'Em hãy điền đủ họ và tên nhé!'; $('cName').focus(); sfx.buzz(); return; }
   if (!cls) { $('cErr').textContent = 'Em hãy điền lớp nhé!'; $('cClass').focus(); sfx.buzz(); return; }
-  if (score() < PASS) { $('cErr').textContent = `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận.`; return; }
-  try { localStorage.setItem('btName', name); localStorage.setItem('btClass', cls); } catch (e) {}
-  $('cErr').textContent = 'Đang tạo…';
-  certURL = await drawCert(name, cls, score());
+  try { sessionStorage.setItem('btName', name); sessionStorage.setItem('btClass', cls); } catch (e) {}
+  const sao = score(), tong = Object.keys(QUIZ).length, dat = sao >= PASS;
+  const q = { bai: MA_BAI, tenbai: TEN_BAI, bo: BO_BAI, ten: name, lop: cls, sao, tong, can: PASS, dat: dat ? 1 : 0 };
+  $('cMake').disabled = true; $('cErr').textContent = '⏳ Đang tính điểm và gửi cho cô…';
+  let kq = nhanXet(sao, tong, dat), gui = '';
+  const r = await guiJSONP(q);
+  if (r && r.ok) { kq = { ...kq, ...r }; gui = '✅ Đã gửi kết quả cho cô.'; }
+  else { choGui(q); gui = NOP_URL() ? '📶 Chưa gửi được (mạng yếu) – máy sẽ tự gửi lại cho cô sau.' : '💾 Đã lưu kết quả trên máy.'; }
+  $('cMake').disabled = false; $('cErr').textContent = '';
+  daNop = { ten: name, lop: cls, sao, dat }; veKQ();
+  $('kqTen').textContent = name + ' – lớp ' + cls;
+  $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
+  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${sao}/${tong} ⭐)`;
+  $('kqNx').textContent = kq.nhanxet; $('kqGui').textContent = gui;
+  $('kqCert').style.display = dat ? '' : 'none'; $('kqRedo').style.display = dat ? 'none' : '';
+  SHOW('cKq');
+  if (dat) { sfx.tada(); burst(160); bitMood('happy'); say('Tuyệt vời! Bấm “🎓 Nhận chứng nhận” để lấy giấy khen nhé!'); }
+  else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ để nhận chứng nhận. Làm lại nhé, em làm được mà!`); }
+}
+async function makeCert() {
+  if (!(daNop && daNop.dat)) return openCalc();
+  SHOW('cView'); $('certImg').removeAttribute('src');
+  certURL = await drawCert(daNop.ten, daNop.lop, daNop.sao);
   $('certImg').src = certURL; $('printImg').src = certURL;
-  $('cForm').style.display = 'none'; $('cView').style.display = '';
-  $('cErr').textContent = '';
   sfx.tada(); burst(200); bitMood('happy');
 }
 function svgImg(inner, vb) {
@@ -1127,10 +1203,12 @@ async function drawCert(name, cls, sc) {
   return cv.toDataURL('image/png');
 }
 
-$('cMake').onclick = makeCert;
+$('cMake').onclick = tinhDiem;
+$('kqCert').onclick = makeCert;
+$('kqRedo').onclick = () => { closeCert(); reset(); };
+$('kqClose').onclick = closeCert;
 $('cClose1').onclick = $('cClose2').onclick = closeCert;
-$('cEdit').onclick = () => { $('cForm').style.display = ''; $('cView').style.display = 'none'; $('cName').focus(); };
-$('cSave').onclick = () => { const a = document.createElement('a'); a.href = certURL; a.download = 'ChungNhan_' + META.file + '_' + tidy($('cName').value).replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
+$('cSave').onclick = () => { const a = document.createElement('a'); a.href = certURL; a.download = 'ChungNhan_' + META.file + '_' + tidy(daNop ? daNop.ten : '').replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
 $('cPrint').onclick = () => window.print();
 cBox.addEventListener('click', e => { if (e.target === cBox) closeCert(); });
 
@@ -1146,6 +1224,7 @@ function begin() {
 document.getElementById('go').onclick = begin;
 { const w = who(); if (w.name) document.getElementById('hello').textContent = `Xin chào ${w.name}${w.cls ? ' – lớp ' + w.cls : ''}! 👋`; }
 go(0, true);
+setTimeout(guiLai, 4000);
 </script>
 </body>
 </html>
