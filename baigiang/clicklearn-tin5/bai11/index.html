@@ -229,7 +229,7 @@ code{font-family:inherit;background:var(--code-bg);color:var(--code-ink);border-
   </div>
   <div class="cpanel wide" id="cView" style="display:none">
     <img id="certImg" alt="Giấy chứng nhận">
-    <div class="row"><button class="btn" id="cSave" style="background:#2DA44E">⬇️ Tải ảnh</button><button class="btn" id="cPrint" style="background:#1982C4">🖨️ In</button><button class="btn" id="cEdit" style="background:#FF7F11">✏️ Sửa tên</button><button class="btn" id="cClose2" style="background:#8E8EA8">Đóng</button></div>
+    <div class="row"><button class="btn" id="cSave" style="background:#2DA44E">⬇️ Tải ảnh</button><button class="btn" id="cPrint" style="background:#1982C4">🖨️ In</button><button class="btn" id="cClose2" style="background:#8E8EA8">Đóng</button></div>
   </div>
 </div>
 <div id="printArea"><img id="printImg" alt=""></div>
@@ -1134,8 +1134,10 @@ let daNop = null;   // { ten, lop, sao, dat } sau khi bấm Tính điểm
 const SHOW = id => ['cForm', 'cKq', 'cView'].forEach(k => $(k).style.display = k === id ? '' : 'none');
 function khoaCert() {
   document.getElementById('bCert').style.display = daNop && daNop.dat ? '' : 'none';
+  document.getElementById('bCalc').style.display = daNop ? 'none' : '';   // đã gửi điểm thì ẩn nút Tính điểm (muốn gửi lại phải Làm lại)
 }
 function openCalc() {
+  if (daNop) return daNop.dat ? openCert() : say('Em đã gửi điểm rồi. Bấm “Làm lại” để làm bài lần nữa nhé!');
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
   if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
   try { $('cName').value = localStorage.getItem('btName') || ''; $('cClass').value = localStorage.getItem('btClass') || ''; } catch (e) {}
@@ -1269,7 +1271,6 @@ $('kqCert').onclick = makeCert;
 $('kqRedo').onclick = () => { closeCert(); reset(); };
 $('kqClose').onclick = closeCert;
 $('cClose1').onclick = $('cClose2').onclick = closeCert;
-$('cEdit').onclick = () => { SHOW('cForm'); $('cName').focus(); };
 $('cSave').onclick = () => { const a = document.createElement('a'); a.href = certURL; a.download = 'ChungNhan_' + META.file + '_' + tidy(daNop ? daNop.ten : '').replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
 $('cPrint').onclick = () => window.print();
 cBox.addEventListener('click', e => { if (e.target === cBox) closeCert(); });
