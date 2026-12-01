@@ -714,7 +714,9 @@ const LCOL = ['#E5392C', '#1982C4', '#4C9B22', '#E8890C'];
 const PASS = META.pass || 8;
 const PRAISE = ['Giỏi quá! 🎉', 'Chính xác luôn! ⭐', 'Siêu đỉnh! 🚀', 'Tuyệt vời! 💯', 'Đúng rồi, quá xịn! ✨'];
 /* ---- học sinh & tiến độ ClickLearn Tin học 4 ---- */
-const who = () => { try { return { name: localStorage.getItem('btName') || '', cls: localStorage.getItem('btClass') || '' }; } catch (e) { return { name: '', cls: '' }; } };
+// tên/lớp chỉ nhớ trong lần mở này (máy dùng chung ở phòng máy): mỗi lần mở lại học sinh tự điền
+try { localStorage.removeItem('btName'); localStorage.removeItem('btClass'); } catch (e) {}
+const who = () => { try { return { name: sessionStorage.getItem('btName') || '', cls: sessionStorage.getItem('btClass') || '' }; } catch (e) { return { name: '', cls: '' }; } };
 function saveBest(sc, done) {
   try { const w = who(), k = 'cl4:' + w.name + '|' + w.cls + ':' + META.key, old = JSON.parse(localStorage.getItem(k) || '{}');
     if (sc > (old.best || 0) || (sc === (old.best || 0) && done > (old.done || 0))) localStorage.setItem(k, JSON.stringify({ best: sc, done, at: Date.now() })); } catch (e) {}
@@ -1141,7 +1143,7 @@ function openCalc() {
   if (daNop) return daNop.dat ? openCert() : say('Em đã gửi điểm rồi. Bấm “Làm lại” để làm bài lần nữa nhé!');
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
   if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
-  try { $('cName').value = localStorage.getItem('btName') || ''; $('cClass').value = localStorage.getItem('btClass') || ''; } catch (e) {}
+  $('cName').value = ''; $('cClass').value = '';   // lần nào cũng tự điền họ tên, lớp
   $('cScore').textContent = score(); $('cErr').textContent = '';
   SHOW('cForm'); cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
 }
@@ -1184,7 +1186,7 @@ async function tinhDiem() {
   const name = nameCase($('cName').value), cls = tidy($('cClass').value).toUpperCase().replace(/\s+/g, '');
   if (name.split(' ').length < 2) { $('cErr').textContent = 'Em hãy điền đủ họ và tên nhé!'; $('cName').focus(); sfx.buzz(); return; }
   if (!cls) { $('cErr').textContent = 'Em hãy điền lớp nhé!'; $('cClass').focus(); sfx.buzz(); return; }
-  try { localStorage.setItem('btName', name); localStorage.setItem('btClass', cls); } catch (e) {}
+  try { sessionStorage.setItem('btName', name); sessionStorage.setItem('btClass', cls); } catch (e) {}
   const sao = score(), tong = Object.keys(QUIZ).length, dat = sao >= PASS;
   const q = { bai: 'tin' + ('Tin học 4'.match(/\d+/) || [''])[0] + '-' + META.key, tenbai: META.title, bo: 'Tin học 4', ten: name, lop: cls, sao, tong, can: PASS, dat: dat ? 1 : 0 };
   $('cMake').disabled = true; $('cErr').textContent = '⏳ Đang tính điểm và gửi cho cô…';
