@@ -75,13 +75,6 @@ function home(code) {
         ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
-    <div class="feat">
-      ${[['live', GR.sun, 'Đồng bộ tức thì', 'Cô chuyển slide, mọi máy học sinh chuyển theo. Học sinh không tự đi trước được.'],
-        ['zoom', GR.grape, 'Dùng bài zoom sẵn có', 'Trình chiếu thẳng các bài slide zoom của cô (ClickLearn, Công nghệ vui…), lấy luôn câu đố trong bài.'],
-        ['quiz', GR.sea, 'Câu hỏi Live', 'A, B, C, D, hẹn giờ 30 / 60 giây, mỗi em trả lời một lần, có điểm tốc độ.'],
-        ['chart', GR.lime, 'Báo cáo cuối giờ', 'Bảng xếp hạng, tỉ lệ đúng, thời gian trả lời; tải về Excel hoặc CSV.']]
-        .map(([n, c, t, d]) => `<div class="glass">${glass(n, c, 52)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}
-    </div>
   </div>${footer()}`;
   const jc = $('#jc'), jn = $('#jn'), jl = $('#jl');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };

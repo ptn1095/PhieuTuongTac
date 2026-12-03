@@ -75,7 +75,7 @@ label.lb { display: block; font-size: 13px; font-weight: 700; color: var(--mute)
 .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 22px 60px; }
 
 /* ---------- trang chủ ---------- */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; min-height: calc(100vh - 140px); }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; min-height: calc(100vh - 340px); }
 .hero h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: 1.05; font-weight: 900; }
 .hero p.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--mute); line-height: 1.6; max-width: 560px; }
 .joinbox { padding: 26px; }
@@ -275,7 +275,7 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 
 /* nền chìm biểu tượng + footer */
 .decorow { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 42px); flex-wrap: nowrap; overflow: hidden;
-  padding: 30px 12px 0; margin-top: 10px; pointer-events: none; user-select: none; }
+  padding: 16px 12px 0; margin-top: 0; pointer-events: none; user-select: none; }
 .decorow svg { flex: none; fill: rgba(255,255,255,.55); stroke: rgba(150,130,230,.32); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
   filter: drop-shadow(0 6px 10px rgba(120,100,210,.12)); transform: rotate(var(--r)); animation: decob 7s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes decob { 50% { transform: rotate(var(--r)) translateY(-6px); } }
