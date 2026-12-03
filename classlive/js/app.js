@@ -3,6 +3,7 @@ import { Store, MODE, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
+import { petPicker } from './pets.js';
 
 const app = $('#app');
 let view = null;
@@ -87,12 +88,15 @@ function home(code) {
           <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
         </div>
         <div id="jerr" role="alert" style="display:none;margin-top:8px;padding:9px 12px;border-radius:12px;background:#FFE8EC;color:#C0264B;font-size:14px;font-weight:600;line-height:1.45"></div>
+        <label class="lb">Chọn bạn đồng hành <span style="text-transform:none;letter-spacing:0;font-weight:600">(vào lớp rồi không đổi được)</span></label>
+        <div class="pkbox" id="jp"></div>
         <button class="btn pri lg" style="width:100%;margin-top:18px" id="jb">${ic('play', 20)} Vào lớp</button>
         ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
   </div>${footer()}`;
   const jc = $('#jc'), jn = $('#jn'), jl = $('#jl'), jerr = $('#jerr');
+  const pk = petPicker($('#jp'), localStorage.getItem('classlive:pet') || '');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
   const showErr = m => { jerr.textContent = m; jerr.style.display = m ? '' : 'none'; jn.style.borderColor = m ? '#E5486B' : ''; };
   const check = () => showErr(nameProblem(jn.value, jl.value));
@@ -107,12 +111,13 @@ function home(code) {
     const pb = nameProblem(jn.value, l);
     if (pb) { showErr(pb); jn.focus(); return toast(pb, 4500); }
     if (n.split(' ').length < 2) { jn.focus(); return toast('Em nhập đủ họ và tên nhé'); }
-    localStorage.setItem('classlive:lop', l);
+    if (!pk.value) { $('#jp').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Em chọn một bạn trái cây hoặc con vật nhé'); }
+    localStorage.setItem('classlive:lop', l); localStorage.setItem('classlive:pet', pk.value);
     $('#jb').disabled = true;
     try {
       const old = me && me.code === c ? me.token : null;
-      const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null);
-      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l }));
+      const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null, pk.value);
+      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l, pet: r.pet || pk.value }));
       location.hash = '#/hs';
     } catch (er) { toast(errMsg(er), 4000); $('#jb').disabled = false; }
   };

@@ -63,6 +63,7 @@ create table if not exists public.participants (
 );
 create index if not exists participants_session on public.participants(session_id);
 alter table public.participants add column if not exists lop text not null default '';
+alter table public.participants add column if not exists pet text not null default '';   -- bạn đồng hành (trái cây / con vật)
 
 create table if not exists public.answers (
   id             bigserial primary key,
@@ -266,10 +267,12 @@ end $$;
 
 -- ---------- Học sinh (không cần tài khoản) ----------
 drop function if exists public.cl_join(text, text, uuid);
-create or replace function public.cl_join(p_code text, p_name text, p_lop text, p_token uuid)
+drop function if exists public.cl_join(text, text, text, uuid);
+create or replace function public.cl_join(p_code text, p_name text, p_lop text, p_token uuid, p_pet text default '')
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare s sessions; p participants; v_name text := btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g'));
   v_lop text := upper(left(regexp_replace(coalesce(p_lop, ''), '\s+', '', 'g'), 20));
+  v_pet text := left(regexp_replace(coalesce(p_pet, ''), '[^a-z0-9_]', '', 'g'), 20);
 begin
   select * into s from sessions where join_code = btrim(p_code) and status <> 'ended' order by created_at desc limit 1;
   if s.id is null then raise exception 'Không tìm thấy phòng với mã này'; end if;
@@ -277,7 +280,7 @@ begin
     select * into p from participants where token = p_token and session_id = s.id;
     if p.id is not null then
       update participants set last_seen = now() where id = p.id;
-      return jsonb_build_object('session_id', s.id, 'participant_id', p.id, 'token', p.token, 'name', p.name, 'lop', p.lop, 'code', s.join_code);
+      return jsonb_build_object('session_id', s.id, 'participant_id', p.id, 'token', p.token, 'name', p.name, 'lop', p.lop, 'pet', p.pet, 'code', s.join_code);
     end if;
   end if;
   if length(v_name) < 1 or length(v_name) > 60 then raise exception 'Tên không hợp lệ'; end if;
@@ -286,12 +289,12 @@ begin
     if p.last_seen > now() - interval '45 seconds' then
       raise exception 'Tên này đang có trong phòng. Em thêm lớp hoặc mã học sinh vào sau tên nhé';
     end if;
-    update participants set last_seen = now(), lop = case when v_lop <> '' then v_lop else lop end where id = p.id returning * into p;   -- vào lại từ máy khác
+    update participants set last_seen = now(), lop = case when v_lop <> '' then v_lop else lop end, pet = case when pet = '' then v_pet else pet end where id = p.id returning * into p;   -- vào lại từ máy khác
   else
     if (select count(*) from participants where session_id = s.id) >= 300 then raise exception 'Phòng đã đầy'; end if;
-    insert into participants(session_id, name, lop) values (s.id, v_name, v_lop) returning * into p;
+    insert into participants(session_id, name, lop, pet) values (s.id, v_name, v_lop, v_pet) returning * into p;
   end if;
-  return jsonb_build_object('session_id', s.id, 'participant_id', p.id, 'token', p.token, 'name', p.name, 'lop', p.lop, 'code', s.join_code);
+  return jsonb_build_object('session_id', s.id, 'participant_id', p.id, 'token', p.token, 'name', p.name, 'lop', p.lop, 'pet', p.pet, 'code', s.join_code);
 end $$;
 
 create or replace function public.cl_state(p_token uuid)
@@ -302,7 +305,9 @@ begin
   if p.id is null then raise exception 'Em chưa vào phòng'; end if;
   select * into s from sessions where id = p.session_id;
   select coalesce(jsonb_object_agg(qid, choice), '{}') into mine from answers where participant_id = p.id;
-  return cl_public(s) || jsonb_build_object('me', jsonb_build_object('id', p.id, 'name', p.name, 'lop', p.lop, 'answers', mine));
+  return cl_public(s) || jsonb_build_object('me', jsonb_build_object('id', p.id, 'name', p.name, 'lop', p.lop, 'pet', p.pet, 'answers', mine))
+    || case when s.status = 'lobby' then jsonb_build_object('people', (select coalesce(jsonb_agg(jsonb_build_object('n', x.name, 'p', x.pet, 'm', x.id = p.id) order by x.joined_at), '[]')
+         from participants x where x.session_id = s.id)) else '{}'::jsonb end;   -- khu vườn chờ: tên + bạn đồng hành của cả phòng
 end $$;
 
 create or replace function public.cl_answer(p_token uuid, p_qid text, p_choice int, p_client_ms int)
@@ -378,7 +383,7 @@ revoke execute on function public.cl_create_session(uuid, text, jsonb, jsonb, js
 grant execute on function public.cl_create_session(uuid, text, jsonb, jsonb, jsonb), public.cl_add_question(uuid, jsonb), public.cl_update(uuid, jsonb),
   public.cl_open_question(uuid, text), public.cl_close_question(uuid, boolean, boolean), public.cl_reveal(uuid, boolean, boolean),
   public.cl_end(uuid) to authenticated;
-grant execute on function public.cl_join(text, text, text, uuid), public.cl_state(uuid), public.cl_answer(uuid, text, int, int),
+grant execute on function public.cl_join(text, text, text, uuid, text), public.cl_state(uuid), public.cl_answer(uuid, text, int, int),
   public.cl_my_result(uuid) to anon, authenticated;
 
 -- ---------- Thời gian thực: giáo viên nhận ngay học sinh vào phòng / gửi đáp án ----------

@@ -4,6 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { Stage } from './stage.js';
 import { makeCert } from './zoom.js';
+import { Garden, pet, petImg } from './pets.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -24,8 +25,9 @@ export async function studentView(app) {
     <div id="qp"></div>
   </div>`;
   const box = $('#sb'), stage = new Stage(box, 'student');
-  const wait = h('<div class="lobby hide"></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
+  const wait = h('<div class="lobby gl hide"><div class="glass lbov hsw"></div></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
   box.append(wait, paused);
+  const garden = new Garden(wait);
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
   function apply(s, fromServer) {
@@ -78,7 +80,13 @@ export async function studentView(app) {
     $('#tt').textContent = st.title;
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
-    if (st.status === 'lobby') wait.innerHTML = `${glass('clock', GR.sky, 80, 'circle')}<h2 style="font-size:26px">Em đã vào lớp!</h2><div class="muted" style="font-size:18px">Chờ cô bắt đầu trình chiếu nhé…</div>`;
+    garden.active(st.status === 'lobby');
+    if (st.status === 'lobby') {
+      const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
+      $('.lbov', wait).innerHTML = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
+        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div></div>`;
+      garden.update(ppl.map(x => ({ key: x.n, name: x.n, pet: x.p, me: x.m })));
+    }
     paused.classList.toggle('hide', st.status !== 'paused');
     if (st.status === 'ended') return drawResult();
     if (st.status !== 'paused' || !stage.cur) stage.show(st.slide && st.slide.type === 'quiz' ? { ...st.slide } : st.slide, { empty: 'Đang chờ slide…' });
@@ -155,5 +163,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

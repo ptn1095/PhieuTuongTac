@@ -155,8 +155,8 @@ function localStore() {
     broadcast() {},
 
     // ----- học sinh -----
-    async join(code, name, lop, token) {
-      const L = String(lop || '').replace(/\s+/g, '').toUpperCase().slice(0, 20);
+    async join(code, name, lop, token, pet) {
+      const L = String(lop || '').replace(/\s+/g, '').toUpperCase().slice(0, 20), PT = String(pet || '').replace(/[^a-z0-9_]/g, '').slice(0, 20);
       const r = tx(d => {
         const s = d.sessions.filter(x => x.join_code === String(code).trim() && x.status !== 'ended').pop();
         if (!s) throw err('Không tìm thấy phòng với mã này');
@@ -166,11 +166,11 @@ function localStore() {
           if (!nm || nm.length > 60) throw err('Tên không hợp lệ');
           p = d.participants.find(x => x.session_id === s.id && x.name.toLowerCase() === nm.toLowerCase());
           if (p && p.last_seen > now() - 45000) throw err('Tên này đang có trong phòng. Em thêm lớp hoặc mã học sinh vào sau tên nhé');
-          if (!p) { p = { id: uid(), session_id: s.id, name: nm, lop: L, token: uid(), joined_at: now(), last_seen: now() }; d.participants.push(p); }
-          else if (L) p.lop = L;
+          if (!p) { p = { id: uid(), session_id: s.id, name: nm, lop: L, pet: PT, token: uid(), joined_at: now(), last_seen: now() }; d.participants.push(p); }
+          else { if (L) p.lop = L; if (!p.pet) p.pet = PT; }   // vào lại: giữ bạn đồng hành cũ
         }
         p.last_seen = now();
-        return { session_id: s.id, participant_id: p.id, token: p.token, name: p.name, lop: p.lop || '', code: s.join_code };
+        return { session_id: s.id, participant_id: p.id, token: p.token, name: p.name, lop: p.lop || '', pet: p.pet || '', code: s.join_code };
       });
       emit({ sid: r.session_id, kind: 'people' }); return r;
     },
@@ -180,7 +180,9 @@ function localStore() {
         p.last_seen = now();
         const s = sess(d, p.session_id), mine = {};
         d.answers.filter(a => a.participant_id === p.id).forEach(a => mine[a.qid] = a.choice);
-        return { ...pub(s), me: { id: p.id, name: p.name, lop: p.lop || '', answers: mine } };
+        const r = { ...pub(s), me: { id: p.id, name: p.name, lop: p.lop || '', pet: p.pet || '', answers: mine } };
+        if (s.status === 'lobby') r.people = d.participants.filter(x => x.session_id === s.id).sort((a, b) => a.joined_at - b.joined_at).map(x => ({ n: x.name, p: x.pet || '', m: x.id === p.id }));
+        return r;
       });
     },
     async answer(token, qid, choice, clientMs) {
@@ -266,7 +268,8 @@ async function cloudStore() {
       const [s, q, p, a] = await Promise.all([
         sb.from('sessions').select('*').eq('id', id).single(),
         sb.from('session_questions').select('*').eq('session_id', id).order('ord'),
-        sb.from('participants').select('id,session_id,name,lop,joined_at,last_seen').eq('session_id', id),
+        sb.from('participants').select('id,session_id,name,lop,pet,joined_at,last_seen').eq('session_id', id)
+          .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,joined_at,last_seen').eq('session_id', id) : r),   // khi chưa có cột pet
         sb.from('answers').select('*').eq('session_id', id)]);
       const fq = r => ({ ...r, opened_at: toMs(r.opened_at), closes_at: toMs(r.closes_at), closed_at: toMs(r.closed_at) });
       return { session: ok(s), questions: ok(q).map(fq), participants: ok(p).map(r => ({ ...r, last_seen: toMs(r.last_seen), joined_at: toMs(r.joined_at) })), answers: ok(a) };
@@ -288,7 +291,11 @@ async function cloudStore() {
     },
     async broadcast(id, state) { const ch = chan(id); await ch.ready; ch.c.send({ type: 'broadcast', event: 'state', payload: state }); },
 
-    async join(code, name, lop, token) { return rpc('cl_join', { p_code: String(code).trim(), p_name: name || '', p_lop: lop || '', p_token: token || null }); },
+    async join(code, name, lop, token, pet) {
+      const a = { p_code: String(code).trim(), p_name: name || '', p_lop: lop || '', p_token: token || null };
+      try { return await rpc('cl_join', { ...a, p_pet: pet || '' }); }
+      catch (e) { if (/cl_join|function|schema cache/i.test(e.message)) return rpc('cl_join', a); throw e; }   // máy chủ chưa cập nhật supabase.sql mới
+    },
     async state(token) { return rpc('cl_state', { p_token: token }); },
     async answer(token, qid, choice, ms) { return rpc('cl_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },
     async myResult(token) { return rpc('cl_my_result', { p_token: token }); },

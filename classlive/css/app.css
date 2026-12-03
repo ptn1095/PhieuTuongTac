@@ -282,3 +282,38 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .foot { text-align: center; padding: 14px 12px 22px; font-weight: 700; font-size: 15px; color: var(--mute); letter-spacing: .01em; }
 .foot span { display: inline-block; animation: bob 3s ease-in-out infinite; }
 @media (max-width: 600px) { .decorow svg:nth-child(n+8) { display: none; } }
+
+/* ---------- Bạn đồng hành & khu vườn chờ ---------- */
+.pkbox { margin-top: 4px; }
+.pkhead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.pkprev { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.pkprev img { width: 84px; height: 84px; margin: -12px 0 -8px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(70,40,140,.25)); animation: pkpop .45s cubic-bezier(.3,1.6,.5,1); }
+.pkprev span { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: var(--mute); border: 2px dashed var(--line2); }
+.pkprev b { font-size: 18px; color: #E0407F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes pkpop { from { transform: scale(.3) rotate(-20deg); } }
+.pktabs { flex: 0 0 auto; }
+.pkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; max-height: 128px; overflow-y: auto; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.55); border: 1px solid var(--line); }
+.pkgrid button { border: 2px solid transparent; background: rgba(255,255,255,.7); border-radius: 12px; padding: 3px; cursor: pointer; aspect-ratio: 1; transition: transform .12s; }
+.pkgrid button:hover { transform: scale(1.1); }
+.pkgrid button.on { border-color: #FF7AB6; background: #FFF0F7; box-shadow: 0 0 0 3px rgba(255,122,182,.25); }
+.pkgrid img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.joinbox.locked .pkgrid { display: none; }
+
+.garden { position: absolute; inset: 0; overflow: hidden; z-index: 0; border-radius: inherit; }
+.garden .gbg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.garden .gpl { position: absolute; inset: 0; }
+.gpet { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.gpet img { display: block; width: 100%; filter: drop-shadow(0 8px 6px rgba(30,60,20,.3)); transform-origin: 50% 100%; }
+.gpet.swim img { -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,.35) 88%, transparent); mask-image: linear-gradient(to bottom, #000 72%, rgba(0,0,0,.35) 88%, transparent); filter: drop-shadow(0 0 6px rgba(255,255,255,.5)); }
+.gnm { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -2px); white-space: nowrap; font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.88); color: #3a2f6b; box-shadow: 0 3px 8px rgba(40,60,30,.2); }
+.gpet.me .gnm { background: linear-gradient(135deg, #FF7AB6, #FFB347); color: #fff; font-size: 14px; }
+.lobby.gl { padding: 0; justify-content: flex-start; }
+.lobby.gl .lbov { position: relative; z-index: 2000; margin: 12px; padding: 8px 18px; background: rgba(255,255,255,.62); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; }
+.lobby.gl .lbov .big { font-size: clamp(38px, 5vw, 76px); }
+.lobby.gl .lbov h2 { font-size: 18px !important; }
+@media (max-width: 600px) { .lobby.gl .lbov { margin: 8px; padding: 6px 12px; gap: 8px; } .lobby.gl .lbov .muted { font-size: 13px !important; } }
+.lobby.gl .qrbox { width: 104px; padding: 6px 6px 4px; outline-width: 2px; font-size: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+.lobby.gl .lbov.hsw { flex-wrap: nowrap; justify-content: flex-start; }
+.lbcount { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.lbcount b { font-size: 34px; color: #E0407F; }
+.lobby.gl .lbbot { position: absolute; z-index: 2000; left: 50%; bottom: 16px; transform: translateX(-50%); }
