@@ -30,7 +30,7 @@ export function petPicker(el, value, onPick) {
 }
 
 /* ---------------- Khu vườn: các bạn đồng hành đi tung tăng ---------------- */
-const IW = 1664, IH = 930;   // kích thước ảnh nền vuon.jpg
+const IW = 1664, IH = 930;   // kích thước ảnh nền vuon.webp
 // mép nước theo chiều ngang ảnh (tỉ lệ chiều cao), từ trái sang phải
 const SHORE = [.532, .532, .521, .521, .543, .576, .608, .623, .635, .651, .665, .669, .671, .678, .697, .724, .745, .756, .768, .783, .804, .823, .844, .87, .875, .867, .843, .831];
 const shore = u => { const x = Math.min(1, Math.max(0, u)) * (SHORE.length - 1), i = Math.floor(x), f = x - i; return SHORE[i] * (1 - f) + SHORE[Math.min(SHORE.length - 1, i + 1)] * f; };
@@ -45,7 +45,7 @@ export class Garden {
   constructor(host) {
     this.el = document.createElement('div'); this.el.className = 'garden';
     this.el.innerHTML = '<div class="gbg"></div><div class="gpl"></div>';
-    this.el.querySelector('.gbg').style.backgroundImage = `url("${BASE}vuon.jpg")`;
+    this.el.querySelector('.gbg').style.backgroundImage = `url("${BASE}vuon.webp")`;
     this.pl = this.el.querySelector('.gpl');
     host.prepend(this.el);
     this.sp = new Map(); this.on = true; this.t = performance.now();
