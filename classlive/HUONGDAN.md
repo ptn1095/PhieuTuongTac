@@ -1,7 +1,7 @@
 # ClassLive – Hướng dẫn cho cô
 
 Trang web: https://ptn1095.github.io/PhieuTuongTac/classlive/
-Học sinh vào: cùng địa chỉ trên (hoặc quét mã QR trên màn chờ), nhập **mã phòng 6 số** và **họ tên**.
+Học sinh vào: quét mã QR trên màn chờ (mã phòng tự điền) rồi nhập **họ tên** và **lớp** (máy tự nhớ lớp cho lần sau). Quét lại mã QR là vào thẳng phòng.
 
 ## 1. Dùng thử ngay (không cần cài gì)
 Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một máy**: mở 1 tab làm giáo viên, mở thêm vài tab khác làm học sinh để xem toàn bộ luồng. Dữ liệu chỉ nằm trong trình duyệt đó.
@@ -38,7 +38,14 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 
 Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
 
-## 5. Tính điểm
+## 5. Điểm, Google Sheet và giấy chứng nhận
+- Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi).
+- Kết thúc phiên: học sinh thấy ngay điểm thang 10, số câu đúng / sai, thứ hạng.
+- Đúng **từ 80% số câu** trở lên: máy học sinh **tự tạo giấy chứng nhận** (cùng khuôn với bài slide zoom vừa học; không có bài zoom thì dùng khuôn ClickLearn Tin 9), có nút Tải ảnh / In. Xếp loại: đúng hết = Xuất sắc tuyệt đối, từ 90% = Xuất sắc, còn lại = Hoàn thành tốt.
+- Trang **Báo cáo** của cô có cột Lớp, Điểm 10, Chứng nhận (nút 🎓 Tải giấy chứng nhận của từng em), và **tự gửi điểm về Google Sheet "Bài giảng zoom slide"** (trang DuLieu, các trang lớp, nhận xét tháng) – bộ bài ghi `ClassLive`. Chế độ thử thì không gửi.
+- Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, dữ liệu cũ giữ nguyên).
+
+## 6. Tính điểm
 - Đúng: được điểm của câu; sai hoặc không trả lời: 0 điểm. Mỗi em chỉ gửi **một lần** cho mỗi câu.
 - Bật **điểm tốc độ**: trả lời đúng ngay lập tức được đủ điểm, chậm dần còn tối thiểu một nửa.
 - Mạng học sinh chập chờn: câu trả lời được giữ trong máy và tự gửi lại khi có mạng (nhận trong vòng 20 giây sau khi đóng câu, nếu em đã chọn trước lúc đóng). Tải lại trang không mất phòng.

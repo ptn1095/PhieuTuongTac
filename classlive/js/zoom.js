@@ -100,3 +100,23 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
   };
   return api;
 }
+
+// Giấy chứng nhận vẽ y hệt bài slide zoom (dùng chính khuôn của bài zoom, đúng phong cách của bài)
+export const CERT_DEFAULT = ZOOM_ROOT + 'clicklearn-tin9/bai1/';
+export async function makeCert(url, { name, lop, sc, tong, title }) {
+  for (const u of [url, CERT_DEFAULT].filter(Boolean)) {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:800px;opacity:0;pointer-events:none';
+    f.src = u; document.body.appendChild(f);
+    try {
+      await new Promise((r, j) => { f.onload = r; setTimeout(() => j(new Error('timeout')), 20000); });
+      await ready(f.contentWindow);
+      const w = f.contentWindow;
+      if (w.eval("typeof drawCert") !== 'function') throw new Error('no cert');
+      w.eval(`sfxOn=false;META.cert=${JSON.stringify(String(title || '').slice(0, 60))};for(var k in QUIZ)delete QUIZ[k];for(var i=0;i<${+tong};i++)QUIZ['c'+i]={}`);
+      const png = await w.eval(`drawCert(${JSON.stringify(name)},${JSON.stringify(lop || '')},${+sc})`);
+      if (png) return png;
+    } catch (e) { /* thử khuôn mặc định */ } finally { f.remove(); }
+  }
+  throw new Error('Không tạo được giấy chứng nhận');
+}

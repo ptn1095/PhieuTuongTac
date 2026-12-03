@@ -171,10 +171,10 @@ export async function liveView(app, sid) {
       let qr = '';
       if (window.qrcode) { const m = window.qrcode(0, 'M'); m.addData(joinLink(S.join_code)); m.make(); qr = m.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
       lobby.innerHTML = `<div class="row" style="gap:34px;justify-content:center">${qr ? `<div class="qrbox">${qr}<div>Quét để vào lớp</div></div>` : ''}
-        <div><div class="muted" style="font-size:20px">Vào <b style="color:#fff">${esc(joinLink(S.join_code).replace(/^https?:\/\//, '').split('#')[0])}</b> rồi nhập mã</div>
+        <div><div class="muted" style="font-size:20px">Vào <b style="color:var(--ink)">${esc(joinLink(S.join_code).replace(/^https?:\/\//, '').split('#')[0])}</b> rồi nhập mã</div>
         <div class="big grad">${esc(S.join_code.replace(/(\d{3})(\d{3})/, '$1 $2'))}</div></div></div>
         <div class="muted" style="font-size:18px">${D.participants.length} học sinh đã vào</div>
-        <div class="chips">${D.participants.map(p => `<span>${esc(p.name)}</span>`).join('')}</div>
+        <div class="chips">${D.participants.map(p => `<span>${esc(p.name)}${p.lop ? ` <small class="dim">${esc(p.lop)}</small>` : ''}</span>`).join('')}</div>
         <button class="btn pri lg" id="bg">${ic('play', 22)} Bắt đầu trình chiếu</button>`;
       $('#bg', lobby).onclick = async () => { await push({ status: 'live' }); go(idx, 1); };
     }
@@ -204,12 +204,12 @@ export async function liveView(app, sid) {
         <div class="row" style="margin-bottom:6px"><b>Tỉ lệ chọn</b><span class="sp"></span><button class="btn sm ghost" id="pk">${ic('eye', 16)} ${peek ? 'Ẩn' : 'Xem'}</button></div>
         <div class="bars">${st.map((n, i) => `<div class="b"><span class="let L${LET[i]}" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center">${LET[i]}</span>
           <div class="t"><i class="L${LET[i]}" style="width:${showBars ? 100 * n / mx : 0}%"></i></div><span style="width:74px;text-align:right">${showBars ? `${n} • ${Math.round(100 * n / Math.max(1, ansQ.length))}%` : '–'}</span>${i === q.answer ? '<span title="Đáp án đúng">✅</span>' : '<span style="width:20px"></span>'}</div>`).join('')}</div>
-        ${showBars ? `<div class="muted" style="margin-top:10px;font-size:14px">Trả lời đúng: <b style="color:#8FF5BE">${ok}</b> / ${ansQ.length}</div>` : ''}`;
+        ${showBars ? `<div class="muted" style="margin-top:10px;font-size:14px">Trả lời đúng: <b class="c-ok">${ok}</b> / ${ansQ.length}</div>` : ''}`;
       $('#pk', bd).onclick = () => { peek = !peek; render(); };
     } else if (side === 'p') {
       const ps = D.participants.slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       const done = new Set(ansQ.map(a => a.participant_id));
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${esc(p.name)}
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
         ${qid ? `<span class="st ${done.has(p.id) ? 'done' : 'wait'}">${done.has(p.id) ? 'Đã trả lời' : 'Chưa'}</span>` : ''}
         <button class="x" data-rm="${p.id}" title="Mời ra khỏi phòng">${ic('x', 16)}</button></div>`).join('')}</div>`
         : `<div class="empty">Chưa có học sinh nào. Đưa mã <b>${esc(S.join_code)}</b> cho cả lớp nhé.</div>`;

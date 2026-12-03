@@ -31,8 +31,10 @@ async function route() {
 addEventListener('hashchange', route);
 
 /* ---------------- Trang chủ: học sinh nhập mã ---------------- */
+export const nameCase = s => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('vi'));
 function home(code) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
+  if (code && me && me.code === code) { location.hash = '#/hs'; return; }   // quét lại mã QR: vào thẳng phòng
   const deco = [['play', GR.sun, 'Trình chiếu'], ['users', GR.sea, 'Học sinh'], ['quiz', GR.grape, 'Câu hỏi'], ['chart', GR.lime, 'Thống kê'],
     ['clock', GR.sky, 'Hẹn giờ'], ['trophy', GR.gold, 'Xếp hạng'], ['zoom', GR.rose, 'Bài zoom'], ['folder', GR.fire, 'Bài giảng']];
   app.innerHTML = `${topbar(`<a class="btn sm" href="#/gv">${ic('book', 18)} Giáo viên</a>`)}
@@ -48,8 +50,10 @@ function home(code) {
         <div class="row" style="gap:14px;margin-bottom:8px">${glass('door', GR.sea, 54, 'circle')}<div><h2>Vào lớp học</h2><div class="muted">Nhập mã phòng cô giáo cho</div></div></div>
         <label class="lb" for="jc">Mã phòng</label>
         <input class="inp codeinp" id="jc" inputmode="numeric" maxlength="6" placeholder="••••••" value="${esc(code)}">
-        <label class="lb" for="jn">Họ tên hoặc mã học sinh</label>
-        <input class="inp" id="jn" maxlength="60" placeholder="VD: Nguyễn Minh An – 5A1">
+        <div class="row" style="gap:10px;align-items:flex-end">
+          <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
+          <div style="width:110px"><label class="lb" for="jl">Lớp</label><input class="inp" id="jl" maxlength="12" autocomplete="off" placeholder="5A1" value="${esc(localStorage.getItem('classlive:lop') || '')}" style="text-transform:uppercase"></div>
+        </div>
         <button class="btn pri lg" style="width:100%;margin-top:18px" id="jb">${ic('play', 20)} Vào lớp</button>
         ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
@@ -62,19 +66,21 @@ function home(code) {
         .map(([n, c, t, d]) => `<div class="glass">${glass(n, c, 52)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}
     </div>
   </div>`;
-  const jc = $('#jc'), jn = $('#jn');
+  const jc = $('#jc'), jn = $('#jn'), jl = $('#jl');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
   if (!code) jc.focus(); else jn.focus();
   $('#jf').onsubmit = async e => {
     e.preventDefault();
-    const c = jc.value.trim(), n = jn.value.trim();
-    if (c.length !== 6) return toast('Mã phòng gồm 6 chữ số');
-    if (!n) return toast('Em nhập họ tên nhé');
+    const c = jc.value.trim(), n = nameCase(jn.value), l = jl.value.replace(/\s+/g, '').toUpperCase();
+    if (c.length !== 6) { jc.focus(); return toast('Mã phòng gồm 6 chữ số'); }
+    if (n.split(' ').length < 2) { jn.focus(); return toast('Em nhập đủ họ và tên nhé'); }
+    if (!l) { jl.focus(); return toast('Em nhập lớp nhé'); }
+    localStorage.setItem('classlive:lop', l);
     $('#jb').disabled = true;
     try {
       const old = me && me.code === c ? me.token : null;
-      const r = await Store.join(c, old && me.name.toLowerCase() === n.toLowerCase() ? n : n, old && me.name.toLowerCase() === n.toLowerCase() ? old : null);
-      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name }));
+      const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null);
+      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l }));
       location.hash = '#/hs';
     } catch (er) { toast(errMsg(er), 4000); $('#jb').disabled = false; }
   };

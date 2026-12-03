@@ -3,19 +3,21 @@ import { Store, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { Stage } from './stage.js';
+import { makeCert } from './zoom.js';
+export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
 export async function studentView(app) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
   if (!me) { location.hash = '#/'; return; }
-  let st = null, skew = 0, pick = null, result = null, net = true;
+  let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null;
   const mine = {};                                   // qid -> lựa chọn đã được máy chủ ghi nhận
   const pending = () => JSON.parse(KV.getItem(PKEY) || '{}');
   const setPending = p => KV.setItem(PKEY, JSON.stringify(p));
 
   app.innerHTML = `<div class="hs" id="hs">
     <div class="ht">${glass('live', GR.sun, 32)}<div style="flex:1;min-width:0"><b id="tt" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ClassLive</b>
-      <span class="muted" style="font-size:12.5px">${esc(me.name)} • phòng ${esc(me.code)}</span></div>
+      <span class="muted" style="font-size:12.5px">${esc(me.name)}${me.lop ? ' – ' + esc(me.lop) : ''} • phòng ${esc(me.code)}</span></div>
       <span class="pill" id="net"><span class="dot"></span><span>Trực tuyến</span></span>
       <button class="btn sm icon ghost" id="out" title="Rời phòng">${ic('door', 18)}</button></div>
     <div class="stagebox" id="sb"></div>
@@ -32,6 +34,7 @@ export async function studentView(app) {
     if (s.me) Object.assign(mine, s.me.answers || {});
     const prevQ = st && st.qid, prevStatus = st && st.status;
     st = { ...st, ...s };
+    if (st.slide && st.slide.type === 'zoom' && st.slide.url) KV.setItem('classlive:zurl', st.slide.url);   // khuôn giấy chứng nhận theo bài zoom vừa học
     if (st.qid !== prevQ) pick = null;
     if (st.status === 'ended' && prevStatus !== 'ended') loadResult();
     render();
@@ -104,32 +107,46 @@ export async function studentView(app) {
       <div class="qt">${esc(q.q)}</div>
       <div class="ansgrid">${q.o.map((t, i) => `<button class="ans L${LET[i]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>
         <b>${LET[i]}</b><span>${esc(t)}${r && r.stats ? ` <small style="opacity:.85">(${Math.round(100 * r.stats[i] / Math.max(1, tot))}%)</small>` : ''}</span></button>`).join('')}</div>
-      ${!locked ? `<button class="btn pri lg" id="send" ${pick == null ? 'disabled' : ''}>${ic('check', 20)} Gửi đáp án</button>` : ''}
+      ${!locked ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn – gửi ngay</div>` : ''}
       ${msg}</div>`;
-    $$('.ans', qp).forEach(b => b.onclick = () => { pick = +b.dataset.i; drawQuestion(); });
-    const s = $('#send', qp); if (s) s.onclick = submit;
+    $$('.ans', qp).forEach(b => b.onclick = () => { if (b.disabled) return; pick = +b.dataset.i; submit(); });
     tickTimer();
   }
   function tickTimer() {
     const el = document.getElementById('tm'); if (!el || !st || !st.question || !st.question.closes_at) return;
     const rem = Math.max(0, Math.ceil((st.question.closes_at - (Date.now() + skew)) / 1000));
     el.textContent = '⏱ ' + rem + 's'; el.classList.toggle('low', rem <= 5);
-    if (rem <= 0 && st.qstatus === 'open' && mine[st.qid] == null && !pending()[st.qid]) { const b = document.getElementById('send'); if (b) b.disabled = true; }
+    if (rem <= 0 && st.qstatus === 'open' && mine[st.qid] == null && !pending()[st.qid]) $$('.ans').forEach(b => b.disabled = true);
   }
   function drawResult() {
-    stage.clear(); $('#hs').classList.remove('hasq');
+    stage.clear(); $('#hs').classList.remove('hasq'); box.style.display = 'none';
     const qp = $('#qp');
-    if (!result) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; box.style.display = 'none'; return; }
-    box.style.display = 'none';
-    const R = result, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = R.details.length - ok - none;
+    if (!result) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; return; }
+    if (drawn) return; drawn = true;
+    const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
+    const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0;
     qp.innerHTML = `<div class="glass res">
       ${glass('trophy', GR.gold, 90, 'circle')}
-      <h2 style="font-size:24px;margin-top:6px">${esc(R.name)}</h2><div class="muted">${esc(R.title)}</div>
-      <div class="sc grad">${R.total}</div><div class="muted" style="margin-top:-6px">điểm • hạng <b style="color:#fff">${R.rank}</b>/${R.of}</div>
+      <h2 style="font-size:24px;margin-top:6px">${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
+      <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
-      <table class="tb">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[d.choice]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[d.a] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table>
+      <div id="cert">${dat ? `<div class="state ok">🎓 Em đúng ${ok}/${T} câu – đạt chứng nhận! Đang tạo giấy chứng nhận…</div>`
+        : `<div class="state">💪 Em đúng ${ok}/${T} câu. Cần đúng từ ${Math.ceil(PASS * T)} câu (80%) để nhận giấy chứng nhận – cố lên lần sau nhé!</div>`}</div>
+      <table class="tb" style="margin-top:14px">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[d.choice]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[d.a] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table>
       <a class="btn" style="margin-top:16px" href="#/" id="bk">${ic('door', 18)} Về trang chủ</a></div>`;
     $('#bk').onclick = () => KV.removeItem('classlive:me');
+    if (dat) showCert(R, ok, T);
+  }
+  async function showCert(R, ok, T) {
+    const box2 = $('#cert');
+    try {
+      cert = cert || await makeCert(KV.getItem('classlive:zurl'), { name: R.name, lop: R.lop, sc: ok, tong: T, title: R.title });
+      const fn = ('Chung nhan - ' + R.name + (R.lop ? ' - ' + R.lop : '')).replace(/[\\/:*?"<>|]+/g, ' ') + '.png';
+      box2.innerHTML = `<div class="state ok">🎓 Chúc mừng! Em đạt giấy chứng nhận</div>
+        <img src="${cert}" alt="Giấy chứng nhận" class="certimg">
+        <div class="row" style="justify-content:center"><a class="btn pri" href="${cert}" download="${esc(fn)}">${ic('download', 18)} Tải ảnh</a><button class="btn sea" id="pr">🖨️ In</button></div>`;
+      $('#pr').onclick = () => { const w = open(''); if (!w) return; w.document.write(`<title>${esc(fn)}</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${cert}" onload="print()">`); w.document.close(); };
+    } catch (e) { box2.innerHTML = `<div class="state">🎓 Em đạt chứng nhận! (Chưa tạo được ảnh: ${esc(errMsg(e))})</div>`; }
   }
 
   const unlisten = Store.listen(me.sid, s => apply(s, Store.mode === 'cloud'));

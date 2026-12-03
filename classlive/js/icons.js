@@ -1,7 +1,7 @@
 // Biểu tượng kiểu "kính mờ" (glassmorphism) theo ảnh mẫu: khối màu gradient phía sau + tấm kính mờ phía trước
 export const GR = {
-  sun: ['#FFB338', '#FF3D7F'], sea: ['#3AA0FF', '#22E1C6'], grape: ['#9B5CFF', '#FF4FD8'], lime: ['#5BE37D', '#13B6C9'],
-  fire: ['#FF7A3D', '#FF2E63'], gold: ['#FFE259', '#FFA751'], sky: ['#4FACFE', '#7F5CFF'], rose: ['#FF6FD8', '#FF3D6E']
+  sun: ['#FFC531', '#FF5C9A'], sea: ['#3FB6FF', '#2BD9B0'], grape: ['#A06BFF', '#FF6FC4'], lime: ['#6FDC85', '#1DB8CF'],
+  fire: ['#FF9F3A', '#FF5C8A'], gold: ['#FFD93D', '#FF9A1F'], sky: ['#5CBDFF', '#7A6BFF'], rose: ['#FF85BF', '#FF4F8E']
 };
 const G = {
   play: '<path d="M9 6.5v11l9-5.5z" fill="#fff" stroke="none"/>',
@@ -46,9 +46,9 @@ export function glass(name, c = GR.sun, size = 64, shape = 'blob') {
   <clipPath id="${id}c"><rect x="6" y="16" width="42" height="42" rx="13"/></clipPath>
   <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>
   <g fill="url(#${id}g)">${back}</g>
-  <g clip-path="url(#${id}c)"><g fill="url(#${id}g)" filter="url(#${id}b)" opacity=".9">${back}</g><rect x="6" y="16" width="42" height="42" fill="#fff" opacity=".22"/></g>
-  <rect x="6.6" y="16.6" width="40.8" height="40.8" rx="12.5" fill="none" stroke="url(#${id}s)" stroke-width="1.3"/>
-  <g transform="translate(9 19) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${G[name] || G.plus}</g>
+  <g clip-path="url(#${id}c)"><g fill="url(#${id}g)" filter="url(#${id}b)" opacity=".9">${back}</g><rect x="6" y="16" width="42" height="42" fill="#fff" opacity=".16"/><ellipse cx="22" cy="21" rx="18" ry="6" fill="#fff" opacity=".4"/></g>
+  <rect x="6.6" y="16.6" width="40.8" height="40.8" rx="12.5" fill="none" stroke="url(#${id}s)" stroke-width="1.6"/>
+  <g transform="translate(9 19) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" style="filter:drop-shadow(0 .6px .8px rgba(70,40,140,.55))" stroke-linecap="round" stroke-linejoin="round">${G[name] || G.plus}</g>
   <circle cx="44" cy="54" r="3.2" fill="${c[0]}" opacity=".95"/>
 </svg>`;
 }
