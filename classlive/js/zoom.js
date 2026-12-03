@@ -120,3 +120,23 @@ export async function makeCert(url, { name, lop, sc, tong, title }) {
   }
   throw new Error('Không tạo được giấy chứng nhận');
 }
+
+// Mã bài / tên bài / bộ bài mà chính bài zoom dùng khi gửi điểm → kết quả ClassLive vào đúng cột bài đó trong Sheet "Bài giảng zoom slide"
+export async function zoomInfo(url) {
+  let ex = null;
+  try {
+    const t = await (await fetch(url, { cache: 'no-cache' })).text();
+    const m = t.match(/\{\s*bai:\s*([^,\n]+),\s*tenbai:\s*([^,\n]+),\s*bo:\s*([^,\n]+),/);
+    if (m) ex = m.slice(1, 4);
+  } catch (e) {}
+  if (!ex) return null;
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;height:700px;opacity:0;pointer-events:none';
+  f.src = url; document.body.appendChild(f);
+  try {
+    await new Promise((r, j) => { f.onload = r; setTimeout(() => j(new Error('timeout')), 20000); });
+    await ready(f.contentWindow);
+    const v = f.contentWindow.eval(`(function(){try{var name='',cls='',sao=0,tong=0,PASS=0,dat=0;return [${ex.join(',')}].map(String)}catch(e){return null}})()`);
+    return v && v.every(Boolean) ? { bai: v[0], tenbai: v[1], bo: v[2] } : null;
+  } catch (e) { return null; } finally { f.remove(); }
+}

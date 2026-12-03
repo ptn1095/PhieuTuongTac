@@ -42,7 +42,13 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
 - Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi).
 - Kết thúc phiên: học sinh thấy ngay điểm thang 10, số câu đúng / sai, thứ hạng.
 - Đúng **từ 80% số câu** trở lên: máy học sinh **tự tạo giấy chứng nhận** (cùng khuôn với bài slide zoom vừa học; không có bài zoom thì dùng khuôn ClickLearn Tin 9), có nút Tải ảnh / In. Xếp loại: đúng hết = Xuất sắc tuyệt đối, từ 90% = Xuất sắc, còn lại = Hoàn thành tốt.
-- Trang **Báo cáo** của cô có cột Lớp, Điểm 10, Chứng nhận (nút 🎓 Tải giấy chứng nhận của từng em), và **tự gửi điểm về Google Sheet "Bài giảng zoom slide"** (trang DuLieu, các trang lớp, nhận xét tháng) – bộ bài ghi `ClassLive`. Chế độ thử thì không gửi.
+- Trang **Báo cáo** của cô có cột Lớp, Điểm 10, Chứng nhận (nút 🎓 Tải giấy chứng nhận của từng em). Kết thúc phiên là **điểm tự gửi về Google Sheet** (chế độ thử thì không gửi):
+  - **Bài có slide zoom** → bảng **Bài giảng zoom slide**: trang DuLieu (nguồn `ClassLive`), vào đúng cột của bài zoom đó ở các trang lớp (giữ lần tốt nhất).
+  - **Bài khác** (PDF, câu hỏi tự soạn): **lớp 9** → bảng **Nộp bài tập thường xuyên**, trang chấm của lớp (9A1, 9A2…), thêm cột `CL - <tên bài>` ghi điểm thang 10;
+    **lớp khác** → bảng **Kết quả Phiếu tương tác**, trang `CL - <tên bài>` (cùng dạng trang phiếu, trang tổng hợp điểm đọc được).
+  - Mọi bài: thêm vào trang **ClassLive** của bảng Bài giảng zoom slide – mỗi em mỗi buổi một dòng, có cột **Tuần**, **Tháng**, đúng / sai / chưa trả lời, điểm, hạng, thời gian trả lời, nhận xét.
+  - **Nhận xét tuần** (trang `NX tuần …`, tự tạo 6 giờ sáng thứ Hai) và **nhận xét tháng** (`NX tháng …`, ngày 1 hằng tháng) có thêm cột ClassLive: số buổi, điểm TB, tỉ lệ đúng, các bài.
+  - Cần dán mã `tools/BaiGiang.gs` bản mới vào Apps Script của bảng Bài giảng zoom slide, chạy `caiDat` một lần, triển khai **Phiên bản mới**. Mã cũ thì trang báo cáo nhắc cô cập nhật.
 - Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, dữ liệu cũ giữ nguyên).
 
 ## 6. Tính điểm

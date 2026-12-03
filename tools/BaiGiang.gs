@@ -14,7 +14,16 @@
  *  - "Lớp …": mỗi học sinh 1 dòng; mỗi bài giảng = tiêu đề gộp 2 ô, bên dưới cột Điểm + cột Nhận xét (lấy lần tốt nhất).
  *  - "TongHop": bài giảng nào đã giao cho lớp nào (dựa trên bài học sinh đã nộp), số em đạt chứng nhận, điểm trung bình.
  *  - "NX tháng MM-YYYY": nhận xét tổng hợp hằng tháng = bài giảng (bảng này) + phiếu bài tập (bảng "Kết quả Phiếu tương tác")
- *    + bài tập thường xuyên khối 9 (bảng "Nộp bài tập thường xuyên"). Tự tạo ngày 1 hằng tháng cho tháng vừa qua.
+ *    + bài tập thường xuyên khối 9 (bảng "Nộp bài tập thường xuyên") + các buổi ClassLive. Tự tạo ngày 1 hằng tháng cho tháng vừa qua.
+ *  - "NX tuần dd-MM-yyyy": nhận xét tổng hợp tuần (thứ Hai → Chủ nhật), cùng nguồn như tháng. Tự tạo 6 giờ sáng thứ Hai cho tuần vừa qua.
+ *  - "ClassLive": mỗi học sinh trong mỗi buổi học ClassLive = 1 dòng (Tuần, Tháng, bài, đúng/sai/chưa trả lời, điểm, hạng, thời gian…).
+ *
+ * KẾT QUẢ CLASSLIVE (trang …/classlive/) gửi về đây khi cô kết thúc phiên:
+ *  - Bài có slide zoom  → trang DuLieu như bài zoom học sinh tự làm (đúng cột bài zoom ở trang lớp).
+ *  - Bài khác: lớp 9…  → trang chấm "9A…" của bảng "Nộp bài tập thường xuyên" (thêm cột "CL - <tên bài>", ghi điểm thang 10);
+ *              lớp khác → trang "CL - <tên bài>" của bảng "Kết quả Phiếu tương tác" (cùng dạng các trang phiếu, trang tổng hợp điểm đọc được).
+ *  - Mọi bài: thêm vào trang "ClassLive".
+ *  Sau khi dán mã mới: chạy lại "caiDat" một lần (thêm lịch nhận xét tuần) và triển khai Phiên bản mới.
  */
 const MAT_KHAU = 'doi-mat-khau-nay';                                   // ← cô đổi (dùng cho việc đọc dữ liệu sau này)
 const PHIEU_ID = '1D1zD5fKwvyaZwwASRTUgQw6X3WwTH4JdGEnjtVJ9kuk';       // bảng "Kết quả Phiếu tương tác" (có trang DanhSach)
@@ -29,6 +38,8 @@ const MAU_BO = { 'Tin học 3': '#1E9BD7', 'Tin học 4': '#E8A200', 'Tin học 
 /* ================== NHẬN KẾT QUẢ TỪ BÀI GIẢNG ================== */
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action === 'phienban') return tra_(p, { ok: true, v: 2 });
+  if (p.nguon === 'ClassLive' && p.ten) return nhanClassLive_(p);
   if (!p.bai || !p.ten) return tra_(p, { ok: true, tin: 'Trang nhận kết quả bài giảng đang hoạt động.' });
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
@@ -71,6 +82,109 @@ function docDanhSach_() {   // danh sách lớp chính thức lấy từ bảng 
   try { const sh = SpreadsheetApp.openById(PHIEU_ID).getSheetByName('DanhSach'); if (sh && sh.getLastRow() > 1) ds = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues().filter(r => r[0] && r[1]); } catch (e) {}
   try { c.put('ds', JSON.stringify(ds), 600); } catch (e) {}
   return ds;
+}
+
+/* ================== KẾT QUẢ CLASSLIVE ================== */
+const TRANG_CL = 'ClassLive';
+const COT_CL = ['Thời gian', 'Tuần', 'Tháng', 'Lớp', 'Họ và tên (em gõ)', 'Tên trong danh sách', 'Mức khớp', 'Loại bài', 'Bộ bài', 'Mã bài', 'Tên bài',
+  'Đúng', 'Sai', 'Chưa trả lời', 'Tổng câu', 'Điểm (thang 10)', 'Tỉ lệ đúng', 'Điểm Live', 'Hạng', 'Sĩ số buổi', 'TG trả lời TB (giây)', 'Xếp loại', 'Nhận xét',
+  'Chi tiết từng câu', 'Đã ghi vào', 'Mã phiên'];
+const TIEU_DE_PHIEU = ['Thời gian nộp', 'Họ và tên', 'Lớp', 'Điểm', 'Số câu đúng', 'Nhận xét', 'Chi tiết đúng/sai', 'Tên trong danh sách', 'Mức khớp'];
+const dauTuan_ = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const nhanTuan_ = d => { const a = dauTuan_(d), b = new Date(a); b.setDate(a.getDate() + 6);
+  const f = x => ('0' + x.getDate()).slice(-2) + '/' + ('0' + (x.getMonth() + 1)).slice(-2); return f(a) + ' – ' + f(b) + '/' + b.getFullYear(); };
+const nhanThang_ = d => ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+function nhanClassLive_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const ten = an_(p.ten, 60), lop = an_(String(p.lop || '').toUpperCase().replace(/\s+/g, ''), 20);
+    const sao = Number(p.sao), tong = Number(p.tong) || 1, dat = String(p.dat) === '1';
+    if (!ten || !lop || isNaN(sao)) return tra_(p, { ok: false, tin: 'Thiếu họ tên, lớp hoặc điểm.' });
+    const t = p.ngay && !isNaN(new Date(p.ngay)) ? new Date(p.ngay) : new Date();
+    const k = khopTen(ten, lop, docDanhSach_(), []), tenDS = k.muc === 'chac' || k.muc === 'gan' ? k.ten : '';
+    const nx = nhanXet_(sao, tong, dat), tenBai = an_(p.tenbai || p.buoi, 120), zoom = p.loai === 'zoom';
+    let dich;
+    if (zoom) {
+      trangDL_().appendRow([t, lop, ten, tenDS, MUC[k.muc] || '', an_(p.bo, 60), an_(p.bai, 40), tenBai, sao, tong, nx.diem, nx.loai, nx.loi, dat ? 'Đạt' : 'Chưa đạt', 'ClassLive']);
+      try { dungLop_(lop); dungTongHop_(); } catch (err) { console.error(err); }
+      dich = 'Bài giảng zoom slide';
+    } else if (/^9/.test(lop) && ghiBTTX_(lop, ten, tenBai, nx.diem)) dich = 'Nộp bài tập thường xuyên – trang ' + lop;
+    else { ghiPhieu_(t, lop, ten, tenBai, nx, sao, tong, p.chitiet); dich = 'Kết quả Phiếu tương tác – trang CL - ' + tenBai; }
+    // trang ClassLive: mỗi phiên × học sinh 1 dòng (gửi lại thì ghi đè)
+    const sh = trangCL_(), phien = an_(p.phien, 20);
+    const dong = [t, nhanTuan_(t), nhanThang_(t), lop, ten, tenDS, MUC[k.muc] || '', zoom ? 'Slide zoom' : 'Bài thường', an_(p.bo, 60), an_(p.bai, 40), tenBai,
+      sao, Number(p.sai) || 0, Number(p.chuatl) || 0, tong, nx.diem, sao / tong, Number(p.diemlive) || 0, Number(p.hang) || '', Number(p.siso) || '',
+      p.tgtb === '' || p.tgtb == null ? '' : Number(p.tgtb), nx.loai, nx.loi, an_(p.chitiet, 1500), dich, phien];
+    let hang = 0;
+    if (sh.getLastRow() > 1 && phien) {
+      const v = sh.getRange(2, 1, sh.getLastRow() - 1, COT_CL.length).getValues();
+      const i = v.findIndex(r => r[25] === phien && r[3] === lop && kd_(r[4]) === kd_(ten));
+      if (i >= 0) hang = i + 2;
+    }
+    if (hang) sh.getRange(hang, 1, 1, COT_CL.length).setValues([dong]); else sh.appendRow(dong);
+    return tra_(p, { ok: true, diem: nx.diem, loai: nx.loai, nhanxet: nx.loi, dat, tenchuan: tenDS, dich });
+  } finally { lock.releaseLock(); }
+}
+function trangCL_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(TRANG_CL);
+  if (!sh) {
+    sh = ss.insertSheet(TRANG_CL); sh.appendRow(COT_CL);
+    sh.getRange(1, 1, 1, COT_CL.length).setFontWeight('bold').setBackground('#FFE3EF').setWrap(true);
+    sh.setFrozenRows(1); sh.getRange('Q:Q').setNumberFormat('0%'); sh.setColumnWidth(5, 180); sh.setColumnWidth(11, 240); sh.setColumnWidth(23, 300);
+  }
+  return sh;
+}
+// bài thường (không zoom), lớp ngoài khối 9 → bảng "Kết quả Phiếu tương tác", trang "CL - <tên bài>"
+function ghiPhieu_(t, lop, ten, tenBai, nx, sao, tong, chitiet) {
+  const ss = SpreadsheetApp.openById(PHIEU_ID), tenTrang = ('CL - ' + tenBai).replace(/[\[\]\*\?\/\\:]/g, ' ').slice(0, 90).trim();
+  let sh = ss.getSheetByName(tenTrang);
+  if (!sh) {
+    sh = ss.insertSheet(tenTrang); sh.appendRow(TIEU_DE_PHIEU);
+    sh.getRange(1, 1, 1, TIEU_DE_PHIEU.length).setFontWeight('bold').setBackground('#FFF3E6'); sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 150); sh.setColumnWidth(2, 190); sh.setColumnWidth(6, 320); sh.setColumnWidth(7, 520);
+  }
+  const k = khopTen(ten, lop, docDanhSach_(), docGhepPhieu_(ss));
+  const dong = [t, ten, lop, nx.diem, sao + '/' + tong, nx.loi, an_(chitiet, 1500), k.muc === 'chac' || k.muc === 'gan' ? k.ten : '',
+    { chac: 'Chắc chắn', gan: 'Gần đúng – cần cô xác nhận', khong: 'Không thấy trong danh sách', bo: 'Cô đã bỏ – không tính' }[k.muc] || ''];
+  let hang = 0;
+  if (sh.getLastRow() > 1) {
+    const v = sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues();
+    const i = v.findIndex(r => kd_(r[0]) === kd_(ten) && String(r[1]).replace(/\s+/g, '').toUpperCase() === lop);
+    if (i >= 0) hang = i + 2;
+  }
+  if (hang) sh.getRange(hang, 1, 1, dong.length).setValues([dong]); else sh.appendRow(dong);
+}
+function docGhepPhieu_(ss) {
+  try { const sh = ss.getSheetByName('GhepTen'); return sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 3).getDisplayValues() : []; } catch (e) { return []; }
+}
+// bài thường, lớp 9 → bảng "Nộp bài tập thường xuyên", trang chấm của lớp (9A1, 9A2…): cột "CL - <tên bài>", ghi điểm thang 10 (giữ điểm cao hơn)
+function ghiBTTX_(lop, ten, tenBai, diem) {
+  let sh;
+  try { sh = SpreadsheetApp.openById(BTTX_ID).getSheets().find(s => s.getName().replace(/\s+/g, '').toUpperCase() === lop); } catch (e) { return false; }
+  if (!sh) return false;
+  const tieuDe = 'CL - ' + tenBai, nC = Math.max(3, sh.getLastColumn());
+  const dau = sh.getRange(1, 1, 2, nC).getDisplayValues();
+  let cot = 0;
+  for (let c = 0; c < nC && !cot; c++) if (dau[0][c] === tieuDe || dau[1][c] === tieuDe) cot = c + 1;
+  if (!cot) { cot = nC + 1; if (sh.getMaxColumns() < cot) sh.insertColumnsAfter(sh.getMaxColumns(), cot - sh.getMaxColumns());
+    sh.getRange(2, cot).setValue(tieuDe).setFontWeight('bold').setWrap(true).setBackground('#FFE3EF'); }
+  const nR = Math.max(0, sh.getLastRow() - 2);
+  const ten2 = nR ? sh.getRange(3, 2, nR, 1).getDisplayValues().map(r => String(r[0]).trim()) : [];
+  const k = khopTen(ten, lop, ten2.filter(Boolean).map(x => [lop, x]), []);
+  let hang = k.muc === 'chac' || k.muc === 'gan' ? ten2.indexOf(k.ten) + 3 : 0;
+  if (hang < 3) { hang = 3 + nR; sh.getRange(hang, 1, 1, 2).setValues([[nR + 1, ten + ' (ClassLive – chưa khớp danh sách)']]); }
+  const o = sh.getRange(hang, cot), cu = Number(String(o.getDisplayValue()).replace(',', '.'));
+  if (o.getDisplayValue() === '' || isNaN(cu) || diem > cu) o.setValue(diem);
+  return true;
+}
+// đọc trang ClassLive cho nhận xét tuần / tháng
+function docCL_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRANG_CL);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, COT_CL.length).getValues().map(r => ({ t: r[0], lop: String(r[3]).trim(), go: String(r[4]).trim(),
+    chuan: String(r[5]).trim(), bai: String(r[10]), diem: Number(r[15]), tile: Number(r[16]), zoom: r[7] === 'Slide zoom' })).filter(x => x.lop && x.go);
 }
 
 /* ================== DỰNG TRANG LỚP ================== */
@@ -175,10 +289,21 @@ function nhanXetThangTruoc() { const d = new Date(); d.setDate(1); d.setMonth(d.
 function nhanXetThangNay() { const d = new Date(); nhanXetThang(d.getMonth() + 1, d.getFullYear()); }
 function nhanXetThang(thang, nam) {
   if (!thang) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); thang = d.getMonth() + 1; nam = d.getFullYear(); }
-  const tu = new Date(nam, thang - 1, 1), den = new Date(nam, thang, 1), trong = t => t instanceof Date && t >= tu && t < den;
+  return nhanXetKhoang_(new Date(nam, thang - 1, 1), new Date(nam, thang, 1), 'NX tháng ' + ('0' + thang).slice(-2) + '-' + nam, 'tháng ' + thang + '/' + nam, 'Tháng này', '#FF7F11');
+}
+/* ================== NHẬN XÉT TỔNG HỢP HẰNG TUẦN (thứ Hai → Chủ nhật) ================== */
+function nhanXetTuanTruoc() { const a = dauTuan_(new Date()); a.setDate(a.getDate() - 7); return nhanXetTuan(a); }
+function nhanXetTuanNay() { return nhanXetTuan(dauTuan_(new Date())); }
+function nhanXetTuan(dau) {
+  const tu = dauTuan_(dau || new Date()), den = new Date(tu); den.setDate(tu.getDate() + 7);
+  const f = x => ('0' + x.getDate()).slice(-2) + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + x.getFullYear();
+  return nhanXetKhoang_(tu, den, 'NX tuần ' + f(tu), 'tuần ' + nhanTuan_(tu), 'Tuần này', '#1E9BD7');
+}
+function nhanXetKhoang_(tu, den, tenTrang, nhan, ky, mauDau) {
+  const trong = t => t instanceof Date && t >= tu && t < den;
   const ds = docDanhSach_(), hs = {};
   const lay = (lop, ten) => { lop = String(lop).replace(/\s+/g, '').toUpperCase(); const k = lop + '|' + kd_(ten);
-    return hs[k] || (hs[k] = { lop, ten, bg: [], ph: [], bt: 0, btDiem: [] }); };
+    return hs[k] || (hs[k] = { lop, ten, bg: [], ph: [], bt: 0, btDiem: [], cl: [] }); };
   // 1. bài giảng (bảng này)
   docDL_().filter(x => trong(x.t)).forEach(x => { const h = lay(x.lop, x.chuan || x.go), c = h.bg.find(b => b.ma === x.ma);
     if (!c) h.bg.push({ ma: x.ma, bai: x.bai, diem: x.diem, dat: x.dat }); else if (x.diem > c.diem) Object.assign(c, { diem: x.diem, dat: c.dat || x.dat }); });
@@ -187,7 +312,7 @@ function nhanXetThang(thang, nam) {
     SpreadsheetApp.openById(PHIEU_ID).getSheets().forEach(s => {
       if (s.getLastRow() < 2) return;
       const v = s.getRange(1, 1, s.getLastRow(), Math.min(9, s.getLastColumn())).getValues();
-      if (v[0][0] !== 'Thời gian nộp' || v[0][1] !== 'Họ và tên') return;
+      if (v[0][0] !== 'Thời gian nộp' || v[0][1] !== 'Họ và tên' || /^CL - /.test(s.getName())) return;   // trang CL - … đã tính ở mục ClassLive
       v.slice(1).forEach(r => { if (!trong(r[0]) || r[8] === 'Cô đã bỏ – không tính') return;
         const d = Number(String(r[3]).replace(',', '.')); lay(r[2], r[7] || r[1]).ph.push({ phieu: s.getName(), diem: isNaN(d) ? null : d }); });
     });
@@ -201,43 +326,51 @@ function nhanXetThang(thang, nam) {
         const v = s.getDataRange().getValues(); v.slice(1).forEach(r => { if (trong(r[0]) && r[1]) lay(r[2], khopTen(r[1], r[2], ds, []).ten || r[1]).bt++; });
       } else if (/^9A\d+$/i.test(n) && s.getLastRow() >= 3) {
         const v = s.getRange(3, 1, s.getLastRow() - 2, s.getLastColumn()).getDisplayValues();
-        v.forEach(r => { if (!r[1]) return; const d = r.slice(3).map(x => Number(String(x).replace(',', '.'))).filter(x => !isNaN(x) && String(x) !== '');
+        const dau = s.getRange(1, 1, 2, s.getLastColumn()).getDisplayValues(), boCot = c => /^CL - /.test(dau[0][c]) || /^CL - /.test(dau[1][c]);   // cột ClassLive tính riêng
+        v.forEach(r => { if (!r[1]) return; const d = r.slice(3).filter((x, j) => !boCot(j + 3) && String(x).trim() !== '').map(x => Number(String(x).replace(',', '.'))).filter(x => !isNaN(x));
           if (d.length) lay(n, r[1]).btDiem = d; });
       }
     });
   } catch (e) { console.error('Không đọc được bảng BTTX: ' + e); }
+  // 4. các buổi học ClassLive
+  docCL_().filter(x => trong(x.t)).forEach(x => lay(x.lop, x.chuan || x.go).cl.push(x));
   // lớp có hoạt động → đưa cả danh sách lớp vào (em chưa làm gì cũng có dòng)
-  const lopCo = new Set(Object.values(hs).filter(h => h.bg.length || h.ph.length || h.bt).map(h => h.lop));
+  const lopCo = new Set(Object.values(hs).filter(h => h.bg.length || h.ph.length || h.bt || h.cl.length).map(h => h.lop));
   ds.forEach(r => { const l = String(r[0]).replace(/\s+/g, ''); if (lopCo.has(l)) lay(l, String(r[1]).trim()); });
   const tb = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : '';
   const dong = Object.values(hs).filter(h => lopCo.has(h.lop)).sort((a, b) => a.lop.localeCompare(b.lop, 'vi', { numeric: true }) ||
     ds.findIndex(r => kd_(r[1]) === kd_(a.ten)) - ds.findIndex(r => kd_(r[1]) === kd_(b.ten)));
   const out = [['Lớp', 'STT', 'Họ và tên', 'Bài giảng đạt chứng nhận', 'Tên các bài giảng', 'Điểm TB bài giảng', 'Số phiếu bài tập', 'Điểm TB phiếu',
-    'BTTX K9 – số bài nộp trong tháng', 'BTTX K9 – điểm TB đã chấm', 'Nhận xét tổng hợp tháng ' + thang + '/' + nam]];
+    'BTTX K9 – số bài nộp trong ' + ky.toLowerCase().replace(' này', ''), 'BTTX K9 – điểm TB đã chấm', 'Nhận xét tổng hợp ' + nhan,
+    'ClassLive – số buổi', 'ClassLive – điểm TB', 'ClassLive – tỉ lệ đúng TB', 'ClassLive – các bài']]
   let stt = 0, lopTruoc = '';
   dong.forEach(h => {
     stt = h.lop === lopTruoc ? stt + 1 : 1; lopTruoc = h.lop;
     const dat = h.bg.filter(b => b.dat), dBg = tb(h.bg.map(b => b.diem)), dPh = tb(h.ph.map(p => p.diem).filter(x => x !== null)), dBt = tb(h.btDiem);
+    const dCl = tb(h.cl.map(x => x.diem)), tlCl = h.cl.length ? h.cl.reduce((a, x) => a + x.tile, 0) / h.cl.length : '';
     out.push([h.lop, stt, h.ten, dat.length, dat.map(b => b.bai).join('; '), dBg, h.ph.length, dPh, h.lop.startsWith('9') ? h.bt : '', h.lop.startsWith('9') ? dBt : '',
-      loiThang_(h, dat.length, dBg, dPh, dBt)]);
+      loiThang_(h, dat.length, dBg, dPh, dBt, dCl, ky), h.cl.length, dCl, tlCl, h.cl.map(x => x.bai).join('; ')]);
   });
-  const ss = SpreadsheetApp.getActiveSpreadsheet(), ten = 'NX tháng ' + ('0' + thang).slice(-2) + '-' + nam;
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), ten = tenTrang;
   let sh = ss.getSheetByName(ten); if (!sh) sh = ss.insertSheet(ten);
   sh.clear(); sh.getRange(1, 1, out.length, out[0].length).setValues(out);
-  sh.getRange(1, 1, 1, out[0].length).setFontWeight('bold').setBackground('#FF7F11').setFontColor('#fff').setWrap(true).setVerticalAlignment('middle');
+  sh.getRange(1, 1, 1, out[0].length).setFontWeight('bold').setBackground(mauDau).setFontColor('#fff').setWrap(true).setVerticalAlignment('middle');
   sh.getRange(2, 5, Math.max(1, out.length - 1), 1).setWrap(true); sh.getRange(2, 11, Math.max(1, out.length - 1), 1).setWrap(true);
   sh.setColumnWidth(3, 190); sh.setColumnWidth(5, 280); sh.setColumnWidth(11, 420); sh.setFrozenRows(1); sh.setFrozenColumns(3);
+  if (out.length > 1) { sh.getRange(2, 14, out.length - 1, 1).setNumberFormat('0%'); sh.getRange(2, 15, out.length - 1, 1).setWrap(true); } sh.setColumnWidth(15, 260);
   if (out.length > 1) sh.getRange(1, 1, out.length, out[0].length).setBorder(true, true, true, true, true, true, '#F3C89A', SpreadsheetApp.BorderStyle.SOLID);
   return sh;
 }
-function loiThang_(h, nDat, dBg, dPh, dBt) {
+function loiThang_(h, nDat, dBg, dPh, dBt, dCl, ky) {
+  ky = ky || 'Tháng này'; dCl = dCl === undefined ? '' : dCl;
   const y = [];
   if (h.bg.length) y.push('hoàn thành ' + h.bg.length + ' bài giảng' + (nDat ? ' (' + nDat + ' chứng nhận' + (dBg !== '' ? ', TB ' + String(dBg).replace('.', ',') : '') + ')' : ''));
   if (h.ph.length) y.push('làm ' + h.ph.length + ' phiếu bài tập' + (dPh !== '' ? ' (TB ' + String(dPh).replace('.', ',') + ')' : ''));
   if (h.lop.startsWith('9') && h.bt) y.push('nộp ' + h.bt + ' bài tập thường xuyên');
-  if (!y.length) return h.lop.startsWith('9') && dBt !== '' ? 'Tháng này em chưa có bài mới; điểm bài tập thường xuyên đã chấm TB ' + String(dBt).replace('.', ',') + '. Em cần chủ động hoàn thành bài đúng hạn.'
-    : 'Tháng này em chưa hoàn thành bài giảng hay phiếu bài tập nào. Em cần cố gắng tham gia đầy đủ hơn.';
-  const ds = [dBg, dPh, dBt].filter(x => x !== ''), d = ds.length ? ds.reduce((a, b) => a + b, 0) / ds.length : 0;
+  if (h.cl && h.cl.length) y.push('tham gia ' + h.cl.length + ' buổi học ClassLive' + (dCl !== '' ? ' (TB ' + String(dCl).replace('.', ',') + ')' : ''));
+  if (!y.length) return h.lop.startsWith('9') && dBt !== '' ? ky + ' em chưa có bài mới; điểm bài tập thường xuyên đã chấm TB ' + String(dBt).replace('.', ',') + '. Em cần chủ động hoàn thành bài đúng hạn.'
+    : ky + ' em chưa hoàn thành bài giảng hay phiếu bài tập nào. Em cần cố gắng tham gia đầy đủ hơn.';
+  const ds = [dBg, dPh, dBt, dCl].filter(x => x !== ''), d = ds.length ? ds.reduce((a, b) => a + b, 0) / ds.length : 0;
   const danh = d >= 9 ? 'Em học tập rất chăm chỉ, kết quả xuất sắc. Cô khen!' : d >= 8 ? 'Em học tập chăm chỉ, kết quả tốt.' :
     d >= 6.5 ? 'Em hoàn thành bài khá; xem lại câu sai để tiến bộ hơn.' : d > 0 ? 'Em cần ôn lại kiến thức và làm bài cẩn thận hơn.' : 'Em tích cực tham gia học tập.';
   return 'Em ' + y.join(', ') + '. ' + danh;
@@ -249,13 +382,16 @@ function onOpen() {
     .addItem('Cập nhật các trang lớp + Tổng hợp', 'capNhatTatCa')
     .addItem('Tạo nhận xét tháng trước', 'nhanXetThangTruoc')
     .addItem('Tạo nhận xét tháng này (tạm tính)', 'nhanXetThangNay')
+    .addItem('Tạo nhận xét tuần trước', 'nhanXetTuanTruoc')
+    .addItem('Tạo nhận xét tuần này (tạm tính)', 'nhanXetTuanNay')
     .addSeparator().addItem('Cài đặt tự động (chạy 1 lần)', 'caiDat').addToUi();
 }
 function caiDat() {
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'nhanXetThangTruoc').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.getProjectTriggers().filter(t => ['nhanXetThangTruoc', 'nhanXetTuanTruoc'].includes(t.getHandlerFunction())).forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('nhanXetThangTruoc').timeBased().onMonthDay(1).atHour(6).create();
-  trangDL_(); onOpen();
-  SpreadsheetApp.getActiveSpreadsheet().toast('Đã cài: ngày 1 hằng tháng tự tạo nhận xét tháng trước.', 'Cô Thùy Tin', 6);
+  ScriptApp.newTrigger('nhanXetTuanTruoc').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(6).create();
+  trangDL_(); trangCL_(); onOpen();
+  SpreadsheetApp.getActiveSpreadsheet().toast('Đã cài: thứ Hai hằng tuần tự tạo nhận xét tuần trước; ngày 1 hằng tháng tự tạo nhận xét tháng trước.', 'Cô Thùy Tin', 6);
 }
 
 // ---- Bản sao của assets/js/khopten.js (giữ y hệt như trong NhanDiem.gs) ----
