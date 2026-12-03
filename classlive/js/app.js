@@ -49,6 +49,21 @@ async function route() {
 addEventListener('hashchange', route);
 
 /* ---------------- Trang chủ: học sinh nhập mã ---------------- */
+/* Kiểm tra tên học sinh: chỉ chữ (có dấu / không dấu), dấu cách, gạch ngang, gạch dưới; không ghi lớp vào tên */
+const boDau = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+export function nameProblem(name, lop) {
+  const n = String(name || '').trim();
+  if (!n) return '';
+  const k = boDau(n), L = boDau(lop).replace(/\s+/g, '');
+  const tu = k.split(/[\s_-]+/).filter(Boolean);
+  if (tu.includes('lop') || (L && /\d/.test(L) && k.replace(/[\s_-]+/g, '').includes(L)) || tu.some(t => /^[a-z0-9]+$/.test(t) && /\d/.test(t) && /[a-z]/.test(t)))
+    return 'Em đã chọn lớp ở ô Lớp rồi. Em xoá lớp ra khỏi tên, chỉ ghi họ và tên thôi nhé.';
+  if (!/^[\p{L}\p{M}\s_-]+$/u.test(n)) {
+    const bad = [...new Set(n.replace(/[\p{L}\p{M}\s_-]/gu, ''))].join(' ');
+    return `Tên có kí tự không được dùng: ${bad}. Tên chỉ gồm chữ cái, dấu cách, gạch ngang (-), gạch dưới (_). Em đặt lại tên nhé.`;
+  }
+  return '';
+}
 export const nameCase = s => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('vi'));
 function home(code) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
@@ -68,23 +83,30 @@ function home(code) {
         <label class="lb" for="jc">Mã phòng</label>
         <input class="inp codeinp" id="jc" inputmode="numeric" maxlength="6" placeholder="••••••" value="${esc(code)}">
         <div class="row" style="gap:10px;align-items:flex-end">
-          <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
           <div style="width:110px"><label class="lb" for="jl">Lớp</label><input class="inp" id="jl" maxlength="12" autocomplete="off" placeholder="5A1" value="${esc(localStorage.getItem('classlive:lop') || '')}" style="text-transform:uppercase"></div>
+          <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
         </div>
+        <div id="jerr" role="alert" style="display:none;margin-top:8px;padding:9px 12px;border-radius:12px;background:#FFE8EC;color:#C0264B;font-size:14px;font-weight:600;line-height:1.45"></div>
         <button class="btn pri lg" style="width:100%;margin-top:18px" id="jb">${ic('play', 20)} Vào lớp</button>
         ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
   </div>${footer()}`;
-  const jc = $('#jc'), jn = $('#jn'), jl = $('#jl');
+  const jc = $('#jc'), jn = $('#jn'), jl = $('#jl'), jerr = $('#jerr');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
-  if (!code) jc.focus(); else jn.focus();
+  const showErr = m => { jerr.textContent = m; jerr.style.display = m ? '' : 'none'; jn.style.borderColor = m ? '#E5486B' : ''; };
+  const check = () => showErr(nameProblem(jn.value, jl.value));
+  jn.oninput = check; jl.oninput = () => { jl.value = jl.value.replace(/[^0-9A-Za-z]/g, ''); if (jn.value) check(); };
+  jn.onfocus = () => { if (!jl.value.trim()) { toast('Em chọn lớp trước rồi mới điền tên nhé'); jl.focus(); } };
+  if (!code) jc.focus(); else if (!jl.value) jl.focus(); else jn.focus();
   $('#jf').onsubmit = async e => {
     e.preventDefault();
     const c = jc.value.trim(), n = nameCase(jn.value), l = jl.value.replace(/\s+/g, '').toUpperCase();
     if (c.length !== 6) { jc.focus(); return toast('Mã phòng gồm 6 chữ số'); }
+    if (!l) { jl.focus(); return toast('Em nhập lớp trước nhé'); }
+    const pb = nameProblem(jn.value, l);
+    if (pb) { showErr(pb); jn.focus(); return toast(pb, 4500); }
     if (n.split(' ').length < 2) { jn.focus(); return toast('Em nhập đủ họ và tên nhé'); }
-    if (!l) { jl.focus(); return toast('Em nhập lớp nhé'); }
     localStorage.setItem('classlive:lop', l);
     $('#jb').disabled = true;
     try {
