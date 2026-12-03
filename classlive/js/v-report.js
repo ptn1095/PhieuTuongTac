@@ -4,6 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, toast, fmtDate, errMsg, LET } from './ui.js';
 import { topbar } from './app.js';
 import { makeCert, zoomInfo } from './zoom.js';
+import { petTag } from './pets.js';
 const PASS = 0.8;
 
 export function computeReport(D) {
@@ -13,7 +14,7 @@ export function computeReport(D) {
   const rows = D.participants.map(p => {
     const m = byP[p.id] || {}, list = qs.map(q => m[q.qid] || null), got = list.filter(Boolean);
     const correct = got.filter(a => a.correct).length;
-    return { id: p.id, name: p.name, lop: p.lop || '', total: got.reduce((s, a) => s + a.points, 0), correct, wrong: got.length - correct, none: qs.length - got.length,
+    return { id: p.id, name: p.name, pet: p.pet || '', lop: p.lop || '', total: got.reduce((s, a) => s + a.points, 0), correct, wrong: got.length - correct, none: qs.length - got.length,
       acc: qs.length ? correct / qs.length : 0, dat: qs.length > 0 && correct / qs.length >= PASS - 1e-9, avg: got.length ? got.reduce((s, a) => s + a.ms, 0) / got.length : null, list };
   }).sort((a, b) => b.total - a.total || b.correct - a.correct || (a.avg ?? 1e12) - (b.avg ?? 1e12) || a.name.localeCompare(b.name, 'vi'));
   let rk = 0; rows.forEach((r, i) => { if (i === 0 || r.total !== rows[i - 1].total) rk = i + 1; r.rank = rk; });
@@ -47,14 +48,14 @@ export async function reportView(app, sid) {
   </div>`;
   const T = {
     bxh: () => `<table class="tb"><tr><th>#</th><th>Học sinh</th><th>Lớp</th><th>Tổng điểm</th><th>Điểm 10</th><th>Đúng</th><th>Sai</th><th>Chưa trả lời</th><th>Tỉ lệ đúng</th><th>TG trả lời TB</th><th>Chứng nhận</th></tr>
-      ${R.rows.map((r, i) => `<tr><td><span class="rank ${r.rank <= 3 ? 'r' + r.rank : ''}">${r.rank}</span></td><td><b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td><td><b>${r.total}</b></td><td><b>${String(d10(r)).replace('.', ',')}</b></td>
+      ${R.rows.map((r, i) => `<tr><td><span class="rank ${r.rank <= 3 ? 'r' + r.rank : ''}">${r.rank}</span></td><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td><td><b>${r.total}</b></td><td><b>${String(d10(r)).replace('.', ',')}</b></td>
         <td class="c-ok">${r.correct}</td><td class="c-bad">${r.wrong}</td><td class="c-none">${r.none}</td><td>${pct(r.acc)}</td><td>${r.avg == null ? '–' : s1(r.avg) + ' s'}</td>
         <td>${r.dat ? `<button class="btn sm pri" data-cert="${i}">🎓 Tải</button>` : '<span class="dim">Chưa đạt</span>'}</td></tr>`).join('') || '<tr><td colspan="11" class="empty">Chưa có học sinh</td></tr>'}</table>`,
     cau: () => `<table class="tb"><tr><th>#</th><th>Câu hỏi</th><th>Đáp án</th><th>Đúng</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Không TL</th><th>TG TB</th></tr>
       ${R.qstat.map((x, i) => `<tr><td>${i + 1}</td><td style="max-width:420px">${esc(x.q.body.q)}</td><td><b>${LET[x.q.answer]}</b></td><td><b>${pct(x.ok / Math.max(1, R.rows.length))}</b> <span class="dim">(${x.ok}/${R.rows.length})</span></td>
         ${x.c.map((n, k) => `<td class="${k === x.q.answer ? 'c-ok' : ''}">${n}</td>`).join('')}<td class="c-none">${x.none}</td><td>${x.avg == null ? '–' : s1(x.avg) + ' s'}</td></tr>`).join('') || '<tr><td colspan="10" class="empty">Chưa có câu hỏi nào được mở</td></tr>'}</table>`,
     ct: () => `<table class="tb mx"><tr><th>Học sinh</th><th>Lớp</th>${R.qs.map((q, i) => `<th title="${esc(q.body.q)}" style="text-align:center">C${i + 1}</th>`).join('')}<th>Tổng</th></tr>
-      ${R.rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td>${r.list.map(a => `<td class="c ${!a ? 'c-none' : a.correct ? 'c-ok' : 'c-bad'}">${!a ? '–' : LET[a.choice] + (a.correct ? ' ✓' : ' ✗')}</td>`).join('')}<td><b>${r.total}</b></td></tr>`).join('')}</table>`
+      ${R.rows.map(r => `<tr><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td>${r.list.map(a => `<td class="c ${!a ? 'c-none' : a.correct ? 'c-ok' : 'c-bad'}">${!a ? '–' : LET[a.choice] + (a.correct ? ' ✓' : ' ✗')}</td>`).join('')}<td><b>${r.total}</b></td></tr>`).join('')}</table>`
   };
   const show = t => {
     $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#tb').innerHTML = T[t]();

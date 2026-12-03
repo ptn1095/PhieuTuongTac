@@ -10,6 +10,8 @@ export const PETS = [...parse(FRUIT, 'fruit', 'both'), ...parse(ANIMAL, 'animal'
 const BY = Object.fromEntries(PETS.map(p => [p.id, p]));
 export const pet = id => BY[id] || null;
 export const petImg = id => BASE + 'pets/' + (BY[id] ? id : 'tao') + '.webp';
+// biểu tượng nhỏ đứng cạnh tên học sinh
+export const petTag = (id, size = 26) => BY[id] ? `<img class="ptag" src="${petImg(id)}" alt="${esc(BY[id].name)}" title="${esc(BY[id].name)}" style="width:${size}px;height:${size}px">` : '';
 
 /* ---------------- Ô chọn bạn đồng hành (trang vào lớp) ---------------- */
 export function petPicker(el, value, onPick) {

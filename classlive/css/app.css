@@ -317,3 +317,4 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .lbcount { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
 .lbcount b { font-size: 34px; color: #E0407F; }
 .lobby.gl .lbbot { position: absolute; z-index: 2000; left: 50%; bottom: 16px; transform: translateX(-50%); }
+.ptag { display: inline-block; vertical-align: middle; object-fit: contain; margin: -4px 5px -2px 0; filter: drop-shadow(0 2px 3px rgba(70,40,140,.25)); }

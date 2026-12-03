@@ -3,7 +3,7 @@ import { Store, MODE, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
-import { petPicker } from './pets.js';
+import { petPicker, petTag } from './pets.js';
 
 const app = $('#app');
 let view = null;
@@ -91,7 +91,7 @@ function home(code) {
         <label class="lb">Chọn bạn đồng hành <span style="text-transform:none;letter-spacing:0;font-weight:600">(vào lớp rồi không đổi được)</span></label>
         <div class="pkbox" id="jp"></div>
         <button class="btn pri lg" style="width:100%;margin-top:18px" id="jb">${ic('play', 20)} Vào lớp</button>
-        ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
+        ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên ${petTag(me.pet, 22)}<b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
   </div>${footer()}`;

@@ -3,7 +3,7 @@ import { Store } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, confirmBox, errMsg, joinLink, LET } from './ui.js';
 import { Stage } from './stage.js';
-import { Garden } from './pets.js';
+import { Garden, petTag } from './pets.js';
 
 export async function liveView(app, sid) {
   const D = await Store.loadSession(sid);
@@ -212,7 +212,7 @@ export async function liveView(app, sid) {
     } else if (side === 'p') {
       const ps = D.participants.slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       const done = new Set(ansQ.map(a => a.participant_id));
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${petTag(p.pet)}${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
         ${qid ? `<span class="st ${done.has(p.id) ? 'done' : 'wait'}">${done.has(p.id) ? 'Đã trả lời' : 'Chưa'}</span>` : ''}
         <button class="x" data-rm="${p.id}" title="Mời ra khỏi phòng">${ic('x', 16)}</button></div>`).join('')}</div>`
         : `<div class="empty">Chưa có học sinh nào. Đưa mã <b>${esc(S.join_code)}</b> cho cả lớp nhé.</div>`;
@@ -220,7 +220,7 @@ export async function liveView(app, sid) {
     } else {
       const sc = {}; D.answers.forEach(a => sc[a.participant_id] = (sc[a.participant_id] || 0) + a.points);
       const ps = D.participants.map(p => ({ ...p, sc: sc[p.id] || 0 })).sort((a, b) => b.sc - a.sc);
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map((p, i) => `<div class="p"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>${esc(p.name)}<span class="st done" style="margin-left:auto">${p.sc}</span></div>`).join('')}</div>` : '<div class="empty">Chưa có điểm</div>';
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map((p, i) => `<div class="p"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>${petTag(p.pet)}${esc(p.name)}<span class="st done" style="margin-left:auto">${p.sc}</span></div>`).join('')}</div>` : '<div class="empty">Chưa có điểm</div>';
     }
   }
   $$('.side .tabs button').forEach(b => b.onclick = () => { side = b.dataset.s; drawSide(); });

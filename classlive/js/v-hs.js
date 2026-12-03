@@ -4,7 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { Stage } from './stage.js';
 import { makeCert } from './zoom.js';
-import { Garden, pet, petImg } from './pets.js';
+import { Garden, pet, petImg, petTag } from './pets.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -18,7 +18,7 @@ export async function studentView(app) {
 
   app.innerHTML = `<div class="hs" id="hs">
     <div class="ht">${glass('live', GR.sun, 32)}<div style="flex:1;min-width:0"><b id="tt" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ClassLive</b>
-      <span class="muted" style="font-size:12.5px">${esc(me.name)}${me.lop ? ' – ' + esc(me.lop) : ''} • phòng ${esc(me.code)}</span></div>
+      <span class="muted" style="font-size:12.5px">${petTag(me.pet, 20)}${esc(me.name)}${me.lop ? ' – ' + esc(me.lop) : ''} • phòng ${esc(me.code)}</span></div>
       <span class="pill" id="net"><span class="dot"></span><span>Trực tuyến</span></span>
       <button class="btn sm icon ghost" id="out" title="Rời phòng">${ic('door', 18)}</button></div>
     <div class="stagebox" id="sb"></div>
@@ -135,7 +135,7 @@ export async function studentView(app) {
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0;
     qp.innerHTML = `<div class="glass res">
       ${glass('trophy', GR.gold, 90, 'circle')}
-      <h2 style="font-size:24px;margin-top:6px">${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
+      <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
       <div id="cert">${dat ? `<div class="state ok">🎓 Em đúng ${ok}/${T} câu – đạt chứng nhận! Đang tạo giấy chứng nhận…</div>`
