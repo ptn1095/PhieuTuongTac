@@ -1,0 +1,50 @@
+# ClassLive – Hướng dẫn cho cô
+
+Trang web: https://ptn1095.github.io/PhieuTuongTac/classlive/
+Học sinh vào: cùng địa chỉ trên (hoặc quét mã QR trên màn chờ), nhập **mã phòng 6 số** và **họ tên**.
+
+## 1. Dùng thử ngay (không cần cài gì)
+Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một máy**: mở 1 tab làm giáo viên, mở thêm vài tab khác làm học sinh để xem toàn bộ luồng. Dữ liệu chỉ nằm trong trình duyệt đó.
+
+## 2. Kết nối Supabase (làm một lần, miễn phí) – để học sinh vào bằng điện thoại thật
+1. Vào https://supabase.com → **Start your project** → đăng nhập bằng Google/GitHub.
+2. **New project**: đặt tên `classlive`, đặt mật khẩu cơ sở dữ liệu (ghi lại), vùng **Southeast Asia (Singapore)** → **Create**. Chờ khoảng 1–2 phút.
+3. Bên trái chọn **SQL Editor** → **New query** → mở tệp `classlive/supabase.sql` trong kho, chép toàn bộ, dán vào → bấm **Run**. Thấy chữ *Success* là xong.
+4. Bên trái chọn **Authentication → Sign In / Providers → Email**: tắt **Confirm email** (để đăng ký xong dùng ngay, không cần mở thư xác nhận) → **Save**.
+5. Bên trái chọn **Project Settings → API** (hoặc **Data API / API Keys**). Chép hai giá trị:
+   - **Project URL** (dạng `https://abcdxyz.supabase.co`)
+   - khoá **anon public** (chuỗi dài bắt đầu bằng `eyJ…`, hoặc `sb_publishable_…`)
+6. Gửi hai giá trị này cho Claude để điền vào `classlive/cauhinh.js` (hoặc cô tự điền vào `url` và `anonKey`).
+   Khoá *anon public* được phép để công khai trên web; **không** gửi khoá *service_role / secret*.
+7. Mở trang ClassLive → **Giáo viên** → **Chưa có tài khoản? Đăng ký** bằng email và mật khẩu của cô.
+
+## 3. Soạn bài
+- **Bài giảng mới** → **Thêm PDF**: tải tệp slide. Tệp PowerPoint thì mở bằng PowerPoint → *Tệp → Lưu thành → PDF* rồi tải PDF lên (giữ nguyên hình, chữ, màu).
+- **Bài slide zoom**: chọn một bài giảng zoom có sẵn của cô (ClickLearn Tin 3–9, Công nghệ vui, Bảng tính, Minecraft, Scratch…). Nút **Nhập câu đố thành slide câu hỏi** chép các câu đố trong bài thành câu hỏi Live.
+  Hoặc ở trang chính bấm **Từ bài slide zoom** để tạo nhanh một bài giảng gồm bài zoom + toàn bộ câu đố.
+- **Câu hỏi**: chèn sau slide đang chọn. Gõ câu hỏi, 4 lựa chọn, bấm chữ A/B/C/D để chọn đáp án đúng, đặt điểm và thời gian (30 giây, 60 giây, không giới hạn…).
+- **Trang chữ**: thêm trang tiêu đề / ghi chú.
+- Nút ↑ ↓ đổi thứ tự, nút nhân đôi, nút thùng rác xoá slide. Bài tự lưu.
+
+## 4. Dạy Live
+1. **Bắt đầu Live** → chọn tuỳ chọn (tự mở câu hỏi, hiện đáp án, thống kê A/B/C/D, điểm tốc độ) → **Tạo phòng**.
+2. Màn chờ hiện **mã phòng** và **mã QR**; tên học sinh hiện dần khi các em vào. Bấm **Bắt đầu trình chiếu**.
+3. Chuyển slide: nút ◀ ▶, phím ← →, Space, hoặc bút trình chiếu. Màn hình học sinh đi theo ngay; học sinh không tự chuyển được.
+   Với bài zoom, ▶ đi từng bước trong bài (kể cả hiện dần đáp án trong bảng 4 bước), hết bài mới sang slide tiếp theo.
+4. Câu hỏi tự bật khi tới slide câu hỏi hoặc khung đố vui trong bài zoom (hoặc bấm **Mở câu hỏi**). Bảng bên phải cho biết bao nhiêu em đã / chưa trả lời; nút **Xem** để nhìn tỉ lệ A/B/C/D.
+5. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp.
+6. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
+7. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
+
+Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
+
+## 5. Tính điểm
+- Đúng: được điểm của câu; sai hoặc không trả lời: 0 điểm. Mỗi em chỉ gửi **một lần** cho mỗi câu.
+- Bật **điểm tốc độ**: trả lời đúng ngay lập tức được đủ điểm, chậm dần còn tối thiểu một nửa.
+- Mạng học sinh chập chờn: câu trả lời được giữ trong máy và tự gửi lại khi có mạng (nhận trong vòng 20 giây sau khi đóng câu, nếu em đã chọn trước lúc đóng). Tải lại trang không mất phòng.
+- Điểm được máy chủ chấm; học sinh không xem được đáp án trước khi cô công bố và không điều khiển được slide.
+
+## Ghi chú kỹ thuật
+- Mã nguồn: `classlive/` (trang tĩnh, không cần biên dịch). `js/store.js` (dữ liệu: Supabase hoặc chế độ thử), `js/zoom.js` (nhúng bài zoom trong `baigiang/`), `js/v-*.js` (các màn hình), `supabase.sql` (bảng, quyền, hàm chấm điểm).
+- Trạng thái phiên lưu trên máy chủ (bảng `sessions`: mã phòng, slide hiện tại, trạng thái, câu hỏi đang mở…; `participants`, `answers`, `session_questions`). Giáo viên phát thay đổi qua Supabase Realtime, học sinh nhận ngay và tự đối chiếu với máy chủ mỗi 4 giây.
+- Gói miễn phí của Supabase đủ cho vài lớp học cùng lúc (khoảng 200 kết nối thời gian thực).

@@ -1,0 +1,79 @@
+// Báo cáo sau phiên học: xếp hạng, đúng / sai / chưa trả lời, tỉ lệ, thời gian, chi tiết từng câu; tải Excel / CSV
+import { Store } from './store.js';
+import { glass, ic, GR } from './icons.js';
+import { $, $$, esc, toast, fmtDate, errMsg, LET } from './ui.js';
+import { topbar } from './app.js';
+
+export function computeReport(D) {
+  const qs = D.questions.filter(q => q.opened_at).sort((a, b) => a.ord - b.ord);
+  const byP = {};
+  D.answers.forEach(a => (byP[a.participant_id] = byP[a.participant_id] || {})[a.qid] = a);
+  const rows = D.participants.map(p => {
+    const m = byP[p.id] || {}, list = qs.map(q => m[q.qid] || null), got = list.filter(Boolean);
+    const correct = got.filter(a => a.correct).length;
+    return { id: p.id, name: p.name, total: got.reduce((s, a) => s + a.points, 0), correct, wrong: got.length - correct, none: qs.length - got.length,
+      acc: qs.length ? correct / qs.length : 0, avg: got.length ? got.reduce((s, a) => s + a.ms, 0) / got.length : null, list };
+  }).sort((a, b) => b.total - a.total || b.correct - a.correct || (a.avg ?? 1e12) - (b.avg ?? 1e12) || a.name.localeCompare(b.name, 'vi'));
+  let rk = 0; rows.forEach((r, i) => { if (i === 0 || r.total !== rows[i - 1].total) rk = i + 1; r.rank = rk; });
+  const qstat = qs.map((q, i) => {
+    const as = rows.map(r => r.list[i]).filter(Boolean), c = [0, 1, 2, 3].map(k => as.filter(a => a.choice === k).length);
+    return { q, n: as.length, ok: as.filter(a => a.correct).length, c, none: rows.length - as.length, avg: as.length ? as.reduce((s, a) => s + a.ms, 0) / as.length : null };
+  });
+  return { qs, rows, qstat };
+}
+
+const pct = x => Math.round(x * 100) + '%';
+const s1 = ms => ms == null ? '' : (ms / 1000).toFixed(1);
+
+export async function reportView(app, sid) {
+  const D = await Store.loadSession(sid), S = D.session, R = computeReport(D);
+  document.title = 'Báo cáo • ' + S.title;
+  const avgAcc = R.rows.length ? R.rows.reduce((s, r) => s + r.acc, 0) / R.rows.length : 0;
+  app.innerHTML = `${topbar(`<a class="btn sm" href="#/gv/phien">${ic('left', 16)} Lịch sử phiên</a>${S.status !== 'ended' ? `<a class="btn sm pri" href="#/gv/live/${sid}">${ic('play', 16)} Về màn điều khiển</a>` : ''}`)}
+  <div class="wrap">
+    <div class="row"><div><h1 style="font-size:28px">${esc(S.title)}</h1><div class="muted">${fmtDate(S.created_at)} • mã phòng ${esc(S.join_code)} • ${S.status === 'ended' ? 'đã kết thúc' : 'đang diễn ra'}</div></div>
+      <span class="sp"></span><button class="btn sea" id="xl">${ic('download', 18)} Tải Excel</button><button class="btn" id="csv">${ic('download', 18)} Tải CSV</button></div>
+    <div class="kpis">
+      <div class="glass">${glass('users', GR.sea, 50)}<div><b>${R.rows.length}</b><span class="muted">học sinh</span></div></div>
+      <div class="glass">${glass('quiz', GR.grape, 50)}<div><b>${R.qs.length}</b><span class="muted">câu hỏi đã hỏi</span></div></div>
+      <div class="glass">${glass('chart', GR.lime, 50)}<div><b>${pct(avgAcc)}</b><span class="muted">tỉ lệ đúng trung bình</span></div></div>
+      <div class="glass">${glass('trophy', GR.gold, 50)}<div><b class="nm">${R.rows[0] ? esc(R.rows[0].name) : '–'}</b><span class="muted">dẫn đầu${R.rows[0] ? ` • ${R.rows[0].total} điểm` : ''}</span></div></div>
+    </div>
+    <div class="tabs" style="margin-bottom:14px"><button data-t="bxh" class="on">Bảng xếp hạng</button><button data-t="cau">Từng câu hỏi</button><button data-t="ct">Chi tiết học sinh × câu</button></div>
+    <div class="glass" style="padding:8px"><div class="scroll" id="tb"></div></div>
+  </div>`;
+  const T = {
+    bxh: () => `<table class="tb"><tr><th>#</th><th>Học sinh</th><th>Tổng điểm</th><th>Đúng</th><th>Sai</th><th>Chưa trả lời</th><th>Tỉ lệ đúng</th><th>TG trả lời TB</th></tr>
+      ${R.rows.map(r => `<tr><td><span class="rank ${r.rank <= 3 ? 'r' + r.rank : ''}">${r.rank}</span></td><td><b>${esc(r.name)}</b></td><td><b>${r.total}</b></td>
+        <td class="c-ok">${r.correct}</td><td class="c-bad">${r.wrong}</td><td class="c-none">${r.none}</td><td>${pct(r.acc)}</td><td>${r.avg == null ? '–' : s1(r.avg) + ' s'}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Chưa có học sinh</td></tr>'}</table>`,
+    cau: () => `<table class="tb"><tr><th>#</th><th>Câu hỏi</th><th>Đáp án</th><th>Đúng</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Không TL</th><th>TG TB</th></tr>
+      ${R.qstat.map((x, i) => `<tr><td>${i + 1}</td><td style="max-width:420px">${esc(x.q.body.q)}</td><td><b>${LET[x.q.answer]}</b></td><td><b>${pct(x.ok / Math.max(1, R.rows.length))}</b> <span class="dim">(${x.ok}/${R.rows.length})</span></td>
+        ${x.c.map((n, k) => `<td class="${k === x.q.answer ? 'c-ok' : ''}">${n}</td>`).join('')}<td class="c-none">${x.none}</td><td>${x.avg == null ? '–' : s1(x.avg) + ' s'}</td></tr>`).join('') || '<tr><td colspan="10" class="empty">Chưa có câu hỏi nào được mở</td></tr>'}</table>`,
+    ct: () => `<table class="tb mx"><tr><th>Học sinh</th>${R.qs.map((q, i) => `<th title="${esc(q.body.q)}" style="text-align:center">C${i + 1}</th>`).join('')}<th>Tổng</th></tr>
+      ${R.rows.map(r => `<tr><td><b>${esc(r.name)}</b></td>${r.list.map(a => `<td class="c ${!a ? 'c-none' : a.correct ? 'c-ok' : 'c-bad'}">${!a ? '–' : LET[a.choice] + (a.correct ? ' ✓' : ' ✗')}</td>`).join('')}<td><b>${r.total}</b></td></tr>`).join('')}</table>`
+  };
+  const show = t => { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#tb').innerHTML = T[t](); };
+  $$('.tabs button').forEach(b => b.onclick = () => show(b.dataset.t)); show('bxh');
+
+  const name = (S.title || 'classlive').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) + ' - ' + new Date(S.created_at).toISOString().slice(0, 10);
+  const sheetMain = () => [['Hạng', 'Học sinh', 'Tổng điểm', 'Số câu đúng', 'Số câu sai', 'Chưa trả lời', 'Tỉ lệ chính xác (%)', 'Thời gian TB (giây)', ...R.qs.map((q, i) => 'Câu ' + (i + 1))],
+    ...R.rows.map(r => [r.rank, r.name, r.total, r.correct, r.wrong, r.none, Math.round(r.acc * 100), r.avg == null ? '' : +s1(r.avg),
+      ...r.list.map(a => !a ? '' : `${LET[a.choice]} ${a.correct ? 'Đúng' : 'Sai'} (${a.points}đ, ${s1(a.ms)}s)`)])];
+  const sheetQ = () => [['Câu', 'Nội dung', 'A', 'B', 'C', 'D', 'Đáp án đúng', 'Điểm', 'Số HS đúng', 'Tỉ lệ đúng (%)', 'Chọn A', 'Chọn B', 'Chọn C', 'Chọn D', 'Không trả lời', 'Thời gian TB (giây)'],
+    ...R.qstat.map((x, i) => [i + 1, x.q.body.q, ...x.q.body.o, LET[x.q.answer], x.q.points, x.ok, Math.round(100 * x.ok / Math.max(1, R.rows.length)), ...x.c, x.none, x.avg == null ? '' : +s1(x.avg)])];
+  $('#csv').onclick = () => {
+    const csv = sheetMain().map(r => r.map(v => { const s = String(v ?? ''); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+    dl(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+  };
+  $('#xl').onclick = async () => {
+    try {
+      const X = await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs');
+      const wb = X.utils.book_new();
+      const a = X.utils.aoa_to_sheet(sheetMain()); a['!cols'] = [{ wch: 6 }, { wch: 28 }, ...Array(6).fill({ wch: 13 }), ...R.qs.map(() => ({ wch: 20 }))];
+      const b = X.utils.aoa_to_sheet(sheetQ()); b['!cols'] = [{ wch: 5 }, { wch: 50 }, ...Array(4).fill({ wch: 18 }), ...Array(10).fill({ wch: 11 })];
+      X.utils.book_append_sheet(wb, a, 'Tổng kết'); X.utils.book_append_sheet(wb, b, 'Từng câu hỏi');
+      X.writeFile(wb, name + '.xlsx');
+    } catch (e) { toast('Không tạo được Excel (' + errMsg(e) + '), tải CSV thay thế nhé', 5000); $('#csv').click(); }
+  };
+}
+function dl(blob, fn) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }

@@ -1,0 +1,102 @@
+// Dùng lại các bài giảng slide zoom sẵn có của cô (thư mục baigiang/ cùng trang web)
+// ClassLive nhúng bài zoom vào khung, đọc / đặt bước đang xem để học sinh đi theo giáo viên.
+export const ZOOM_ROOT = new URL('../baigiang/', location.href).href;
+
+let catalogP = null;
+export function zoomCatalog() {
+  if (!catalogP) catalogP = (async () => {
+    const ds = await (await fetch(ZOOM_ROOT + 'ds.json', { cache: 'no-cache' })).json();
+    const out = [];
+    for (const app of ds) {
+      const g = { ten: app.ten, ic: app.ic || '🎬', mau: app.mau || '#6C5CE7', mon: app.mon || '', lessons: [] };
+      if (app.ds) {
+        try {
+          const t = await (await fetch(ZOOM_ROOT + app.ds, { cache: 'no-cache' })).text();
+          const list = JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1));
+          list.forEach(x => g.lessons.push({ title: x.title || x.en || x.key, ic: x.ic || g.ic, url: ZOOM_ROOT + app.link + x.key + '/' }));
+        } catch (e) { g.lessons.push({ title: app.ten, ic: g.ic, url: ZOOM_ROOT + app.link }); }
+      } else g.lessons.push({ title: app.ten, ic: g.ic, url: ZOOM_ROOT + app.link });
+      out.push(g);
+    }
+    return out;
+  })().catch(e => { catalogP = null; throw e; });
+  return catalogP;
+}
+
+const CSS_ALL = `.hlink,[data-act="calc"],[data-act="cert"],[data-act="app"],[data-act="redo"]{display:none!important}
+.frame .opt{pointer-events:none!important}`;
+const CSS_STUDENT = `#hud,#certBox,#say,#bit{display:none!important} #stage{cursor:default!important}`;
+
+// chờ bài zoom chạy xong
+function ready(w, ms = 15000) {
+  const t0 = Date.now();
+  return new Promise((res, rej) => {
+    (function chk() {
+      let okk = false;
+      try { okk = w.eval("typeof go==='function' && typeof PATH!=='undefined' && PATH.length>1"); } catch (e) {}
+      if (okk) return res();
+      if (Date.now() - t0 > ms) return rej(new Error('Không mở được bài giảng zoom'));
+      setTimeout(chk, 120);
+    })();
+  });
+}
+
+// đọc toàn bộ câu đố của bài zoom (để nhập thành câu hỏi Live)
+export async function readZoomQuizzes(url) {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;height:700px;opacity:0';
+  f.src = url; document.body.appendChild(f);
+  try {
+    await new Promise(r => f.onload = r); await ready(f.contentWindow);
+    return f.contentWindow.eval(`PATH.filter(id=>QUIZ[id]).map(id=>({frame:id,q:QUIZ[id].q.q,o:QUIZ[id].q.o.slice(0,4),a:QUIZ[id].q.a,why:QUIZ[id].q.why||''}))`)
+      .map(x => ({ ...x, q: String(x.q).replace(/<[^>]+>/g, ''), o: x.o.map(o => String(o).replace(/<[^>]+>/g, '')) }));
+  } finally { f.remove(); }
+}
+
+// gắn bài zoom vào khung; role 'teacher' (điều khiển) hoặc 'student' (chỉ xem, đi theo cô)
+export function mountZoom(box, url, { role, onState, initial } = {}) {
+  const f = document.createElement('iframe');
+  f.className = 'zoomframe'; f.src = url; f.allow = 'fullscreen; autoplay';
+  box.appendChild(f);
+  let w = null, last = '', timer = null, pending = initial || null, alive = true;
+  if (role === 'student') { const sh = document.createElement('div'); sh.className = 'zoomshield'; box.appendChild(sh); }
+  const ev = s => { try { return w.eval(s); } catch (e) { return undefined; } };
+  const read = () => ev(`(function(){var f=FR[curId],q=QUIZ[curId];return {s:step,n:PATH.length,r:f?f.el.querySelectorAll('.s4q .rv.on').length:0,
+      rt:f?f.el.querySelectorAll('.s4q .rv').length:0,frame:curId,quiz:q?{frame:curId,q:String(q.q.q).replace(/<[^>]+>/g,''),o:q.q.o.slice(0,4).map(function(x){return String(x).replace(/<[^>]+>/g,'')}),a:q.q.a,why:q.q.why||''}:null}})()`);
+  const api = {
+    el: f,
+    ready: new Promise((res, rej) => {
+      f.onload = async () => {
+        try {
+          w = f.contentWindow; await ready(w);
+          const st = w.document.createElement('style'); st.textContent = CSS_ALL + (role === 'student' ? CSS_STUDENT : ''); w.document.head.appendChild(st);
+          ev(`(function(){var s=document.getElementById('start');if(s){s.style.display='none'}})()`);
+          if (role === 'student') ev('sfxOn=false');
+          if (pending) { api.set(pending, true); pending = null; } else ev('go(1,true)');
+          if (role === 'teacher') timer = setInterval(() => {
+            const s = read(); if (!s) return;
+            const k = s.s + ':' + s.r; if (k !== last) { last = k; onState && onState(s); }
+          }, 200);
+          res(api);
+        } catch (e) { rej(e); }
+      };
+    }),
+    state: () => (w ? read() : null),
+    set(st, instant) {
+      if (!w) { pending = st; return; }
+      const cur = ev('step');
+      if (cur !== st.s) ev(`go(${+st.s}${instant ? ',true' : ''})`);
+      ev(`(function(){var f=FR[curId];if(!f)return;f.el.querySelectorAll('.s4q .rv').forEach(function(e,i){e.classList.toggle('on',i<${+st.r || 0}||i===0)})})()`);
+    },
+    forward() { // trả về false nếu đã ở cuối bài zoom
+      const s = read(); if (!s) return false;
+      if (s.r < s.rt) { ev(`revealNext(curId)`); return true; }
+      if (s.s >= s.n - 1) return false;
+      ev(`sfx.pop();go(step+1)`); return true;
+    },
+    back() { const s = read(); if (!s || s.s <= 0) return false; ev(`go(step-1)`); return true; },
+    showAnswer(frame, a) { ev(`(function(){var id=${JSON.stringify(frame)};if(QUIZ[id]&&ans[id]==null){ans[id]=${+a};renderQuiz(id)}})()`); },
+    destroy() { alive = false; clearInterval(timer); f.remove(); box.querySelectorAll('.zoomshield').forEach(e => e.remove()); }
+  };
+  return api;
+}

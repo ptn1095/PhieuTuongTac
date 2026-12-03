@@ -1,0 +1,298 @@
+// Lớp dữ liệu của ClassLive: cùng một bộ hàm cho 2 chế độ
+//  - cloud: Supabase (cơ sở dữ liệu + thời gian thực + kho tệp)  – dùng thật trên lớp
+//  - local: lưu trong trình duyệt + BroadcastChannel               – chế độ thử trên một máy
+const CFG = window.CLASSLIVE || {};
+export const MODE = CFG.url && CFG.anonKey ? 'cloud' : 'local';
+// thông tin học sinh trong phòng: chế độ thử lưu theo từng tab (mỗi tab là một học sinh)
+export const KV = MODE === 'local' ? sessionStorage : localStorage;
+
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+const now = () => Date.now();
+
+// trạng thái công khai gửi cho học sinh – giống hàm cl_public trong supabase.sql
+function pub(s) {
+  return { id: s.id, title: s.title, code: s.join_code, status: s.status, rev: s.rev, idx: s.current_slide,
+    total: s.items.length, slide: s.slide, qid: s.active_question_id, qstatus: s.question_status,
+    question: s.question, reveal: s.reveal, now: now() };
+}
+const err = m => { const e = new Error(m); e.user = true; return e; };
+
+/* =====================================================================
+   CHẾ ĐỘ THỬ (local)
+   ===================================================================== */
+function localStore() {
+  const KEY = 'classlive:db', bc = 'BroadcastChannel' in window ? new BroadcastChannel('classlive') : null;
+  const listeners = new Set();
+  if (bc) bc.onmessage = e => listeners.forEach(f => f(e.data));
+  addEventListener('storage', e => { if (e.key === KEY + ':ev' && e.newValue) listeners.forEach(f => f(JSON.parse(e.newValue))); });
+  const emit = m => { listeners.forEach(f => f(m)); if (bc) bc.postMessage(m); else localStorage.setItem(KEY + ':ev', JSON.stringify({ ...m, t: now() })); };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const db = () => { const d = load(); for (const k of ['lectures', 'sessions', 'questions', 'participants', 'answers']) d[k] = d[k] || []; return d; };
+  const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+  const tx = f => { const d = db(); const r = f(d); save(d); return r; };
+  const delay = v => new Promise(r => setTimeout(() => r(v), 30));
+  const USER = { id: 'demo-teacher', email: 'giaovien@thu' };
+  const touch = s => { s.rev = (s.rev || 0) + 1; s.updated_at = now(); };
+  const sess = (d, id) => d.sessions.find(s => s.id === id);
+
+  // tệp PDF lưu trong IndexedDB của trình duyệt
+  const idb = () => new Promise((res, rej) => { const r = indexedDB.open('classlive', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const idbPut = async (k, v) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('files', 'readwrite'); t.objectStore('files').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); };
+  const idbGet = async k => { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction('files').objectStore('files').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); };
+  const blobUrls = {};
+
+  const api = {
+    mode: 'local',
+    async getUser() { return localStorage.getItem('classlive:login') ? USER : null; },
+    async signIn() { localStorage.setItem('classlive:login', '1'); return USER; },
+    async signUp() { localStorage.setItem('classlive:login', '1'); return USER; },
+    async signOut() { localStorage.removeItem('classlive:login'); },
+
+    async listLectures() { return delay(db().lectures.slice().sort((a, b) => b.updated_at - a.updated_at)); },
+    async getLecture(id) { return delay(db().lectures.find(l => l.id === id) || null); },
+    async saveLecture(l) {
+      return delay(tx(d => {
+        const t = now();
+        if (!l.id) { l = { ...l, id: uid(), created_at: t }; d.lectures.push(l); }
+        const i = d.lectures.findIndex(x => x.id === l.id);
+        d.lectures[i] = { ...d.lectures[i], ...l, updated_at: t };
+        return d.lectures[i];
+      }));
+    },
+    async deleteLecture(id) { tx(d => { d.lectures = d.lectures.filter(l => l.id !== id); }); },
+    async uploadPdf(file) { const k = 'pdf-' + uid(); await idbPut(k, file); return 'idb:' + k; },
+    async pdfUrl(src) {
+      if (!src.startsWith('idb:')) return src;
+      if (!blobUrls[src]) { const b = await idbGet(src.slice(4)); if (!b) throw err('Không tìm thấy tệp PDF trong máy này'); blobUrls[src] = URL.createObjectURL(b); }
+      return blobUrls[src];
+    },
+
+    async createSession({ lecture_id, title, items, questions, settings }) {
+      return delay(tx(d => {
+        let code;
+        do code = String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); while (d.sessions.some(s => s.join_code === code && s.status !== 'ended'));
+        const s = { id: uid(), owner: USER.id, lecture_id, title, join_code: code, items, settings: settings || {}, status: 'lobby',
+          current_slide: 0, slide: {}, active_question_id: null, question_status: 'none', question: null, reveal: null, rev: 0, created_at: now() };
+        d.sessions.push(s);
+        questions.forEach((q, i) => d.questions.push({ session_id: s.id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: i }));
+        return { id: s.id, join_code: code };
+      }));
+    },
+    async listSessions() { return delay(db().sessions.slice().sort((a, b) => b.created_at - a.created_at)); },
+    async loadSession(id) {
+      const d = db(), s = sess(d, id);
+      if (!s) throw err('Không tìm thấy phiên');
+      return { session: s, questions: d.questions.filter(q => q.session_id === id).sort((a, b) => a.ord - b.ord),
+        participants: d.participants.filter(p => p.session_id === id), answers: d.answers.filter(a => a.session_id === id) };
+    },
+    async update(id, patch) {
+      const r = tx(d => {
+        const s = sess(d, id);
+        if (s.status !== 'ended' && ['lobby', 'live', 'paused'].includes(patch.status)) s.status = patch.status;
+        if (patch.idx != null) s.current_slide = patch.idx;
+        if (patch.slide) s.slide = patch.slide;
+        if (patch.settings) s.settings = { ...s.settings, ...patch.settings };
+        if (patch.clearQuestion && s.question_status !== 'open') { s.question_status = 'none'; s.active_question_id = null; s.question = null; s.reveal = null; }
+        touch(s); return pub(s);
+      });
+      emit({ sid: id, kind: 'state', state: r }); return r;
+    },
+    async addQuestion(id, q) {
+      tx(d => {
+        const ex = d.questions.find(x => x.session_id === id && x.qid === q.id);
+        const row = { session_id: id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: d.questions.length };
+        if (!ex) d.questions.push(row); else if (!ex.opened_at) Object.assign(ex, row, { ord: ex.ord });
+      });
+    },
+    async openQuestion(id, qid) {
+      const r = tx(d => {
+        const s = sess(d, id);
+        if (s.status === 'ended') throw err('Phiên đã kết thúc');
+        if (s.question_status === 'open' && s.active_question_id !== qid) { const o = d.questions.find(x => x.session_id === id && x.qid === s.active_question_id); if (o) o.closed_at = now(); }
+        const v = d.questions.find(x => x.session_id === id && x.qid === qid);
+        if (!v) throw err('Không tìm thấy câu hỏi');
+        v.opened_at = now(); v.closes_at = v.time_limit > 0 ? now() + v.time_limit * 1000 : null; v.closed_at = null;
+        Object.assign(s, { active_question_id: qid, question_status: 'open', reveal: null,
+          question: { id: qid, q: v.body.q, o: v.body.o, points: v.points, time: v.time_limit, opened_at: v.opened_at, closes_at: v.closes_at } });
+        touch(s); return pub(s);
+      });
+      emit({ sid: id, kind: 'state', state: r }); return r;
+    },
+    async closeQuestion(id, showAnswer, showStats) {
+      tx(d => {
+        const s = sess(d, id);
+        if (s.active_question_id && s.question_status === 'open') {
+          const v = d.questions.find(x => x.session_id === id && x.qid === s.active_question_id); v.closed_at = now();
+          s.question_status = 'closed'; touch(s);
+        }
+      });
+      return api.reveal(id, showAnswer, showStats);
+    },
+    async reveal(id, showAnswer, showStats) {
+      const r = tx(d => {
+        const s = sess(d, id); let rv = null;
+        if (s.active_question_id && (showAnswer || showStats)) {
+          const v = d.questions.find(x => x.session_id === id && x.qid === s.active_question_id);
+          rv = { qid: v.qid };
+          if (showAnswer) Object.assign(rv, { a: v.answer, why: v.body.why });
+          if (showStats) { const st = [0, 0, 0, 0]; d.answers.filter(a => a.session_id === id && a.qid === v.qid).forEach(a => st[a.choice]++); rv.stats = st; }
+        }
+        s.reveal = rv; touch(s); return pub(s);
+      });
+      emit({ sid: id, kind: 'state', state: r }); return r;
+    },
+    async endSession(id) {
+      const r = tx(d => {
+        const s = sess(d, id);
+        d.questions.filter(q => q.session_id === id && q.opened_at && !q.closed_at).forEach(q => q.closed_at = now());
+        s.status = 'ended'; s.ended_at = now(); if (s.question_status === 'open') s.question_status = 'closed';
+        touch(s); return pub(s);
+      });
+      emit({ sid: id, kind: 'state', state: r }); return r;
+    },
+    async removeParticipant(id, pid) { tx(d => { d.participants = d.participants.filter(p => p.id !== pid); d.answers = d.answers.filter(a => a.participant_id !== pid); }); emit({ sid: id, kind: 'people' }); },
+    watchSession(id, cb) { const f = m => { if (m.sid === id && (m.kind === 'people' || m.kind === 'answer')) cb(m); }; listeners.add(f); return () => listeners.delete(f); },
+    broadcast() {},
+
+    // ----- học sinh -----
+    async join(code, name, token) {
+      const r = tx(d => {
+        const s = d.sessions.filter(x => x.join_code === String(code).trim() && x.status !== 'ended').pop();
+        if (!s) throw err('Không tìm thấy phòng với mã này');
+        let p = token && d.participants.find(x => x.token === token && x.session_id === s.id);
+        if (!p) {
+          const nm = String(name || '').replace(/\s+/g, ' ').trim();
+          if (!nm || nm.length > 60) throw err('Tên không hợp lệ');
+          p = d.participants.find(x => x.session_id === s.id && x.name.toLowerCase() === nm.toLowerCase());
+          if (p && p.last_seen > now() - 45000) throw err('Tên này đang có trong phòng. Em thêm lớp hoặc mã học sinh vào sau tên nhé');
+          if (!p) { p = { id: uid(), session_id: s.id, name: nm, token: uid(), joined_at: now(), last_seen: now() }; d.participants.push(p); }
+        }
+        p.last_seen = now();
+        return { session_id: s.id, participant_id: p.id, token: p.token, name: p.name, code: s.join_code };
+      });
+      emit({ sid: r.session_id, kind: 'people' }); return r;
+    },
+    async state(token) {
+      return tx(d => {
+        const p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');
+        p.last_seen = now();
+        const s = sess(d, p.session_id), mine = {};
+        d.answers.filter(a => a.participant_id === p.id).forEach(a => mine[a.qid] = a.choice);
+        return { ...pub(s), me: { id: p.id, name: p.name, answers: mine } };
+      });
+    },
+    async answer(token, qid, choice, clientMs) {
+      const r = tx(d => {
+        const p = d.participants.find(x => x.token === token); if (!p) return { ok: false, reason: 'Em chưa vào phòng' };
+        const s = sess(d, p.session_id), v = d.questions.find(x => x.session_id === s.id && x.qid === qid);
+        if (!v || !v.opened_at) return { ok: false, reason: 'Câu hỏi chưa mở' };
+        if (d.answers.some(a => a.participant_id === p.id && a.qid === qid)) return { ok: true, already: true };
+        let ms = Math.max(0, now() - v.opened_at);
+        if (clientMs != null && clientMs >= 0) ms = Math.min(ms, clientMs + 2000);
+        if (v.time_limit > 0 && ms > v.time_limit * 1000 + 1500) return { ok: false, reason: 'Hết giờ' };
+        if (v.closed_at && (now() > v.closed_at + 20000 || clientMs == null || ms > v.closed_at - v.opened_at + 1500)) return { ok: false, reason: 'Câu hỏi đã đóng' };
+        const ok = choice === v.answer;
+        let pts = 0;
+        if (ok) { pts = v.points; if (s.settings.speed) { const lim = v.time_limit > 0 ? v.time_limit * 1000 : 30000; pts = Math.round(v.points * (1 - 0.5 * Math.min(1, ms / lim))); } }
+        d.answers.push({ id: uid(), session_id: s.id, participant_id: p.id, qid, choice, correct: ok, points: pts, ms, created_at: now() });
+        return { ok: true, already: false, sid: s.id };
+      });
+      if (r.sid) emit({ sid: r.sid, kind: 'answer' });
+      return r;
+    },
+    async myResult(token) {
+      const d = db(), p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');
+      const s = sess(d, p.session_id); if (s.status !== 'ended') throw err('Phiên chưa kết thúc');
+      const tot = pid => d.answers.filter(a => a.participant_id === pid).reduce((x, a) => x + a.points, 0);
+      const me = tot(p.id), ps = d.participants.filter(x => x.session_id === s.id);
+      const details = d.questions.filter(q => q.session_id === s.id && q.opened_at).sort((a, b) => a.ord - b.ord).map(q => {
+        const a = d.answers.find(x => x.participant_id === p.id && x.qid === q.qid);
+        return { qid: q.qid, q: q.body.q, o: q.body.o, a: q.answer, choice: a ? a.choice : null, correct: !!(a && a.correct), points: a ? a.points : 0, max: q.points };
+      });
+      return { name: p.name, title: s.title, total: me, rank: ps.filter(x => tot(x.id) > me).length + 1, of: ps.length, details };
+    },
+    listen(sid, cb) { const f = m => { if (m.sid === sid && m.kind === 'state') cb(m.state); }; listeners.add(f); return () => listeners.delete(f); }
+  };
+  return api;
+}
+
+/* =====================================================================
+   CHẾ ĐỘ THẬT (Supabase)
+   ===================================================================== */
+async function cloudStore() {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  const sb = createClient(CFG.url, CFG.anonKey, { realtime: { params: { eventsPerSecond: 20 } } });
+  const ok = ({ data, error }) => { if (error) { const e = err(error.message || String(error)); throw e; } return data; };
+  const rpc = async (f, a) => ok(await sb.rpc(f, a));
+  const chans = {};
+  const chan = sid => {
+    if (!chans[sid]) {
+      const c = sb.channel('cl-' + sid, { config: { broadcast: { self: false, ack: false } } });
+      chans[sid] = { c, subs: new Set(), ready: new Promise(res => {
+        c.on('broadcast', { event: 'state' }, m => chans[sid].subs.forEach(f => f(m.payload)));
+        c.subscribe(st => { if (st === 'SUBSCRIBED') res(); });
+      }) };
+    }
+    return chans[sid];
+  };
+  const toMs = t => t ? new Date(t).getTime() : null;
+  const api = {
+    mode: 'cloud', sb,
+    async getUser() { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
+    async signIn(email, pw) { return ok(await sb.auth.signInWithPassword({ email, password: pw })).user; },
+    async signUp(email, pw) { const d = ok(await sb.auth.signUp({ email, password: pw })); if (!d.session) throw err('Đã tạo tài khoản. Hãy mở email để xác nhận rồi đăng nhập.'); return d.user; },
+    async signOut() { await sb.auth.signOut(); },
+
+    async listLectures() { return ok(await sb.from('lectures').select('*').order('updated_at', { ascending: false })).map(l => ({ ...l, updated_at: toMs(l.updated_at) })); },
+    async getLecture(id) { const r = ok(await sb.from('lectures').select('*').eq('id', id).maybeSingle()); return r; },
+    async saveLecture(l) {
+      const row = { title: l.title, items: l.items };
+      const r = l.id ? ok(await sb.from('lectures').update(row).eq('id', l.id).select().single()) : ok(await sb.from('lectures').insert(row).select().single());
+      return r;
+    },
+    async deleteLecture(id) { ok(await sb.from('lectures').delete().eq('id', id)); },
+    async uploadPdf(file) {
+      const u = await api.getUser(), path = `${u.id}/${uid()}.pdf`;
+      ok(await sb.storage.from('slides').upload(path, file, { contentType: 'application/pdf', cacheControl: '31536000' }));
+      return sb.storage.from('slides').getPublicUrl(path).data.publicUrl;
+    },
+    async pdfUrl(src) { return src; },
+
+    async createSession(o) { return rpc('cl_create_session', { p_lecture: o.lecture_id || null, p_title: o.title, p_items: o.items, p_questions: o.questions, p_settings: o.settings }); },
+    async listSessions() { return ok(await sb.from('sessions').select('id,title,join_code,status,created_at,ended_at,lecture_id').order('created_at', { ascending: false }).limit(100)).map(s => ({ ...s, created_at: toMs(s.created_at) })); },
+    async loadSession(id) {
+      const [s, q, p, a] = await Promise.all([
+        sb.from('sessions').select('*').eq('id', id).single(),
+        sb.from('session_questions').select('*').eq('session_id', id).order('ord'),
+        sb.from('participants').select('id,session_id,name,joined_at,last_seen').eq('session_id', id),
+        sb.from('answers').select('*').eq('session_id', id)]);
+      const fq = r => ({ ...r, opened_at: toMs(r.opened_at), closes_at: toMs(r.closes_at), closed_at: toMs(r.closed_at) });
+      return { session: ok(s), questions: ok(q).map(fq), participants: ok(p).map(r => ({ ...r, last_seen: toMs(r.last_seen), joined_at: toMs(r.joined_at) })), answers: ok(a) };
+    },
+    async update(id, patch) { const r = await rpc('cl_update', { p_sid: id, p_patch: patch }); api.broadcast(id, r); return r; },
+    async addQuestion(id, q) { await rpc('cl_add_question', { p_sid: id, p_q: q }); },
+    async openQuestion(id, qid) { const r = await rpc('cl_open_question', { p_sid: id, p_qid: qid }); api.broadcast(id, r); return r; },
+    async closeQuestion(id, a, st) { const r = await rpc('cl_close_question', { p_sid: id, p_reveal: !!a, p_stats: !!st }); api.broadcast(id, r); return r; },
+    async reveal(id, a, st) { const r = await rpc('cl_reveal', { p_sid: id, p_answer: !!a, p_stats: !!st }); api.broadcast(id, r); return r; },
+    async endSession(id) { const r = await rpc('cl_end', { p_sid: id }); api.broadcast(id, r); return r; },
+    async removeParticipant(id, pid) { ok(await sb.from('participants').delete().eq('id', pid)); },
+    watchSession(id, cb) {
+      const c = sb.channel('gv-' + id)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'participants', filter: 'session_id=eq.' + id }, () => cb({ kind: 'people' }))
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'answers', filter: 'session_id=eq.' + id }, () => cb({ kind: 'answer' }))
+        .subscribe();
+      chan(id);   // kênh phát trạng thái cho học sinh
+      return () => sb.removeChannel(c);
+    },
+    async broadcast(id, state) { const ch = chan(id); await ch.ready; ch.c.send({ type: 'broadcast', event: 'state', payload: state }); },
+
+    async join(code, name, token) { return rpc('cl_join', { p_code: String(code).trim(), p_name: name || '', p_token: token || null }); },
+    async state(token) { return rpc('cl_state', { p_token: token }); },
+    async answer(token, qid, choice, ms) { return rpc('cl_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },
+    async myResult(token) { return rpc('cl_my_result', { p_token: token }); },
+    listen(sid, cb) { const ch = chan(sid); ch.subs.add(cb); return () => ch.subs.delete(cb); }
+  };
+  return api;
+}
+
+export const Store = MODE === 'cloud' ? await cloudStore() : localStore();
