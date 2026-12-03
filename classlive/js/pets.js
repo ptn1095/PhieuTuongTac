@@ -3,8 +3,8 @@ import { esc } from './ui.js';
 
 const BASE = new URL('../img/', import.meta.url).href;
 // z: nơi đi lại – land (trên cạn), water (dưới nước), both (cả hai)
-const FRUIT = 'tao Táo|chuoi Chuối|cam Cam|quyt Quýt|chanh Chanh vàng|dau Dâu tây|vietquat Việt quất|mamxoi Mâm xôi|nho Nho|duahau Dưa hấu|dua Dứa|xoai Xoài|dudu Đu đủ|kiwi Kiwi|dao Đào|le Lê|anhdao Anh đào|luu Lựu|thanhlong Thanh long|chanhleo Chanh leo|bo Bơ|duaxiem Dừa|sung Sung|mo Mơ|man Mận|dualuoi Dưa lưới|duachuot Dưa chuột|khe Khế|vai Vải|chomchom Chôm chôm';
-const ANIMAL = 'cho Cún con|meo Mèo|tho Thỏ|gautruc Gấu trúc|gau Gấu nâu|cao Cáo|soi Sói|nai Nai|voi Voi|huoucaoco Hươu cao cổ|sutu Sư tử|ho Hổ|baogam Báo đốm|nguavan Ngựa vằn|khi Khỉ|kangaroo Chuột túi|koala Gấu túi|luoi Con lười|nhim Nhím|soc Sóc|chimcanhcut:both Chim cánh cụt|cu Cú mèo|dailang Đại bàng|vet Vẹt|thiennga:water Thiên nga|caheo:water Cá heo|caivoi:water Cá voi|cangua:water Cá ngựa|bachtuoc:water Bạch tuộc|rua:both Rùa|camap:water Cá mập|khunglong Khủng long|ech:both Ếch|kylan Kỳ lân|phuonghoang Phượng hoàng|rong Rồng';
+const FRUIT = 'tao Táo|chuoi Chuối|cam Cam|chanh Chanh vàng|dau Dâu tây|nho Nho|duahau Dưa hấu|dua Dứa|xoai Xoài|kiwi Kiwi|dao Đào|le Lê|anhdao Anh đào|bo Bơ|khe Khế';
+const ANIMAL = 'cao Cáo|gau Gấu nâu|sutu Sư tử|ho Hổ|huoucaoco Hươu cao cổ|khi Khỉ|soc Sóc|nhim Nhím|vet Vẹt|chimcanhcut:both Chim cánh cụt|ech:both Ếch|rua:both Rùa|caheo:water Cá heo|caivoi:water Cá voi|bachtuoc:water Bạch tuộc';
 const parse = (s, g, z) => s.split('|').map(x => { const i = x.indexOf(' '), [id, zz] = x.slice(0, i).split(':'); return { id, name: x.slice(i + 1), g, z: zz || z }; });
 export const PETS = [...parse(FRUIT, 'fruit', 'both'), ...parse(ANIMAL, 'animal', 'land')];
 const BY = Object.fromEntries(PETS.map(p => [p.id, p]));
@@ -78,7 +78,7 @@ export class Garden {
         const el = document.createElement('div'); el.className = 'gpet' + (x.me ? ' me' : '');
         el.innerHTML = `<div class="gnm">${esc(shortName(x.name))}</div><img src="${petImg(p.id)}" alt="">`;
         this.pl.append(el);
-        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, fly: /dailang|vet|cu|phuonghoang|rong/.test(p.id) };
+        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, fly: p.id === 'vet' };
         this.sp.set(x.key, s);
       }
       s.el.classList.toggle('me', !!x.me);
