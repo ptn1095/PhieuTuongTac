@@ -118,6 +118,11 @@ create policy own_answers on public.answers for select to authenticated
 
 revoke all on public.session_questions, public.participants, public.answers from anon;
 revoke all on public.lectures, public.sessions from anon;
+-- Supabase đời mới không tự cấp quyền bảng: cấp rõ cho giáo viên đã đăng nhập (RLS ở trên vẫn giới hạn mỗi người chỉ thấy dữ liệu của mình)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.lectures, public.sessions to authenticated;
+grant select on public.session_questions, public.answers to authenticated;
+grant select, delete on public.participants to authenticated;
 
 -- ---------- Hàm trợ giúp ----------
 create or replace function public.cl_own(p_sid uuid) returns void
