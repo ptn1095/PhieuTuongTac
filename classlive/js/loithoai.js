@@ -1,0 +1,42 @@
+// Lời thoại của các bạn đồng hành trong khu vườn chờ vào lớp
+// noi: nói linh tinh lúc đi chơi • doi: khi bị bấm nhảy liên tục • nhay: thỉnh thoảng nói khi nhảy
+export const LOI = {
+  // ---- trái cây ----
+  tao: { noi: ['Một quả táo mỗi ngày, học giỏi cả tuần! 🍎', 'Má tớ đỏ vì… hồi hộp chờ cô đó!', 'Tớ giòn tan, tớ thông minh!'], doi: 'Táo cũng biết mỏi chân nha! 😤' },
+  chuoi: { noi: ['Cười lên nào, cong như tớ nè! 🍌', 'Tớ là chuối nhưng không "chuối" đâu nha!', 'Ai bóc vỏ tớ là tớ trốn đó!'], doi: 'Tớ trượt vỏ chuối rồi, nghỉ thôi! 😵' },
+  cam: { noi: ['Vitamin C đầy mình, sẵn sàng học! 🍊', 'Tớ tròn tròn, tớ lăn lăn~', 'Cam kết hôm nay học thật chăm!'], doi: 'Cam… cam… cam chịu hết nổi rồi! 😤' },
+  chanh: { noi: ['Chua một chút nhưng dễ thương lắm nha! 🍋', 'Ai buồn ngủ để tớ làm tỉnh cho!', 'Tớ vàng óng như ánh nắng sáng nay!'], doi: 'Hứ! Tớ chua lè với bạn rồi đó! 😝' },
+  dau: { noi: ['Tớ có nhiều chấm nhỏ như… dấu chấm câu! 🍓', 'Ngọt ngào là nghề của tớ~', 'Bạn ơi, tớ xinh không nè?'], doi: 'Dâu dỗi rồi, đỏ mặt luôn nè! 😤' },
+  nho: { noi: ['Tụi tớ đông vui như cả lớp mình! 🍇', 'Đếm thử xem tớ có mấy quả nào?', 'Học nhóm là nghề của nhà Nho!'], doi: 'Cả chùm nho đang giận đó nha! 😤' },
+  duahau: { noi: ['Bên ngoài xanh, bên trong đỏ – bất ngờ chưa! 🍉', 'Tớ to nhất vườn, nhưng hiền khô à!', 'Mùa hè ở đâu, tớ ở đó!'], doi: 'Tớ nặng lắm, nhảy hết nổi rồi! 😩' },
+  dua: { noi: ['Đầu tớ có vương miện xanh nè! 👑', 'Tớ hơi gai nhưng tốt bụng lắm!', 'Vua trái cây chào các bạn nha!'], doi: 'Cẩn thận gai nha, tớ dỗi rồi đó! 😤' },
+  xoai: { noi: ['Xoài chín cây, học hay bài này! 🥭', 'Thơm phức như một ngày đẹp trời!', 'Tớ vàng ươm, các bạn thấy không?'], doi: 'Xoài xin… xin nghỉ một chút! 😮‍💨' },
+  kiwi: { noi: ['Tớ có lông mà không phải con vật đâu nha! 🥝', 'Bên trong tớ là cả bầu trời hạt đen!', 'Nhỏ mà có võ đó nha!'], doi: 'Kiwi hết pin rồi, đừng bấm nữa! 🔋' },
+  dao: { noi: ['Má hồng hồng, tớ là quả Đào nè! 🍑', 'Ngọt ngào như lời khen của cô!', 'Tớ mềm mại nhưng dũng cảm lắm!'], doi: 'Đào giận, má đỏ hơn luôn rồi! 😤' },
+  le: { noi: ['Tớ hình giọt nước, mát rượi nè! 🍐', 'Lê lê la la, học bài vui ghê!', 'Chân thì nhỏ, bụng thì to – là tớ!'], doi: 'Lê lết hết nổi rồi bạn ơi! 😵' },
+  anhdao: { noi: ['Tụi tớ là cặp song sinh nè! 🍒', 'Hai đứa luôn đi chung với nhau!', 'Nhỏ xíu mà đỏ chót, dễ thương chưa!'], doi: 'Cả hai đứa đều dỗi luôn rồi! 😤😤' },
+  bo: { noi: ['Bơ không lơ bài học đâu nha! 🥑', 'Tớ có một hạt to đùng trong bụng!', 'Bình tĩnh và mượt mà như bơ~'], doi: 'Thôi tớ… bơ bạn luôn đó! 😒' },
+  khe: { noi: ['Cắt tớ ra là thấy ngôi sao! ⭐', 'Tớ là ngôi sao của khu vườn!', 'Lấp lánh lấp lánh, học giỏi nhanh nhanh!'], doi: 'Ngôi sao cũng cần nghỉ ngơi nha! 😤' },
+  // ---- con vật ----
+  cao: { noi: ['Tớ tinh ranh nhưng không ăn gian đâu! 🦊', 'Đuôi tớ xù nhất khu vườn!', 'Suỵt… tớ đang nghĩ đáp án đó!'], doi: 'Cáo này lanh lắm, không bị lừa đâu! 😏' },
+  gau: { noi: ['Gấu ơi là gấu, học bài nào! 🐻', 'Ai có mật ong cho tớ xin với!', 'Ôm một cái thật to nè!'], doi: 'Gấu buồn ngủ rồi, khò khò… 😴' },
+  sutu: { noi: ['Grào! Tớ là vua dũng cảm! 🦁', 'Bờm tớ đẹp chưa, mới chải đó!', 'Dũng cảm giơ tay phát biểu nha!'], doi: 'Vua cũng biết mệt đó nha! 😤' },
+  ho: { noi: ['Tớ có vằn như… dòng kẻ vở! 🐯', 'Hổ con nhưng gan to lắm!', 'Gừ gừ, sẵn sàng vào học!'], doi: 'Gừ! Hổ không nhảy theo lệnh đâu! 😼' },
+  huoucaoco: { noi: ['Tớ nhìn thấy cô từ xa rồi nè! 🦒', 'Cổ dài để đọc được chữ trên bảng!', 'Trên này gió mát lắm các bạn ơi!'], doi: 'Chân tớ dài quá, nhảy mỏi lắm! 😵' },
+  khi: { noi: ['Úm ba la, tớ leo cây giỏi nhất! 🐒', 'Ai có chuối không? Cho tớ một quả!', 'Hí hí, tớ nghịch nhưng học chăm nha!'], doi: 'Khỉ dỗi! Khỉ trèo lên cây đây! 🙈' },
+  soc: { noi: ['Tớ cất hạt dẻ để dành cho mùa đông! 🐿️', 'Đuôi tớ là cái chăn bông đó!', 'Nhanh như sóc, học bài cũng nhanh!'], doi: 'Sóc chạy mất dép rồi nè! 💨' },
+  nhim: { noi: ['Tớ có gai nhưng ôm vẫn được nha! 🦔', 'Cuộn tròn là tuyệt chiêu của tớ!', 'Chậm mà chắc, chắc mà giỏi!'], doi: 'Cuộn tròn lại đây, không chơi nữa! 😤' },
+  vet: { noi: ['Học bài! Học bài! Học bài! 🦜', 'Tớ biết nói, tớ biết nhắc bài!', 'Xin chào! Xin chào cả lớp!'], doi: 'Không nhảy! Không nhảy! Không nhảy! 🦜' },
+  chimcanhcut: { noi: ['Tớ là chim mà không biết bay, lạ chưa! 🐧', 'Lạch bạch lạch bạch đi học nè!', 'Tớ mặc áo vest đi học đó!'], doi: 'Chân ngắn nhảy mệt lắm nha! 😩' },
+  ech: { noi: ['Ộp ộp! Tớ là vua nhảy xa! 🐸', 'Trời sắp mưa, tớ vui ghê!', 'Tớ từng là nòng nọc đó, giỏi chưa!'], doi: 'Ộp! Nhảy nhiều quá chóng mặt rồi! 😵‍💫' },
+  rua: { noi: ['Chậm mà chắc, về đích trước nha! 🐢', 'Nhà tớ luôn ở trên lưng!', 'Từ từ thôi, học kỹ mới nhớ lâu!'], doi: 'Rùa rụt cổ vào mai luôn đây! 🐢' },
+  caheo: { noi: ['Í í í! Tớ thông minh lắm nha! 🐬', 'Bơi một vòng rồi vào học nè!', 'Ai thích tắm biển giơ tay nào!'], doi: 'Cá heo lặn xuống nước luôn đây! 🌊' },
+  caivoi: { noi: ['Tớ to nhất đại dương đó! 🐳', 'Phun nước nè, phù phù!', 'To xác nhưng hiền như cục bông!'], doi: 'Cá voi to quá, không nhảy nổi đâu! 😮‍💨' },
+  bachtuoc: { noi: ['Tớ có 8 tay, giơ tay phát biểu 8 lần! 🐙', 'Tớ giỏi làm nhiều việc một lúc!', 'Xịt mực nè… đùa thôi! Hihi'], doi: 'Tám cái tay cùng khoanh lại rồi! 😤' }
+};
+// lời chung khi nhảy
+export const NHAY = ['Hú hù! 🎉', 'Bay lên nào!', 'Wiii~', 'Cao chưa nè!', 'Yeah! 💪'];
+export const DOI = 'Không nhảy nữa đâu! 😤';
+export const pick = a => a[Math.floor(Math.random() * a.length)];
+export const loiNoi = id => pick((LOI[id] || {}).noi || ['Chờ cô vào lớp nha! 😊']);
+export const loiDoi = id => (LOI[id] || {}).doi || DOI;

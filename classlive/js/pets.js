@@ -1,5 +1,6 @@
 // Bạn đồng hành của học sinh (trái cây / con vật thuỷ tinh) và khu vườn chờ vào lớp
 import { esc } from './ui.js';
+import { loiNoi, loiDoi, NHAY, pick } from './loithoai.js';
 
 const BASE = new URL('../img/', import.meta.url).href;
 // z: nơi đi lại – land (trên cạn), water (dưới nước), both (cả hai)
@@ -41,7 +42,6 @@ export const shortName = n => {
   return s.length > 12 ? s.slice(0, 11) + '…' : s;
 };
 
-const NOJUMP = 'Không nhảy nữa đâu! 😤';
 export class Garden {
   constructor(host) {
     this.el = document.createElement('div'); this.el.className = 'garden';
@@ -79,7 +79,7 @@ export class Garden {
         const el = document.createElement('div'); el.className = 'gpet' + (x.me ? ' me' : '');
         el.innerHTML = `<div class="gsay"></div><div class="gnm">${esc(shortName(x.name))}</div><img src="${petImg(p.id)}" alt="">`;
         this.pl.append(el);
-        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, fly: p.id === 'vet', jt: -1, ctl: 0, tgt: null, say: el.querySelector('.gsay') };
+        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, pid: p.id, fly: p.id === 'vet', jt: -1, ctl: 0, tgt: null, say: el.querySelector('.gsay') };
         this.sp.set(x.key, s);
       }
       s.el.classList.toggle('me', !!x.me); s.me = !!x.me;
@@ -119,6 +119,7 @@ export class Garden {
       s.img.style.transform = `scaleX(${s.dir}) rotate(${wob}deg) scale(${2 - sq}, ${sq})`;
       s.el.classList.toggle('swim', water && !s.fly);
     }
+    this.chatter(t);
     this.raf = requestAnimationFrame(this.loop);
   }
   // giữ điểm (u, v) trong vùng đi lại của bạn ấy
@@ -132,10 +133,20 @@ export class Garden {
   remote(key, m) {
     const s = this.sp.get(key); if (!s) return;
     if (m.u != null) { s.tgt = this.clampTo(s.z, m.u, m.v); s.ctl = performance.now(); }
-    if (m.j === 1) this.jump(s); else if (m.j === 2) this.speak(s, m.t || NOJUMP);
+    if (m.j === 1) { this.jump(s); if (m.t) this.speak(s, m.t, 1600); } else if (m.j === 2) this.speak(s, m.t || loiDoi(s.pid));
   }
   jump(s) { if (s.jt < 0) s.jt = 0; }
-  speak(s, text) { s.say.textContent = text; s.say.classList.add('on'); clearTimeout(s.sayT); s.sayT = setTimeout(() => s.say.classList.remove('on'), 2600); }
+  speak(s, text, ms = 2800) { s.say.textContent = text; s.say.classList.add('on'); s.talk = performance.now() + ms; clearTimeout(s.sayT); s.sayT = setTimeout(() => s.say.classList.remove('on'), ms); }
+  // thỉnh thoảng một bạn trong vườn nói một câu (không quá 2 bạn nói cùng lúc)
+  chatter(t) {
+    if (!this.nextTalk) this.nextTalk = t + 1500;
+    if (t < this.nextTalk) return;
+    const all = [...this.sp.values()], free = all.filter(s => !(s.talk > t));
+    this.nextTalk = t + 2500 + Math.random() * 3000 + Math.max(0, 6 - all.length) * 600;
+    if (!free.length || all.length - free.length >= 2) return;
+    const s = free.find(x => x.me && Math.random() < .35) || pick(free);
+    this.speak(s, loiNoi(s.pid), 3400);
+  }
   // học sinh dắt bạn của mình: di chuột / chạm để đi theo, bấm để nhảy, bấm liên tục thì bạn ấy dỗi
   control(host, send) {
     const me = () => [...this.sp.values()].find(s => s.me);
@@ -158,8 +169,11 @@ export class Garden {
       const t = performance.now();
       if (t < sulk) return;
       clicks = clicks.filter(x => t - x < 2500); clicks.push(t);
-      if (clicks.length > 4) { sulk = t + 3000; clicks = []; this.speak(s, NOJUMP); push({ u: lastU, v: lastV, j: 2 }, true); return; }
-      this.jump(s); push({ u: lastU, v: lastV, j: 1 }, true);
+      if (clicks.length > 4) { sulk = t + 3000; clicks = []; const d = loiDoi(s.pid); this.speak(s, d); push({ u: lastU, v: lastV, j: 2, t: d }, true); return; }
+      this.jump(s);
+      const n = !(s.talk > t) && Math.random() < .3 ? pick(NHAY) : '';
+      if (n) this.speak(s, n, 1600);
+      push({ u: lastU, v: lastV, j: 1, ...(n ? { t: n } : {}) }, true);
     };
     host.addEventListener('pointermove', move); host.addEventListener('pointerdown', down);
     host.classList.add('gctl');
