@@ -328,3 +328,8 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .ghint { font-size: 13.5px; font-weight: 700; color: #E0407F; margin-top: 2px; }
 .cplink { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
 .cplink span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.8); border: 1px dashed var(--line2); user-select: all; }
+/* bảng theo dõi bên phải: thu gọn vào mép màn hình */
+.sopen { display: none; position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 50; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border: 1px solid var(--line); border-right: 0; border-radius: 14px 0 0 14px; background: rgba(255,255,255,.85); backdrop-filter: blur(10px); box-shadow: -4px 6px 18px rgba(60,40,120,.15); color: var(--ink); font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; writing-mode: vertical-rl; }
+.sopen svg { writing-mode: horizontal-tb; }
+.live.noside .sopen { display: flex; }
+.live.noside { grid-template-columns: 1fr 0; column-gap: 0; }

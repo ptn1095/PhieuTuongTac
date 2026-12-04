@@ -38,7 +38,8 @@ export async function liveView(app, sid) {
       <button class="btn" id="ps">${ic('pause', 18)} Tạm dừng</button>
       <button class="btn danger" id="end">${ic('stop', 18)} Kết thúc phiên</button>
     </div>
-    <div class="glass side"><div class="hd"><div class="tabs" style="width:100%"><button data-s="q" style="flex:1">Câu hỏi</button><button data-s="p" style="flex:1">Học sinh</button></div></div><div class="bd" id="sbd"></div></div>
+    <button class="sopen" id="so" title="Mở bảng theo dõi">${ic('left', 18)}<span id="son"></span></button>
+    <div class="glass side"><div class="hd" style="display:flex;gap:8px;align-items:center"><div class="tabs" style="flex:1"><button data-s="q" style="flex:1">Câu hỏi</button><button data-s="p" style="flex:1">Học sinh</button></div><button class="btn sm icon ghost" id="sx" title="Thu gọn sang bên">${ic('right', 18)}</button></div><div class="bd" id="sbd"></div></div>
   </div>`;
   const box = $('#sb');
   const stage = new Stage(box, 'teacher', { onZoom });
@@ -162,6 +163,7 @@ export async function liveView(app, sid) {
     $('#pv').disabled = idx === 0 && !(it && it.type === 'zoom' && zstate && zstate.s > 0);
     const on = D.participants.filter(online).length;
     $('#ppl').innerHTML = `${ic('users', 16)} ${on}/${D.participants.length}`;
+    { const aq = S.active_question_id ? D.answers.filter(a => a.qid === S.active_question_id).length : null; $('#son').textContent = aq != null && isOpen() ? `${aq}/${D.participants.length}` : `👥 ${on}`; }
     $('#stt').textContent = { lobby: 'Đang chờ học sinh vào lớp', live: 'Đang trình chiếu', paused: 'Tạm dừng' }[S.status] || '';
     $('#ps').innerHTML = S.status === 'paused' ? `${ic('play', 18)} Tiếp tục` : `${ic('pause', 18)} Tạm dừng`;
     $('#ps').disabled = S.status === 'lobby';
@@ -206,14 +208,14 @@ export async function liveView(app, sid) {
       if (!q) { bd.innerHTML = `<div class="empty" style="padding:30px 10px">${glass('quiz', GR.grape, 64)}<p>Chưa mở câu hỏi nào.</p><p class="dim" style="font-size:13.5px">Chuyển tới slide câu hỏi hoặc khung câu đố trong bài zoom, rồi bấm <b>Mở câu hỏi</b>.</p></div>`; return; }
       const st = [0, 1, 2, 3].map(i => ansQ.filter(a => a.choice === i).length), mx = Math.max(1, ...st);
       const showBars = peek || S.question_status === 'closed';
-      const ok = ansQ.filter(a => a.correct).length;
+      const ok = ansQ.filter(a => a.correct).length, shown = !!(S.reveal && S.reveal.a != null && S.reveal.qid === qid);   // đáp án chỉ hiện sau khi công bố
       bd.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:6px">${isOpen() ? '🟢 Đang mở' : '⚪ Đã đóng'}</div>
         <div style="font-weight:700;line-height:1.4;margin-bottom:12px">${esc(q.body.q)}</div>
         <div class="stat"><div><b>${ansQ.length}</b><span class="muted">đã trả lời</span></div><div><b>${Math.max(0, D.participants.length - ansQ.length)}</b><span class="muted">chưa trả lời</span></div></div>
         <div class="row" style="margin-bottom:6px"><b>Tỉ lệ chọn</b><span class="sp"></span><button class="btn sm ghost" id="pk">${ic('eye', 16)} ${peek ? 'Ẩn' : 'Xem'}</button></div>
         <div class="bars">${st.map((n, i) => `<div class="b"><span class="let L${LET[i]}" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center">${LET[i]}</span>
-          <div class="t"><i class="L${LET[i]}" style="width:${showBars ? 100 * n / mx : 0}%"></i></div><span style="width:74px;text-align:right">${showBars ? `${n} • ${Math.round(100 * n / Math.max(1, ansQ.length))}%` : '–'}</span>${i === q.answer ? '<span title="Đáp án đúng">✅</span>' : '<span style="width:20px"></span>'}</div>`).join('')}</div>
-        ${showBars ? `<div class="muted" style="margin-top:10px;font-size:14px">Trả lời đúng: <b class="c-ok">${ok}</b> / ${ansQ.length}</div>` : ''}`;
+          <div class="t"><i class="L${LET[i]}" style="width:${showBars ? 100 * n / mx : 0}%"></i></div><span style="width:74px;text-align:right">${showBars ? `${n} • ${Math.round(100 * n / Math.max(1, ansQ.length))}%` : '–'}</span>${shown && i === q.answer ? '<span title="Đáp án đúng">✅</span>' : '<span style="width:20px"></span>'}</div>`).join('')}</div>
+        ${shown ? `<div class="muted" style="margin-top:10px;font-size:14px">Trả lời đúng: <b class="c-ok">${ok}</b> / ${ansQ.length}</div>` : ''}`;
       $('#pk', bd).onclick = () => { peek = !peek; render(); };
     } else if (side === 'p') {
       const ps = D.participants.slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
@@ -249,7 +251,11 @@ export async function liveView(app, sid) {
   }
   $('#cp').onclick = copyLink;
   $('#fs').onclick = () => { const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.(); else d.exitFullscreen(); };
-  $('#sd').onclick = () => $('#lv').classList.toggle('noside');
+  const setSide = on => { $('#lv').classList.toggle('noside', !on); localStorage.setItem('classlive:noside', on ? '' : '1'); };
+  setSide(!localStorage.getItem('classlive:noside'));
+  $('#sd').onclick = () => setSide($('#lv').classList.contains('noside'));
+  $('#sx').onclick = () => setSide(false);
+  $('#so').onclick = () => setSide(true);
   const key = e => {
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('.modal')) return;
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (S.status === 'lobby') return; next(); }
