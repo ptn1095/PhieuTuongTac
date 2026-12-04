@@ -148,3 +148,11 @@ Cách dùng:
 - Đã áp cho **mọi** bộ bài giảng zoom (Tin 3–9, Bảng tính THCS, ClickLearning, Công nghệ 3/4/5, Minecraft 3D, 2 bài lẻ). Ở các khuôn riêng (`<app>/_nguon/khuon.html`) mã bài tính từ tên thư mục bài (`THU_MUC`): Tin 6–9 `tin6-bai1`…, Bảng tính `tin9-bai10` / `b1`…, ClickLearning `cl-motion`…, Công nghệ `cn3-bai1`…, Minecraft `mc-agent`…; tên bài lấy từ tiêu đề trang. Làm bài/khuôn mới phải giữ nguyên các phần này.
 - Mã Apps Script của Sheet: `tools/BaiGiang.gs` (trang DuLieu, các trang "Lớp …", TongHop, "NX tháng MM-YYYY" tự tạo ngày 1 hằng tháng gộp bài giảng + phiếu bài tập + bài tập thường xuyên khối 9). Cách cài ghi ở đầu tệp.
 - Nhận xét trong khuôn (`nhanXet`) phải giống hệt `nhanXet_` trong BaiGiang.gs.
+
+## 10. Dùng được trong ClassLive (dạy Live cả lớp)
+ClassLive (`classlive/`) nhúng bài zoom vào trang trình chiếu: cô bấm ▶, máy học sinh đi theo từng bước, câu đố trong bài thành câu hỏi Live, giấy chứng nhận vẽ bằng khuôn của bài. Danh sách bài lấy từ `baigiang/ds.json` (+ `ds.js` của app). Mọi khuôn hiện có đều tương thích; khi làm bài / khuôn mới **giữ nguyên tên và cách hoạt động** của các phần sau (đổi tên là ClassLive không điều khiển được):
+- Biến, hàm toàn trang (khai báo thường, không bọc trong hàm hay module): `go(i, instant)`, `step`, `curId`, `PATH`, `FR[id].el`, `QUIZ[id].q = {q, o, a, why}`, `ans`, `choose(id, n)`, `renderQuiz(id)`, `revealNext(id)`, `view()`, `camFor(id)`, `target(id)`, `apply()`, `cam`, `anim`, `HUD_H`, `sfx`, `sfxOn`, `say()`, `burst()`, `bitMood()`, `drawCert(ten, lop, sao)` (trả về ảnh PNG), `META.cert`.
+- Phần tử: nút đáp án `.opt` (có `data-n`), bảng 4 bước `.s4q .rv` (thêm lớp `on` khi hiện), màn bắt đầu `#start`, thanh điều khiển `#hud`, Bít `#bit`, bong bóng `#say`, hộp chứng nhận `#certBox`, `#world`.
+- Chỗ gửi điểm dạng `{ bai: …, tenbai: …, bo: …, … }` (ClassLive đọc để gửi điểm Live vào đúng cột bài đó trong Sheet).
+- Khi chạy trong ClassLive, bài **không tự chấm** (ClassLive tắt `choose`), đáp án chỉ hiện khi cô đóng câu hỏi; mở bài riêng thì vẫn chấm ngay như thường. Không cần viết gì thêm cho việc này.
+- Kiểm tra nhanh sau khi làm bài mới: mở `https://ptn1095.github.io/PhieuTuongTac/classlive/#/gv` → **Từ bài slide zoom** → chọn bài → thấy đủ câu đố được nhập và **Bắt đầu Live** chạy được.
