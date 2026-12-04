@@ -39,9 +39,9 @@ async function route() {
     if (p[0] === 'gv') {
       const user = await Store.getUser();
       if (!user) return login();
-      if (p[1] === 'bai') return view = await (await import('./v-editor.js')).editorView(app, p[2]);
-      if (p[1] === 'live') return view = await (await import('./v-live.js')).liveView(app, p[2]);
-      if (p[1] === 'baocao') return view = await (await import('./v-report.js')).reportView(app, p[2]);
+      if (p[1] === 'bai' && p[2]) return view = await (await import('./v-editor.js')).editorView(app, p[2]);
+      if (p[1] === 'live' && p[2]) return view = await (await import('./v-live.js')).liveView(app, p[2]);
+      if (p[1] === 'baocao' && p[2]) return view = await (await import('./v-report.js')).reportView(app, p[2]);
       return await dashboard(p[1] || 'bai');
     }
     home('');
