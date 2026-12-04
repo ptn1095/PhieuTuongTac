@@ -52,6 +52,8 @@ export class Garden {
     this.sp = new Map(); this.on = true; this.t = performance.now();
     this.ro = new ResizeObserver(() => this.measure()); this.ro.observe(this.el); this.measure();
     this.loop = this.loop.bind(this); this.raf = requestAnimationFrame(this.loop);
+    this.vis = () => { if (document.hidden) cancelAnimationFrame(this.raf); else if (this.on) { this.t = performance.now(); this.raf = requestAnimationFrame(this.loop); } };
+    document.addEventListener('visibilitychange', this.vis);
   }
   measure() {
     const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1, s = Math.max(w / IW, h / IH);
@@ -69,6 +71,9 @@ export class Garden {
   }
   // list: [{ key, name, pet, me }]
   update(list) {
+    // điện thoại: hiện tối đa 16 bạn (luôn có mình) cho máy chạy nhẹ
+    const cap = Math.min(innerWidth, innerHeight) < 600 ? 16 : 60;
+    if (list.length > cap) { const me = list.filter(x => x.me); list = [...me, ...list.filter(x => !x.me).slice(0, cap - me.length)]; }
     const keep = new Set();
     for (const x of list) {
       keep.add(x.key);
@@ -179,5 +184,5 @@ export class Garden {
     host.classList.add('gctl');
     this.unctl = () => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerdown', down); clearTimeout(pt); };
   }
-  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.unctl && this.unctl(); this.el.remove(); }
+  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); document.removeEventListener('visibilitychange', this.vis); this.unctl && this.unctl(); this.el.remove(); }
 }

@@ -333,3 +333,9 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .sopen svg { writing-mode: horizontal-tb; }
 .live.noside .sopen { display: flex; }
 .live.noside { grid-template-columns: 1fr 0; column-gap: 0; }
+/* điện thoại: bớt hiệu ứng nặng (bóng mờ, kính mờ) để máy không bị sập */
+@media (max-width: 700px), (pointer: coarse) {
+  .gpet img, .gpet.swim img { filter: none; }
+  .gpet { will-change: auto; }
+  .hs .glass, .hs .ht, .lobby.gl .lbov, .gnm, .gsay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}

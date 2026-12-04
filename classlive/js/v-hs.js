@@ -91,7 +91,9 @@ export async function studentView(app) {
     }
     paused.classList.toggle('hide', st.status !== 'paused');
     if (st.status === 'ended') return drawResult();
-    if (st.status !== 'paused' || !stage.cur) stage.show(st.slide && st.slide.type === 'quiz' ? { ...st.slide } : st.slide, { empty: 'Đang chờ slide…' });
+    // màn chờ: chưa tải slide / bài zoom (điện thoại nhẹ hơn, không bị sập)
+    if (st.status === 'lobby') { if (stage.cur) stage.clear(); }
+    else if (st.status !== 'paused' || !stage.cur) stage.show(st.slide && st.slide.type === 'quiz' ? { ...st.slide } : st.slide, { empty: 'Đang chờ slide…' });
     // đáp án lộ ra khi cô cho phép trên bài zoom
     if (st.reveal && st.reveal.a != null && st.qid && st.qid.startsWith('z|') && stage.zoom) stage.zoom.showAnswer(st.qid.split('|')[2], st.reveal.a);
     if (st.slide && st.slide.type === 'quiz' && stage.cur && stage.cur.type === 'quiz') stage.updateQuiz(st.slide, st.reveal && st.reveal.qid === st.slide.qid ? st.reveal : {});
