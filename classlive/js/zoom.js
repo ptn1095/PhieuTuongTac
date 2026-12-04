@@ -72,6 +72,8 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
           const st = w.document.createElement('style'); st.textContent = CSS_ALL + (role === 'student' ? CSS_STUDENT : ''); w.document.head.appendChild(st);
           ev(`(function(){var s=document.getElementById('start');if(s){s.style.display='none'}})()`);
           if (role === 'student') ev('sfxOn=false');
+          // đang dạy Live: bài zoom không tự chấm khi bấm / gõ A–D; đúng sai chỉ hiện khi cô đóng câu hỏi
+          ev(`window.__classlive=1;if(typeof choose==='function'){choose=function(){}}`);
           if (pending) { api.set(pending, true); pending = null; } else ev('go(1,true)');
           if (role === 'teacher') timer = setInterval(() => {
             const s = read(); if (!s) return;
@@ -95,7 +97,11 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
       ev(`sfx.pop();go(step+1)`); return true;
     },
     back() { const s = read(); if (!s || s.s <= 0) return false; ev(`go(step-1)`); return true; },
-    showAnswer(frame, a) { ev(`(function(){var id=${JSON.stringify(frame)};if(QUIZ[id]&&ans[id]==null){ans[id]=${+a};renderQuiz(id)}})()`); },
+    // hết giờ / cô đóng câu hỏi: hiện đáp án đúng trong bài zoom; màn hình cô thêm pháo hoa + lời Bít
+    showAnswer(frame, a, info) {
+      const fx = role === 'teacher' && info ? `try{if(typeof sfx!=='undefined'&&sfx.correct)sfx.correct();if(typeof burst==='function')burst(90);if(typeof bitMood==='function')bitMood('happy');if(typeof say==='function')say(${JSON.stringify(info)},6000)}catch(e){}` : '';
+      ev(`(function(){var id=${JSON.stringify(frame)};if(QUIZ[id]&&ans[id]==null){ans[id]=${+a};renderQuiz(id);${fx}}})()`);
+    },
     destroy() { alive = false; clearInterval(timer); f.remove(); box.querySelectorAll('.zoomshield').forEach(e => e.remove()); }
   };
   return api;

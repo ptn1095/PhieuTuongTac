@@ -41,6 +41,7 @@ export const shortName = n => {
   return s.length > 12 ? s.slice(0, 11) + '…' : s;
 };
 
+const NOJUMP = 'Không nhảy nữa đâu! 😤';
 export class Garden {
   constructor(host) {
     this.el = document.createElement('div'); this.el.className = 'garden';
@@ -76,12 +77,12 @@ export class Garden {
       if (!s) {
         const p = pet(x.pet) || PETS[0], at = this.spot(p.z);
         const el = document.createElement('div'); el.className = 'gpet' + (x.me ? ' me' : '');
-        el.innerHTML = `<div class="gnm">${esc(shortName(x.name))}</div><img src="${petImg(p.id)}" alt="">`;
+        el.innerHTML = `<div class="gsay"></div><div class="gnm">${esc(shortName(x.name))}</div><img src="${petImg(p.id)}" alt="">`;
         this.pl.append(el);
-        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, fly: p.id === 'vet' };
+        s = { el, img: el.querySelector('img'), pet: x.pet, z: p.z, ...at, to: null, wait: Math.random() * 1500, sp: .035 + Math.random() * .03, ph: Math.random() * 6, dir: 1, fly: p.id === 'vet', jt: -1, ctl: 0, tgt: null, say: el.querySelector('.gsay') };
         this.sp.set(x.key, s);
       }
-      s.el.classList.toggle('me', !!x.me);
+      s.el.classList.toggle('me', !!x.me); s.me = !!x.me;
     }
     for (const [k, s] of this.sp) if (!keep.has(k)) { s.el.remove(); this.sp.delete(k); }
   }
@@ -92,7 +93,11 @@ export class Garden {
     const g = this.g;
     for (const s of this.sp.values()) {
       let moving = false;
-      if (s.wait > 0) s.wait -= dt * 1000;
+      if (s.ctl && t - s.ctl < 9000 && s.tgt) {   // được học sinh dắt đi
+        const du = (s.tgt.u - s.u) * IW / IH, dv = s.tgt.v - s.v, d = Math.hypot(du, dv), st = Math.max(.12, d * 3.2) * dt;
+        if (d > .004) { const k = Math.min(1, st / d); s.u += (s.tgt.u - s.u) * k; s.v += dv * k; moving = true; if (Math.abs(du) > .002) s.dir = du > 0 ? -1 : 1; }
+        s.to = null; s.wait = 1500;
+      } else if (s.wait > 0) s.wait -= dt * 1000;
       else {
         if (!s.to) { const t2 = this.spot(s.z); if (s.z !== 'both') t2.w = s.w; s.to = t2; }
         // đổi giữa cạn và nước: đi qua mép nước
@@ -105,13 +110,60 @@ export class Garden {
       const depth = .78 + .32 * Math.min(1, Math.max(0, (s.v - .25) / .7));
       const sz = this.size * depth * (s.fly ? .95 : 1);
       const hop = s.fly ? 10 + Math.sin(s.ph * .6) * 8 : water ? Math.sin(s.ph) * 2.5 : moving ? Math.abs(Math.sin(s.ph)) * sz * .12 : Math.abs(Math.sin(s.ph)) * 2;
+      let jump = 0, sq = 1;
+      if (s.jt >= 0) { s.jt += dt; const k = s.jt / .6; if (k >= 1) s.jt = -1; else { jump = Math.sin(Math.PI * k) * sz * .8; sq = k < .12 ? 1 - k * 1.5 : 1 + Math.sin(Math.PI * k) * .08; } }
+      const led = s.ctl && t - s.ctl < 9000, wob = led && moving ? Math.sin(s.ph * 1.6) * 12 : moving && !water ? Math.sin(s.ph) * 5 : 0;
       const x = g.ox + s.u * IW * g.s, y = g.oy + s.v * IH * g.s;
-      s.el.style.transform = `translate(${x - sz / 2}px, ${y - sz - hop}px)`;
-      s.el.style.width = sz + 'px'; s.el.style.zIndex = Math.round(s.v * 1000);
-      s.img.style.transform = `scaleX(${s.dir}) rotate(${moving && !water ? Math.sin(s.ph) * 5 : 0}deg)`;
+      s.el.style.transform = `translate(${x - sz / 2}px, ${y - sz - hop - jump}px)`;
+      s.el.style.width = sz + 'px'; s.el.style.zIndex = Math.round(s.v * 1000) + (s.me ? 1000 : 0);
+      s.img.style.transform = `scaleX(${s.dir}) rotate(${wob}deg) scale(${2 - sq}, ${sq})`;
       s.el.classList.toggle('swim', water && !s.fly);
     }
     this.raf = requestAnimationFrame(this.loop);
   }
-  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.el.remove(); }
+  // giữ điểm (u, v) trong vùng đi lại của bạn ấy
+  clampTo(z, u, v) {
+    const m = Math.min(.3 * (this.u1 - this.u0), this.size * .5 / (IW * this.g.s));
+    u = Math.min(this.u1 - m, Math.max(this.u0 + m, u));
+    const sh = shore(u), lo = z === 'water' ? Math.min(sh + .08, .9) : .3, hi = z === 'land' ? sh - .03 : this.v1 - .03;
+    return { u, v: Math.min(Math.max(lo, hi), Math.max(lo, v)) };
+  }
+  // bạn ở xa (học sinh khác dắt đi) – chỉ màn hình giáo viên dùng
+  remote(key, m) {
+    const s = this.sp.get(key); if (!s) return;
+    if (m.u != null) { s.tgt = this.clampTo(s.z, m.u, m.v); s.ctl = performance.now(); }
+    if (m.j === 1) this.jump(s); else if (m.j === 2) this.speak(s, m.t || NOJUMP);
+  }
+  jump(s) { if (s.jt < 0) s.jt = 0; }
+  speak(s, text) { s.say.textContent = text; s.say.classList.add('on'); clearTimeout(s.sayT); s.sayT = setTimeout(() => s.say.classList.remove('on'), 2600); }
+  // học sinh dắt bạn của mình: di chuột / chạm để đi theo, bấm để nhảy, bấm liên tục thì bạn ấy dỗi
+  control(host, send) {
+    const me = () => [...this.sp.values()].find(s => s.me);
+    let clicks = [], sulk = 0, lastSent = 0, lastU = -1, lastV = -1, pend = null, pt = null;
+    const toUV = e => { const r = this.el.getBoundingClientRect(), g = this.g; return { u: (e.clientX - r.left - g.ox) / (IW * g.s), v: (e.clientY - r.top - g.oy) / (IH * g.s) + this.size * .35 / (IH * g.s) }; };
+    const push = (m, now) => {
+      if (!send) return;
+      const t = performance.now();
+      if (m.j || now || t - lastSent > 900) { lastSent = t; clearTimeout(pt); pend = null; send(m); }
+      else { pend = m; clearTimeout(pt); pt = setTimeout(() => { if (pend) { lastSent = performance.now(); send(pend); pend = null; } }, 900 - (t - lastSent)); }
+    };
+    const move = e => {
+      const s = me(); if (!s || e.target.closest('.lbov,button,a,input')) return;
+      const p = this.clampTo(s.z, ...Object.values(toUV(e))); s.tgt = p; s.ctl = performance.now();
+      if (Math.abs(p.u - lastU) + Math.abs(p.v - lastV) > .01) { lastU = p.u; lastV = p.v; push({ u: +p.u.toFixed(3), v: +p.v.toFixed(3) }); }
+    };
+    const down = e => {
+      const s = me(); if (!s || e.target.closest('.lbov,button,a,input')) return;
+      move(e);
+      const t = performance.now();
+      if (t < sulk) return;
+      clicks = clicks.filter(x => t - x < 2500); clicks.push(t);
+      if (clicks.length > 4) { sulk = t + 3000; clicks = []; this.speak(s, NOJUMP); push({ u: lastU, v: lastV, j: 2 }, true); return; }
+      this.jump(s); push({ u: lastU, v: lastV, j: 1 }, true);
+    };
+    host.addEventListener('pointermove', move); host.addEventListener('pointerdown', down);
+    host.classList.add('gctl');
+    this.unctl = () => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerdown', down); clearTimeout(pt); };
+  }
+  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.unctl && this.unctl(); this.el.remove(); }
 }

@@ -117,7 +117,7 @@ function home(code) {
     try {
       const old = me && me.code === c ? me.token : null;
       const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null, pk.value);
-      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l, pet: r.pet || pk.value }));
+      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, pid: r.participant_id, code: r.code, name: r.name, lop: r.lop || l, pet: r.pet || pk.value }));
       location.hash = '#/hs';
     } catch (er) { toast(errMsg(er), 4000); $('#jb').disabled = false; }
   };

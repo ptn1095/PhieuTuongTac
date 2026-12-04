@@ -11,6 +11,7 @@ const PKEY = 'classlive:pending';
 export async function studentView(app) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
   if (!me) { location.hash = '#/'; return; }
+  let lastKey = '', lastQid = null;
   let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null;
   const mine = {};                                   // qid -> lựa chọn đã được máy chủ ghi nhận
   const pending = () => JSON.parse(KV.getItem(PKEY) || '{}');
@@ -28,6 +29,7 @@ export async function studentView(app) {
   const wait = h('<div class="lobby gl hide"><div class="glass lbov hsw"></div></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
   box.append(wait, paused);
   const garden = new Garden(wait);
+  garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
   function apply(s, fromServer) {
@@ -84,7 +86,7 @@ export async function studentView(app) {
     if (st.status === 'lobby') {
       const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
       $('.lbov', wait).innerHTML = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
-        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div></div>`;
+        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div><div class="ghint">👆 Di chuột hoặc chạm để dắt bạn của em, bấm để nhảy!</div></div>`;
       garden.update(ppl.map(x => ({ key: x.n, name: x.n, pet: x.p, me: x.m })));
     }
     paused.classList.toggle('hide', st.status !== 'paused');
@@ -99,7 +101,7 @@ export async function studentView(app) {
     const qp = $('#qp'), q = st.question, show = q && st.qid && (st.qstatus === 'open' || st.qstatus === 'closed') && st.status !== 'lobby';
     $('#hs').classList.toggle('hasq', !!show);
     $('#hs').classList.toggle('qonly', !!show && st.slide && st.slide.type === 'quiz');
-    if (!show) { qp.innerHTML = ''; return; }
+    if (!show) { qp.innerHTML = ''; lastKey = ''; return; }
     const sent = mine[st.qid], pend = pending()[st.qid], chosen = sent ?? (pend ? pend.choice : pick);
     const locked = sent != null || !!pend || st.qstatus !== 'open';
     const r = st.reveal && st.reveal.qid === st.qid ? st.reveal : null;
@@ -110,7 +112,11 @@ export async function studentView(app) {
     else if (pend) msg = `<div class="state">⏳ Đang gửi… (mạng yếu, máy sẽ tự gửi lại)</div>`;
     else if (st.qstatus === 'closed') msg = `<div class="state">Câu hỏi đã đóng</div>`;
     const tot = r && r.stats ? r.stats.reduce((a, b) => a + b, 0) : 0;
-    qp.innerHTML = `<div class="glass qpanel">
+    // chỉ vẽ lại khi có gì thay đổi – tránh nháy màn hình mỗi lần máy hỏi lại máy chủ
+    const key = JSON.stringify([st.qid, st.qstatus, q.q, q.o, q.points, !!q.closes_at, chosen, locked, r && [r.a, r.why, r.stats], msg]);
+    if (key === lastKey) return tickTimer();
+    const fresh = st.qid !== lastQid; lastKey = key; lastQid = st.qid;
+    qp.innerHTML = `<div class="glass qpanel${fresh ? ' pop' : ''}">
       <div class="qbar"><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && st.qstatus === 'open' ? '' : 'hide'}" id="tm"></span></div>
       <div class="qt">${esc(q.q)}</div>
       <div class="ansgrid">${q.o.map((t, i) => `<button class="ans L${LET[i]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>

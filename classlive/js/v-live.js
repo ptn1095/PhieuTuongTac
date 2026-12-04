@@ -38,7 +38,7 @@ export async function liveView(app, sid) {
       <button class="btn" id="ps">${ic('pause', 18)} Tạm dừng</button>
       <button class="btn danger" id="end">${ic('stop', 18)} Kết thúc phiên</button>
     </div>
-    <div class="glass side"><div class="hd"><div class="tabs" style="width:100%"><button data-s="q" style="flex:1">Câu hỏi</button><button data-s="p" style="flex:1">Học sinh</button><button data-s="d" style="flex:1">Điểm</button></div></div><div class="bd" id="sbd"></div></div>
+    <div class="glass side"><div class="hd"><div class="tabs" style="width:100%"><button data-s="q" style="flex:1">Câu hỏi</button><button data-s="p" style="flex:1">Học sinh</button></div></div><div class="bd" id="sbd"></div></div>
   </div>`;
   const box = $('#sb');
   const stage = new Stage(box, 'teacher', { onZoom });
@@ -46,6 +46,7 @@ export async function liveView(app, sid) {
   const zq = h('<div class="glass zoomq hide"></div>');
   box.append(lobby, pausedOv, zq);
   const garden = new Garden(lobby);
+  const ungw = Store.gardenWatch ? Store.gardenWatch(sid, m => { if (S.status === 'lobby' && m && m.p) garden.remote(m.p, m); }) : () => {};
 
   const pubSlide = (i, z) => {
     const it = items[i]; if (!it) return {};
@@ -119,7 +120,10 @@ export async function liveView(app, sid) {
   }
   function afterReveal() {
     const r = S.reveal, qid = S.active_question_id;
-    if (r && r.a != null && qid && qid.startsWith('z|') && stage.zoom) stage.zoom.showAnswer(qid.split('|')[2], r.a);
+    if (r && r.a != null && qid && qid.startsWith('z|') && stage.zoom) {
+      const an = D.answers.filter(x => x.qid === qid), ok = an.filter(x => x.correct).length;
+      stage.zoom.showAnswer(qid.split('|')[2], r.a, `Đáp án đúng là ${LET[r.a]}! ${an.length ? `${ok}/${an.length} bạn trả lời đúng${ok ? ' – giỏi quá 🎉' : ''}` : 'Cả lớp cùng xem lời giải nhé 💡'}`);
+    }
   }
   const next = () => { const it = items[idx]; if (it && it.type === 'zoom' && stage.zoom && stage.zoom.forward()) return; go(idx + 1, 1); };
   const prev = () => { const it = items[idx]; if (it && it.type === 'zoom' && stage.zoom && stage.zoom.back()) return; go(idx - 1, -1); };
@@ -175,7 +179,9 @@ export async function liveView(app, sid) {
       $('.lbov', lobby).innerHTML = `${qr ? `<div class="qrbox">${qr}<div>Quét để vào lớp</div></div>` : ''}
         <div><div class="muted" style="font-size:17px">Vào <b style="color:var(--ink)">${esc(joinLink(S.join_code).replace(/^https?:\/\//, '').split('#')[0])}</b> rồi nhập mã</div>
         <div class="big grad">${esc(S.join_code.replace(/(\d{3})(\d{3})/, '$1 $2'))}</div></div>
-        <div class="lbcount">${ic('users', 26)} <b>${D.participants.length}</b> học sinh đã vào</div>`;
+        <div class="lbcount">${ic('users', 26)} <b>${D.participants.length}</b> học sinh đã vào</div>
+        <div class="cplink"><span title="Đường link vào thẳng phòng">${esc(joinLink(S.join_code))}</span><button class="btn sm pri" id="cpl">${ic('copy', 16)} Chép link</button></div>`;
+      $('#cpl', lobby).onclick = copyLink;
       $('.lbbot', lobby).innerHTML = `<button class="btn pri lg" id="bg">${ic('play', 22)} Bắt đầu trình chiếu</button>`;
       $('#bg', lobby).onclick = async () => { await push({ status: 'live' }); go(idx, 1); };
     }
@@ -217,11 +223,8 @@ export async function liveView(app, sid) {
         <button class="x" data-rm="${p.id}" title="Mời ra khỏi phòng">${ic('x', 16)}</button></div>`).join('')}</div>`
         : `<div class="empty">Chưa có học sinh nào. Đưa mã <b>${esc(S.join_code)}</b> cho cả lớp nhé.</div>`;
       $$('[data-rm]', bd).forEach(b => b.onclick = async () => { const p = D.participants.find(x => x.id === b.dataset.rm); if (await confirmBox(`Mời ${p.name} ra khỏi phòng? Điểm của em sẽ bị xoá.`, 'Mời ra', 'danger')) { await Store.removeParticipant(sid, p.id); reload(); } });
-    } else {
-      const sc = {}; D.answers.forEach(a => sc[a.participant_id] = (sc[a.participant_id] || 0) + a.points);
-      const ps = D.participants.map(p => ({ ...p, sc: sc[p.id] || 0 })).sort((a, b) => b.sc - a.sc);
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map((p, i) => `<div class="p"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>${petTag(p.pet)}${esc(p.name)}<span class="st done" style="margin-left:auto">${p.sc}</span></div>`).join('')}</div>` : '<div class="empty">Chưa có điểm</div>';
     }
+    // không xếp hạng trong giờ – bảng xếp hạng chỉ có ở Báo cáo khi kết thúc phiên
   }
   $$('.side .tabs button').forEach(b => b.onclick = () => { side = b.dataset.s; drawSide(); });
 
@@ -238,7 +241,13 @@ export async function liveView(app, sid) {
     if (!(await confirmBox('Kết thúc phiên học? Học sinh sẽ không gửi được câu trả lời nữa và nhận được điểm của mình.', 'Kết thúc', 'danger'))) return;
     try { await Store.endSession(sid); location.hash = '#/gv/baocao/' + sid; } catch (e) { toast(errMsg(e)); }
   };
-  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(joinLink(S.join_code)); toast('Đã chép link vào lớp'); } catch (e) { toast(joinLink(S.join_code), 6000); } };
+  async function copyLink() {
+    const t = joinLink(S.join_code);
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); }
+    toast('Đã chép link vào lớp – dán cho học sinh là vào thẳng phòng');
+  }
+  $('#cp').onclick = copyLink;
   $('#fs').onclick = () => { const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.(); else d.exitFullscreen(); };
   $('#sd').onclick = () => $('#lv').classList.toggle('noside');
   const key = e => {
@@ -251,5 +260,5 @@ export async function liveView(app, sid) {
   showStage();
   if (!S.slide || !S.slide.type) await push({ idx, slide: pubSlide(idx, zstate) });
   else render();
-  return { destroy() { garden.destroy(); stage.destroy(); unwatch(); clearInterval(poll); clearInterval(tick); removeEventListener('keydown', key); } };
+  return { destroy() { ungw(); garden.destroy(); stage.destroy(); unwatch(); clearInterval(poll); clearInterval(tick); removeEventListener('keydown', key); } };
 }

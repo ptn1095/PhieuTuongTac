@@ -28,11 +28,12 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 
 ## 4. Dạy Live
 1. **Bắt đầu Live** → chọn tuỳ chọn (tự mở câu hỏi, hiện đáp án, thống kê A/B/C/D, điểm tốc độ) → **Tạo phòng**.
-2. Màn chờ hiện **mã phòng** và **mã QR**; tên học sinh hiện dần khi các em vào. Bấm **Bắt đầu trình chiếu**.
+2. Màn chờ hiện **mã phòng**, **mã QR** và **đường link vào lớp** (nút **Chép link** để dán cho học sinh dùng máy tính). Các bạn đồng hành của học sinh đi lại trong khu vườn; học sinh di chuột / chạm để dắt bạn của mình, bấm để nhảy (bấm liên tục thì bạn ấy dỗi: *Không nhảy nữa đâu!*) – màn hình của cô thấy theo. Bấm **Bắt đầu trình chiếu**.
 3. Chuyển slide: nút ◀ ▶, phím ← →, Space, hoặc bút trình chiếu. Màn hình học sinh đi theo ngay; học sinh không tự chuyển được.
    Với bài zoom, ▶ đi từng bước trong bài (kể cả hiện dần đáp án trong bảng 4 bước), hết bài mới sang slide tiếp theo.
 4. Câu hỏi tự bật khi tới slide câu hỏi hoặc khung đố vui trong bài zoom (hoặc bấm **Mở câu hỏi**). Bảng bên phải cho biết bao nhiêu em đã / chưa trả lời; nút **Xem** để nhìn tỉ lệ A/B/C/D.
-5. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp.
+5. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp. Khi có câu hỏi, máy học sinh chỉ hiện câu hỏi (ẩn slide). Trong bài zoom, khung đố vui không tự báo đúng / sai mà chờ cô đóng câu hỏi mới hiện đáp án, pháo hoa và số bạn trả lời đúng (mở bài zoom riêng ngoài ClassLive thì vẫn báo ngay như cũ).
+   Trong giờ không xếp hạng học sinh; bảng xếp hạng chỉ có khi kết thúc phiên.
 6. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
 7. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
 

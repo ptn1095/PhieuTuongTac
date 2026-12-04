@@ -153,6 +153,9 @@ function localStore() {
     async removeParticipant(id, pid) { tx(d => { d.participants = d.participants.filter(p => p.id !== pid); d.answers = d.answers.filter(a => a.participant_id !== pid); }); emit({ sid: id, kind: 'people' }); },
     watchSession(id, cb) { const f = m => { if (m.sid === id && (m.kind === 'people' || m.kind === 'answer')) cb(m); }; listeners.add(f); return () => listeners.delete(f); },
     broadcast() {},
+    // khu vườn chờ: học sinh dắt bạn đồng hành → màn hình giáo viên
+    gardenSend(sid, m) { if (bc) bc.postMessage({ sid, kind: 'g', m }); },
+    gardenWatch(sid, cb) { const f = x => { if (x.sid === sid && x.kind === 'g') cb(x.m); }; listeners.add(f); return () => listeners.delete(f); },
 
     // ----- học sinh -----
     async join(code, name, lop, token, pet) {
@@ -228,7 +231,7 @@ async function cloudStore() {
   const sb = createClient(CFG.url, CFG.anonKey, { realtime: { params: { eventsPerSecond: 20 } } });
   const ok = ({ data, error }) => { if (error) { const e = err(error.message || String(error)); throw e; } return data; };
   const rpc = async (f, a) => ok(await sb.rpc(f, a));
-  const chans = {};
+  const chans = {}, gch = {};
   const chan = sid => {
     if (!chans[sid]) {
       const c = sb.channel('cl-' + sid, { config: { broadcast: { self: false, ack: false } } });
@@ -287,6 +290,15 @@ async function cloudStore() {
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'answers', filter: 'session_id=eq.' + id }, () => cb({ kind: 'answer' }))
         .subscribe();
       chan(id);   // kênh phát trạng thái cho học sinh
+      return () => sb.removeChannel(c);
+    },
+    // khu vườn chờ: học sinh chỉ gửi (không nhận của nhau) để tiết kiệm tin nhắn; chỉ giáo viên nhận
+    gardenSend(sid, m) {
+      const c = gch[sid] || (gch[sid] = sb.channel('clg-' + sid));
+      try { Promise.resolve(c.httpSend ? c.httpSend('g', m) : c.send({ type: 'broadcast', event: 'g', payload: m })).catch(() => {}); } catch (e) {}
+    },
+    gardenWatch(sid, cb) {
+      const c = sb.channel('clg-' + sid, { config: { broadcast: { self: false, ack: false } } }).on('broadcast', { event: 'g' }, m => cb(m.payload)).subscribe();
       return () => sb.removeChannel(c);
     },
     async broadcast(id, state) { const ch = chan(id); await ch.ready; ch.c.send({ type: 'broadcast', event: 'state', payload: state }); },
