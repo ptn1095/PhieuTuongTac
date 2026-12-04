@@ -58,7 +58,8 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
   const f = document.createElement('iframe');
   f.className = 'zoomframe'; f.src = url; f.allow = 'fullscreen; autoplay';
   box.appendChild(f);
-  let w = null, last = '', timer = null, pending = initial || null, alive = true;
+  let w = null, last = '', timer = null, pending = initial || null, alive = true, fit = () => {}, rt = null;
+  const cleanup = [];
   if (role === 'student') { const sh = document.createElement('div'); sh.className = 'zoomshield'; box.appendChild(sh); }
   const ev = s => { try { return w.eval(s); } catch (e) { return undefined; } };
   const read = () => ev(`(function(){var f=FR[curId],q=QUIZ[curId];return {s:step,n:PATH.length,r:f?f.el.querySelectorAll('.s4q .rv.on').length:0,
@@ -75,6 +76,14 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
           // đang dạy Live: bài zoom không tự chấm khi bấm / gõ A–D; đúng sai chỉ hiện khi cô đóng câu hỏi
           ev(`window.__classlive=1;if(typeof choose==='function'){choose=function(){}}`);
           if (pending) { api.set(pending, true); pending = null; } else ev('go(1,true)');
+          // khớp khung đang xem vừa đúng màn hình (học sinh: bỏ thanh điều khiển nên phóng to hết màn hình)
+          ev(`window.__clFit=function(full){try{if(full&&!window.__clView&&typeof view==='function'){window.__clView=1;view=function(){return{w:innerWidth,h:innerHeight,ox:innerWidth/2,oy:innerHeight/2}}}
+            if(typeof anim!=='undefined'&&anim)return;if(typeof camFor==='function'&&typeof apply==='function'){cam=camFor(curId);apply()}}catch(e){}}`);
+          const full = role === 'student';
+          fit = () => ev(`window.__clFit&&__clFit(${full})`);
+          const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(fit, 200); setTimeout(fit, 1500); }); ro.observe(f); cleanup.push(() => ro.disconnect());
+          if (full) { const iv = setInterval(fit, 1200); cleanup.push(() => clearInterval(iv)); }
+          setTimeout(fit, 300);
           if (role === 'teacher') timer = setInterval(() => {
             const s = read(); if (!s) return;
             const k = s.s + ':' + s.r; if (k !== last) { last = k; onState && onState(s); }
@@ -89,6 +98,7 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
       const cur = ev('step');
       if (cur !== st.s) ev(`go(${+st.s}${instant ? ',true' : ''})`);
       ev(`(function(){var f=FR[curId];if(!f)return;f.el.querySelectorAll('.s4q .rv').forEach(function(e,i){e.classList.toggle('on',i<${+st.r || 0}||i===0)})})()`);
+      setTimeout(fit, instant ? 50 : 1400);
     },
     forward() { // trả về false nếu đã ở cuối bài zoom
       const s = read(); if (!s) return false;
@@ -102,7 +112,7 @@ export function mountZoom(box, url, { role, onState, initial } = {}) {
       const fx = role === 'teacher' && info ? `try{if(typeof sfx!=='undefined'&&sfx.correct)sfx.correct();if(typeof burst==='function')burst(90);if(typeof bitMood==='function')bitMood('happy');if(typeof say==='function')say(${JSON.stringify(info)},6000)}catch(e){}` : '';
       ev(`(function(){var id=${JSON.stringify(frame)};if(QUIZ[id]&&ans[id]==null){ans[id]=${+a};renderQuiz(id);${fx}}})()`);
     },
-    destroy() { alive = false; clearInterval(timer); f.remove(); box.querySelectorAll('.zoomshield').forEach(e => e.remove()); }
+    destroy() { alive = false; clearInterval(timer); cleanup.forEach(f => f()); f.remove(); box.querySelectorAll('.zoomshield').forEach(e => e.remove()); }
   };
   return api;
 }
