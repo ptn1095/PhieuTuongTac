@@ -3,11 +3,30 @@ import { Store, MODE, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
+import { petPicker, petTag } from './pets.js';
 
 const app = $('#app');
 let view = null;
 const LOGO = `<a class="logo" href="#/">${glass('live', GR.sun, 38)}<span>Class<b class="grad">Live</b></span></a>`;
 const demoBanner = () => MODE === 'local' ? `<div class="banner">🧪 <b>Chế độ thử trên một máy</b>: dữ liệu lưu trong trình duyệt này. Mở thêm tab để đóng vai học sinh. Muốn học sinh vào bằng điện thoại thật, làm theo <a href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/HUONGDAN.md" target="_blank" rel="noopener">hướng dẫn kết nối Supabase</a> (một lần, miễn phí).</div>` : '';
+// nền chìm: máy tính, trỏ chuột, sách, bút – trắng kính mờ, xếp hàng gần footer
+const DECO = {
+  pc: '<rect x="8" y="10" width="48" height="32" rx="4"/><path d="M26 42l-3 10h18l-3-10M18 52h28"/><path d="M14 16h36v20H14z" opacity=".5"/>',
+  laptop: '<rect x="12" y="14" width="40" height="26" rx="3"/><path d="M4 46h56l-4 5H8z"/>',
+  cursor: '<path d="M16 8l32 22-14 2 8 16-6 3-8-16-11 9z"/>',
+  hand: '<path d="M26 34V12a4 4 0 0 1 8 0v16M34 26a4 4 0 0 1 8 0v4M42 30a4 4 0 0 1 8 0v8c0 10-6 16-15 16h-2c-6 0-10-3-13-8l-6-10a4 4 0 0 1 7-4l5 6"/>',
+  mouse: '<rect x="18" y="10" width="28" height="44" rx="14"/><path d="M32 10v14M18 26h28"/>',
+  book: '<path d="M32 16c-6-5-16-6-24-4v38c8-2 18-1 24 4 6-5 16-6 24-4V12c-8-2-18-1-24 4z"/><path d="M32 16v38"/>',
+  books: '<rect x="8" y="14" width="12" height="40" rx="2"/><rect x="22" y="8" width="12" height="46" rx="2"/><path d="M38 18l10-3 10 37-10 3z"/><path d="M8 22h12M22 16h12M22 46h12"/>',
+  pencil: '<path d="M12 52l3-12L44 11a5 5 0 0 1 7 0l2 2a5 5 0 0 1 0 7L24 49z"/><path d="M40 15l9 9M15 40l9 9"/>',
+  pen: '<path d="M22 54l-4-4 26-30 8 8z"/><path d="M44 20l6-8 6 6-8 6"/><path d="M18 50l-6 8"/>',
+  ruler: '<rect x="4" y="24" width="56" height="16" rx="3"/><path d="M12 24v7M20 24v5M28 24v7M36 24v5M44 24v7M52 24v5"/>'
+};
+const DECO_ROW = [['books', 74, 0, -6], ['cursor', 34, 1, 8], ['pc', 96, 2, 0], ['pencil', 44, 3, 16], ['book', 60, 4, 4], ['mouse', 38, 5, 12],
+  ['laptop', 88, 6, -2], ['hand', 40, 7, 10], ['pen', 52, 8, 2], ['ruler', 70, 9, 18], ['cursor', 26, 10, 0], ['books', 56, 11, 6], ['pencil', 34, 12, 14]];
+export const decoRow = () => `<div class="decorow" aria-hidden="true">${DECO_ROW.map(([n, sz, i, dy]) =>
+  `<svg viewBox="0 0 64 64" style="width:${sz}px;height:${sz}px;margin-bottom:${dy}px;--r:${(i % 2 ? 1 : -1) * (4 + i % 3 * 3)}deg;--d:${-i * .7}s">${DECO[n]}</svg>`).join('')}</div>`;
+export const footer = () => `${decoRow()}<footer class="foot">Học thật vui cùng cô Thuỳ Tin <span>💜</span></footer>`;
 export const topbar = (right = '') => `<div class="top">${LOGO}<span class="sp"></span>${right}</div>`;
 
 async function route() {
@@ -31,6 +50,21 @@ async function route() {
 addEventListener('hashchange', route);
 
 /* ---------------- Trang chủ: học sinh nhập mã ---------------- */
+/* Kiểm tra tên học sinh: chỉ chữ (có dấu / không dấu), dấu cách, gạch ngang, gạch dưới; không ghi lớp vào tên */
+const boDau = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+export function nameProblem(name, lop) {
+  const n = String(name || '').trim();
+  if (!n) return '';
+  const k = boDau(n), L = boDau(lop).replace(/\s+/g, '');
+  const tu = k.split(/[\s_-]+/).filter(Boolean);
+  if (tu.includes('lop') || (L && /\d/.test(L) && k.replace(/[\s_-]+/g, '').includes(L)) || tu.some(t => /^[a-z0-9]+$/.test(t) && /\d/.test(t) && /[a-z]/.test(t)))
+    return 'Em đã chọn lớp ở ô Lớp rồi. Em xoá lớp ra khỏi tên, chỉ ghi họ và tên thôi nhé.';
+  if (!/^[\p{L}\p{M}\s_-]+$/u.test(n)) {
+    const bad = [...new Set(n.replace(/[\p{L}\p{M}\s_-]/gu, ''))].join(' ');
+    return `Tên có kí tự không được dùng: ${bad}. Tên chỉ gồm chữ cái, dấu cách, gạch ngang (-), gạch dưới (_). Em đặt lại tên nhé.`;
+  }
+  return '';
+}
 export const nameCase = s => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('vi'));
 function home(code) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
@@ -43,7 +77,6 @@ function home(code) {
       <div>
         <span class="pill"><span class="dot"></span> Lớp học trực tiếp</span>
         <h1 style="margin:16px 0 14px">Trình chiếu bài&nbsp;giảng<br><span class="grad">& trắc nghiệm Live</span></h1>
-        <p class="lead">Cô trình chiếu, cả lớp xem cùng một slide trên điện thoại. Câu hỏi bật lên, các em chọn A, B, C, D – điểm tự tính, cuối giờ có ngay bảng xếp hạng.</p>
         <div class="icongrid">${deco.map(([n, c, t], i) => `<div class="gi">${glass(n, c, 62, ['blob', 'circle', 'tag'][i % 3])}<span>${t}</span></div>`).join('')}</div>
       </div>
       <form class="glass joinbox" id="jf" autocomplete="off">
@@ -51,36 +84,40 @@ function home(code) {
         <label class="lb" for="jc">Mã phòng</label>
         <input class="inp codeinp" id="jc" inputmode="numeric" maxlength="6" placeholder="••••••" value="${esc(code)}">
         <div class="row" style="gap:10px;align-items:flex-end">
-          <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
           <div style="width:110px"><label class="lb" for="jl">Lớp</label><input class="inp" id="jl" maxlength="12" autocomplete="off" placeholder="5A1" value="${esc(localStorage.getItem('classlive:lop') || '')}" style="text-transform:uppercase"></div>
+          <div style="flex:1;min-width:0"><label class="lb" for="jn">Họ và tên</label><input class="inp" id="jn" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Minh An"></div>
         </div>
+        <div id="jerr" role="alert" style="display:none;margin-top:8px;padding:9px 12px;border-radius:12px;background:#FFE8EC;color:#C0264B;font-size:14px;font-weight:600;line-height:1.45"></div>
+        <label class="lb">Chọn bạn đồng hành <span style="text-transform:none;letter-spacing:0;font-weight:600">(vào lớp rồi không đổi được)</span></label>
+        <div class="pkbox" id="jp"></div>
         <button class="btn pri lg" style="width:100%;margin-top:18px" id="jb">${ic('play', 20)} Vào lớp</button>
-        ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên <b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
+        ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên ${petTag(me.pet, 22)}<b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
-    <div class="feat">
-      ${[['live', GR.sun, 'Đồng bộ tức thì', 'Cô chuyển slide, mọi máy học sinh chuyển theo. Học sinh không tự đi trước được.'],
-        ['zoom', GR.grape, 'Dùng bài zoom sẵn có', 'Trình chiếu thẳng các bài slide zoom của cô (ClickLearn, Công nghệ vui…), lấy luôn câu đố trong bài.'],
-        ['quiz', GR.sea, 'Câu hỏi Live', 'A, B, C, D, hẹn giờ 30 / 60 giây, mỗi em trả lời một lần, có điểm tốc độ.'],
-        ['chart', GR.lime, 'Báo cáo cuối giờ', 'Bảng xếp hạng, tỉ lệ đúng, thời gian trả lời; tải về Excel hoặc CSV.']]
-        .map(([n, c, t, d]) => `<div class="glass">${glass(n, c, 52)}<div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}
-    </div>
-  </div>`;
-  const jc = $('#jc'), jn = $('#jn'), jl = $('#jl');
+  </div>${footer()}`;
+  const jc = $('#jc'), jn = $('#jn'), jl = $('#jl'), jerr = $('#jerr');
+  const pk = petPicker($('#jp'), localStorage.getItem('classlive:pet') || '');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
-  if (!code) jc.focus(); else jn.focus();
+  const showErr = m => { jerr.textContent = m; jerr.style.display = m ? '' : 'none'; jn.style.borderColor = m ? '#E5486B' : ''; };
+  const check = () => showErr(nameProblem(jn.value, jl.value));
+  jn.oninput = check; jl.oninput = () => { jl.value = jl.value.replace(/[^0-9A-Za-z]/g, ''); if (jn.value) check(); };
+  jn.onfocus = () => { if (!jl.value.trim()) { toast('Em chọn lớp trước rồi mới điền tên nhé'); jl.focus(); } };
+  if (!code) jc.focus(); else if (!jl.value) jl.focus(); else jn.focus();
   $('#jf').onsubmit = async e => {
     e.preventDefault();
     const c = jc.value.trim(), n = nameCase(jn.value), l = jl.value.replace(/\s+/g, '').toUpperCase();
     if (c.length !== 6) { jc.focus(); return toast('Mã phòng gồm 6 chữ số'); }
+    if (!l) { jl.focus(); return toast('Em nhập lớp trước nhé'); }
+    const pb = nameProblem(jn.value, l);
+    if (pb) { showErr(pb); jn.focus(); return toast(pb, 4500); }
     if (n.split(' ').length < 2) { jn.focus(); return toast('Em nhập đủ họ và tên nhé'); }
-    if (!l) { jl.focus(); return toast('Em nhập lớp nhé'); }
-    localStorage.setItem('classlive:lop', l);
+    if (!pk.value) { $('#jp').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Em chọn một bạn trái cây hoặc con vật nhé'); }
+    localStorage.setItem('classlive:lop', l); localStorage.setItem('classlive:pet', pk.value);
     $('#jb').disabled = true;
     try {
       const old = me && me.code === c ? me.token : null;
-      const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null);
-      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l }));
+      const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null, pk.value);
+      KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, code: r.code, name: r.name, lop: r.lop || l, pet: r.pet || pk.value }));
       location.hash = '#/hs';
     } catch (er) { toast(errMsg(er), 4000); $('#jb').disabled = false; }
   };
@@ -122,7 +159,7 @@ async function dashboard(tab) {
       <div class="tabs"><button data-t="bai" class="${tab === 'bai' ? 'on' : ''}">Bài giảng</button><button data-t="phien" class="${tab === 'phien' ? 'on' : ''}">Lịch sử phiên</button></div>
     </div>
     <div id="body"><div class="empty">Đang tải…</div></div>
-  </div>`;
+  </div>${footer()}`;
   $('#out').onclick = async () => { await Store.signOut(); location.hash = '#/'; };
   $$('.tabs button').forEach(b => b.onclick = () => location.hash = '#/gv/' + b.dataset.t);
   const body = $('#body');
@@ -171,15 +208,19 @@ export async function pickZoom(cb) {
     <div class="zlist" id="zl"><div class="empty">Đang tải danh sách…</div></div>`);
   let cat;
   try { cat = await zoomCatalog(); } catch (e) { m.$('#zl').innerHTML = `<div class="empty">Không tải được danh sách bài zoom (${esc(e.message)})</div>`; return; }
+  const open = new Set();
   const draw = () => {
     const s = m.$('#zs').value.trim().toLowerCase(), norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
     const ns = norm(s);
     m.$('#zl').innerHTML = cat.map((g, gi) => {
       const ls = g.lessons.map((l, li) => ({ ...l, li })).filter(l => !ns || norm(l.title + ' ' + g.ten).includes(ns));
       if (!ls.length) return '';
-      return `<div class="grp"><span style="width:12px;height:12px;border-radius:4px;background:${esc(g.mau)}"></span>${esc(g.ic)} ${esc(g.ten)} <span class="dim" style="font-weight:600">(${ls.length})</span></div>` +
-        ls.map(l => `<div class="zl" data-g="${gi}" data-l="${l.li}"><span style="font-size:20px">${esc(l.ic)}</span><span>${esc(l.title)}</span></div>`).join('');
+      const on = ns || open.has(gi);
+      return `<div class="zg${on ? ' on' : ''}" style="--c:${esc(g.mau)}"><button type="button" class="zh" data-gi="${gi}">
+        <span class="zi">${esc(g.ic)}</span><span class="zt">${esc(g.ten)}<small>${ls.length} bài</small></span>${ic('down', 20)}</button>
+        ${on ? `<div class="zs">${ls.map(l => `<div class="zl" data-g="${gi}" data-l="${l.li}"><span style="font-size:20px">${esc(l.ic)}</span><span>${esc(l.title)}</span></div>`).join('')}</div>` : ''}</div>`;
     }).join('') || '<div class="empty">Không thấy bài nào</div>';
+    $$('.zh', m.el).forEach(e => e.onclick = () => { const i = +e.dataset.gi; open.has(i) ? open.delete(i) : open.add(i); if (!m.$('#zs').value.trim()) draw(); else { m.$('#zs').value = ''; open.clear(); open.add(i); draw(); } });
     $$('.zl', m.el).forEach(e => e.onclick = () => { const l = cat[+e.dataset.g].lessons[+e.dataset.l]; m.close(); cb(l); });
   };
   m.$('#zs').oninput = draw; draw(); m.$('#zs').focus();

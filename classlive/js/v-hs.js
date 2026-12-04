@@ -4,6 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { Stage } from './stage.js';
 import { makeCert } from './zoom.js';
+import { Garden, pet, petImg, petTag } from './pets.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -17,15 +18,16 @@ export async function studentView(app) {
 
   app.innerHTML = `<div class="hs" id="hs">
     <div class="ht">${glass('live', GR.sun, 32)}<div style="flex:1;min-width:0"><b id="tt" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ClassLive</b>
-      <span class="muted" style="font-size:12.5px">${esc(me.name)}${me.lop ? ' – ' + esc(me.lop) : ''} • phòng ${esc(me.code)}</span></div>
+      <span class="muted" style="font-size:12.5px">${petTag(me.pet, 20)}${esc(me.name)}${me.lop ? ' – ' + esc(me.lop) : ''} • phòng ${esc(me.code)}</span></div>
       <span class="pill" id="net"><span class="dot"></span><span>Trực tuyến</span></span>
       <button class="btn sm icon ghost" id="out" title="Rời phòng">${ic('door', 18)}</button></div>
     <div class="stagebox" id="sb"></div>
     <div id="qp"></div>
   </div>`;
   const box = $('#sb'), stage = new Stage(box, 'student');
-  const wait = h('<div class="lobby hide"></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
+  const wait = h('<div class="lobby gl hide"><div class="glass lbov hsw"></div></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
   box.append(wait, paused);
+  const garden = new Garden(wait);
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
   function apply(s, fromServer) {
@@ -78,7 +80,13 @@ export async function studentView(app) {
     $('#tt').textContent = st.title;
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
-    if (st.status === 'lobby') wait.innerHTML = `${glass('clock', GR.sky, 80, 'circle')}<h2 style="font-size:26px">Em đã vào lớp!</h2><div class="muted" style="font-size:18px">Chờ cô bắt đầu trình chiếu nhé…</div>`;
+    garden.active(st.status === 'lobby');
+    if (st.status === 'lobby') {
+      const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
+      $('.lbov', wait).innerHTML = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
+        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div></div>`;
+      garden.update(ppl.map(x => ({ key: x.n, name: x.n, pet: x.p, me: x.m })));
+    }
     paused.classList.toggle('hide', st.status !== 'paused');
     if (st.status === 'ended') return drawResult();
     if (st.status !== 'paused' || !stage.cur) stage.show(st.slide && st.slide.type === 'quiz' ? { ...st.slide } : st.slide, { empty: 'Đang chờ slide…' });
@@ -127,7 +135,7 @@ export async function studentView(app) {
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0;
     qp.innerHTML = `<div class="glass res">
       ${glass('trophy', GR.gold, 90, 'circle')}
-      <h2 style="font-size:24px;margin-top:6px">${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
+      <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
       <div id="cert">${dat ? `<div class="state ok">🎓 Em đúng ${ok}/${T} câu – đạt chứng nhận! Đang tạo giấy chứng nhận…</div>`
@@ -155,5 +163,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

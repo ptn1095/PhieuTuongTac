@@ -3,6 +3,7 @@ import { Store } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, confirmBox, errMsg, joinLink, LET } from './ui.js';
 import { Stage } from './stage.js';
+import { Garden, petTag } from './pets.js';
 
 export async function liveView(app, sid) {
   const D = await Store.loadSession(sid);
@@ -41,9 +42,10 @@ export async function liveView(app, sid) {
   </div>`;
   const box = $('#sb');
   const stage = new Stage(box, 'teacher', { onZoom });
-  const lobby = h('<div class="lobby hide"></div>'), pausedOv = h('<div class="pill hide" style="position:absolute;left:14px;top:14px;z-index:6;background:rgba(255,194,61,.25);border-color:rgba(255,194,61,.6)">⏸ Đang tạm dừng – màn hình học sinh giữ nguyên</div>');
+  const lobby = h('<div class="lobby gl hide"><div class="glass lbov"></div><div class="lbbot"></div></div>'), pausedOv = h('<div class="pill hide" style="position:absolute;left:14px;top:14px;z-index:6;background:rgba(255,194,61,.25);border-color:rgba(255,194,61,.6)">⏸ Đang tạm dừng – màn hình học sinh giữ nguyên</div>');
   const zq = h('<div class="glass zoomq hide"></div>');
   box.append(lobby, pausedOv, zq);
+  const garden = new Garden(lobby);
 
   const pubSlide = (i, z) => {
     const it = items[i]; if (!it) return {};
@@ -170,14 +172,15 @@ export async function liveView(app, sid) {
     if (S.status === 'lobby') {
       let qr = '';
       if (window.qrcode) { const m = window.qrcode(0, 'M'); m.addData(joinLink(S.join_code)); m.make(); qr = m.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
-      lobby.innerHTML = `<div class="row" style="gap:34px;justify-content:center">${qr ? `<div class="qrbox">${qr}<div>Quét để vào lớp</div></div>` : ''}
-        <div><div class="muted" style="font-size:20px">Vào <b style="color:var(--ink)">${esc(joinLink(S.join_code).replace(/^https?:\/\//, '').split('#')[0])}</b> rồi nhập mã</div>
-        <div class="big grad">${esc(S.join_code.replace(/(\d{3})(\d{3})/, '$1 $2'))}</div></div></div>
-        <div class="muted" style="font-size:18px">${D.participants.length} học sinh đã vào</div>
-        <div class="chips">${D.participants.map(p => `<span>${esc(p.name)}${p.lop ? ` <small class="dim">${esc(p.lop)}</small>` : ''}</span>`).join('')}</div>
-        <button class="btn pri lg" id="bg">${ic('play', 22)} Bắt đầu trình chiếu</button>`;
+      $('.lbov', lobby).innerHTML = `${qr ? `<div class="qrbox">${qr}<div>Quét để vào lớp</div></div>` : ''}
+        <div><div class="muted" style="font-size:17px">Vào <b style="color:var(--ink)">${esc(joinLink(S.join_code).replace(/^https?:\/\//, '').split('#')[0])}</b> rồi nhập mã</div>
+        <div class="big grad">${esc(S.join_code.replace(/(\d{3})(\d{3})/, '$1 $2'))}</div></div>
+        <div class="lbcount">${ic('users', 26)} <b>${D.participants.length}</b> học sinh đã vào</div>`;
+      $('.lbbot', lobby).innerHTML = `<button class="btn pri lg" id="bg">${ic('play', 22)} Bắt đầu trình chiếu</button>`;
       $('#bg', lobby).onclick = async () => { await push({ status: 'live' }); go(idx, 1); };
     }
+    garden.active(S.status === 'lobby');
+    if (S.status === 'lobby') garden.update(D.participants.map(p => ({ key: p.id, name: p.name, pet: p.pet })));
     // khung câu đố bài zoom
     if (it && it.type === 'zoom' && zquiz && S.status !== 'lobby') {
       const qid = zqid(zquiz), active = S.active_question_id === qid, n = D.answers.filter(a => a.qid === qid).length;
@@ -209,7 +212,7 @@ export async function liveView(app, sid) {
     } else if (side === 'p') {
       const ps = D.participants.slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
       const done = new Set(ansQ.map(a => a.participant_id));
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${petTag(p.pet)}${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
         ${qid ? `<span class="st ${done.has(p.id) ? 'done' : 'wait'}">${done.has(p.id) ? 'Đã trả lời' : 'Chưa'}</span>` : ''}
         <button class="x" data-rm="${p.id}" title="Mời ra khỏi phòng">${ic('x', 16)}</button></div>`).join('')}</div>`
         : `<div class="empty">Chưa có học sinh nào. Đưa mã <b>${esc(S.join_code)}</b> cho cả lớp nhé.</div>`;
@@ -217,7 +220,7 @@ export async function liveView(app, sid) {
     } else {
       const sc = {}; D.answers.forEach(a => sc[a.participant_id] = (sc[a.participant_id] || 0) + a.points);
       const ps = D.participants.map(p => ({ ...p, sc: sc[p.id] || 0 })).sort((a, b) => b.sc - a.sc);
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map((p, i) => `<div class="p"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>${esc(p.name)}<span class="st done" style="margin-left:auto">${p.sc}</span></div>`).join('')}</div>` : '<div class="empty">Chưa có điểm</div>';
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map((p, i) => `<div class="p"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span>${petTag(p.pet)}${esc(p.name)}<span class="st done" style="margin-left:auto">${p.sc}</span></div>`).join('')}</div>` : '<div class="empty">Chưa có điểm</div>';
     }
   }
   $$('.side .tabs button').forEach(b => b.onclick = () => { side = b.dataset.s; drawSide(); });
@@ -248,5 +251,5 @@ export async function liveView(app, sid) {
   showStage();
   if (!S.slide || !S.slide.type) await push({ idx, slide: pubSlide(idx, zstate) });
   else render();
-  return { destroy() { stage.destroy(); unwatch(); clearInterval(poll); clearInterval(tick); removeEventListener('keydown', key); } };
+  return { destroy() { garden.destroy(); stage.destroy(); unwatch(); clearInterval(poll); clearInterval(tick); removeEventListener('keydown', key); } };
 }
