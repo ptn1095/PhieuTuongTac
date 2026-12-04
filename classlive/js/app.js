@@ -35,14 +35,14 @@ async function route() {
   const p = (location.hash.replace(/^#\/?/, '') || '').split('/');
   try {
     if (p[0] === 'join' || p[0] === '') return home(p[1] || '');
-    if (p[0] === 'hs') return view = (await import('./v-hs.js')).studentView(app);
+    if (p[0] === 'hs') return view = await (await import('./v-hs.js')).studentView(app);
     if (p[0] === 'gv') {
       const user = await Store.getUser();
       if (!user) return login();
-      if (p[1] === 'bai') return view = (await import('./v-editor.js')).editorView(app, p[2]);
-      if (p[1] === 'live') return view = (await import('./v-live.js')).liveView(app, p[2]);
-      if (p[1] === 'baocao') return view = (await import('./v-report.js')).reportView(app, p[2]);
-      return dashboard(p[1] || 'bai');
+      if (p[1] === 'bai') return view = await (await import('./v-editor.js')).editorView(app, p[2]);
+      if (p[1] === 'live') return view = await (await import('./v-live.js')).liveView(app, p[2]);
+      if (p[1] === 'baocao') return view = await (await import('./v-report.js')).reportView(app, p[2]);
+      return await dashboard(p[1] || 'bai');
     }
     home('');
   } catch (e) { console.error(e); app.innerHTML = `${topbar()}<div class="wrap"><div class="glass empty">${esc(errMsg(e))}</div></div>`; }

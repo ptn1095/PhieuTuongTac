@@ -30,4 +30,11 @@ export const sec = ms => ms == null || isNaN(ms) ? '–' : (ms / 1000).toFixed(1
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'i' + Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 12);
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 export const joinLink = code => location.href.split('#')[0] + '#/join/' + code;
-export const errMsg = e => (e && (e.message || e.error_description)) || 'Có lỗi, thử lại nhé';
+const ERRS = [
+  [/schema cache|does not exist|Could not find the (table|function)/i, 'Máy chủ Supabase chưa được cài đặt đầy đủ. Cô vào supabase.com → dự án → SQL Editor, dán toàn bộ tệp classlive/supabase.sql rồi bấm Run, sau đó tải lại trang này.'],
+  [/Invalid login credentials/i, 'Sai email hoặc mật khẩu. Nếu chưa có tài khoản, bấm "Chưa có tài khoản? Đăng ký".'],
+  [/Email not confirmed/i, 'Email chưa được xác nhận. Cô mở hộp thư, bấm đường link xác nhận rồi đăng nhập lại.'],
+  [/already registered|already been registered/i, 'Email này đã có tài khoản. Cô bấm Đăng nhập bằng mật khẩu đã đặt.'],
+  [/Password should be at least/i, 'Mật khẩu cần ít nhất 6 kí tự.'],
+  [/Failed to fetch|NetworkError|Load failed/i, 'Không kết nối được máy chủ. Kiểm tra mạng; nếu mạng tốt thì có thể dự án Supabase đang tạm ngủ – vào supabase.com, mở dự án và bấm Restore.']];
+export const errMsg = e => { const m = (e && (e.message || e.error_description)) || ''; const f = ERRS.find(([r]) => r.test(m)); return f ? f[1] : m || 'Có lỗi, thử lại nhé'; };
