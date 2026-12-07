@@ -3,13 +3,13 @@
 import { Store, KV } from './store.js';
 import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { pet } from './pets.js';
-import { EVO, MAXEVO, evoStage, evoNext, evoHTML, evoStars, evoSound } from './evo.js';
-
+import { EVO, MAXEVO, evoStage, evoNext, evoHTML, evoStars, celebrateEvo } from './evo.js';
+import { permFor } from './shuffle.js';
 
 const PK = 'classlive:selfpend';
 
 export function selfPlay(qp, root, me, setNet, scene) {
-  let cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null;
+  let shuf = false, cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null;
   const petId = me.pet, petName = (pet(petId) || {}).name || 'Bạn đồng hành';
   // bạn đồng hành đi lại trên bãi cỏ phía dưới + thẻ cấp tiến hoá
   function drawCorner() {
@@ -90,21 +90,22 @@ export function selfPlay(qp, root, me, setNet, scene) {
     }
     const q = cur && cur.question; if (!q) return;
     const done = phase === 'fb', a = fb && fb.a, mine = fb ? fb.mine : null;
+    const P = shuf ? permFor(me.pid + '|' + q.id, q.o) : q.o.map((_, i) => i), L = c => LET[P.indexOf(c)];   // ô thứ i hiện lựa chọn gốc P[i]
     let msg = '';
     if (phase === 'sending') msg = `<div class="state">⏳ Đang chấm…</div>`;
     else if (done) {
       const why = fb.why ? ' ' + esc(fb.why) : '';
-      if (fb.timeout) msg = `<div class="state bad">⏰ Hết giờ!${a != null ? ` Đáp án đúng là <b>${LET[a]}</b>.` : ''}${why}</div>`;
+      if (fb.timeout) msg = `<div class="state bad">⏰ Hết giờ!${a != null ? ` Đáp án đúng là <b>${L(a)}</b>.` : ''}${why}</div>`;
       else if (fb.correct) msg = `<div class="state ok">🎉 Chính xác! +${fb.points} điểm${why}</div>`;
-      else msg = `<div class="state bad">Chưa đúng${a != null ? ` – đáp án đúng là <b>${LET[a]}</b>` : ''}.${why}</div>`;
+      else msg = `<div class="state bad">Chưa đúng${a != null ? ` – đáp án đúng là <b>${L(a)}</b>` : ''}.${why}</div>`;
       msg += `<button class="btn pri" id="nq" style="align-self:center">${idx >= total ? 'Xem kết quả' : 'Câu tiếp theo'} ▶</button>`;
     }
     qp.innerHTML = `<div class="glass qpanel pop">
       <div class="qbar"><span class="pill">Câu ${Math.min(total, done ? idx : idx + 1)}/${total}</span><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && phase === 'q' ? '' : 'hide'}" id="tm"></span></div>
       <div class="qprog"><i style="width:${Math.round(100 * idx / Math.max(1, total))}%"></i></div>
       <div class="qt">${esc(q.q)}</div>
-      <div class="ansgrid">${q.o.map((t, i) => `<button class="ans L${LET[i]} ${mine === i ? 'sel' : ''} ${phase !== 'q' ? 'lock' : ''} ${done && a != null ? (i === a ? 'okA' : 'badA') : ''} ${done && a == null && mine === i ? (fb.correct ? 'okA' : 'badA') : ''}" data-i="${i}" ${phase !== 'q' ? 'disabled' : ''}>
-        <b>${LET[i]}</b><span>${esc(t)}</span></button>`).join('')}</div>
+      <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${mine === i ? 'sel' : ''} ${phase !== 'q' ? 'lock' : ''} ${done && a != null ? (i === a ? 'okA' : 'badA') : ''} ${done && a == null && mine === i ? (fb.correct ? 'okA' : 'badA') : ''}" data-i="${i}" ${phase !== 'q' ? 'disabled' : ''}>
+        <b>${LET[di]}</b><span>${esc(q.o[i])}</span></button>`).join('')}</div>
       ${phase === 'q' ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn</div>` : ''}
       ${msg}</div>`;
     $$('.ans', qp).forEach(b => b.onclick = () => { if (!b.disabled) answer(+b.dataset.i); });
@@ -124,32 +125,20 @@ export function selfPlay(qp, root, me, setNet, scene) {
   // màn chúc mừng tiến hoá
   function celebrate(from, to) {
     if (dead) return;
-    evoSound();
-    const conf = Array.from({ length: 36 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--d:${(Math.random() * 1.2).toFixed(2)}s;--c:${['#FFD23F', '#FF7EB3', '#5CC8FF', '#45E0BC', '#B58BFF', '#FFA62B'][i % 6]};--r:${Math.round(Math.random() * 360)}deg"></i>`).join('');
-    celeb = h(`<div class="evocel"><div class="rays"></div><div class="conf">${conf}</div>
-      <div class="glass box">
-        <div class="t grad">Chúc mừng em!</div>
-        <div class="swap"><div class="old">${evoHTML(petId, from, 170)}</div><div class="new">${evoHTML(petId, to, 170)}</div></div>
-        <div class="n"><b>${esc(petName)}</b> đã <b class="lv">${esc(EVO[to].n.toLowerCase())}</b></div>
-        ${evoStars(to)}
-        <div class="ed">✨ ${esc(EVO[to].d)}</div>
-        <button class="btn pri lg" id="cg">Tiếp tục ▶</button></div></div>`);
-    document.body.append(celeb);
-    const close = () => { if (!celeb) return; celeb.remove(); celeb = null; clearTimeout(ct); next(); };
-    celeb.querySelector('#cg').onclick = close;
-    const ct = setTimeout(close, 5200);
+    celeb = celebrateEvo(petId, from, to, 5200, () => { celeb = null; next(); });
   }
 
   return {
     // trạng thái chung của phòng thay đổi (bắt đầu / tạm dừng / tiếp tục)
     update(st) {
       if (dead) return;
+      if (!!st.shuffle !== shuf) { shuf = !!st.shuffle; if (phase === 'q') draw(); }
       if (st.status !== status) {
         status = st.status;
         if (status === 'paused') { clearTimeout(nextT); phase = 'paused'; draw(); }
         else if (status === 'live' && (phase === 'paused' || phase === 'wait' || phase === '')) load();
       } else if (!cur && !loading) load();
     },
-    destroy() { dead = true; clearInterval(tt); clearTimeout(nextT); clearTimeout(retryT); scene.setCard(''); if (celeb) celeb.remove(); root.classList.remove('selfm', 'qonly'); }
+    destroy() { dead = true; clearInterval(tt); clearTimeout(nextT); clearTimeout(retryT); scene.setCard(''); if (celeb) celeb.close(); root.classList.remove('selfm', 'qonly'); }
   };
 }

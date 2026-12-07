@@ -4,6 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, confirmBox, errMsg, joinLink, LET } from './ui.js';
 import { Stage } from './stage.js';
 import { Garden, petTag } from './pets.js';
+import { evoHTML, evoStage, EVO } from './evo.js';
 
 export async function liveView(app, sid) {
   const D = await Store.loadSession(sid);
@@ -12,7 +13,7 @@ export async function liveView(app, sid) {
   document.title = 'ClassLive • ' + S.title;
   if (settings.mode === 'self') return (await import('./v-self.js')).selfLiveView(app, sid, D);   // học sinh tự chơi
   const Q = {}; D.questions.forEach(q => Q[q.qid] = q);
-  let idx = S.current_slide || 0, zstate = (S.slide && S.slide.z) || null, zquiz = null, skew = 0, side = 'q', peek = false, busy = false, closing = false;
+  let auto = null, idx = S.current_slide || 0, zstate = (S.slide && S.slide.z) || null, zquiz = null, skew = 0, side = 'q', peek = false, busy = false, closing = false;
 
   app.innerHTML = `<div class="live" id="lv">
     <div class="glass lt">
@@ -47,6 +48,8 @@ export async function liveView(app, sid) {
   const lobby = h('<div class="lobby gl hide"><div class="glass lbov"></div><div class="lbbot"></div></div>'), pausedOv = h('<div class="pill hide" style="position:absolute;left:14px;top:14px;z-index:6;background:rgba(255,194,61,.25);border-color:rgba(255,194,61,.6)">⏸ Đang tạm dừng – màn hình học sinh giữ nguyên</div>');
   const zq = h('<div class="glass zoomq hide"></div>');
   box.append(lobby, pausedOv, zq);
+  const nxo = h('<div class="nextq hide"></div>');   // sau khi hiện đáp án: câu tiếp theo / dừng ở câu này (trên thanh điều khiển)
+  $('#tm').after(nxo);
   const garden = new Garden(lobby);
   const ungw = Store.gardenWatch ? Store.gardenWatch(sid, m => { if (S.status === 'lobby' && m && m.p) garden.remote(m.p, m); }) : () => {};
 
@@ -72,9 +75,9 @@ export async function liveView(app, sid) {
 
   async function go(i, dir = 1) {
     if (i < 0 || i >= items.length || busy) return;
-    busy = true;
+    busy = true; stopAuto(true);
     try {
-      if (isOpen()) await closeQ();
+      if (isOpen()) await closeQ(true);
       idx = i; const it = items[i];
       zstate = it.type === 'zoom' ? { s: dir < 0 ? -1 : 1, r: 0 } : null; zquiz = null;
       showStage();
@@ -101,6 +104,7 @@ export async function liveView(app, sid) {
   }
   const zqid = z => `z|${items[idx].id}|${z.frame}`;
   async function openQ(qid) {
+    stopAuto(true);
     try { apply(await Store.openQuestion(sid, qid)); Q[qid].opened_at = Q[qid].opened_at || Date.now(); side = 'q'; } catch (e) { toast(errMsg(e)); }
   }
   async function openZoomQ() {
@@ -113,12 +117,42 @@ export async function liveView(app, sid) {
     }
     await openQ(qid);
   }
-  async function closeQ() {
+  async function closeQ(leaving) {
     if (closing) return; closing = true;
     try {
       const st = await Store.closeQuestion(sid, settings.showAnswer !== false, settings.showStats !== false);
       apply(st); afterReveal();
+      if (!leaving) startAuto();
     } catch (e) { toast(errMsg(e)); } finally { closing = false; }
+  }
+  // ----- sau khi hiện đáp án: tự chuyển câu tiếp theo sau 2 giây, trừ khi cô bấm Dừng ở câu này -----
+  const AUTO_MS = 2000;
+  const hasNext = () => idx < items.length - 1;
+  function startAuto() {
+    const it = items[idx];
+    if (!it || it.type !== 'quiz' || !hasNext()) { drawNext(); return; }
+    stopAuto(true);
+    auto = settings.autoNext !== false && S.status === 'live' ? { end: Date.now() + AUTO_MS, t: setTimeout(() => { auto = null; go(idx + 1, 1); }, AUTO_MS) } : { held: true };
+    drawNext();
+  }
+  function stopAuto(clear) { if (auto && auto.t) clearTimeout(auto.t); auto = clear ? null : { held: true }; drawNext(); }
+  function drawNext() {
+    const it = items[idx], show = it && it.type === 'quiz' && S.question_status === 'closed' && S.active_question_id === it.id && S.status !== 'lobby';
+    nxo.classList.toggle('hide', !show);
+    if (show && hasNext()) $('#oq').classList.add('hide');   // nhường chỗ cho nút Câu hỏi tiếp theo
+    if (!show) return;
+    const run = auto && auto.end;
+    nxo.innerHTML = `${hasNext() ? `<button class="btn pri" id="nxg">Câu hỏi tiếp theo ▶</button>` : ''}${run ? `<button class="btn" id="nxp">⏸ Dừng ở câu này</button>` : ''}
+      <div class="nxt">${run ? `Tự chuyển sau <b id="nxs">2</b> giây<div class="nxb"><i></i></div>` : hasNext() ? 'Đang dừng ở câu này' : '🏁 Câu cuối'}</div>`;
+    if (run) { const b = nxo.querySelector('.nxb i'); b.style.animationDuration = Math.max(0, auto.end - Date.now()) + 'ms'; }
+    const g = nxo.querySelector('#nxg'); if (g) g.onclick = () => { stopAuto(true); go(idx + 1, 1); };
+    const pz = nxo.querySelector('#nxp'); if (pz) pz.onclick = () => stopAuto(false);
+  }
+  // cả lớp (các em đang trực tuyến) đã trả lời → tự đóng câu và hiện đáp án
+  function checkAll() {
+    if (settings.autoReveal === false || !isOpen() || closing || S.status !== 'live') return;
+    const qid = S.active_question_id, n = D.answers.filter(a => a.qid === qid).length, need = D.participants.filter(online).length;
+    if (n > 0 && need > 0 && n >= need && D.participants.filter(online).every(p => D.answers.some(a => a.qid === qid && a.participant_id === p.id))) closeQ();
   }
   function afterReveal() {
     const r = S.reveal, qid = S.active_question_id;
@@ -147,6 +181,7 @@ export async function liveView(app, sid) {
       if (rem <= 0) closeQ();
     } else if (isOpen()) { el.classList.remove('hide', 'low'); el.textContent = '⏱ ∞'; }
     else el.classList.add('hide');
+    const ns = document.getElementById('nxs'); if (ns && auto && auto.end) ns.textContent = Math.max(0, Math.ceil((auto.end - Date.now()) / 1000));
   }, 250);
 
   // ----- vẽ -----
@@ -199,7 +234,7 @@ export async function liveView(app, sid) {
       $$('[data-z]', zq).forEach(b => b.onclick = () => b.dataset.z === 'open' ? openZoomQ() : closeQ());
     } else zq.classList.add('hide');
     if (it && it.type === 'quiz') stage.updateQuiz({ ...it, points: Q[it.id]?.points ?? it.points, time: Q[it.id]?.time_limit ?? it.time }, quizExtra());
-    drawSide();
+    drawSide(); drawNext(); checkAll();
   }
   function drawSide() {
     $$('.side .tabs button').forEach(b => b.classList.toggle('on', b.dataset.s === side));
@@ -220,8 +255,10 @@ export async function liveView(app, sid) {
       $('#pk', bd).onclick = () => { peek = !peek; render(); };
     } else if (side === 'p') {
       const ps = D.participants.slice().sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+      const nq = Math.max(Object.keys(Q).length, items.filter(x => x.type === 'quiz').length);
+      const lv = p => evoStage(D.answers.filter(a => a.participant_id === p.id && a.correct && Q[a.qid] && (Q[a.qid].closed_at || (a.qid !== S.active_question_id || !isOpen()))).length, nq);
       const done = new Set(ansQ.map(a => a.participant_id));
-      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span>${petTag(p.pet)}${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
+      bd.innerHTML = ps.length ? `<div class="plist">${ps.map(p => `<div class="p"><span class="dot ${online(p) ? '' : 'off'}"></span><span title="${esc(EVO[lv(p)].n)}">${evoHTML(p.pet, lv(p), 34)}</span>${esc(p.name)}${p.lop ? ` <span class="dim" style="font-size:12.5px">${esc(p.lop)}</span>` : ''}
         ${qid ? `<span class="st ${done.has(p.id) ? 'done' : 'wait'}">${done.has(p.id) ? 'Đã trả lời' : 'Chưa'}</span>` : ''}
         <button class="x" data-rm="${p.id}" title="Mời ra khỏi phòng">${ic('x', 16)}</button></div>`).join('')}</div>`
         : `<div class="empty">Chưa có học sinh nào. Đưa mã <b>${esc(S.join_code)}</b> cho cả lớp nhé.</div>`;
@@ -234,9 +271,10 @@ export async function liveView(app, sid) {
   // ----- nút -----
   $('#nx').onclick = next; $('#pv').onclick = prev;
   $('#oq').onclick = () => { const it = items[idx]; if (it.type === 'quiz') openQ(it.id); else openZoomQ(); };
-  $('#cq').onclick = closeQ;
+  $('#cq').onclick = () => closeQ();
   $('#rv').onclick = async () => { apply(await Store.reveal(sid, true, true)); afterReveal(); };
   $('#ps').onclick = async () => {
+    if (auto && auto.t) stopAuto(false);
     if (S.status === 'paused') await push({ status: 'live', idx, slide: pubSlide(idx, zstate) });
     else await push({ status: 'paused' });
   };

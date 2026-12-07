@@ -144,11 +144,11 @@ language sql stable as $$
     'id', s.id, 'title', s.title, 'code', s.join_code, 'status', s.status, 'rev', s.rev,
     'idx', s.current_slide, 'total', jsonb_array_length(s.items), 'slide', s.slide,
     'qid', s.active_question_id, 'qstatus', s.question_status, 'question', s.question,
-    'reveal', s.reveal, 'mode', coalesce(s.settings->>'mode', 'live'), 'now', (extract(epoch from now()) * 1000)::bigint)
+    'reveal', s.reveal, 'mode', coalesce(s.settings->>'mode', 'live'), 'shuffle', coalesce((s.settings->>'shuffle')::boolean, false), 'now', (extract(epoch from now()) * 1000)::bigint)
 $$;
 
 -- phiên bản mã máy chủ (trang web kiểm tra trước khi dùng tính năng mới)
-create or replace function public.cl_version() returns int language sql immutable as $$ select 2 $$;
+create or replace function public.cl_version() returns int language sql immutable as $$ select 3 $$;
 
 -- ---------- Giáo viên ----------
 create or replace function public.cl_create_session(p_lecture uuid, p_title text, p_items jsonb, p_questions jsonb, p_settings jsonb)
@@ -316,13 +316,18 @@ end $$;
 
 create or replace function public.cl_state(p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare p participants; s sessions; mine jsonb;
+declare p participants; s sessions; mine jsonb; v_nq int; v_nc int;
 begin
   update participants set last_seen = now() where token = p_token returning * into p;
   if p.id is null then raise exception 'Em chưa vào phòng'; end if;
   select * into s from sessions where id = p.session_id;
   select coalesce(jsonb_object_agg(qid, choice), '{}') into mine from answers where participant_id = p.id;
-  return cl_public(s) || jsonb_build_object('me', jsonb_build_object('id', p.id, 'name', p.name, 'lop', p.lop, 'pet', p.pet, 'answers', mine))
+  -- tiến hoá: số câu hỏi của phiên và số câu đúng ở các câu đã đóng (câu đang mở chưa tính để không lộ đúng / sai)
+  select count(*) into v_nq from session_questions where session_id = s.id;
+  v_nq := greatest(v_nq, (select count(*) from jsonb_array_elements(s.items) x where x->>'type' = 'quiz'));
+  select count(*) into v_nc from answers a join session_questions q on q.session_id = a.session_id and q.qid = a.qid
+    where a.participant_id = p.id and a.correct and q.closed_at is not null;
+  return cl_public(s) || jsonb_build_object('nq', v_nq, 'me', jsonb_build_object('id', p.id, 'name', p.name, 'lop', p.lop, 'pet', p.pet, 'answers', mine, 'nc', v_nc))
     || case when s.status = 'lobby' then jsonb_build_object('people', (select coalesce(jsonb_agg(jsonb_build_object('n', x.name, 'p', x.pet, 'm', x.id = p.id) order by x.joined_at), '[]')
          from participants x where x.session_id = s.id)) else '{}'::jsonb end;   -- khu vườn chờ: tên + bạn đồng hành của cả phòng
 end $$;

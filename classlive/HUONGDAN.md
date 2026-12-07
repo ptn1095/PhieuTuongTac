@@ -34,10 +34,13 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 3. Chuyển slide: nút ◀ ▶, phím ← →, Space, hoặc bút trình chiếu. Màn hình học sinh đi theo ngay; học sinh không tự chuyển được.
    Với bài zoom, ▶ đi từng bước trong bài (kể cả hiện dần đáp án trong bảng 4 bước), hết bài mới sang slide tiếp theo.
 4. Câu hỏi tự bật khi tới slide câu hỏi hoặc khung đố vui trong bài zoom (hoặc bấm **Mở câu hỏi**). Bảng bên phải cho biết bao nhiêu em đã / chưa trả lời; nút **Xem** để nhìn tỉ lệ A/B/C/D.
-5. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp. Khi có câu hỏi, máy học sinh chỉ hiện câu hỏi (ẩn slide). Trong bài zoom, khung đố vui không tự báo đúng / sai mà chờ cô đóng câu hỏi mới hiện đáp án, pháo hoa và số bạn trả lời đúng (mở bài zoom riêng ngoài ClassLive thì vẫn báo ngay như cũ).
+5. **Tự hiện đáp án & tự chuyển câu** (bật sẵn, tắt được trong hộp Bắt đầu Live): khi **tất cả học sinh đang trực tuyến đã trả lời**, câu hỏi tự đóng và hiện đáp án. Sau khi hiện đáp án, thanh dưới có nút **Câu hỏi tiếp theo ▶** và **⏸ Dừng ở câu này**; cô không bấm gì thì **2 giây** sau tự sang câu tiếp theo. Bấm *Dừng ở câu này* để giảng thêm, xong bấm *Câu hỏi tiếp theo*.
+   **Đảo A/B/C/D cho từng em**: cả lớp cùng một câu nhưng mỗi em thấy thứ tự lựa chọn khác nhau (máy vẫn chấm đúng; màn hình cô giữ thứ tự gốc, thống kê theo thứ tự gốc). Câu có lựa chọn kiểu *Cả A và B* giữ nguyên thứ tự.
+   **Tiến hoá**: bạn đồng hành của học sinh cũng tiến hoá như chế độ tự chơi (mỗi chặng 20% số câu trả lời đúng, tính khi câu hỏi đã đóng), có màn chúc mừng; tab **Học sinh** của cô hiện bạn đồng hành theo cấp của từng em.
+6. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp. Khi có câu hỏi, máy học sinh chỉ hiện câu hỏi (ẩn slide). Trong bài zoom, khung đố vui không tự báo đúng / sai mà chờ cô đóng câu hỏi mới hiện đáp án, pháo hoa và số bạn trả lời đúng (mở bài zoom riêng ngoài ClassLive thì vẫn báo ngay như cũ).
    Trong giờ không xếp hạng học sinh; bảng xếp hạng chỉ có khi kết thúc phiên.
-6. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
-7. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
+7. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
+8. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
 
 ### Chế độ học sinh tự chơi (bài chỉ có câu hỏi, VD bài ôn tập)
 - **Bắt đầu Live** → chọn thẻ **🏃 Học sinh tự chơi** (chỉ hiện khi bài gồm câu hỏi và trang chữ, không có PDF / bài zoom). Máy nhớ lựa chọn cho lần sau.
@@ -47,7 +50,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - Dưới câu hỏi có **dải phong cảnh** (bãi cỏ, cây thuỷ tinh); bạn đồng hành (đã tiến hoá) thỉnh thoảng đi qua đi lại, nhún nhảy; góc phải có thẻ cấp tiến hoá, số sao và *còn mấy câu đúng nữa để tiến hoá*.
 - Màn hình cô: **Đường đua tiến hoá** – mỗi em một làn, bạn đồng hành chạy theo số câu đúng, phần xanh nhạt là số câu đã làm; xếp hạng tự đổi chỗ; góc phải báo *“An tiến hoá lên Cấp 3”*. Dưới cùng: số em đã làm xong, tỉ lệ đúng, số em đạt chứng nhận. **Tạm dừng** thì các em chờ, bấm **Tiếp tục** câu đang làm được tính lại giờ.
 - **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
-- Lần đầu dùng: cô cần chạy lại tệp `supabase.sql` một lần (xem mục 2, bước 3). Chưa chạy thì trang báo cho cô biết.
+- Khi có bản mới cần cập nhật máy chủ, trang sẽ báo cô chạy lại tệp `supabase.sql` (xem mục 2, bước 3).
 
 Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
 

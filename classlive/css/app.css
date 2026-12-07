@@ -467,3 +467,11 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .scene .scard .eb { height: 8px; border-radius: 9px; background: #EEEAF8; overflow: hidden; }
 .scene .scard .eb i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #FFD23F, #FF7EB3); transition: width .5s; }
 @media (max-width: 600px) { .scene .scard { min-width: 0; padding: 6px 10px; } .scene .scard b { font-size: 13px; } }
+
+/* giáo viên: sau khi hiện đáp án – câu tiếp theo / dừng ở câu này */
+.nextq { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; animation: pop .3s; }
+.nextq .nxt { font-weight: 800; font-size: 14px; color: var(--mute); min-width: 130px; }
+.nextq .nxb { height: 6px; border-radius: 9px; background: #EEEAF8; overflow: hidden; margin-top: 4px; }
+.nextq .nxb i { display: block; height: 100%; background: var(--sun); border-radius: 9px; animation: nxbar linear forwards; }
+@keyframes nxbar { from { width: 100%; } to { width: 0; } }
+.plist .p .evo { margin: -4px 0; }

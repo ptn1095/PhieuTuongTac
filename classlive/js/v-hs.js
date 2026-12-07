@@ -6,7 +6,8 @@ import { Stage } from './stage.js';
 import { makeCert } from './zoom.js';
 import { Garden, pet, petImg, petTag } from './pets.js';
 import { selfPlay } from './hs-self.js';
-import { evoHTML, evoStage, EVO } from './evo.js';
+import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from './evo.js';
+import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
@@ -15,7 +16,7 @@ export async function studentView(app) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
   if (!me) { location.hash = '#/'; return; }
   let lastKey = '', lastQid = null;
-  let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null, sp = null;
+  let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null, sp = null, k0 = null, celeb = null;
   const mine = {};                                   // qid -> lựa chọn đã được máy chủ ghi nhận
   const pending = () => JSON.parse(KV.getItem(PKEY) || '{}');
   const setPending = p => KV.setItem(PKEY, JSON.stringify(p));
@@ -43,7 +44,12 @@ export async function studentView(app) {
     const prevQ = st && st.qid, prevStatus = st && st.status;
     st = { ...st, ...s };
     if (st.slide && st.slide.type === 'zoom' && st.slide.url) KV.setItem('classlive:zurl', st.slide.url);   // khuôn giấy chứng nhận theo bài zoom vừa học
-    if (st.qid !== prevQ) pick = null;
+    if (st.qid !== prevQ) { pick = null; if (celeb && st.qstatus === 'open') celeb.close(); }   // câu mới mở: đóng màn chúc mừng
+    if (st.mode !== 'self' && st.nq && st.me && st.me.nc != null) {   // tiến hoá: mỗi chặng 20% số câu đúng
+      const k = evoStage(st.me.nc, st.nq), pid = (st.me && st.me.pet) || me.pet;
+      if (k0 == null) k0 = k;
+      else if (k > k0 && st.status !== 'ended') { const from = k0; k0 = k; if (celeb) celeb.close(); celeb = celebrateEvo(pid, from, k, 3500, () => { celeb = null; }); }
+    }
     if (st.status === 'ended' && prevStatus !== 'ended') loadResult();
     render();
   }
@@ -111,31 +117,37 @@ export async function studentView(app) {
     if (st.slide && st.slide.type === 'quiz' && stage.cur && stage.cur.type === 'quiz') stage.updateQuiz(st.slide, st.reveal && st.reveal.qid === st.slide.qid ? st.reveal : {});
     drawQuestion();
   }
+  const pidOf = () => (st && st.me && st.me.id) || me.pid;
+  const perm = (qid, o) => st && st.shuffle ? permFor(pidOf() + '|' + qid, o) : (o || []).map((_, i) => i);
   function drawQuestion() {
     const qp = $('#qp'), q = st.question, show = q && st.qid && (st.qstatus === 'open' || st.qstatus === 'closed') && st.status !== 'lobby';
     $('#hs').classList.toggle('hasq', !!show);
     $('#hs').classList.toggle('qonly', !!show && st.slide && st.slide.type === 'quiz');
-    scene.setPet(sz => evoHTML((st.me && st.me.pet) || me.pet, 0, sz), 'base'); scene.show(!!show);
+    { const pid = (st.me && st.me.pet) || me.pet, evo = st.nq && st.me && st.me.nc != null, n = evo ? evoNext(st.me.nc, st.nq) : { k: 0 };
+      scene.setPet(sz => evoHTML(pid, n.k, sz), 'e' + n.k);
+      scene.setCard(evo ? `<b>${esc(EVO[n.k].n)}</b>${evoStars(n.k)}<div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div><small>${n.k >= MAXEVO ? 'Đã tiến hoá cao nhất!' : `Còn ${n.left} câu đúng để tiến hoá`}</small>` : '');
+      scene.show(!!show); }
     if (!show) { qp.innerHTML = ''; lastKey = ''; return; }
     const sent = mine[st.qid], pend = pending()[st.qid], chosen = sent ?? (pend ? pend.choice : pick);
     const locked = sent != null || !!pend || st.qstatus !== 'open';
     const r = st.reveal && st.reveal.qid === st.qid ? st.reveal : null;
+    const P = perm(st.qid, q.o), L = c => LET[P.indexOf(c)];   // ô thứ i trên màn hình em là lựa chọn gốc P[i]
     let msg = '';
-    if (r && r.a != null && (sent != null)) msg = sent === r.a ? `<div class="state ok">🎉 Chính xác! ${r.why ? esc(r.why) : ''}</div>` : `<div class="state bad">Chưa đúng – đáp án đúng là <b>${LET[r.a]}</b>. ${r.why ? esc(r.why) : ''}</div>`;
-    else if (r && r.a != null) msg = `<div class="state">Đáp án đúng là <b>${LET[r.a]}</b>.</div>`;
-    else if (sent != null) msg = `<div class="state ok">✓ Đã gửi đáp án ${LET[sent]} – chờ cô công bố kết quả</div>`;
+    if (r && r.a != null && (sent != null)) msg = sent === r.a ? `<div class="state ok">🎉 Chính xác! ${r.why ? esc(r.why) : ''}</div>` : `<div class="state bad">Chưa đúng – đáp án đúng là <b>${L(r.a)}</b>. ${r.why ? esc(r.why) : ''}</div>`;
+    else if (r && r.a != null) msg = `<div class="state">Đáp án đúng là <b>${L(r.a)}</b>.</div>`;
+    else if (sent != null) msg = `<div class="state ok">✓ Đã gửi đáp án ${L(sent)} – chờ cô công bố kết quả</div>`;
     else if (pend) msg = `<div class="state">⏳ Đang gửi… (mạng yếu, máy sẽ tự gửi lại)</div>`;
     else if (st.qstatus === 'closed') msg = `<div class="state">Câu hỏi đã đóng</div>`;
     const tot = r && r.stats ? r.stats.reduce((a, b) => a + b, 0) : 0;
     // chỉ vẽ lại khi có gì thay đổi – tránh nháy màn hình mỗi lần máy hỏi lại máy chủ
-    const key = JSON.stringify([st.qid, st.qstatus, q.q, q.o, q.points, !!q.closes_at, chosen, locked, r && [r.a, r.why, r.stats], msg]);
+    const key = JSON.stringify([st.shuffle, st.nq, st.me && st.me.nc, st.qid, st.qstatus, q.q, q.o, q.points, !!q.closes_at, chosen, locked, r && [r.a, r.why, r.stats], msg]);
     if (key === lastKey) return tickTimer();
     const fresh = st.qid !== lastQid; lastKey = key; lastQid = st.qid;
     qp.innerHTML = `<div class="glass qpanel${fresh ? ' pop' : ''}">
       <div class="qbar"><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && st.qstatus === 'open' ? '' : 'hide'}" id="tm"></span></div>
       <div class="qt">${esc(q.q)}</div>
-      <div class="ansgrid">${q.o.map((t, i) => `<button class="ans L${LET[i]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>
-        <b>${LET[i]}</b><span>${esc(t)}${r && r.stats ? ` <small style="opacity:.85">(${Math.round(100 * r.stats[i] / Math.max(1, tot))}%)</small>` : ''}</span></button>`).join('')}</div>
+      <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>
+        <b>${LET[di]}</b><span>${esc(q.o[i])}${r && r.stats ? ` <small style="opacity:.85">(${Math.round(100 * r.stats[i] / Math.max(1, tot))}%)</small>` : ''}</span></button>`).join('')}</div>
       ${!locked ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn – gửi ngay</div>` : ''}
       ${msg}</div>`;
     $$('.ans', qp).forEach(b => b.onclick = () => { if (b.disabled) return; pick = +b.dataset.i; submit(); });
@@ -155,13 +167,13 @@ export async function studentView(app) {
     const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
-      ${st.mode === 'self' ? `<div style="display:grid;place-items:center">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
+      ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
       <div id="cert">${dat ? `<div class="state ok">🎓 Em đúng ${ok}/${T} câu – đạt chứng nhận! Đang tạo giấy chứng nhận…</div>`
         : `<div class="state">💪 Em đúng ${ok}/${T} câu. Cần đúng từ ${Math.ceil(PASS * T)} câu (80%) để nhận giấy chứng nhận – cố lên lần sau nhé!</div>`}</div>
-      <table class="tb" style="margin-top:14px">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[d.choice]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[d.a] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table>
+      <table class="tb" style="margin-top:14px">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[perm(d.qid, d.o).indexOf(d.choice)]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[perm(d.qid, d.o).indexOf(d.a)] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table>
       <a class="btn" style="margin-top:16px" href="#/" id="bk">${ic('door', 18)} Về trang chủ</a></div>`;
     $('#bk').onclick = () => KV.removeItem('classlive:me');
     if (dat) showCert(R, ok, T);
@@ -184,5 +196,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

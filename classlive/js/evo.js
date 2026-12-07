@@ -1,7 +1,7 @@
 // Bạn đồng hành tiến hoá trong chế độ học sinh tự chơi.
 // Mỗi chặng = 20% số câu hỏi trả lời ĐÚNG → lên một cấp (0 … 5).
 // Hình tiến hoá: ảnh bạn đồng hành + trang trí: c1 lấp lánh, c2 thêm cánh, c3 thêm vòng nền xanh, c4 vòng cầu vồng, c5 thêm vương miện.
-import { esc } from './ui.js';
+import { esc, h } from './ui.js';
 import { pet, petImg } from './pets.js';
 
 export const EVO = [
@@ -57,4 +57,24 @@ export function evoSound() {
       o.start(t + i * .09); o.stop(t + i * .09 + .65);
     });
   } catch (e) {}
+}
+
+// màn chúc mừng tiến hoá (pháo giấy, bạn đồng hành biến hình); tự đóng sau ms
+export function celebrateEvo(petId, from, to, ms, onClose) {
+  evoSound();
+  const conf = Array.from({ length: 36 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--d:${(Math.random() * 1.2).toFixed(2)}s;--c:${['#FFD23F', '#FF7EB3', '#5CC8FF', '#45E0BC', '#B58BFF', '#FFA62B'][i % 6]};--r:${Math.round(Math.random() * 360)}deg"></i>`).join('');
+  const el = h(`<div class="evocel"><div class="rays"></div><div class="conf">${conf}</div>
+    <div class="glass box">
+      <div class="t grad">Chúc mừng em!</div>
+      <div class="swap"><div class="old">${evoHTML(petId, from, 170)}</div><div class="new">${evoHTML(petId, to, 170)}</div></div>
+      <div class="n"><b>${esc((pet(petId) || {}).name || 'Bạn đồng hành')}</b> đã <b class="lv">${esc(EVO[to].n.toLowerCase())}</b></div>
+      ${evoStars(to)}
+      <div class="ed">✨ ${esc(EVO[to].d)}</div>
+      <button class="btn pri lg" id="cg">Tiếp tục ▶</button></div></div>`);
+  document.body.append(el);
+  let done = false;
+  const close = () => { if (done) return; done = true; clearTimeout(t); el.remove(); onClose && onClose(); };
+  el.querySelector('#cg').onclick = close;
+  const t = setTimeout(close, ms);
+  return { close };
 }

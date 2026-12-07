@@ -13,7 +13,7 @@ const now = () => Date.now();
 function pub(s) {
   return { id: s.id, title: s.title, code: s.join_code, status: s.status, rev: s.rev, idx: s.current_slide,
     total: s.items.length, slide: s.slide, qid: s.active_question_id, qstatus: s.question_status,
-    question: s.question, reveal: s.reveal, mode: (s.settings && s.settings.mode) || 'live', now: now() };
+    question: s.question, reveal: s.reveal, mode: (s.settings && s.settings.mode) || 'live', shuffle: !!(s.settings && s.settings.shuffle), now: now() };
 }
 const err = m => { const e = new Error(m); e.user = true; return e; };
 
@@ -187,7 +187,9 @@ function localStore() {
         p.last_seen = now();
         const s = sess(d, p.session_id), mine = {};
         d.answers.filter(a => a.participant_id === p.id).forEach(a => mine[a.qid] = a.choice);
-        const r = { ...pub(s), me: { id: p.id, name: p.name, lop: p.lop || '', pet: p.pet || '', answers: mine } };
+        const qs = d.questions.filter(q => q.session_id === s.id), nq = Math.max(qs.length, s.items.filter(x => x.type === 'quiz').length);
+        const nc = d.answers.filter(a => a.participant_id === p.id && a.correct && (qs.find(q => q.qid === a.qid) || {}).closed_at).length;
+        const r = { ...pub(s), nq, me: { id: p.id, name: p.name, lop: p.lop || '', pet: p.pet || '', answers: mine, nc } };
         if (s.status === 'lobby') r.people = d.participants.filter(x => x.session_id === s.id).sort((a, b) => a.joined_at - b.joined_at).map(x => ({ n: x.name, p: x.pet || '', m: x.id === p.id }));
         return r;
       });
@@ -213,7 +215,7 @@ function localStore() {
       return r;
     },
     // ----- học sinh tự chơi (giống cl_self / cl_self_answer trong supabase.sql) -----
-    async version() { return 2; },
+    async version() { return 3; },
     async selfState(token) {
       return tx(d => {
         const p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');

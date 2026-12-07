@@ -4,6 +4,7 @@ import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
 import { petPicker, petTag } from './pets.js';
+import { fixedOrder } from './shuffle.js';
 
 const app = $('#app');
 let view = null;
@@ -247,10 +248,8 @@ export async function pickZoom(cb) {
 
 // đảo vị trí các lựa chọn của một câu hỏi, đáp án đúng đổi theo.
 // Câu có lựa chọn kiểu "Cả A và B", "Tất cả đều đúng" thì giữ nguyên thứ tự.
-const CHUCAI = /(^|[^\p{L}\d$])[ABCD]\s*(và|,|hoặc|&)\s*[ABCD]([^\p{L}\d]|$)|(cả|đáp án|phương án|ý|câu)\s+[ABCD]([^\p{L}\d]|$)/u,
-  LIENQUAN = /tất cả (đều|các (đáp án|ý|phương án|câu))|cả (hai|ba|bốn) (đáp án|ý|phương án|câu|đều)|đều (đúng|sai)|(đáp án|ý|phương án|câu) (ở )?trên|không có (đáp án|ý|phương án|câu) nào/iu;
 function daoDapAn(it) {
-  if (it.type !== 'quiz' || !Array.isArray(it.o) || it.o.some(t => CHUCAI.test(String(t)) || LIENQUAN.test(String(t)))) return it;
+  if (it.type !== 'quiz' || fixedOrder(it.o)) return it;
   const ord = it.o.map((_, i) => i);
   for (let k = 0; k < 5; k++) {   // tránh trùng thứ tự cũ nếu được
     for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
@@ -274,7 +273,9 @@ export function startLive(lec) {
       <label class="switch lv"><input type="checkbox" id="o1" checked> Tự mở câu hỏi khi chuyển tới slide câu hỏi / câu đố trong bài zoom</label>
       <label class="switch"><input type="checkbox" id="o2" checked> <span class="lv">Hiện đáp án đúng khi đóng câu hỏi</span><span class="sf">Cho học sinh xem đáp án đúng sau mỗi câu</span></label>
       <label class="switch lv"><input type="checkbox" id="o3" checked> Hiện thống kê tỉ lệ chọn A / B / C / D khi đóng câu hỏi</label>
-      <label class="switch"><input type="checkbox" id="o6" ${localStorage.getItem('cl_dao') === '0' ? '' : 'checked'}> Đảo vị trí A / B / C / D của các câu hỏi (đáp án đúng tự đổi theo)</label>
+      <label class="switch lv"><input type="checkbox" id="o8" ${localStorage.getItem('cl_autorv') === '0' ? '' : 'checked'}> Tự hiện đáp án khi cả lớp đã trả lời xong</label>
+      <label class="switch lv"><input type="checkbox" id="o9" ${localStorage.getItem('cl_autonx') === '0' ? '' : 'checked'}> Tự chuyển câu tiếp theo 2 giây sau khi hiện đáp án (cô bấm Dừng ở câu này để giữ lại)</label>
+      <label class="switch"><input type="checkbox" id="o6" ${localStorage.getItem('cl_dao') === '0' ? '' : 'checked'}> Đảo vị trí A / B / C / D – mỗi học sinh một thứ tự khác nhau (đáp án đúng tự đổi theo)</label>
       <label class="switch"><input type="checkbox" id="o4"> Cộng điểm tốc độ (trả lời càng nhanh càng nhiều điểm, tối thiểu 50%)</label>
       <div class="lv"><label class="lb">Thời gian cho câu đố lấy từ bài zoom</label>
       <select class="inp" id="o5"><option value="30">30 giây</option><option value="60">60 giây</option><option value="0">Không giới hạn</option></select></div>
@@ -290,15 +291,17 @@ export function startLive(lec) {
     m.$('#go').disabled = true;
     const self = mode === 'self', st = m.$('#o7').value;
     if (onlyQ) localStorage.setItem('cl_mode', mode);
-    if (self) {
-      localStorage.setItem('cl_selftime', st);
-      if ((await Store.version()) < 2) {
+    if (self) localStorage.setItem('cl_selftime', st);
+    {
+      if ((await Store.version()) < 3) {
         m.$('#go').disabled = false;
-        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Chế độ <b>Học sinh tự chơi</b> cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
+        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Các tính năng mới (học sinh tự chơi, tiến hoá, đảo đáp án cho từng em) cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
       }
     }
-    const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value, ...(self ? { mode: 'self' } : {}) };
     const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');
+    if (!self) { localStorage.setItem('cl_autorv', m.$('#o8').checked ? '1' : '0'); localStorage.setItem('cl_autonx', m.$('#o9').checked ? '1' : '0'); }
+    const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value,
+      shuffle: dao, autoReveal: m.$('#o8').checked, autoNext: m.$('#o9').checked, ...(self ? { mode: 'self' } : {}) };
     let its = dao ? items.map(daoDapAn) : items;
     if (self) its = its.filter(i => i.type === 'quiz').map(i => st === 'q' ? i : { ...i, time: +st });
     const pubItems = its.map(({ a, why, ...r }) => r);
