@@ -1,0 +1,870 @@
+{
+ "title": "Tin 9 – Ôn tập cuối HKI 2026-2027",
+ "items": [
+  {
+   "type": "text",
+   "title": "Ôn tập cuối học kì I – Tin học 9",
+   "body": "Năm học 2026 - 2027\nBài 5 • Bài 7 • Bài 9A • Bài 10A\n60 câu trắc nghiệm"
+  },
+  {
+   "type": "text",
+   "title": "Bài 5: Phần mềm mô phỏng",
+   "body": "15 câu hỏi – chạm vào đáp án đúng"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Phát biểu nào sau đây mô tả đúng về phần mềm mô phỏng?",
+   "o": [
+    "Phần mềm thể hiện trực quan sự vận động của một đối tượng, cho phép người dùng tương tác và tìm hiểu cách thức hoạt động của đối tượng đó.",
+    "Phần mềm dùng để soạn thảo và định dạng văn bản.",
+    "Phần mềm dùng để phát hiện và diệt virus máy tính.",
+    "Phần mềm dùng để tạo bài trình chiếu."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Phần mềm thể hiện trực quan sự vận động của một đối tượng, cho phép người dùng tương tác và tìm hiểu cách thức hoạt động của đối tượng đó.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Phần mềm Crocodile Physics mô phỏng thí nghiệm thuộc lĩnh vực nào?",
+   "o": [
+    "Hoá học.",
+    "Vật lí.",
+    "Sinh học.",
+    "Tin học."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Vật lí.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Phần mềm nào giúp em vẽ các hình hình học và giải toán?",
+   "o": [
+    "Crocodile Physics.",
+    "ChemLab.",
+    "GeoGebra.",
+    "Flowgorithm."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. GeoGebra.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Phần mềm nào giúp em mô phỏng thí nghiệm Hoá học?",
+   "o": [
+    "Cabri 3D.",
+    "GeoGebra.",
+    "Flowgorithm.",
+    "Crocodile Chemistry."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Crocodile Chemistry.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Phần mềm Flowgorithm cho phép em làm gì?",
+   "o": [
+    "Chạy thử thuật toán dạng sơ đồ khối trước khi viết bằng ngôn ngữ lập trình.",
+    "Mô phỏng thí nghiệm Vật lí.",
+    "Vẽ hình học không gian.",
+    "Mô phỏng pha màu."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chạy thử thuật toán dạng sơ đồ khối trước khi viết bằng ngôn ngữ lập trình.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Trang web nào sau đây là phần mềm mô phỏng pha màu trực tuyến?",
+   "o": [
+    "https://mixcolors.com",
+    "https://simulatecolors.com",
+    "https://colors.com",
+    "https://trycolors.com"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. https://trycolors.com",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Phần mềm trực tuyến https://www.traffic-simulation.de giúp em làm gì?",
+   "o": [
+    "Mô phỏng thí nghiệm Hoá học.",
+    "Nghiên cứu, xây dựng giải pháp giảm bớt ùn tắc giao thông trong thành phố.",
+    "Nghiên cứu chuyển động của các phân tử.",
+    "Chạy thử thuật toán dạng sơ đồ khối."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nghiên cứu, xây dựng giải pháp giảm bớt ùn tắc giao thông trong thành phố.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Phần mềm trực tuyến https://physics.weber.edu/schroeder/md giúp em làm gì?",
+   "o": [
+    "Chạy thử thuật toán dạng sơ đồ khối.",
+    "Mô phỏng pha màu.",
+    "Nghiên cứu chuyển động và tương tác giữa các phân tử trong những điều kiện khác nhau.",
+    "Nghiên cứu giải pháp giao thông trong thành phố."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Nghiên cứu chuyển động và tương tác giữa các phân tử trong những điều kiện khác nhau.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Ý nào sau đây KHÔNG phải là lợi ích của phần mềm mô phỏng?",
+   "o": [
+    "Giúp tìm hiểu hoạt động của đối tượng với chi phí thấp.",
+    "Thay thế hoàn toàn mọi thí nghiệm, thực hành trong thực tế.",
+    "Giúp nghiên cứu nội dung lí thuyết một cách trực quan, sinh động.",
+    "Hạn chế tình huống gây nguy hiểm cho con người."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Thay thế hoàn toàn mọi thí nghiệm, thực hành trong thực tế.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Những ưu điểm của phần mềm mô phỏng khi nghiên cứu hoạt động của một hệ thống là",
+   "o": [
+    "Sinh động, chính xác tuyệt đối, an toàn và chi phí thấp.",
+    "Sinh động, cập nhật, an toàn và chi phí cao.",
+    "Sinh động, toàn diện, an toàn và chi phí thấp.",
+    "Đơn giản, toàn diện, thú vị và không cần máy tính."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Sinh động, toàn diện, an toàn và chi phí thấp.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Vì sao phần mềm mô phỏng giúp nghiên cứu hoạt động của đối tượng một cách toàn diện hơn so với trải nghiệm thực tế?",
+   "o": [
+    "Vì phần mềm mô phỏng có giao diện đẹp.",
+    "Vì phần mềm mô phỏng luôn miễn phí.",
+    "Vì người dùng yêu thích phần mềm mô phỏng.",
+    "Vì phần mềm mô phỏng có thể tạo ra nhiều tình huống khác nhau để nghiên cứu đối tượng đầy đủ hơn."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Vì phần mềm mô phỏng có thể tạo ra nhiều tình huống khác nhau để nghiên cứu đối tượng đầy đủ hơn.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Thí nghiệm cho kim loại natri tác dụng với nước có thể gây cháy nổ. Giáo viên cho học sinh quan sát thí nghiệm này bằng phần mềm mô phỏng. Lợi ích chính của cách làm này là gì?",
+   "o": [
+    "Hạn chế nguy hiểm cho con người mà học sinh vẫn quan sát được hiện tượng.",
+    "Giúp học sinh không cần học lí thuyết.",
+    "Kết quả trên phần mềm chắc chắn giống hệt thực tế.",
+    "Không cần dùng máy tính."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Hạn chế nguy hiểm cho con người mà học sinh vẫn quan sát được hiện tượng.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Bạn Minh muốn kiểm tra thuật toán tìm số lớn nhất trong ba số có chạy đúng không trước khi viết chương trình. Minh nên dùng phần mềm nào?",
+   "o": [
+    "GeoGebra.",
+    "Flowgorithm.",
+    "Crocodile Chemistry.",
+    "https://trycolors.com"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Flowgorithm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Phát biểu nào sau đây là ĐÚNG?",
+   "o": [
+    "Mọi phần mềm mô phỏng đều có chất lượng như nhau.",
+    "Phần mềm mô phỏng chỉ dùng được trong môn Vật lí.",
+    "Dùng phần mềm mô phỏng thì không bao giờ cần làm thí nghiệm thật.",
+    "Kết quả của phần mềm mô phỏng có thể chưa hoàn toàn giống thực tế vì nó dựa trên mô hình đã được đơn giản hoá."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Kết quả của phần mềm mô phỏng có thể chưa hoàn toàn giống thực tế vì nó dựa trên mô hình đã được đơn giản hoá.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Thành phố muốn thay đổi thời gian đèn xanh, đèn đỏ ở một ngã tư đông xe. Trước khi áp dụng, các kĩ sư chạy thử nhiều phương án bằng phần mềm mô phỏng giao thông. Cách làm này mang lại lợi ích nào là chủ yếu?",
+   "o": [
+    "Giúp ngã tư hết ùn tắc ngay lập tức.",
+    "Không cần cảnh sát giao thông điều tiết nữa.",
+    "So sánh được nhiều phương án với chi phí thấp, không gây ảnh hưởng đến giao thông thật.",
+    "Giúp người dân không phải dừng đèn đỏ."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. So sánh được nhiều phương án với chi phí thấp, không gây ảnh hưởng đến giao thông thật.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Bài 7: Trình bày thông tin trong trao đổi và hợp tác",
+   "body": "15 câu hỏi – chạm vào đáp án đúng"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Em có thể tạo bài trình chiếu bằng phần mềm nào sau đây?",
+   "o": [
+    "Microsoft Word.",
+    "Microsoft Outlook.",
+    "Microsoft PowerPoint.",
+    "Microsoft Paint."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Microsoft PowerPoint.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Công cụ nào sau đây giúp trình bày, chia sẻ thông tin dưới dạng các nhánh ý tưởng?",
+   "o": [
+    "Sơ đồ khối.",
+    "Sơ đồ tư duy.",
+    "Sơ đồ mạch điện.",
+    "Sơ đồ thuật toán."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Sơ đồ tư duy.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khi tạo sơ đồ tư duy bằng phần mềm, em có thể đính kèm loại tệp nào để minh hoạ nội dung?",
+   "o": [
+    "Chỉ tệp văn bản.",
+    "Chỉ hình ảnh.",
+    "Chỉ video.",
+    "Tệp văn bản, hình ảnh, video, trang tính."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Tệp văn bản, hình ảnh, video, trang tính.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Cách nào sau đây KHÔNG phải là cách sử dụng sơ đồ tư duy, bài trình chiếu trong trao đổi và hợp tác?",
+   "o": [
+    "Lưu trên máy tính cá nhân và không chia sẻ cho ai.",
+    "Dùng để trình bày trực tiếp.",
+    "Chia sẻ để các thành viên khác xem.",
+    "Chia sẻ để cộng tác theo thời gian thực."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Lưu trên máy tính cá nhân và không chia sẻ cho ai.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Chia sẻ sơ đồ tư duy để cộng tác theo thời gian thực mang lại lợi ích nào?",
+   "o": [
+    "Nội dung được bảo mật hơn.",
+    "Mọi thành viên có thể cùng chỉnh sửa và trao đổi trực tiếp trên sản phẩm.",
+    "Không cần kết nối Internet.",
+    "Chỉ một người được chỉnh sửa."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Mọi thành viên có thể cùng chỉnh sửa và trao đổi trực tiếp trên sản phẩm.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khi bài trình chiếu được chia sẻ với quyền \"Chỉ xem\", người nhận có thể làm gì?",
+   "o": [
+    "Chỉnh sửa mọi nội dung.",
+    "Xoá bài trình chiếu.",
+    "Xem nội dung nhưng không chỉnh sửa được.",
+    "Thêm trang chiếu mới."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Xem nội dung nhưng không chỉnh sửa được.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Để cả nhóm cùng chỉnh sửa một bài trình chiếu theo thời gian thực, cần có điều kiện nào?",
+   "o": [
+    "Mỗi bạn lưu một bản riêng trên máy.",
+    "Gửi tệp qua USB cho từng bạn.",
+    "In bài trình chiếu ra giấy.",
+    "Dùng phần mềm trình chiếu trực tuyến, có kết nối Internet và được chia sẻ quyền chỉnh sửa."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Dùng phần mềm trình chiếu trực tuyến, có kết nối Internet và được chia sẻ quyền chỉnh sửa.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khi trình bày lịch sử phát triển của công cụ tính toán, nên dùng hình thức trực quan nào?",
+   "o": [
+    "Biểu đồ tròn.",
+    "Sơ đồ dòng thời gian.",
+    "Biểu đồ cột.",
+    "Hình minh hoạ ngẫu nhiên."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Sơ đồ dòng thời gian.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Để thể hiện tỉ lệ phần trăm các khoản chi tiêu trong tổng chi tiêu của gia đình, nên dùng loại biểu đồ nào?",
+   "o": [
+    "Biểu đồ đường.",
+    "Biểu đồ cột.",
+    "Biểu đồ tròn.",
+    "Sơ đồ dòng thời gian."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Biểu đồ tròn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Để thể hiện xu hướng thay đổi nhiệt độ trung bình của Hà Nội qua 12 tháng, nên dùng loại biểu đồ nào?",
+   "o": [
+    "Biểu đồ đường.",
+    "Biểu đồ tròn.",
+    "Sơ đồ tư duy.",
+    "Bảng chữ."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Biểu đồ đường.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Chọn phát biểu ĐÚNG.",
+   "o": [
+    "Bài trình chiếu càng nhiều hình ảnh càng tốt.",
+    "Hình ảnh trong bài trình chiếu không cần rõ nét.",
+    "Màu sắc không ảnh hưởng đến sự chú ý của người xem.",
+    "Nên sử dụng hợp lí hình ảnh, video, màu sắc trong sơ đồ tư duy và bài trình chiếu."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nên sử dụng hợp lí hình ảnh, video, màu sắc trong sơ đồ tư duy và bài trình chiếu.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: \"Đảm bảo chất lượng dữ liệu\" khi trình bày thông tin nghĩa là gì?",
+   "o": [
+    "Dùng thật nhiều hiệu ứng chuyển động.",
+    "Thông tin chính xác, có nguồn tin cậy; hình ảnh, video rõ nét, phù hợp nội dung.",
+    "Viết thật nhiều chữ trên mỗi trang chiếu.",
+    "Chỉ dùng hình ảnh, không dùng chữ."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Thông tin chính xác, có nguồn tin cậy; hình ảnh, video rõ nét, phù hợp nội dung.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Nhóm của An có 4 bạn ở 4 nhà khác nhau, cần cùng hoàn thiện một bài trình chiếu ngay trong tối nay. Cách làm nào hiệu quả nhất?",
+   "o": [
+    "Mỗi bạn làm một bài riêng rồi sáng mai ghép lại.",
+    "An làm một mình rồi gửi cho các bạn xem.",
+    "Tạo bài trình chiếu trực tuyến (ví dụ Google Slides) và chia sẻ quyền chỉnh sửa cho cả nhóm.",
+    "Gọi điện đọc nội dung cho An gõ."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tạo bài trình chiếu trực tuyến (ví dụ Google Slides) và chia sẻ quyền chỉnh sửa cho cả nhóm.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Cô giáo muốn chia sẻ sơ đồ tư duy ôn tập cho cả lớp xem nhưng không muốn học sinh vô tình sửa nội dung. Cô nên làm gì?",
+   "o": [
+    "Chia sẻ đường liên kết với quyền \"Chỉ xem\".",
+    "Chia sẻ đường liên kết với quyền \"Chỉnh sửa\".",
+    "Không chia sẻ sơ đồ tư duy.",
+    "Cho học sinh mượn tài khoản của cô."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chia sẻ đường liên kết với quyền \"Chỉ xem\".",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Bài trình chiếu của Lan có trang chiếu chứa rất nhiều chữ và 10 hình ảnh mờ, không liên quan. Cách chỉnh sửa nào phù hợp nhất?",
+   "o": [
+    "Giữ nguyên vì đã có nhiều thông tin.",
+    "Thêm hiệu ứng cho tất cả hình ảnh.",
+    "Phóng to chữ cho dễ đọc, giữ nguyên hình ảnh.",
+    "Rút gọn chữ thành ý chính; chọn ít hình ảnh rõ nét, liên quan đến nội dung."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Rút gọn chữ thành ý chính; chọn ít hình ảnh rõ nét, liên quan đến nội dung.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Bài 9A: Sử dụng công cụ xác thực dữ liệu",
+   "body": "15 câu hỏi – chạm vào đáp án đúng"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Một tệp bảng tính (ví dụ TaiChinhGiaDinh.xlsx) được gọi là gì?",
+   "o": [
+    "Sổ tính.",
+    "Trang tính.",
+    "Ô tính.",
+    "Vùng dữ liệu."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Sổ tính.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Phát biểu nào sau đây đúng về sổ tính và trang tính?",
+   "o": [
+    "Một trang tính gồm nhiều sổ tính.",
+    "Một sổ tính chỉ có đúng một trang tính.",
+    "Một sổ tính gồm một hoặc nhiều trang tính.",
+    "Sổ tính và trang tính là một."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Một sổ tính gồm một hoặc nhiều trang tính.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Các cột trong trang tính được kí hiệu bởi",
+   "o": [
+    "Các số tự nhiên 1, 2, 3, …",
+    "Các chữ cái in hoa A, B, C, …",
+    "Các số La Mã I, II, III, …",
+    "Các kí hiệu đặc biệt."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Các chữ cái in hoa A, B, C, …",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Các hàng trong trang tính được kí hiệu bởi",
+   "o": [
+    "Các chữ cái in hoa.",
+    "Các chữ cái in thường.",
+    "Các số La Mã.",
+    "Các số tự nhiên 1, 2, 3, …"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Các số tự nhiên 1, 2, 3, …",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Ô tính là gì?",
+   "o": [
+    "Giao của một hàng và một cột.",
+    "Một hàng trong trang tính.",
+    "Một cột trong trang tính.",
+    "Một trang tính trong sổ tính."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Giao của một hàng và một cột.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Ô nằm ở cột D, hàng 5 có địa chỉ là",
+   "o": [
+    "5D.",
+    "D-5.",
+    "D5.",
+    "4E."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. D5.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Bạn Hoa mở tệp TaiChinhGiaDinh.xlsx, phía dưới cửa sổ có hai thẻ Chi tiêu và Thu nhập. Phát biểu nào sau đây đúng?",
+   "o": [
+    "Chi tiêu và Thu nhập là hai sổ tính.",
+    "TaiChinhGiaDinh là tên sổ tính; Chi tiêu và Thu nhập là tên hai trang tính.",
+    "TaiChinhGiaDinh là tên trang tính.",
+    "Chi tiêu là tên một ô tính."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. TaiChinhGiaDinh là tên sổ tính; Chi tiêu và Thu nhập là tên hai trang tính.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Công cụ xác thực dữ liệu (Data Validation) dùng để làm gì?",
+   "o": [
+    "Tự động định dạng văn bản trong ô.",
+    "Tự động lưu dữ liệu nhập vào ô.",
+    "Sắp xếp dữ liệu theo thứ tự.",
+    "Hạn chế kiểu dữ liệu hoặc giá trị dữ liệu nhập vào ô tính."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Hạn chế kiểu dữ liệu hoặc giá trị dữ liệu nhập vào ô tính.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Để mở công cụ xác thực dữ liệu, em thực hiện",
+   "o": [
+    "Data → Data Tools → Data Validation.",
+    "Data → Data Tools → Data Analysis.",
+    "Home → Editing → Sort & Filter.",
+    "Insert → Tables → Data Validation."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Data → Data Tools → Data Validation.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Để người nhập chọn dữ liệu từ danh sách thả xuống, tại mục Allow em chọn",
+   "o": [
+    "Whole number.",
+    "Decimal.",
+    "List.",
+    "Text length."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. List.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Để hiện thông báo nhắc nhở người dùng khi chọn ô cần nhập dữ liệu, em sử dụng thẻ nào trong hộp thoại Data Validation?",
+   "o": [
+    "Settings.",
+    "Input Message.",
+    "Error Alert.",
+    "Data Tools."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Input Message.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Thông báo trong thẻ Error Alert xuất hiện khi nào?",
+   "o": [
+    "Khi chọn một ô bất kì.",
+    "Khi ô để trống.",
+    "Khi lưu tệp bảng tính.",
+    "Khi nhập dữ liệu không đúng với điều kiện xác thực."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Khi nhập dữ liệu không đúng với điều kiện xác thực.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khi chọn List ở mục Allow, mục Source dùng để làm gì?",
+   "o": [
+    "Xác định vùng dữ liệu chứa danh sách để hiện trong danh sách thả xuống.",
+    "Chọn kiểu dữ liệu cho ô.",
+    "Nhập thông báo lỗi.",
+    "Nhập công thức tính toán."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Xác định vùng dữ liệu chứa danh sách để hiện trong danh sách thả xuống.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Vùng B2:B20 được đặt xác thực: Allow là Whole number, Data là between, Minimum là 1, Maximum là 10. Giá trị nào sau đây được chấp nhận khi nhập vào ô B5?",
+   "o": [
+    "0",
+    "7,5",
+    "7",
+    "11"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 7",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Cột D (Số tiền) chỉ được nhận các số lớn hơn 0, kể cả số thập phân. Cách thiết lập nào trong thẻ Settings là đúng?",
+   "o": [
+    "Allow: List; Source: 0.",
+    "Allow: Decimal; Data: greater than; Minimum: 0.",
+    "Allow: Whole number; Data: less than; Maximum: 0.",
+    "Allow: Text length; Data: greater than; Minimum: 0."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Allow: Decimal; Data: greater than; Minimum: 0.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Bài 10A: Sử dụng hàm COUNTIF",
+   "body": "15 câu hỏi – chạm vào đáp án đúng"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Hàm nào dùng để đếm số ô tính trong vùng dữ liệu thoả mãn điều kiện cho trước?",
+   "o": [
+    "COUNT.",
+    "SUM.",
+    "COUNTIF.",
+    "MAX."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. COUNTIF.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Cú pháp đúng của hàm COUNTIF là",
+   "o": [
+    "COUNTIF(range, criteria)",
+    "=COUNTIF(criteria, range)",
+    "=COUNTIF(range; criteria; sum)",
+    "=COUNTIF(range, criteria)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. =COUNTIF(range, criteria)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Hàm COUNTIF được dùng để",
+   "o": [
+    "Tính tổng các giá trị trong một vùng.",
+    "Đếm số ô thoả mãn một điều kiện.",
+    "Tìm giá trị lớn nhất trong vùng.",
+    "Tính trung bình cộng các giá trị."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đếm số ô thoả mãn một điều kiện.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Trong hàm COUNTIF, tham số range có ý nghĩa gì?",
+   "o": [
+    "Phạm vi chứa các ô tính cần kiểm tra để đếm.",
+    "Điều kiện kiểm tra các ô tính.",
+    "Kết quả đếm được.",
+    "Tên trang tính chứa dữ liệu."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Phạm vi chứa các ô tính cần kiểm tra để đếm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Trong hàm COUNTIF, tham số criteria có ý nghĩa gì?",
+   "o": [
+    "Phạm vi chứa các ô tính cần đếm.",
+    "Số ô trống trong vùng.",
+    "Điều kiện kiểm tra các ô tính trong phạm vi range.",
+    "Tên sổ tính."
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Điều kiện kiểm tra các ô tính trong phạm vi range.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Trong công thức =COUNTIF(A1:A10,A2), A2 là",
+   "o": [
+    "Vùng dữ liệu cần đếm.",
+    "Điều kiện đếm.",
+    "Kết quả của hàm.",
+    "Tên hàm."
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Điều kiện đếm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Công thức đếm số ô trong vùng C1:C6 có nội dung \"Ăn uống\" là",
+   "o": [
+    "=COUNTIF(C1:C6,Ăn uống)",
+    "=COUNT(C1:C6,\"Ăn uống\")",
+    "=COUNTIF(\"Ăn uống\",C1:C6)",
+    "=COUNTIF(C1:C6,\"Ăn uống\")"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. =COUNTIF(C1:C6,\"Ăn uống\")",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Công thức đếm số ô trong vùng A2:A8 có giá trị nhỏ hơn 90 là",
+   "o": [
+    "=COUNTIF(A2:A8,\"<90\")",
+    "=COUNTIF(A2:A8,\">90\")",
+    "=COUNTIF(A2:A8,<90)",
+    "=COUNTIF(A2:A8,>90)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. =COUNTIF(A2:A8,\"<90\")",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Công thức đếm số ô trong vùng B3:B5 có giá trị giống ô E7 là",
+   "o": [
+    "=COUNT(B3:B5,E7)",
+    "=COUNTIF(B3:B5,\"E7\")",
+    "=COUNTIF(B3:B5,E7)",
+    "=COUNTIF(E7,B3:B5)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. =COUNTIF(B3:B5,E7)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Cột D (từ D2 đến D30) chứa điểm kiểm tra của học sinh. Công thức đếm số học sinh đạt từ 8 điểm trở lên là",
+   "o": [
+    "=COUNTIF(D2:D30,\">8\")",
+    "=COUNTIF(D2:D30,\">=8\")",
+    "=COUNTIF(D2:D30,\"<=8\")",
+    "=COUNTIF(D2:D30,8)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. =COUNTIF(D2:D30,\">=8\")",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Ô G2 chứa công thức =COUNTIF($B$3:$B$10,F2). Sao chép công thức này xuống ô G3 thì được công thức nào?",
+   "o": [
+    "=COUNTIF($B$3:$B$10,F2)",
+    "=COUNTIF($B$4:$B$11,F3)",
+    "=COUNTIF(B4:B11,F3)",
+    "=COUNTIF($B$3:$B$10,F3)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. =COUNTIF($B$3:$B$10,F3)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Vì sao trong công thức =COUNTIF($B$3:$B$10,F2), vùng B3:B10 được viết có dấu $?",
+   "o": [
+    "Để vùng dữ liệu giữ nguyên, không thay đổi khi sao chép công thức sang ô khác.",
+    "Để kết quả hiển thị dạng tiền tệ.",
+    "Để hàm chạy nhanh hơn.",
+    "Để đếm cả các ô trống."
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Để vùng dữ liệu giữ nguyên, không thay đổi khi sao chép công thức sang ô khác.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Các ô từ B3 đến B8 lần lượt chứa: Ăn uống, Đi lại, Ăn uống, Học tập, Ăn uống, Đi lại. Công thức =COUNTIF(B3:B8,\"Ăn uống\") cho kết quả là",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 3",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Các ô từ D2 đến D7 lần lượt chứa: 50, 120, 80, 200, 90, 150. Công thức =COUNTIF(D2:D7,\">100\") cho kết quả là",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 3",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Bạn Nam nhập công thức =COUNTIF(D2:D7,>100) thì phần mềm báo lỗi. Nguyên nhân là gì?",
+   "o": [
+    "Vùng D2:D7 phải viết có dấu $.",
+    "Phải đổi tên hàm thành COUNT.",
+    "Phải đổi thứ tự hai tham số.",
+    "Điều kiện so sánh >100 phải đặt trong dấu ngoặc kép: \">100\"."
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Điều kiện so sánh >100 phải đặt trong dấu ngoặc kép: \">100\".",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

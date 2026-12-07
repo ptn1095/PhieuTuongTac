@@ -22,6 +22,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Bài giảng mới** → **Thêm PDF**: tải tệp slide. Tệp PowerPoint thì mở bằng PowerPoint → *Tệp → Lưu thành → PDF* rồi tải PDF lên (giữ nguyên hình, chữ, màu).
 - **Bài slide zoom**: chọn một bài giảng zoom có sẵn của cô (ClickLearn Tin 3–9, Công nghệ vui, Bảng tính, Minecraft, Scratch…). Nút **Nhập câu đố thành slide câu hỏi** chép các câu đố trong bài thành câu hỏi Live.
   Hoặc ở trang chính bấm **Từ bài slide zoom** để tạo nhanh một bài giảng gồm bài zoom + toàn bộ câu đố.
+- **Từ bộ câu hỏi soạn sẵn**: ở trang chính bấm thẻ này → chọn bộ (VD *Tin 9 – Ôn tập cuối HKI 2026-2027*, 60 câu, đáp án đặt sẵn) → tự tạo bài giảng gồm trang tiêu đề + câu hỏi. Bộ câu hỏi nằm trong `classlive/bocauhoi/` (thêm bộ mới: thêm tệp .json và một dòng vào `danhsach.json`).
 - **Câu hỏi**: chèn sau slide đang chọn. Gõ câu hỏi, 4 lựa chọn, bấm chữ A/B/C/D để chọn đáp án đúng, đặt điểm và thời gian (30 giây, 60 giây, không giới hạn…).
 - **Trang chữ**: thêm trang tiêu đề / ghi chú.
 - Nút ↑ ↓ đổi thứ tự, nút nhân đôi, nút thùng rác xoá slide. Bài tự lưu.

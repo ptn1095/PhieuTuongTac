@@ -179,6 +179,7 @@ async function dashboard(tab) {
   body.innerHTML = `<div class="grid">
     <div class="glass newcard" id="nw">${glass('plus', GR.sun, 70)}<div><h3>Bài giảng mới</h3><div class="muted" style="font-size:14px">Từ tệp PDF, bài zoom hoặc trang trống</div></div></div>
     <div class="glass newcard" id="nz">${glass('zoom', GR.grape, 70, 'circle')}<div><h3>Từ bài slide zoom</h3><div class="muted" style="font-size:14px">Chọn bài có sẵn – tự nhập câu đố thành câu hỏi Live</div></div></div>
+    <div class="glass newcard" id="nb">${glass('quiz', GR.lime, 70)}<div><h3>Từ bộ câu hỏi soạn sẵn</h3><div class="muted" style="font-size:14px">Đề cương, ôn tập – đáp án đã đặt sẵn</div></div></div>
     ${ls.map(l => { const k = kinds(l); return `<div class="glass lec">
       <div class="th">${glass(k.zoom ? 'zoom' : k.pdf ? 'folder' : 'text', k.zoom ? GR.grape : GR.sea, 80)}</div>
       <h3>${esc(l.title)}</h3>
@@ -194,12 +195,30 @@ async function dashboard(tab) {
     const l = await Store.saveLecture({ title: z.title, items });
     location.hash = '#/gv/bai/' + l.id;
   });
+  $('#nb').onclick = () => pickBo(async b => {
+    try {
+      const d = await (await fetch('bocauhoi/' + b.file, { cache: 'no-cache' })).json();
+      const l = await Store.saveLecture({ title: d.title, items: d.items.map(i => ({ ...i, id: rid() })) });
+      location.hash = '#/gv/bai/' + l.id;
+    } catch (e) { toast('Không tải được bộ câu hỏi: ' + errMsg(e), 4500); }
+  });
   $$('[data-del]').forEach(b => b.onclick = async () => { if (await confirmBox('Xoá bài giảng này?', 'Xoá', 'danger')) { await Store.deleteLecture(b.dataset.del); dashboard('bai'); } });
   $$('[data-live]').forEach(b => b.onclick = async () => startLive(await Store.getLecture(b.dataset.live)));
 }
 
 export const rid = () => Math.random().toString(36).slice(2, 10);
 export const zoomQuizItem = q => ({ id: rid(), type: 'quiz', q: q.q, o: q.o, a: q.a, why: q.why || '', points: 10, time: 30, from: 'zoom' });
+
+// chọn bộ câu hỏi soạn sẵn (classlive/bocauhoi/danhsach.json)
+async function pickBo(cb) {
+  const m = modal(`<div class="row"><h2 style="font-size:21px">${glass('quiz', GR.lime, 40)} Bộ câu hỏi soạn sẵn</h2><span class="sp"></span><button class="btn sm icon ghost" data-close>${ic('x')}</button></div>
+    <div class="zlist" id="bl" style="margin-top:12px"><div class="empty">Đang tải danh sách…</div></div>`);
+  let ds;
+  try { ds = await (await fetch('bocauhoi/danhsach.json', { cache: 'no-cache' })).json(); }
+  catch (e) { m.$('#bl').innerHTML = `<div class="empty">Không tải được danh sách (${esc(e.message)})</div>`; return; }
+  m.$('#bl').innerHTML = ds.map((b, i) => `<div class="zl" data-i="${i}"><span style="font-size:20px">📝</span><span><b>${esc(b.title)}</b><br><small class="muted">${esc(b.mota || '')}</small></span></div>`).join('') || '<div class="empty">Chưa có bộ câu hỏi nào</div>';
+  $$('.zl', m.el).forEach(e => e.onclick = () => { m.close(); toast('Đang tạo bài giảng…'); cb(ds[+e.dataset.i]); });
+}
 
 // chọn bài slide zoom sẵn có
 export async function pickZoom(cb) {

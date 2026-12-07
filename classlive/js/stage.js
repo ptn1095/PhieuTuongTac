@@ -5,14 +5,19 @@ import { esc, LET, h } from './ui.js';
 
 export function quizHtml(q, o = {}) {
   const tot = o.stats ? o.stats.reduce((a, b) => a + b, 0) : 0;
+  // câu hỏi / phương án dài: thu nhỏ chữ để vừa khung 1600×900
+  const lq = String(q.q || '').length, lo = Math.max(0, ...(q.o || []).map(t => String(t || '').length));
+  const fq = lq > 200 ? 40 : lq > 140 ? 46 : lq > 90 ? 54 : 62;
+  const fo = lo > 80 ? 27 : lo > 55 ? 30 : lo > 35 ? 35 : 40;
+  const so = fo < 40 ? `font-size:${fo}px;padding:${fo < 31 ? 16 : 20}px 26px;min-height:${fo < 31 ? 90 : 104}px` : '';
   return `<div class="qh"><span class="pill" style="font-size:24px;padding:8px 18px">❓ Câu hỏi${q.points != null ? ` • ${q.points} điểm` : ''}</span>
       ${q.time ? `<span class="pill" style="font-size:24px;padding:8px 18px">⏱ ${q.time} giây</span>` : ''}
       <span class="sp"></span>${o.right || ''}</div>
-    <div class="qt">${esc(q.q)}</div>
+    <div class="qt"${fq < 62 ? ` style="font-size:${fq}px"` : ''}>${esc(q.q)}</div>
     <div class="qo">${(q.o || []).map((t, i) => {
       const pc = o.stats ? Math.round(100 * o.stats[i] / Math.max(1, tot)) : null;
       const cls = o.a != null ? (i === o.a ? 'okq' : 'dimq') : '';
-      return `<div class="L${LET[i]} ${cls}">${pc != null ? `<i class="bar" style="width:${pc}%"></i>` : ''}<b>${LET[i]}</b><span>${esc(t)}</span>${pc != null ? `<span class="pc">${o.stats[i]} • ${pc}%</span>` : ''}</div>`;
+      return `<div class="L${LET[i]} ${cls}"${so ? ` style="${so}"` : ''}>${pc != null ? `<i class="bar" style="width:${pc}%"></i>` : ''}<b>${LET[i]}</b><span>${esc(t)}</span>${pc != null ? `<span class="pc">${o.stats[i]} • ${pc}%</span>` : ''}</div>`;
     }).join('')}</div>
     ${o.a != null && o.why ? `<div class="why">💡 ${esc(o.why)}</div>` : ''}`;
 }
