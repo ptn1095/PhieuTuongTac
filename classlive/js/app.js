@@ -264,22 +264,43 @@ export function startLive(lec) {
   if (!lec) return;
   const items = lec.items || [];
   if (!items.length) return toast('Bài giảng chưa có slide nào');
+  // bài chỉ có câu hỏi (và trang chữ) → cho chọn chế độ học sinh tự chơi
+  const nq = items.filter(i => i.type === 'quiz').length, onlyQ = nq > 0 && items.every(i => i.type === 'quiz' || i.type === 'text');
+  let mode = onlyQ && localStorage.getItem('cl_mode') === 'self' ? 'self' : 'live';
   const m = modal(`<div class="row" style="gap:14px">${glass('live', GR.sun, 56)}<div><h2 style="font-size:22px">Bắt đầu Live</h2><div class="muted">${esc(lec.title)}</div></div></div>
+    ${onlyQ ? `<div class="modes"><button type="button" class="mode" data-m="live"><b>🎤 Cô điều khiển</b><span>Cô chuyển từng câu, cả lớp trả lời cùng lúc</span></button>
+      <button type="button" class="mode" data-m="self"><b>🏃 Học sinh tự chơi</b><span>Mỗi em tự làm lần lượt ${nq} câu, máy tự chấm, bạn đồng hành tiến hoá; màn hình cô hiện đường đua thi đua</span></button></div>` : ''}
     <div style="margin-top:14px">
-      <label class="switch"><input type="checkbox" id="o1" checked> Tự mở câu hỏi khi chuyển tới slide câu hỏi / câu đố trong bài zoom</label>
-      <label class="switch"><input type="checkbox" id="o2" checked> Hiện đáp án đúng khi đóng câu hỏi</label>
-      <label class="switch"><input type="checkbox" id="o3" checked> Hiện thống kê tỉ lệ chọn A / B / C / D khi đóng câu hỏi</label>
+      <label class="switch lv"><input type="checkbox" id="o1" checked> Tự mở câu hỏi khi chuyển tới slide câu hỏi / câu đố trong bài zoom</label>
+      <label class="switch"><input type="checkbox" id="o2" checked> <span class="lv">Hiện đáp án đúng khi đóng câu hỏi</span><span class="sf">Cho học sinh xem đáp án đúng sau mỗi câu</span></label>
+      <label class="switch lv"><input type="checkbox" id="o3" checked> Hiện thống kê tỉ lệ chọn A / B / C / D khi đóng câu hỏi</label>
       <label class="switch"><input type="checkbox" id="o6" ${localStorage.getItem('cl_dao') === '0' ? '' : 'checked'}> Đảo vị trí A / B / C / D của các câu hỏi (đáp án đúng tự đổi theo)</label>
       <label class="switch"><input type="checkbox" id="o4"> Cộng điểm tốc độ (trả lời càng nhanh càng nhiều điểm, tối thiểu 50%)</label>
-      <label class="lb">Thời gian cho câu đố lấy từ bài zoom</label>
-      <select class="inp" id="o5"><option value="30">30 giây</option><option value="60">60 giây</option><option value="0">Không giới hạn</option></select>
+      <div class="lv"><label class="lb">Thời gian cho câu đố lấy từ bài zoom</label>
+      <select class="inp" id="o5"><option value="30">30 giây</option><option value="60">60 giây</option><option value="0">Không giới hạn</option></select></div>
+      <div class="sf"><label class="lb">Thời gian mỗi câu</label>
+      <select class="inp" id="o7"><option value="q">Theo thời gian đã đặt ở từng câu</option><option value="0">Không giới hạn</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-close>Huỷ</button><button class="btn pri lg" id="go">${ic('play', 20)} Tạo phòng</button></div>`);
+  const setMode = v => { mode = v; m.el.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.m === v)); m.el.querySelector('.modal > .glass').classList.toggle('selfmode', v === 'self'); };
+  m.el.querySelectorAll('.mode').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  m.$('#o7').value = localStorage.getItem('cl_selftime') || 'q';
+  setMode(mode);
   m.$('#go').onclick = async () => {
     m.$('#go').disabled = true;
-    const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value };
+    const self = mode === 'self', st = m.$('#o7').value;
+    if (onlyQ) localStorage.setItem('cl_mode', mode);
+    if (self) {
+      localStorage.setItem('cl_selftime', st);
+      if ((await Store.version()) < 2) {
+        m.$('#go').disabled = false;
+        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Chế độ <b>Học sinh tự chơi</b> cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
+      }
+    }
+    const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value, ...(self ? { mode: 'self' } : {}) };
     const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');
-    const its = dao ? items.map(daoDapAn) : items;
+    let its = dao ? items.map(daoDapAn) : items;
+    if (self) its = its.filter(i => i.type === 'quiz').map(i => st === 'q' ? i : { ...i, time: +st });
     const pubItems = its.map(({ a, why, ...r }) => r);
     const questions = its.filter(i => i.type === 'quiz').map(i => ({ id: i.id, q: i.q, o: i.o, a: i.a, why: i.why, points: i.points ?? 10, time: i.time ?? 30 }));
     try {

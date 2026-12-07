@@ -64,6 +64,10 @@ create table if not exists public.participants (
 create index if not exists participants_session on public.participants(session_id);
 alter table public.participants add column if not exists lop text not null default '';
 alter table public.participants add column if not exists pet text not null default '';   -- bạn đồng hành (trái cây / con vật)
+-- chế độ học sinh tự chơi: mỗi em đi lần lượt từng câu
+alter table public.participants add column if not exists self_idx int not null default 0;   -- số câu đã đi qua
+alter table public.participants add column if not exists self_qid text;                      -- câu đang làm
+alter table public.participants add column if not exists self_at  timestamptz;               -- lúc câu đang làm hiện ra
 
 create table if not exists public.answers (
   id             bigserial primary key,
@@ -140,8 +144,11 @@ language sql stable as $$
     'id', s.id, 'title', s.title, 'code', s.join_code, 'status', s.status, 'rev', s.rev,
     'idx', s.current_slide, 'total', jsonb_array_length(s.items), 'slide', s.slide,
     'qid', s.active_question_id, 'qstatus', s.question_status, 'question', s.question,
-    'reveal', s.reveal, 'now', (extract(epoch from now()) * 1000)::bigint)
+    'reveal', s.reveal, 'mode', coalesce(s.settings->>'mode', 'live'), 'now', (extract(epoch from now()) * 1000)::bigint)
 $$;
+
+-- phiên bản mã máy chủ (trang web kiểm tra trước khi dùng tính năng mới)
+create or replace function public.cl_version() returns int language sql immutable as $$ select 2 $$;
 
 -- ---------- Giáo viên ----------
 create or replace function public.cl_create_session(p_lecture uuid, p_title text, p_items jsonb, p_questions jsonb, p_settings jsonb)
@@ -168,9 +175,10 @@ end $$;
 -- chuyển slide, tạm dừng / tiếp tục, đổi tuỳ chọn
 create or replace function public.cl_update(p_sid uuid, p_patch jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare s sessions;
+declare s sessions; v_old text;
 begin
   perform cl_own(p_sid);
+  select status into v_old from sessions where id = p_sid;
   update sessions set
     status        = case when status = 'ended' then status
                          when p_patch ? 'status' and p_patch->>'status' in ('lobby','live','paused') then p_patch->>'status'
@@ -183,6 +191,10 @@ begin
     question      = case when p_patch ? 'clearQuestion' and question_status <> 'open' then null else question end,
     reveal        = case when p_patch ? 'clearQuestion' and question_status <> 'open' then null else reveal end
   where id = p_sid returning * into s;
+  if s.settings->>'mode' = 'self' and s.status = 'live' then
+    update session_questions set opened_at = coalesce(opened_at, now()) where session_id = p_sid and opened_at is null;
+    if v_old = 'paused' then update participants set self_at = now() where session_id = p_sid and self_at is not null; end if;
+  end if;
   return cl_public(s);
 end $$;
 
@@ -323,6 +335,7 @@ begin
   if p.id is null then return jsonb_build_object('ok', false, 'reason', 'Em chưa vào phòng'); end if;
   if p_choice is null or p_choice not between 0 and 3 then return jsonb_build_object('ok', false, 'reason', 'Đáp án không hợp lệ'); end if;
   select * into s from sessions where id = p.session_id;
+  if s.settings->>'mode' = 'self' then return jsonb_build_object('ok', false, 'reason', 'Phòng đang ở chế độ tự chơi'); end if;
   select * into v from session_questions where session_id = s.id and qid = p_qid;
   if v.qid is null or v.opened_at is null then return jsonb_build_object('ok', false, 'reason', 'Câu hỏi chưa mở'); end if;
   if exists (select 1 from answers where participant_id = p.id and qid = p_qid) then
@@ -360,6 +373,81 @@ begin
   return jsonb_build_object('ok', true, 'already', n = 0);
 end $$;
 
+-- ---------- Học sinh tự chơi: mỗi em tự đi từng câu, máy chủ chấm ngay ----------
+-- lấy câu hiện tại của em (bắt đầu tính giờ khi câu hiện ra)
+create or replace function public.cl_self(p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare p participants; s sessions; v session_questions; n int; nc int; na int; r jsonb;
+begin
+  update participants set last_seen = now() where token = p_token returning * into p;
+  if p.id is null then raise exception 'Em chưa vào phòng'; end if;
+  select * into s from sessions where id = p.session_id;
+  select count(*) into n from session_questions where session_id = s.id;
+  if s.status = 'live' then
+    loop   -- bỏ qua câu đã trả lời (khi gửi lại do mạng chập chờn)
+      exit when p.self_idx >= n;
+      select * into v from session_questions where session_id = s.id order by ord, qid offset p.self_idx limit 1;
+      exit when not exists (select 1 from answers where participant_id = p.id and qid = v.qid);
+      update participants set self_idx = self_idx + 1, self_qid = null, self_at = null where id = p.id returning * into p;
+    end loop;
+  end if;
+  select count(*) filter (where correct), count(*) into nc, na from answers where participant_id = p.id;
+  r := jsonb_build_object('status', s.status, 'idx', p.self_idx, 'total', n, 'nc', nc, 'na', na, 'now', (extract(epoch from now()) * 1000)::bigint);
+  if s.status = 'live' and p.self_idx < n then
+    if p.self_qid is distinct from v.qid or p.self_at is null then
+      update participants set self_qid = v.qid, self_at = now() where id = p.id returning * into p;
+    end if;
+    r := r || jsonb_build_object('question', jsonb_build_object('id', v.qid, 'q', v.body->'q', 'o', v.body->'o', 'points', v.points, 'time', v.time_limit,
+      'started_at', (extract(epoch from p.self_at) * 1000)::bigint,
+      'closes_at', case when v.time_limit > 0 then (extract(epoch from p.self_at + make_interval(secs => v.time_limit)) * 1000)::bigint end));
+  end if;
+  return r;
+end $$;
+
+-- trả lời câu hiện tại (p_choice null = hết giờ); trả về đúng / sai và đáp án đúng
+create or replace function public.cl_self_answer(p_token uuid, p_qid text, p_choice int, p_client_ms int)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare p participants; s sessions; v session_questions; a answers; v_ms int; v_ok boolean := false; v_pts int := 0; v_lim int; v_to boolean := false; v_show boolean; r jsonb;
+begin
+  select * into p from participants where token = p_token for update;
+  if p.id is null then return jsonb_build_object('ok', false, 'reason', 'Em chưa vào phòng'); end if;
+  select * into s from sessions where id = p.session_id;
+  select * into v from session_questions where session_id = s.id and qid = p_qid;
+  if v.qid is null then return jsonb_build_object('ok', false, 'reason', 'Không tìm thấy câu hỏi'); end if;
+  v_show := coalesce((s.settings->>'showAnswer')::boolean, true);
+  select * into a from answers where participant_id = p.id and qid = p_qid;
+  if a.id is not null then   -- gửi lại: trả kết quả đã ghi
+    if p.self_qid = p_qid then update participants set self_idx = self_idx + 1, self_qid = null, self_at = null where id = p.id; end if;
+    r := jsonb_build_object('ok', true, 'already', true, 'correct', a.correct, 'points', a.points, 'choice', a.choice);
+    if v_show then r := r || jsonb_build_object('a', v.answer, 'why', v.body->'why'); end if;
+    return r;
+  end if;
+  if p.self_qid is distinct from p_qid then return jsonb_build_object('ok', false, 'stale', true, 'reason', 'Câu hỏi đã qua'); end if;
+  if s.status <> 'live' then
+    return jsonb_build_object('ok', false, 'reason', case when s.status = 'paused' then 'Cô đang tạm dừng' else 'Phiên chưa bắt đầu hoặc đã kết thúc' end);
+  end if;
+  v_ms := greatest(0, (extract(epoch from (now() - p.self_at)) * 1000)::int);
+  if p_client_ms is not null and p_client_ms >= 0 then v_ms := least(v_ms, p_client_ms + 2000); end if;
+  if p_choice is null or (v.time_limit > 0 and v_ms > v.time_limit * 1000 + 2500) then v_to := true;
+  elsif p_choice not between 0 and 3 then return jsonb_build_object('ok', false, 'reason', 'Đáp án không hợp lệ');
+  else
+    v_ok := (p_choice = v.answer);
+    if v_ok then
+      v_pts := v.points;
+      if coalesce((s.settings->>'speed')::boolean, false) then
+        v_lim := case when v.time_limit > 0 then v.time_limit * 1000 else 30000 end;
+        v_pts := round(v.points * (1 - 0.5 * least(1.0, v_ms::numeric / v_lim)));
+      end if;
+    end if;
+    insert into answers(session_id, participant_id, qid, choice, correct, points, ms)
+      values (s.id, p.id, p_qid, p_choice, v_ok, v_pts, v_ms) on conflict (participant_id, qid) do nothing;
+  end if;
+  update participants set self_idx = self_idx + 1, self_qid = null, self_at = null where id = p.id;
+  r := jsonb_build_object('ok', true, 'timeout', v_to, 'correct', v_ok, 'points', v_pts, 'choice', case when v_to then null else p_choice end);
+  if v_show then r := r || jsonb_build_object('a', v.answer, 'why', v.body->'why'); end if;
+  return r;
+end $$;
+
 create or replace function public.cl_my_result(p_token uuid)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare p participants; s sessions; r jsonb; v_rank int; v_n int; v_total int;
@@ -389,7 +477,7 @@ grant execute on function public.cl_create_session(uuid, text, jsonb, jsonb, jso
   public.cl_open_question(uuid, text), public.cl_close_question(uuid, boolean, boolean), public.cl_reveal(uuid, boolean, boolean),
   public.cl_end(uuid) to authenticated;
 grant execute on function public.cl_join(text, text, text, uuid, text), public.cl_state(uuid), public.cl_answer(uuid, text, int, int),
-  public.cl_my_result(uuid) to anon, authenticated;
+  public.cl_my_result(uuid), public.cl_self(uuid), public.cl_self_answer(uuid, text, int, int), public.cl_version() to anon, authenticated;
 
 -- ---------- Thời gian thực: giáo viên nhận ngay học sinh vào phòng / gửi đáp án ----------
 do $$ begin

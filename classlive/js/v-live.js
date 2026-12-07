@@ -10,6 +10,7 @@ export async function liveView(app, sid) {
   const S = D.session, items = S.items || [], settings = S.settings || {};
   if (S.status === 'ended') { location.hash = '#/gv/baocao/' + sid; return; }
   document.title = 'ClassLive • ' + S.title;
+  if (settings.mode === 'self') return (await import('./v-self.js')).selfLiveView(app, sid, D);   // học sinh tự chơi
   const Q = {}; D.questions.forEach(q => Q[q.qid] = q);
   let idx = S.current_slide || 0, zstate = (S.slide && S.slide.z) || null, zquiz = null, skew = 0, side = 'q', peek = false, busy = false, closing = false;
 

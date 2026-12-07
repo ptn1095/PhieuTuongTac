@@ -13,7 +13,7 @@ const now = () => Date.now();
 function pub(s) {
   return { id: s.id, title: s.title, code: s.join_code, status: s.status, rev: s.rev, idx: s.current_slide,
     total: s.items.length, slide: s.slide, qid: s.active_question_id, qstatus: s.question_status,
-    question: s.question, reveal: s.reveal, now: now() };
+    question: s.question, reveal: s.reveal, mode: (s.settings && s.settings.mode) || 'live', now: now() };
 }
 const err = m => { const e = new Error(m); e.user = true; return e; };
 
@@ -87,8 +87,12 @@ function localStore() {
     },
     async update(id, patch) {
       const r = tx(d => {
-        const s = sess(d, id);
+        const s = sess(d, id), old = s.status;
         if (s.status !== 'ended' && ['lobby', 'live', 'paused'].includes(patch.status)) s.status = patch.status;
+        if (s.settings.mode === 'self' && s.status === 'live') {   // tự chơi: mở mọi câu; tiếp tục sau tạm dừng thì tính lại giờ câu đang làm
+          d.questions.filter(q => q.session_id === id && !q.opened_at).forEach(q => q.opened_at = now());
+          if (old === 'paused') d.participants.filter(p => p.session_id === id && p.self_at).forEach(p => p.self_at = now());
+        }
         if (patch.idx != null) s.current_slide = patch.idx;
         if (patch.slide) s.slide = patch.slide;
         if (patch.settings) s.settings = { ...s.settings, ...patch.settings };
@@ -192,6 +196,7 @@ function localStore() {
       const r = tx(d => {
         const p = d.participants.find(x => x.token === token); if (!p) return { ok: false, reason: 'Em chưa vào phòng' };
         const s = sess(d, p.session_id), v = d.questions.find(x => x.session_id === s.id && x.qid === qid);
+        if (s.settings.mode === 'self') return { ok: false, reason: 'Phòng đang ở chế độ tự chơi' };
         if (!v || !v.opened_at) return { ok: false, reason: 'Câu hỏi chưa mở' };
         if (d.answers.some(a => a.participant_id === p.id && a.qid === qid)) return { ok: true, already: true };
         let ms = Math.max(0, now() - v.opened_at);
@@ -205,6 +210,52 @@ function localStore() {
         return { ok: true, already: false, sid: s.id };
       });
       if (r.sid) emit({ sid: r.sid, kind: 'answer' });
+      return r;
+    },
+    // ----- học sinh tự chơi (giống cl_self / cl_self_answer trong supabase.sql) -----
+    async version() { return 2; },
+    async selfState(token) {
+      return tx(d => {
+        const p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');
+        p.last_seen = now(); p.self_idx = p.self_idx || 0;
+        const s = sess(d, p.session_id), qs = d.questions.filter(q => q.session_id === s.id).sort((a, b) => a.ord - b.ord);
+        const mine = d.answers.filter(a => a.participant_id === p.id);
+        if (s.status === 'live') while (p.self_idx < qs.length && mine.some(a => a.qid === qs[p.self_idx].qid)) { p.self_idx++; p.self_qid = null; p.self_at = null; }
+        const r = { status: s.status, idx: p.self_idx, total: qs.length, nc: mine.filter(a => a.correct).length, na: mine.length, now: now() };
+        if (s.status === 'live' && p.self_idx < qs.length) {
+          const v = qs[p.self_idx];
+          if (p.self_qid !== v.qid || !p.self_at) { p.self_qid = v.qid; p.self_at = now(); }
+          r.question = { id: v.qid, q: v.body.q, o: v.body.o, points: v.points, time: v.time_limit, started_at: p.self_at, closes_at: v.time_limit > 0 ? p.self_at + v.time_limit * 1000 : null };
+        }
+        return r;
+      });
+    },
+    async selfAnswer(token, qid, choice, clientMs) {
+      const r = tx(d => {
+        const p = d.participants.find(x => x.token === token); if (!p) return { ok: false, reason: 'Em chưa vào phòng' };
+        const s = sess(d, p.session_id), v = d.questions.find(x => x.session_id === s.id && x.qid === qid);
+        if (!v) return { ok: false, reason: 'Không tìm thấy câu hỏi' };
+        const show = s.settings.showAnswer !== false, ans = o => show ? { ...o, a: v.answer, why: v.body.why } : o;
+        const a = d.answers.find(x => x.participant_id === p.id && x.qid === qid);
+        if (a) { if (p.self_qid === qid) { p.self_idx++; p.self_qid = null; p.self_at = null; } return ans({ ok: true, already: true, correct: a.correct, points: a.points, choice: a.choice }); }
+        // chế độ thử: nhiều tab cùng ghi một chỗ có thể làm mất dấu câu đang làm – nhận lại theo vị trí câu
+        const qs = d.questions.filter(q => q.session_id === s.id).sort((x, y) => x.ord - y.ord);
+        if (p.self_qid !== qid && qs[p.self_idx || 0] && qs[p.self_idx || 0].qid === qid) { p.self_qid = qid; p.self_at = p.self_at || now() - (clientMs || 0); }
+        if (p.self_qid !== qid) return { ok: false, stale: true, reason: 'Câu hỏi đã qua' };
+        if (s.status !== 'live') return { ok: false, reason: s.status === 'paused' ? 'Cô đang tạm dừng' : 'Phiên chưa bắt đầu hoặc đã kết thúc' };
+        let ms = Math.max(0, now() - p.self_at);
+        if (clientMs != null && clientMs >= 0) ms = Math.min(ms, clientMs + 2000);
+        let to = false, ok = false, pts = 0;
+        if (choice == null || (v.time_limit > 0 && ms > v.time_limit * 1000 + 2500)) to = true;
+        else {
+          ok = choice === v.answer;
+          if (ok) { pts = v.points; if (s.settings.speed) { const lim = v.time_limit > 0 ? v.time_limit * 1000 : 30000; pts = Math.round(v.points * (1 - 0.5 * Math.min(1, ms / lim))); } }
+          d.answers.push({ id: uid(), session_id: s.id, participant_id: p.id, qid, choice, correct: ok, points: pts, ms, created_at: now() });
+        }
+        p.self_idx++; p.self_qid = null; p.self_at = null;
+        return { ...ans({ ok: true, timeout: to, correct: ok, points: pts, choice: to ? null : choice }), sid: s.id };
+      });
+      if (r.sid) { emit({ sid: r.sid, kind: 'answer' }); delete r.sid; }
       return r;
     },
     async myResult(token) {
@@ -271,7 +322,8 @@ async function cloudStore() {
       const [s, q, p, a] = await Promise.all([
         sb.from('sessions').select('*').eq('id', id).single(),
         sb.from('session_questions').select('*').eq('session_id', id).order('ord'),
-        sb.from('participants').select('id,session_id,name,lop,pet,joined_at,last_seen').eq('session_id', id)
+        sb.from('participants').select('id,session_id,name,lop,pet,self_idx,joined_at,last_seen').eq('session_id', id)
+          .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,pet,joined_at,last_seen').eq('session_id', id) : r)   // khi chưa có cột self_idx
           .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,joined_at,last_seen').eq('session_id', id) : r),   // khi chưa có cột pet
         sb.from('answers').select('*').eq('session_id', id)]);
       const fq = r => ({ ...r, opened_at: toMs(r.opened_at), closes_at: toMs(r.closes_at), closed_at: toMs(r.closed_at) });
@@ -311,6 +363,9 @@ async function cloudStore() {
     async state(token) { return rpc('cl_state', { p_token: token }); },
     async answer(token, qid, choice, ms) { return rpc('cl_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },
     async myResult(token) { return rpc('cl_my_result', { p_token: token }); },
+    async version() { try { return await rpc('cl_version', {}); } catch (e) { return 1; } },
+    async selfState(token) { return rpc('cl_self', { p_token: token }); },
+    async selfAnswer(token, qid, choice, ms) { return rpc('cl_self_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },
     listen(sid, cb) { const ch = chan(sid); ch.subs.add(cb); return () => ch.subs.delete(cb); }
   };
   return api;

@@ -39,6 +39,15 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 6. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
 7. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
 
+### Chế độ học sinh tự chơi (bài chỉ có câu hỏi, VD bài ôn tập)
+- **Bắt đầu Live** → chọn thẻ **🏃 Học sinh tự chơi** (chỉ hiện khi bài gồm câu hỏi và trang chữ, không có PDF / bài zoom). Máy nhớ lựa chọn cho lần sau.
+- Tuỳ chọn: cho xem đáp án đúng sau mỗi câu, đảo A/B/C/D, điểm tốc độ, **thời gian mỗi câu** (theo từng câu đã soạn, không giới hạn, 20–60 giây).
+- Học sinh vào khu vườn như thường; cô bấm **Bắt đầu – học sinh tự chơi**. Mỗi em tự làm lần lượt từng câu: chạm đáp án → máy chấm ngay (đúng / sai, đáp án đúng) → tự sang câu tiếp (hoặc bấm *Câu tiếp theo*). Hết giờ thì tự sang câu sau.
+- **Bạn đồng hành tiến hoá**: mỗi chặng = **20% số câu trả lời đúng** thì lên một cấp: Bé con → Lấp lánh (sao nhỏ) → Toả sáng (vầng sáng) → Có cánh (cánh pha lê) → Hoàng gia (vương miện) → Huyền thoại (hào quang cầu vồng, đúng hết). Máy học sinh hiện màn **Chúc mừng** có pháo giấy, tiếng chuông; góc dưới màn hình luôn có hình bạn đồng hành, số sao và *còn mấy câu đúng nữa để tiến hoá*. Cấp 4 = đúng 80% = đủ điều kiện giấy chứng nhận.
+- Màn hình cô: **Đường đua tiến hoá** – mỗi em một làn, bạn đồng hành chạy theo số câu đúng, phần xanh nhạt là số câu đã làm; xếp hạng tự đổi chỗ; góc phải báo *“An tiến hoá lên Cấp 3”*. Dưới cùng: số em đã làm xong, tỉ lệ đúng, số em đạt chứng nhận. **Tạm dừng** thì các em chờ, bấm **Tiếp tục** câu đang làm được tính lại giờ.
+- **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
+- Lần đầu dùng: cô cần chạy lại tệp `supabase.sql` một lần (xem mục 2, bước 3). Chưa chạy thì trang báo cho cô biết.
+
 Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
 
 ## 5. Điểm, Google Sheet và giấy chứng nhận
@@ -52,7 +61,7 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
   - Mọi bài: thêm vào trang **ClassLive** của bảng Bài giảng zoom slide – mỗi em mỗi buổi một dòng, có cột **Tuần**, **Tháng**, đúng / sai / chưa trả lời, điểm, hạng, thời gian trả lời, nhận xét.
   - **Nhận xét tuần** (trang `NX tuần …`, tự tạo 6 giờ sáng thứ Hai) và **nhận xét tháng** (`NX tháng …`, ngày 1 hằng tháng) có thêm cột ClassLive: số buổi, điểm TB, tỉ lệ đúng, các bài.
   - Cần dán mã `tools/BaiGiang.gs` bản mới vào Apps Script của bảng Bài giảng zoom slide, chạy `caiDat` một lần, triển khai **Phiên bản mới**. Mã cũ thì trang báo cáo nhắc cô cập nhật.
-- Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp và cột Bạn đồng hành, dữ liệu cũ giữ nguyên).
+- Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, Bạn đồng hành, tiến độ tự chơi; dữ liệu cũ giữ nguyên).
 - **Bạn đồng hành & khu vườn chờ**: khi vào lớp, mỗi em chọn lớp → ghi tên → chọn một trái cây hoặc con vật thuỷ tinh (vào rồi không đổi được). Trong lúc chờ cô bấm *Bắt đầu*, màn hình cô và màn hình các em hiện khu vườn: con vật trên cạn đi trên bờ, con vật dưới nước bơi dưới hồ, trái cây đi cả hai nơi; trên đầu mỗi bạn có tên em. Màn hình cô ghi số học sinh đã vào.
 
 ## 6. Tính điểm
