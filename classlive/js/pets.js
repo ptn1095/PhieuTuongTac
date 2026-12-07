@@ -4,8 +4,8 @@ import { loiNoi, loiDoi, NHAY, pick } from './loithoai.js';
 
 const BASE = new URL('../img/', import.meta.url).href;
 // z: nơi đi lại – land (trên cạn), water (dưới nước), both (cả hai)
-const FRUIT = 'tao Táo|chuoi Chuối|cam Cam|chanh Chanh vàng|dau Dâu tây|nho Nho|duahau Dưa hấu|dua Dứa|xoai Xoài|kiwi Kiwi|dao Đào|le Lê|anhdao Anh đào|bo Bơ|khe Khế';
-const ANIMAL = 'cao Cáo|gau Gấu nâu|sutu Sư tử|ho Hổ|huoucaoco Hươu cao cổ|khi Khỉ|soc Sóc|nhim Nhím|vet Vẹt|chimcanhcut:both Chim cánh cụt|ech:both Ếch|rua:both Rùa|caheo:water Cá heo|caivoi:water Cá voi|bachtuoc:water Bạch tuộc';
+const FRUIT = 'tao Táo|chuoi Chuối|cam Cam|chanh Chanh vàng|dau Dâu tây|nho Nho|duahau Dưa hấu|dua Dứa|xoai Xoài|kiwi Kiwi|dao Đào|le Lê|anhdao Anh đào|bo Bơ|khe Khế|oi Ổi|mit Mít';
+const ANIMAL = 'cao Cáo|gau Gấu nâu|sutu Sư tử|ho Hổ|huoucaoco Hươu cao cổ|khi Khỉ|soc Sóc|nhim Nhím|tho Thỏ|capybara:both Capybara|vet Vẹt|chimcanhcut:both Chim cánh cụt|ech:both Ếch|rua:both Rùa|caheo:water Cá heo|caivoi:water Cá voi|bachtuoc:water Bạch tuộc';
 const parse = (s, g, z) => s.split('|').map(x => { const i = x.indexOf(' '), [id, zz] = x.slice(0, i).split(':'); return { id, name: x.slice(i + 1), g, z: zz || z }; });
 export const PETS = [...parse(FRUIT, 'fruit', 'both'), ...parse(ANIMAL, 'animal', 'land')];
 const BY = Object.fromEntries(PETS.map(p => [p.id, p]));
