@@ -58,7 +58,7 @@ export async function selfLiveView(app, sid, D) {
     const total = D.questions.length, list = rows(), rb = $('#rb');
     const H = rb.clientHeight || 400, rh = Math.max(40, Math.min(66, Math.floor(H / Math.max(1, list.length))));
     rb.style.setProperty('--rh', rh + 'px');
-    $('#rleg').innerHTML = [1, 2, 3, 4, 5].map(k => `<span class="pill" title="${esc(EVO[k].n)}">${k * 20}% → Cấp ${k}</span>`).join(' ');
+    $('#rleg').innerHTML = [1, 2, 3, 4, 5].map(k => `<span class="pill" title="${esc(EVO[k].d)}">${k * 20}% → cấp ${k}</span>`).join(' ');
     const seen = new Set(), ev = [];
     list.forEach((r, i) => {
       seen.add(r.p.id);
@@ -75,7 +75,7 @@ export async function selfLiveView(app, sid, D) {
       const rk = el.querySelector('.rk'); rk.textContent = i + 1; rk.className = 'rk' + (i < 3 && r.nc > 0 ? ' r' + (i + 1) : '');
       el.querySelector('.rnm b').textContent = shortName(r.p.name);
       el.querySelector('.rnm b').title = r.p.name;
-      el.querySelector('.rnm small').textContent = `${r.p.lop ? r.p.lop + ' • ' : ''}Cấp ${r.k} ${EVO[r.k].n}`;
+      el.querySelector('.rnm small').textContent = `${r.p.lop ? r.p.lop + ' • ' : ''}${EVO[r.k].n}`;
       el.querySelector('.ra').style.width = pc(r.idx) + '%';
       el.querySelector('.rc').style.width = pc(r.nc) + '%';
       const rp = el.querySelector('.rpet');
@@ -101,7 +101,7 @@ export async function selfLiveView(app, sid, D) {
     $('#k3').innerHTML = `🎓 Đạt chứng nhận <b>${list.filter(r => r.nc >= need(4, total) && total).length}</b>`;
   }
   function feed(r) {
-    const f = h(`<div class="glass rfi">${evoHTML(r.p.pet, r.k, 44)}<div><b>${esc(shortName(r.p.name))}</b> tiến hoá lên<br><b class="grad">Cấp ${r.k} – ${esc(EVO[r.k].n)}</b></div></div>`);
+    const f = h(`<div class="glass rfi">${evoHTML(r.p.pet, r.k, 44)}<div><b>${esc(shortName(r.p.name))}</b> đã<br><b class="grad">${esc(EVO[r.k].n.toLowerCase())}</b></div></div>`);
     const fl = $('#rf'); fl.prepend(f); while (fl.children.length > 4) fl.lastChild.remove();
     setTimeout(() => { f.classList.add('out'); setTimeout(() => f.remove(), 500); }, 6000);
   }

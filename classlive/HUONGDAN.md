@@ -43,7 +43,8 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Bắt đầu Live** → chọn thẻ **🏃 Học sinh tự chơi** (chỉ hiện khi bài gồm câu hỏi và trang chữ, không có PDF / bài zoom). Máy nhớ lựa chọn cho lần sau.
 - Tuỳ chọn: cho xem đáp án đúng sau mỗi câu, đảo A/B/C/D, điểm tốc độ, **thời gian mỗi câu** (theo từng câu đã soạn, không giới hạn, 20–60 giây).
 - Học sinh vào khu vườn như thường; cô bấm **Bắt đầu – học sinh tự chơi**. Mỗi em tự làm lần lượt từng câu: chạm đáp án → máy chấm ngay (đúng / sai, đáp án đúng) → tự sang câu tiếp (hoặc bấm *Câu tiếp theo*). Hết giờ thì tự sang câu sau.
-- **Bạn đồng hành tiến hoá**: mỗi chặng = **20% số câu trả lời đúng** thì lên một cấp: Bé con → Lấp lánh (sao nhỏ) → Toả sáng (vầng sáng) → Có cánh (cánh pha lê) → Hoàng gia (vương miện) → Huyền thoại (hào quang cầu vồng, đúng hết). Máy học sinh hiện màn **Chúc mừng** có pháo giấy, tiếng chuông; góc dưới màn hình luôn có hình bạn đồng hành, số sao và *còn mấy câu đúng nữa để tiến hoá*. Cấp 4 = đúng 80% = đủ điều kiện giấy chứng nhận.
+- **Bạn đồng hành tiến hoá**: mỗi chặng = **20% số câu trả lời đúng** thì lên một cấp: **Sơ sinh → Tiến hoá cấp 1** (sao lấp lánh) → **cấp 2** (vầng sáng xanh toả rộng) → **cấp 3** (cánh pha lê) → **cấp 4** (vương miện vàng) → **cấp 5** (hào quang cầu vồng, đúng hết). Máy học sinh hiện màn **Chúc mừng** có pháo giấy, tiếng chuông và ghi rõ bạn ấy tiến hoá thế nào. Mỗi phiên mới các em bắt đầu lại từ Sơ sinh. Cấp 4 = đúng 80% = đủ điều kiện giấy chứng nhận.
+- Dưới câu hỏi có **dải phong cảnh** (bãi cỏ, cây thuỷ tinh); bạn đồng hành (đã tiến hoá) thỉnh thoảng đi qua đi lại, nhún nhảy; góc phải có thẻ cấp tiến hoá, số sao và *còn mấy câu đúng nữa để tiến hoá*.
 - Màn hình cô: **Đường đua tiến hoá** – mỗi em một làn, bạn đồng hành chạy theo số câu đúng, phần xanh nhạt là số câu đã làm; xếp hạng tự đổi chỗ; góc phải báo *“An tiến hoá lên Cấp 3”*. Dưới cùng: số em đã làm xong, tỉ lệ đúng, số em đạt chứng nhận. **Tạm dừng** thì các em chờ, bấm **Tiếp tục** câu đang làm được tính lại giờ.
 - **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
 - Lần đầu dùng: cô cần chạy lại tệp `supabase.sql` một lần (xem mục 2, bước 3). Chưa chạy thì trang báo cho cô biết.
@@ -51,7 +52,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
 
 ## 5. Điểm, Google Sheet và giấy chứng nhận
-- Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi).
+- Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi). Chữ câu hỏi và đáp án trên máy học sinh to, điện thoại xếp đáp án thành một cột; dưới câu hỏi có phong cảnh, bạn đồng hành của em đi qua đi lại (chế độ cô điều khiển thì bạn ấy không tiến hoá).
 - Kết thúc phiên: học sinh thấy ngay điểm thang 10, số câu đúng / sai, thứ hạng.
 - Đúng **từ 80% số câu** trở lên: máy học sinh **tự tạo giấy chứng nhận** (cùng khuôn với bài slide zoom vừa học; không có bài zoom thì dùng khuôn ClickLearn Tin 9), có nút Tải ảnh / In. Xếp loại: đúng hết = Xuất sắc tuyệt đối, từ 90% = Xuất sắc, còn lại = Hoàn thành tốt.
 - Trang **Báo cáo** của cô có cột Lớp, Điểm 10, Chứng nhận (nút 🎓 Tải giấy chứng nhận của từng em). Kết thúc phiên là **điểm tự gửi về Google Sheet** (chế độ thử thì không gửi):

@@ -5,12 +5,12 @@ import { esc } from './ui.js';
 import { pet, petImg } from './pets.js';
 
 export const EVO = [
-  { n: 'Bé con', d: 'Bạn đồng hành vừa lên đường' },
-  { n: 'Lấp lánh', d: 'Những ngôi sao nhỏ bao quanh' },
-  { n: 'Toả sáng', d: 'Vầng sáng xanh kì diệu' },
-  { n: 'Có cánh', d: 'Mọc đôi cánh pha lê' },
-  { n: 'Hoàng gia', d: 'Đội vương miện vàng' },
-  { n: 'Huyền thoại', d: 'Hào quang cầu vồng – đỉnh cao!' }
+  { n: 'Sơ sinh', d: 'Bạn đồng hành vừa chào đời' },
+  { n: 'Tiến hoá cấp 1', d: 'Những ngôi sao lấp lánh xuất hiện quanh bạn ấy' },
+  { n: 'Tiến hoá cấp 2', d: 'Vầng sáng xanh kì diệu toả rộng quanh bạn ấy' },
+  { n: 'Tiến hoá cấp 3', d: 'Bạn ấy mọc thêm đôi cánh pha lê' },
+  { n: 'Tiến hoá cấp 4', d: 'Bạn ấy được đội vương miện vàng' },
+  { n: 'Tiến hoá cấp 5', d: 'Hào quang cầu vồng rực rỡ – tiến hoá cao nhất!' }
 ];
 export const MAXEVO = EVO.length - 1;
 // số câu đúng cần để đạt cấp k (k = 1…5): làm tròn lên k×20% số câu
@@ -34,8 +34,8 @@ const SPK = '<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">�
 // hình bạn đồng hành ở cấp k; size = cạnh khung (px)
 export function evoHTML(petId, k, size = 80, cls = '') {
   k = Math.max(0, Math.min(MAXEVO, k | 0));
-  return `<div class="evo e${k} ${cls}" style="--sz:${size}px" title="${esc((pet(petId) || {}).name || '')} – cấp ${k}: ${esc(EVO[k].n)}">
-    ${k >= 2 ? '<i class="au"></i>' : ''}${k >= 5 ? '<i class="rb"></i>' : ''}
+  return `<div class="evo e${k} ${cls}" style="--sz:${size}px" title="${esc((pet(petId) || {}).name || '')} – ${esc(EVO[k].n)}">
+    ${k >= 2 ? '<i class="au"></i>' : ''}${k === 2 ? '<i class="rp"></i><i class="rp r2"></i>' : ''}${k >= 5 ? '<i class="rb"></i>' : ''}
     ${k >= 3 ? `<span class="wing l">${WING}</span><span class="wing r">${WING}</span>` : ''}
     <img src="${petImg(petId)}" alt="">
     ${k >= 4 ? `<span class="crown">${CROWN}</span>` : ''}

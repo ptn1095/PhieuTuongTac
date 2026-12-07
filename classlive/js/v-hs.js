@@ -7,6 +7,7 @@ import { makeCert } from './zoom.js';
 import { Garden, pet, petImg, petTag } from './pets.js';
 import { selfPlay } from './hs-self.js';
 import { evoHTML, evoStage, EVO } from './evo.js';
+import { Scene } from './scene.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -31,6 +32,7 @@ export async function studentView(app) {
   const wait = h('<div class="lobby gl hide"><div class="glass lbov hsw"></div></div>'), paused = h('<div class="pausedov hide">⏸ Cô đang tạm dừng</div>');
   box.append(wait, paused);
   const garden = new Garden(wait);
+  const scene = new Scene($('#hs'));   // phong cảnh + bạn đồng hành đi lại dưới câu hỏi
   garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
@@ -93,9 +95,9 @@ export async function studentView(app) {
     }
     if (st.mode === 'self' && st.status !== 'ended') {   // chế độ tự chơi
       paused.classList.add('hide');
-      if (st.status === 'lobby') { $('#hs').classList.remove('hasq', 'qonly'); $('#qp').innerHTML = ''; return; }
+      if (st.status === 'lobby') { $('#hs').classList.remove('hasq', 'qonly'); $('#qp').innerHTML = ''; scene.show(false); return; }
       if (stage.cur) stage.clear();
-      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet);
+      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet, scene);
       sp.update(st); return;
     }
     if (sp) { sp.destroy(); sp = null; }
@@ -113,6 +115,7 @@ export async function studentView(app) {
     const qp = $('#qp'), q = st.question, show = q && st.qid && (st.qstatus === 'open' || st.qstatus === 'closed') && st.status !== 'lobby';
     $('#hs').classList.toggle('hasq', !!show);
     $('#hs').classList.toggle('qonly', !!show && st.slide && st.slide.type === 'quiz');
+    scene.setPet(sz => evoHTML((st.me && st.me.pet) || me.pet, 0, sz), 'base'); scene.show(!!show);
     if (!show) { qp.innerHTML = ''; lastKey = ''; return; }
     const sent = mine[st.qid], pend = pending()[st.qid], chosen = sent ?? (pend ? pend.choice : pick);
     const locked = sent != null || !!pend || st.qstatus !== 'open';
@@ -145,14 +148,14 @@ export async function studentView(app) {
     if (rem <= 0 && st.qstatus === 'open' && mine[st.qid] == null && !pending()[st.qid]) $$('.ans').forEach(b => b.disabled = true);
   }
   function drawResult() {
-    stage.clear(); $('#hs').classList.remove('hasq'); box.style.display = 'none';
+    stage.clear(); $('#hs').classList.remove('hasq'); box.style.display = 'none'; scene.show(false);
     const qp = $('#qp');
     if (!result) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; return; }
     if (drawn) return; drawn = true;
     const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
-      ${st.mode === 'self' ? `<div style="display:grid;place-items:center">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành đạt cấp ${ek} – ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
+      ${st.mode === 'self' ? `<div style="display:grid;place-items:center">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
@@ -181,5 +184,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { if (sp) sp.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

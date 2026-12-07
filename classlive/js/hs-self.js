@@ -5,19 +5,19 @@ import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
 import { pet } from './pets.js';
 import { EVO, MAXEVO, evoStage, evoNext, evoHTML, evoStars, evoSound } from './evo.js';
 
+
 const PK = 'classlive:selfpend';
 
-export function selfPlay(qp, root, me, setNet) {
+export function selfPlay(qp, root, me, setNet, scene) {
   let cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null;
   const petId = me.pet, petName = (pet(petId) || {}).name || 'Bạn đồng hành';
-  const corner = h('<div class="evocorner hide"></div>'); root.append(corner);
-
+  // bạn đồng hành đi lại trên bãi cỏ phía dưới + thẻ cấp tiến hoá
   function drawCorner() {
     const n = evoNext(nc, total), k = n.k;
-    corner.classList.remove('hide');
-    corner.innerHTML = `${evoHTML(petId, k, 64)}<div class="ec"><b>Cấp ${k} • ${esc(EVO[k].n)}</b>${evoStars(k)}
-      <div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div>
-      <small>${k >= MAXEVO ? 'Đã tiến hoá tối đa!' : `Còn ${n.left} câu đúng để tiến hoá`}</small></div>`;
+    scene.setPet(sz => evoHTML(petId, k, sz), 'e' + k);
+    scene.setCard(`<b>${esc(EVO[k].n)}</b>${evoStars(k)}<div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div>
+      <small>${k >= MAXEVO ? 'Đã tiến hoá cao nhất!' : `Còn ${n.left} câu đúng để tiến hoá`}</small>`);
+    scene.show(true);
   }
 
   async function load() {
@@ -84,7 +84,7 @@ export function selfPlay(qp, root, me, setNet) {
       const k = evoStage(nc, total);
       qp.innerHTML = `<div class="glass qpanel selfwait pop">${evoHTML(petId, k, 150)}
         <h2>🎉 Em đã làm xong ${total} câu!</h2>
-        <div style="font-size:18px">Đúng <b class="c-ok">${nc}</b>/${total} câu • ${esc(petName)} đạt <b>Cấp ${k} – ${esc(EVO[k].n)}</b></div>
+        <div style="font-size:18px">Đúng <b class="c-ok">${nc}</b>/${total} câu • ${esc(petName)}: <b>${esc(EVO[k].n)}</b></div>
         <div class="muted">Chờ cô kết thúc phiên để xem điểm${nc / Math.max(1, total) >= .8 - 1e-9 ? ' và nhận giấy chứng nhận 🎓' : ''}.</div></div>`;
       return;
     }
@@ -130,9 +130,9 @@ export function selfPlay(qp, root, me, setNet) {
       <div class="glass box">
         <div class="t grad">Chúc mừng em!</div>
         <div class="swap"><div class="old">${evoHTML(petId, from, 170)}</div><div class="new">${evoHTML(petId, to, 170)}</div></div>
-        <div class="n"><b>${esc(petName)}</b> đã tiến hoá lên<br><b class="lv">Cấp ${to} – ${esc(EVO[to].n)}</b></div>
+        <div class="n"><b>${esc(petName)}</b> đã <b class="lv">${esc(EVO[to].n.toLowerCase())}</b></div>
         ${evoStars(to)}
-        <div class="muted">${esc(EVO[to].d)}</div>
+        <div class="ed">✨ ${esc(EVO[to].d)}</div>
         <button class="btn pri lg" id="cg">Tiếp tục ▶</button></div></div>`);
     document.body.append(celeb);
     const close = () => { if (!celeb) return; celeb.remove(); celeb = null; clearTimeout(ct); next(); };
@@ -150,6 +150,6 @@ export function selfPlay(qp, root, me, setNet) {
         else if (status === 'live' && (phase === 'paused' || phase === 'wait' || phase === '')) load();
       } else if (!cur && !loading) load();
     },
-    destroy() { dead = true; clearInterval(tt); clearTimeout(nextT); clearTimeout(retryT); corner.remove(); if (celeb) celeb.remove(); root.classList.remove('selfm', 'qonly'); }
+    destroy() { dead = true; clearInterval(tt); clearTimeout(nextT); clearTimeout(retryT); scene.setCard(''); if (celeb) celeb.remove(); root.classList.remove('selfm', 'qonly'); }
   };
 }
