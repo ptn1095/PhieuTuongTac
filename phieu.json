@@ -1,5 +1,27 @@
 [
   {
+    "khoi": "khoi-9",
+    "mon": "Tin học 9",
+    "ten": "Ôn tập cuối học kì I (Bài 5, 7, 9A, 10A)",
+    "lop": [
+      "9A1",
+      "9A2",
+      "9A3",
+      "9A4",
+      "9A5",
+      "9A6",
+      "9A7",
+      "9A8",
+      "9A9",
+      "9A10"
+    ],
+    "ngay": "2026-12-07",
+    "soCau": 60,
+    "phut": 30,
+    "link": "phieu/tin9-de-cuong-on-tap-hk1-2026-2027/",
+    "ma": "Tin 9 - Ôn tập HKI 2026-2027"
+  },
+  {
     "khoi": "khoi-3",
     "mon": "Tin học 3",
     "ten": "Phiếu đánh giá năng lực số (Miền 3) – Học kì 1",

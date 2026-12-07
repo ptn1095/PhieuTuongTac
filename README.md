@@ -41,6 +41,7 @@ thuvien/              Thư viện bài giảng (giá sách) – tự đọc baig
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
 |---|---|---|---|---|---|---|
+| Khối 9 | Tin học 9 | Ôn tập cuối học kì I (Bài 5, 7, 9A, 10A) | 9A1, 9A2, 9A3, 9A4, 9A5, 9A6, 9A7, 9A8, 9A9, 9A10 | 07/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/tin9-de-cuong-on-tap-hk1-2026-2027/) |
 | Khối 3 | Tin học 3 | Phiếu đánh giá năng lực số (Miền 3) – Học kì 1 | 3A4, 3A5, 3A6 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls3-danh-gia-nang-luc-so-hk1/) |
 | Khối 5 | Tin học 5 | Phiếu đánh giá năng lực số (Miền 3) – Học kì 1 | 5A1 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls5-danh-gia-nang-luc-so-hk1/) |
 | Khối 3 | Tin học 3 | Phiếu đánh giá năng lực số (Miền 1, 2, 4, 5) – Học kì 1 | 3A4, 3A5, 3A6 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls3-mien-1-2-4-5-hk1/) |
