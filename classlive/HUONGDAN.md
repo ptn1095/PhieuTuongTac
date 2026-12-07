@@ -27,6 +27,13 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Trang chữ**: thêm trang tiêu đề / ghi chú.
 - Nút ↑ ↓ đổi thứ tự, nút nhân đôi, nút thùng rác xoá slide. Bài tự lưu.
 
+### Tạo bộ câu hỏi từ Excel / Word
+- Trang **Bài giảng** chia 2 phần: **✨ Tạo mới** (Bài giảng mới • Từ bài slide zoom • Từ bộ câu hỏi soạn sẵn • **Tạo bộ câu hỏi**) và **📚 Bài giảng đã tạo & trình chiếu**.
+- **Tạo bộ câu hỏi**: bấm *Mẫu Excel* hoặc *Mẫu Word* để tải tệp mẫu, sửa câu hỏi rồi tải lên (hoặc dán chữ từ Word vào ô). Máy đọc và cho xem trước từng câu; câu thiếu lựa chọn / chưa có đáp án được tô đỏ để cô sửa. Bấm **Tạo bài** là thành bài giảng, sửa tiếp được như bài bình thường.
+  - Excel: mỗi dòng một câu – Câu hỏi | A | B | C | D | Đáp án đúng (A/B/C/D) | Giải thích | Điểm | Thời gian.
+  - Word: “Câu 1. …” rồi “A. … B. … C. … D. …”; đáp án đúng ghi dòng “Đáp án: B”, hoặc gõ dấu * trước chữ cái (*B.), hoặc in đậm / gạch chân cả lựa chọn đúng; “Giải thích: …” nếu muốn.
+- Bài mở nhiều lần (cùng tên, cùng bài zoom / tệp PDF) chỉ hiện **một thẻ**, ghi số lần và ngày giờ đã trình chiếu. Nút thùng rác ở góc ảnh xoá cả các bản đó.
+
 ## 4. Dạy Live
 1. **Bắt đầu Live** → chọn tuỳ chọn (tự mở câu hỏi, hiện đáp án, thống kê A/B/C/D, **đảo vị trí A/B/C/D**, điểm tốc độ) → **Tạo phòng**.
    **Đảo vị trí A/B/C/D**: mỗi lần tạo phòng, các lựa chọn của từng câu hỏi được xếp lại ngẫu nhiên, đáp án đúng tự đổi theo (chấm điểm, thống kê, báo cáo đều đúng). Bài soạn gốc giữ nguyên. Câu có lựa chọn kiểu *Cả A và B*, *Tất cả các ý trên* thì giữ nguyên thứ tự. Câu đố bên trong bài slide zoom không đảo. Máy nhớ lựa chọn bật / tắt cho lần sau (mặc định bật).
@@ -52,7 +59,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
 - Khi có bản mới cần cập nhật máy chủ, trang sẽ báo cô chạy lại tệp `supabase.sql` (xem mục 2, bước 3).
 
-Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào.
+Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào. Mỗi phiên ghi rõ **lớp** (theo lớp học sinh nhập, kèm số em nếu có nhiều lớp) và có ô **📝 ghi chú** nhỏ: bấm vào để mở rộng và viết, bấm ra ngoài là tự lưu và thu gọn lại.
 
 ## 5. Điểm, Google Sheet và giấy chứng nhận
 - Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi). Chữ câu hỏi và đáp án trên máy học sinh to, điện thoại xếp đáp án thành một cột; dưới câu hỏi có phong cảnh, bạn đồng hành của em đi qua đi lại (chế độ cô điều khiển thì bạn ấy không tiến hoá).

@@ -78,7 +78,11 @@ function localStore() {
         return { id: s.id, join_code: code };
       }));
     },
-    async listSessions() { return delay(db().sessions.slice().sort((a, b) => b.created_at - a.created_at)); },
+    async listSessions() {
+      const d = db(), cnt = {};
+      d.participants.forEach(p => { if (p.lop) { const c = cnt[p.session_id] = cnt[p.session_id] || {}; c[p.lop] = (c[p.lop] || 0) + 1; } });
+      return delay(d.sessions.slice().sort((a, b) => b.created_at - a.created_at).map(s => ({ ...s, lops: cnt[s.id] || {}, note: (s.settings && s.settings.note) || '' })));
+    },
     async loadSession(id) {
       const d = db(), s = sess(d, id);
       if (!s) throw err('Không tìm thấy phiên');
@@ -327,7 +331,18 @@ async function cloudStore() {
     async pdfUrl(src) { return src; },
 
     async createSession(o) { return rpc('cl_create_session', { p_lecture: o.lecture_id || null, p_title: o.title, p_items: o.items, p_questions: o.questions, p_settings: o.settings }); },
-    async listSessions() { return ok(await sb.from('sessions').select('id,title,join_code,status,created_at,ended_at,lecture_id').order('created_at', { ascending: false }).limit(100)).map(s => ({ ...s, created_at: toMs(s.created_at) })); },
+    async listSessions() {
+      const ss = ok(await sb.from('sessions').select('id,title,join_code,status,created_at,ended_at,lecture_id,settings').order('created_at', { ascending: false }).limit(100));
+      // lớp của học sinh trong từng phiên (đọc từng trang 1000 dòng)
+      const cnt = {}, ids = ss.map(s => s.id);
+      for (let i = 0; ids.length && i < 20000; i += 1000) {
+        const r = await sb.from('participants').select('session_id,lop').in('session_id', ids).range(i, i + 999);
+        if (r.error) break;
+        r.data.forEach(p => { if (p.lop) { const c = cnt[p.session_id] = cnt[p.session_id] || {}; c[p.lop] = (c[p.lop] || 0) + 1; } });
+        if (r.data.length < 1000) break;
+      }
+      return ss.map(s => ({ ...s, created_at: toMs(s.created_at), lops: cnt[s.id] || {}, note: (s.settings && s.settings.note) || '' }));
+    },
     async loadSession(id) {
       const [s, q, p, a] = await Promise.all([
         sb.from('sessions').select('*').eq('id', id).single(),

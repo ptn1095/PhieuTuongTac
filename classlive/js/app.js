@@ -179,27 +179,67 @@ async function dashboard(tab) {
   if (tab === 'phien') {
     const ss = await Store.listSessions();
     const lb = { lobby: ['Chờ vào lớp', 'warn'], live: ['Đang dạy', ''], paused: ['Tạm dừng', 'warn'], ended: ['Đã kết thúc', 'off'] };
-    body.innerHTML = ss.length ? `<div class="list">${ss.map(s => `<div class="glass it">${glass(s.status === 'ended' ? 'chart' : 'live', s.status === 'ended' ? GR.lime : GR.sun, 46)}
-      <div style="flex:1;min-width:0"><b>${esc(s.title)}</b><div class="muted" style="font-size:13.5px">${fmtDate(s.created_at)} • mã ${esc(s.join_code)}</div></div>
+    // lớp của phiên: theo lớp học sinh đã nhập (lớp đông nhất đứng trước)
+    const lops = s => Object.entries(s.lops || {}).sort((a, b) => b[1] - a[1]);
+    body.innerHTML = ss.length ? `<div class="list">${ss.map(s => { const L = lops(s), n = L.reduce((a, x) => a + x[1], 0); return `<div class="glass it sit">${glass(s.status === 'ended' ? 'chart' : 'live', s.status === 'ended' ? GR.lime : GR.sun, 46)}
+      <div style="flex:1;min-width:0"><b>${esc(s.title)}</b>
+        <div class="muted" style="font-size:13.5px">${fmtDate(s.created_at)} • mã ${esc(s.join_code)}${n ? ` • ${n} học sinh` : ''}</div>
+        <div class="sitl">${L.length ? L.map(([l, c]) => `<span class="lopchip">Lớp ${esc(l)}${L.length > 1 ? ` <small>${c}</small>` : ''}</span>`).join('') : '<span class="dim" style="font-size:13px">Chưa có học sinh</span>'}
+          <div class="note${s.note ? '' : ' empty'}" data-note="${s.id}" title="Bấm để ghi chú">📝 <span>${s.note ? esc(s.note) : 'Thêm ghi chú'}</span></div></div></div>
       <span class="pill"><span class="dot ${lb[s.status][1]}"></span>${lb[s.status][0]}</span>
       ${s.status !== 'ended' ? `<a class="btn sm pri" href="#/gv/live/${s.id}">${ic('play', 16)} Điều khiển</a>` : ''}
-      <a class="btn sm" href="#/gv/baocao/${s.id}">${ic('chart', 16)} Báo cáo</a></div>`).join('')}</div>`
+      <a class="btn sm" href="#/gv/baocao/${s.id}">${ic('chart', 16)} Báo cáo</a></div>`; }).join('')}</div>`
       : `<div class="glass empty">Chưa có phiên học nào. Mở một bài giảng và bấm <b>Bắt đầu Live</b>.</div>`;
+    // ghi chú: thu nhỏ một dòng; bấm vào thì mở ô sửa, bấm ra ngoài là lưu
+    $$('[data-note]').forEach(el => el.onclick = () => {
+      if (el.classList.contains('open')) return;
+      const s = ss.find(x => x.id === el.dataset.note);
+      el.classList.add('open'); el.classList.remove('empty');
+      el.innerHTML = `<textarea class="inp" rows="3" maxlength="500" placeholder="Ghi chú cho phiên này…">${esc(s.note || '')}</textarea>`;
+      const ta = el.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+      ta.onkeydown = e => { if (e.key === 'Escape') { ta.value = s.note || ''; ta.blur(); } };
+      ta.onblur = async () => {
+        const v = ta.value.trim();
+        if (v !== (s.note || '')) {
+          try { await Store.update(s.id, { settings: { note: v } }); s.note = v; toast('Đã lưu ghi chú'); } catch (e) { toast('Chưa lưu được ghi chú: ' + errMsg(e), 4000); }
+        }
+        el.classList.remove('open'); el.classList.toggle('empty', !s.note);
+        el.innerHTML = `📝 <span>${s.note ? esc(s.note) : 'Thêm ghi chú'}</span>`;
+      };
+    });
     return;
   }
-  const ls = await Store.listLectures();
+  const [ls, ss] = await Promise.all([Store.listLectures(), Store.listSessions().catch(() => [])]);
   const kinds = l => { const c = { pdf: 0, zoom: 0, quiz: 0, text: 0 }; (l.items || []).forEach(i => c[i.type]++); return c; };
-  body.innerHTML = `<div class="grid">
-    <div class="glass newcard" id="nw">${glass('plus', GR.sun, 70)}<div><h3>Bài giảng mới</h3><div class="muted" style="font-size:14px">Từ tệp PDF, bài zoom hoặc trang trống</div></div></div>
-    <div class="glass newcard" id="nz">${glass('zoom', GR.grape, 70, 'circle')}<div><h3>Từ bài slide zoom</h3><div class="muted" style="font-size:14px">Chọn bài có sẵn – tự nhập câu đố thành câu hỏi Live</div></div></div>
-    <div class="glass newcard" id="nb">${glass('quiz', GR.lime, 70)}<div><h3>Từ bộ câu hỏi soạn sẵn</h3><div class="muted" style="font-size:14px">Đề cương, ôn tập – đáp án đã đặt sẵn</div></div></div>
-    ${ls.map(l => { const k = kinds(l); return `<div class="glass lec">
-      <div class="th">${glass(k.zoom ? 'zoom' : k.pdf ? 'folder' : 'text', k.zoom ? GR.grape : GR.sea, 80)}</div>
+  // bài mở nhiều lần (cùng tên, cùng bài zoom / tệp PDF) chỉ hiện một lần, kèm các lần đã trình chiếu
+  const groups = [], gmap = {};
+  for (const l of ls) {
+    const src = (l.items || []).find(i => i.type === 'zoom' || i.type === 'pdf'), t = (l.title || '').trim().toLowerCase();
+    const key = t === 'bài giảng mới' ? 'id:' + l.id : t + '|' + (src ? src.url || src.src || src.file || '' : '');
+    if (!gmap[key]) groups.push(gmap[key] = { l, ids: [] });
+    gmap[key].ids.push(l.id);   // danh sách đã xếp bài sửa gần nhất trước
+  }
+  groups.forEach(g => { g.times = ss.filter(s => g.ids.includes(s.lecture_id)).map(s => s.created_at).sort((a, b) => b - a); });
+  const when = g => {
+    if (!g.times.length) return `<div class="lectm dim">Chưa trình chiếu${g.ids.length > 1 ? ` • ${g.ids.length} bản giống nhau` : ''}</div>`;
+    const sh = g.times.slice(0, 3).map(t => fmtDate(t)).join(' • ');
+    return `<div class="lectm" title="${esc(g.times.map(t => fmtDate(t)).join('\n'))}">🕒 Đã trình chiếu <b>${g.times.length}</b> lần: ${esc(sh)}${g.times.length > 3 ? ` <span class="dim">+${g.times.length - 3}</span>` : ''}</div>`;
+  };
+  body.innerHTML = `<h2 class="sech">✨ Tạo mới</h2>
+  <div class="grid newgrid">
+    <div class="glass newcard" id="nw">${glass('plus', GR.sun, 64)}<div><h3>Bài giảng mới</h3><div class="muted" style="font-size:14px">Tải lên bài giảng PDF hoặc trang trống</div></div></div>
+    <div class="glass newcard" id="nz">${glass('zoom', GR.grape, 64, 'circle')}<div><h3>Từ bài slide zoom</h3><div class="muted" style="font-size:14px">Chọn bài có sẵn – tự nhập câu đố thành câu hỏi Live</div></div></div>
+    <div class="glass newcard" id="nb">${glass('quiz', GR.lime, 64)}<div><h3>Từ bộ câu hỏi soạn sẵn</h3><div class="muted" style="font-size:14px">Đề cương, ôn tập – đáp án đã đặt sẵn</div></div></div>
+    <div class="glass newcard" id="nq">${glass('text', GR.rose, 64)}<div><h3>Tạo bộ câu hỏi</h3><div class="muted" style="font-size:14px">Tải lên tệp Excel / Word theo mẫu – thành câu hỏi trắc nghiệm</div></div></div>
+  </div>
+  <h2 class="sech">📚 Bài giảng đã tạo & trình chiếu <span class="muted" style="font-size:15px;font-weight:600">${groups.length} bài</span></h2>
+  ${groups.length ? `<div class="grid">${groups.map(g => { const l = g.l, k = kinds(l); return `<div class="glass lec">
+      <div class="th">${glass(k.zoom ? 'zoom' : k.pdf ? 'folder' : 'text', k.zoom ? GR.grape : GR.sea, 80)}<button class="btn sm ghost icon lecdel" data-del="${g.ids.join(',')}" title="Xoá">${ic('trash', 18)}</button></div>
       <h3>${esc(l.title)}</h3>
       <div class="muted" style="font-size:13px">${(l.items || []).length} slide${k.quiz ? ` • ${k.quiz} câu hỏi` : ''}${k.zoom ? ` • ${k.zoom} bài zoom` : ''}</div>
-      <div class="row"><a class="btn sm" href="#/gv/bai/${l.id}">${ic('edit', 16)} Sửa</a><button class="btn sm pri" data-live="${l.id}">${ic('play', 16)} Bắt đầu Live</button>
-      <span class="sp"></span><button class="btn sm ghost icon" data-del="${l.id}" title="Xoá">${ic('trash', 18)}</button></div></div>`; }).join('')}
-  </div>`;
+      ${when(g)}
+      <div class="row"><a class="btn sm" href="#/gv/bai/${l.id}">${ic('edit', 16)} Sửa</a><button class="btn sm pri" data-live="${l.id}">${ic('play', 16)} Bắt đầu Live</button></div></div>`; }).join('')}</div>`
+    : '<div class="glass empty">Chưa có bài giảng nào – chọn một cách tạo mới ở trên nhé.</div>'}`;
   $('#nw').onclick = async () => { const l = await Store.saveLecture({ title: 'Bài giảng mới', items: [] }); location.hash = '#/gv/bai/' + l.id; };
   $('#nz').onclick = () => pickZoom(async z => {
     toast('Đang đọc câu đố trong bài…');
@@ -215,7 +255,13 @@ async function dashboard(tab) {
       location.hash = '#/gv/bai/' + l.id;
     } catch (e) { toast('Không tải được bộ câu hỏi: ' + errMsg(e), 4500); }
   });
-  $$('[data-del]').forEach(b => b.onclick = async () => { if (await confirmBox('Xoá bài giảng này?', 'Xoá', 'danger')) { await Store.deleteLecture(b.dataset.del); dashboard('bai'); } });
+  $('#nq').onclick = async () => (await import('./nhapcauhoi.js')).nhapCauHoi(async (title, items) => {
+    const l = await Store.saveLecture({ title, items }); toast(`Đã tạo bài với ${items.length} câu hỏi`); location.hash = '#/gv/bai/' + l.id;
+  });
+  $$('[data-del]').forEach(b => b.onclick = async () => {
+    const ids = b.dataset.del.split(',');
+    if (await confirmBox(ids.length > 1 ? `Xoá bài giảng này (gồm ${ids.length} bản đã mở)?` : 'Xoá bài giảng này?', 'Xoá', 'danger')) { for (const id of ids) await Store.deleteLecture(id); dashboard('bai'); }
+  });
   $$('[data-live]').forEach(b => b.onclick = async () => startLive(await Store.getLecture(b.dataset.live)));
 }
 
