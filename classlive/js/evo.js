@@ -1,16 +1,16 @@
 // Bạn đồng hành tiến hoá trong chế độ học sinh tự chơi.
 // Mỗi chặng = 20% số câu hỏi trả lời ĐÚNG → lên một cấp (0 … 5).
-// Hình tiến hoá: ảnh bạn đồng hành + lớp trang trí vẽ bằng SVG (lấp lánh, vầng sáng, đôi cánh, vương miện, hào quang cầu vồng).
+// Hình tiến hoá: ảnh bạn đồng hành + trang trí: c1 lấp lánh, c2 thêm cánh, c3 thêm vòng nền xanh, c4 vòng cầu vồng, c5 thêm vương miện.
 import { esc } from './ui.js';
 import { pet, petImg } from './pets.js';
 
 export const EVO = [
   { n: 'Sơ sinh', d: 'Bạn đồng hành vừa chào đời' },
   { n: 'Tiến hoá cấp 1', d: 'Những ngôi sao lấp lánh xuất hiện quanh bạn ấy' },
-  { n: 'Tiến hoá cấp 2', d: 'Vầng sáng xanh kì diệu toả rộng quanh bạn ấy' },
-  { n: 'Tiến hoá cấp 3', d: 'Bạn ấy mọc thêm đôi cánh pha lê' },
-  { n: 'Tiến hoá cấp 4', d: 'Bạn ấy được đội vương miện vàng' },
-  { n: 'Tiến hoá cấp 5', d: 'Hào quang cầu vồng rực rỡ – tiến hoá cao nhất!' }
+  { n: 'Tiến hoá cấp 2', d: 'Bạn ấy mọc thêm đôi cánh pha lê' },
+  { n: 'Tiến hoá cấp 3', d: 'Một vòng nền xanh kì diệu toả sáng phía sau bạn ấy' },
+  { n: 'Tiến hoá cấp 4', d: 'Vòng nền xanh biến thành vòng cầu vồng rực rỡ' },
+  { n: 'Tiến hoá cấp 5', d: 'Bạn ấy được đội vương miện vàng – tiến hoá cao nhất!' }
 ];
 export const MAXEVO = EVO.length - 1;
 // số câu đúng cần để đạt cấp k (k = 1…5): làm tròn lên k×20% số câu
@@ -35,10 +35,10 @@ const SPK = '<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">�
 export function evoHTML(petId, k, size = 80, cls = '') {
   k = Math.max(0, Math.min(MAXEVO, k | 0));
   return `<div class="evo e${k} ${cls}" style="--sz:${size}px" title="${esc((pet(petId) || {}).name || '')} – ${esc(EVO[k].n)}">
-    ${k >= 2 ? '<i class="au"></i>' : ''}${k === 2 ? '<i class="rp"></i><i class="rp r2"></i>' : ''}${k >= 5 ? '<i class="rb"></i>' : ''}
-    ${k >= 3 ? `<span class="wing l">${WING}</span><span class="wing r">${WING}</span>` : ''}
+    ${k === 3 ? '<i class="au"></i><i class="rp"></i><i class="rp r2"></i>' : ''}${k >= 4 ? '<i class="au"></i><i class="rb"></i>' : ''}
+    ${k >= 2 ? `<span class="wing l">${WING}</span><span class="wing r">${WING}</span>` : ''}
     <img src="${petImg(petId)}" alt="">
-    ${k >= 4 ? `<span class="crown">${CROWN}</span>` : ''}
+    ${k >= 5 ? `<span class="crown">${CROWN}</span>` : ''}
     ${k >= 1 ? SPK : ''}</div>`;
 }
 
