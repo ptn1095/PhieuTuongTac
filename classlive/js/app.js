@@ -245,6 +245,20 @@ export async function pickZoom(cb) {
   m.$('#zs').oninput = draw; draw(); m.$('#zs').focus();
 }
 
+// đảo vị trí các lựa chọn của một câu hỏi, đáp án đúng đổi theo.
+// Câu có lựa chọn kiểu "Cả A và B", "Tất cả đều đúng" thì giữ nguyên thứ tự.
+const CHUCAI = /(^|[^\p{L}\d$])[ABCD]\s*(và|,|hoặc|&)\s*[ABCD]([^\p{L}\d]|$)|(cả|đáp án|phương án|ý|câu)\s+[ABCD]([^\p{L}\d]|$)/u,
+  LIENQUAN = /tất cả (đều|các (đáp án|ý|phương án|câu))|cả (hai|ba|bốn) (đáp án|ý|phương án|câu|đều)|đều (đúng|sai)|(đáp án|ý|phương án|câu) (ở )?trên|không có (đáp án|ý|phương án|câu) nào/iu;
+function daoDapAn(it) {
+  if (it.type !== 'quiz' || !Array.isArray(it.o) || it.o.some(t => CHUCAI.test(String(t)) || LIENQUAN.test(String(t)))) return it;
+  const ord = it.o.map((_, i) => i);
+  for (let k = 0; k < 5; k++) {   // tránh trùng thứ tự cũ nếu được
+    for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+    if (ord.some((v, i) => v !== i)) break;
+  }
+  return { ...it, o: ord.map(i => it.o[i]), a: ord.indexOf(it.a) };
+}
+
 // hộp thoại tuỳ chọn trước khi bắt đầu Live
 export function startLive(lec) {
   if (!lec) return;
@@ -255,6 +269,7 @@ export function startLive(lec) {
       <label class="switch"><input type="checkbox" id="o1" checked> Tự mở câu hỏi khi chuyển tới slide câu hỏi / câu đố trong bài zoom</label>
       <label class="switch"><input type="checkbox" id="o2" checked> Hiện đáp án đúng khi đóng câu hỏi</label>
       <label class="switch"><input type="checkbox" id="o3" checked> Hiện thống kê tỉ lệ chọn A / B / C / D khi đóng câu hỏi</label>
+      <label class="switch"><input type="checkbox" id="o6" ${localStorage.getItem('cl_dao') === '0' ? '' : 'checked'}> Đảo vị trí A / B / C / D của các câu hỏi (đáp án đúng tự đổi theo)</label>
       <label class="switch"><input type="checkbox" id="o4"> Cộng điểm tốc độ (trả lời càng nhanh càng nhiều điểm, tối thiểu 50%)</label>
       <label class="lb">Thời gian cho câu đố lấy từ bài zoom</label>
       <select class="inp" id="o5"><option value="30">30 giây</option><option value="60">60 giây</option><option value="0">Không giới hạn</option></select>
@@ -263,8 +278,10 @@ export function startLive(lec) {
   m.$('#go').onclick = async () => {
     m.$('#go').disabled = true;
     const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value };
-    const pubItems = items.map(({ a, why, ...r }) => r);
-    const questions = items.filter(i => i.type === 'quiz').map(i => ({ id: i.id, q: i.q, o: i.o, a: i.a, why: i.why, points: i.points ?? 10, time: i.time ?? 30 }));
+    const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');
+    const its = dao ? items.map(daoDapAn) : items;
+    const pubItems = its.map(({ a, why, ...r }) => r);
+    const questions = its.filter(i => i.type === 'quiz').map(i => ({ id: i.id, q: i.q, o: i.o, a: i.a, why: i.why, points: i.points ?? 10, time: i.time ?? 30 }));
     try {
       const s = await Store.createSession({ lecture_id: lec.id, title: lec.title, items: pubItems, questions, settings });
       m.close(); location.hash = '#/gv/live/' + s.id;

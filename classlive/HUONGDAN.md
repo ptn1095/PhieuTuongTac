@@ -28,7 +28,8 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - Nút ↑ ↓ đổi thứ tự, nút nhân đôi, nút thùng rác xoá slide. Bài tự lưu.
 
 ## 4. Dạy Live
-1. **Bắt đầu Live** → chọn tuỳ chọn (tự mở câu hỏi, hiện đáp án, thống kê A/B/C/D, điểm tốc độ) → **Tạo phòng**.
+1. **Bắt đầu Live** → chọn tuỳ chọn (tự mở câu hỏi, hiện đáp án, thống kê A/B/C/D, **đảo vị trí A/B/C/D**, điểm tốc độ) → **Tạo phòng**.
+   **Đảo vị trí A/B/C/D**: mỗi lần tạo phòng, các lựa chọn của từng câu hỏi được xếp lại ngẫu nhiên, đáp án đúng tự đổi theo (chấm điểm, thống kê, báo cáo đều đúng). Bài soạn gốc giữ nguyên. Câu có lựa chọn kiểu *Cả A và B*, *Tất cả các ý trên* thì giữ nguyên thứ tự. Câu đố bên trong bài slide zoom không đảo. Máy nhớ lựa chọn bật / tắt cho lần sau (mặc định bật).
 2. Màn chờ hiện **mã phòng**, **mã QR** và **đường link vào lớp** (nút **Chép link** để dán cho học sinh dùng máy tính). Các bạn đồng hành của học sinh đi lại trong khu vườn; học sinh di chuột / chạm để dắt bạn của mình, bấm để nhảy (bấm liên tục thì bạn ấy dỗi: *Không nhảy nữa đâu!*) – màn hình của cô thấy theo. Bấm **Bắt đầu trình chiếu**.
 3. Chuyển slide: nút ◀ ▶, phím ← →, Space, hoặc bút trình chiếu. Màn hình học sinh đi theo ngay; học sinh không tự chuyển được.
    Với bài zoom, ▶ đi từng bước trong bài (kể cả hiện dần đáp án trong bảng 4 bước), hết bài mới sang slide tiếp theo.
