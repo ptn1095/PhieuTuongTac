@@ -17,7 +17,11 @@ export const LOI = {
   anhdao: { noi: ['Tụi tớ là cặp song sinh nè! 🍒', 'Hai đứa luôn đi chung với nhau!', 'Nhỏ xíu mà đỏ chót, dễ thương chưa!'], doi: 'Cả hai đứa đều dỗi luôn rồi! 😤😤' },
   bo: { noi: ['Bơ không lơ bài học đâu nha! 🥑', 'Tớ có một hạt to đùng trong bụng!', 'Bình tĩnh và mượt mà như bơ~'], doi: 'Thôi tớ… bơ bạn luôn đó! 😒' },
   khe: { noi: ['Cắt tớ ra là thấy ngôi sao! ⭐', 'Tớ là ngôi sao của khu vườn!', 'Lấp lánh lấp lánh, học giỏi nhanh nhanh!'], doi: 'Ngôi sao cũng cần nghỉ ngơi nha! 😤' },
+  oi: { noi: ['Ổi giòn giòn, học bài ròn rã! 🍏', 'Tớ xanh mát như sân trường mình!', 'Bên trong tớ hồng hồng bí mật đó!'], doi: 'Ổi ơi là ổi, mỏi chân quá à! 😵' },
+  mit: { noi: ['Tớ to, tớ thơm, tớ có gai mềm nè!', 'Mít ướt hả? Không, tớ là mít vui vẻ!', 'Bụng tớ chứa toàn múi vàng ngọt lịm!'], doi: 'Mít dỗi rồi, đừng bấm nữa nha! 😤' },
   // ---- con vật ----
+  tho: { noi: ['Tai tớ dài để nghe cô giảng rõ hơn! 🐰', 'Tớ nhảy tưng tưng đi học nè!', 'Cà rốt là món tớ thích nhất!'], doi: 'Thỏ chạy về hang luôn đây! 💨' },
+  capybara: { noi: ['Bình tĩnh nào, mọi chuyện đều ổn~', 'Tớ là bạn của tất cả mọi người!', 'Ngâm mình thư giãn rồi học tiếp nha!'], doi: 'Tớ chill lắm, nhưng cũng biết mệt đó! 😌' },
   cao: { noi: ['Tớ tinh ranh nhưng không ăn gian đâu! 🦊', 'Đuôi tớ xù nhất khu vườn!', 'Suỵt… tớ đang nghĩ đáp án đó!'], doi: 'Cáo này lanh lắm, không bị lừa đâu! 😏' },
   gau: { noi: ['Gấu ơi là gấu, học bài nào! 🐻', 'Ai có mật ong cho tớ xin với!', 'Ôm một cái thật to nè!'], doi: 'Gấu buồn ngủ rồi, khò khò… 😴' },
   sutu: { noi: ['Grào! Tớ là vua dũng cảm! 🦁', 'Bờm tớ đẹp chưa, mới chải đó!', 'Dũng cảm giơ tay phát biểu nha!'], doi: 'Vua cũng biết mệt đó nha! 😤' },
