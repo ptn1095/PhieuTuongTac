@@ -215,7 +215,7 @@ function localStore() {
       return r;
     },
     // ----- học sinh tự chơi (giống cl_self / cl_self_answer trong supabase.sql) -----
-    async version() { return 3; },
+    async version() { return 4; },
     async selfState(token) {
       return tx(d => {
         const p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');
@@ -269,7 +269,15 @@ function localStore() {
         const a = d.answers.find(x => x.participant_id === p.id && x.qid === q.qid);
         return { qid: q.qid, q: q.body.q, o: q.body.o, a: q.answer, choice: a ? a.choice : null, correct: !!(a && a.correct), points: a ? a.points : 0, max: q.points };
       });
-      return { name: p.name, lop: p.lop || '', title: s.title, total: me, rank: ps.filter(x => tot(x.id) > me).length + 1, of: ps.length, details };
+      return { name: p.name, lop: p.lop || '', title: s.title, total: me, rank: ps.filter(x => tot(x.id) > me).length + 1, of: ps.length, details, survey: !!p.sv_at };
+    },
+    async survey(token, fun, smooth, note) {
+      return delay(tx(d => {
+        const p = d.participants.find(x => x.token === token); if (!p) throw err('Em chưa vào phòng');
+        const lv = v => v >= 1 && v <= 4 ? v : null;
+        Object.assign(p, { sv_fun: lv(fun), sv_smooth: lv(smooth), sv_note: String(note || '').trim().slice(0, 1000) || null, sv_at: now() });
+        return { ok: true };
+      }));
     },
     listen(sid, cb) { const f = m => { if (m.sid === sid && m.kind === 'state') cb(m.state); }; listeners.add(f); return () => listeners.delete(f); }
   };
@@ -324,7 +332,8 @@ async function cloudStore() {
       const [s, q, p, a] = await Promise.all([
         sb.from('sessions').select('*').eq('id', id).single(),
         sb.from('session_questions').select('*').eq('session_id', id).order('ord'),
-        sb.from('participants').select('id,session_id,name,lop,pet,self_idx,joined_at,last_seen').eq('session_id', id)
+        sb.from('participants').select('id,session_id,name,lop,pet,self_idx,joined_at,last_seen,sv_fun,sv_smooth,sv_note,sv_at').eq('session_id', id)
+          .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,pet,self_idx,joined_at,last_seen').eq('session_id', id) : r)   // khi chưa có cột khảo sát
           .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,pet,joined_at,last_seen').eq('session_id', id) : r)   // khi chưa có cột self_idx
           .then(r => r.error ? sb.from('participants').select('id,session_id,name,lop,joined_at,last_seen').eq('session_id', id) : r),   // khi chưa có cột pet
         sb.from('answers').select('*').eq('session_id', id)]);
@@ -365,6 +374,7 @@ async function cloudStore() {
     async state(token) { return rpc('cl_state', { p_token: token }); },
     async answer(token, qid, choice, ms) { return rpc('cl_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },
     async myResult(token) { return rpc('cl_my_result', { p_token: token }); },
+    async survey(token, fun, smooth, note) { return rpc('cl_survey', { p_token: token, p_fun: fun, p_smooth: smooth, p_note: note || '' }); },
     async version() { try { return await rpc('cl_version', {}); } catch (e) { return 1; } },
     async selfState(token) { return rpc('cl_self', { p_token: token }); },
     async selfAnswer(token, qid, choice, ms) { return rpc('cl_self_answer', { p_token: token, p_qid: qid, p_choice: choice, p_client_ms: ms == null ? null : Math.round(ms) }); },

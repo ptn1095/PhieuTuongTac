@@ -56,7 +56,9 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
 
 ## 5. Điểm, Google Sheet và giấy chứng nhận
 - Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi). Chữ câu hỏi và đáp án trên máy học sinh to, điện thoại xếp đáp án thành một cột; dưới câu hỏi có phong cảnh, bạn đồng hành của em đi qua đi lại (chế độ cô điều khiển thì bạn ấy không tiến hoá).
-- Kết thúc phiên: học sinh thấy ngay điểm thang 10, số câu đúng / sai, thứ hạng.
+- Kết thúc phiên: mọi học sinh thấy trước **phiếu khảo sát trải nghiệm** gồm 3 câu trên một màn hình: *Em có hứng thú với buổi học không?*, *Chương trình chạy có mượt không?* (chạm 1 trong 4 mặt: 😞 Thất vọng • 😐 Bình thường • 😊 Vui vẻ • 🤩 Hứng thú) và ô *góp ý* (không bắt buộc). Bấm **Xem kết quả tổng kết** thì mới hiện điểm thang 10, số câu đúng / sai, thứ hạng. Em đã gửi phiếu rồi thì tải lại trang không phải làm lại.
+- Kết quả khảo sát xem ở trang **Báo cáo** → tab **😊 Khảo sát trải nghiệm** (số em chọn từng mặt, điểm trung bình /4, tỉ lệ hài lòng, góp ý của từng em) và trang **Khảo sát** trong tệp Excel.
+- Nút **🏠 Về trang chủ** nằm trên cùng trang kết quả. Em bấm về trang chủ thì bạn đồng hành của em đi chơi trong khu vườn ở trang chủ (dắt bằng chuột / chạm, bấm để nhảy) như lúc chờ vào lớp.
 - Đúng **từ 80% số câu** trở lên: máy học sinh **tự tạo giấy chứng nhận** (cùng khuôn với bài slide zoom vừa học; không có bài zoom thì dùng khuôn ClickLearn Tin 9), có nút Tải ảnh / In. Xếp loại: đúng hết = Xuất sắc tuyệt đối, từ 90% = Xuất sắc, còn lại = Hoàn thành tốt.
 - Trang **Báo cáo** của cô có cột Lớp, Điểm 10, Chứng nhận (nút 🎓 Tải giấy chứng nhận của từng em). Kết thúc phiên là **điểm tự gửi về Google Sheet** (chế độ thử thì không gửi):
   - **Bài có slide zoom** → bảng **Bài giảng zoom slide**: trang DuLieu (nguồn `ClassLive`), vào đúng cột của bài zoom đó ở các trang lớp (giữ lần tốt nhất).
@@ -65,7 +67,7 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
   - Mọi bài: thêm vào trang **ClassLive** của bảng Bài giảng zoom slide – mỗi em mỗi buổi một dòng, có cột **Tuần**, **Tháng**, đúng / sai / chưa trả lời, điểm, hạng, thời gian trả lời, nhận xét.
   - **Nhận xét tuần** (trang `NX tuần …`, tự tạo 6 giờ sáng thứ Hai) và **nhận xét tháng** (`NX tháng …`, ngày 1 hằng tháng) có thêm cột ClassLive: số buổi, điểm TB, tỉ lệ đúng, các bài.
   - Cần dán mã `tools/BaiGiang.gs` bản mới vào Apps Script của bảng Bài giảng zoom slide, chạy `caiDat` một lần, triển khai **Phiên bản mới**. Mã cũ thì trang báo cáo nhắc cô cập nhật.
-- Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, Bạn đồng hành, tiến độ tự chơi; dữ liệu cũ giữ nguyên).
+- Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, Bạn đồng hành, tiến độ tự chơi, khảo sát; dữ liệu cũ giữ nguyên). Máy chủ chưa cập nhật thì nút Bắt đầu Live sẽ nhắc cô..
 - **Bạn đồng hành & khu vườn chờ**: khi vào lớp, mỗi em chọn lớp → ghi tên → chọn một trái cây hoặc con vật thuỷ tinh (vào rồi không đổi được). Trong lúc chờ cô bấm *Bắt đầu*, màn hình cô và màn hình các em hiện khu vườn: con vật trên cạn đi trên bờ, con vật dưới nước bơi dưới hồ, trái cây đi cả hai nơi; trên đầu mỗi bạn có tên em. Màn hình cô ghi số học sinh đã vào.
 
 ## 6. Tính điểm

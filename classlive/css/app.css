@@ -475,3 +475,39 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .nextq .nxb i { display: block; height: 100%; background: var(--sun); border-radius: 9px; animation: nxbar linear forwards; }
 @keyframes nxbar { from { width: 100%; } to { width: 0; } }
 .plist .p .evo { margin: -4px 0; }
+
+/* ---------- Khảo sát cuối giờ ---------- */
+.res .resbk { display: flex; width: 100%; justify-content: center; font-size: 19px; margin-bottom: 4px; }
+.svy { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.svy .svhd { display: flex; align-items: center; gap: 14px; text-align: left; }
+.svy .svhd img { width: 74px; height: 74px; object-fit: contain; animation: bob 3s ease-in-out infinite; }
+.svy .svhd h2 { font-size: 24px; }
+.svq { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: rgba(255,255,255,.7); border: 2px solid transparent; text-align: center; transition: border-color .2s; }
+.svq > b { font-size: 18px; line-height: 1.4; }
+.svq.need { border-color: #FF8FB1; animation: shake .4s; }
+.svf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.svf button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 18px; border: 2px solid transparent; background: #fff; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(90,70,170,.1); font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); transition: transform .15s, border-color .15s, background .15s; }
+.svf button svg { transition: transform .2s; }
+.svf button:hover svg { transform: scale(1.1) rotate(-4deg); }
+.svf button.on { border-color: #B58BFF; background: #F3EDFF; transform: translateY(-3px); }
+.svf button.on svg { transform: scale(1.15); animation: bob 1.6s ease-in-out infinite; }
+.svf button.f1.on { border-color: #8FB2F2; background: #EEF4FF; } .svf button.f2.on { border-color: #F5D35A; background: #FFFBE6; }
+.svf button.f3.on { border-color: #FFB938; background: #FFF4DE; } .svf button.f4.on { border-color: #FF8FC6; background: #FFEEF7; }
+.svq textarea { resize: vertical; min-height: 84px; font-size: 16px; }
+.svy #svgo { width: 100%; justify-content: center; font-size: 19px; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (max-width: 600px) { .svf button svg { width: 52px; height: 52px; } .svf button { font-size: 12.5px; padding: 8px 2px 6px; } .svq > b { font-size: 16px; } .svy .svhd h2 { font-size: 20px; } }
+
+/* ---------- Vườn ở trang chủ: bạn đồng hành đi chơi sau giờ học ---------- */
+.hgard { position: relative; height: clamp(260px, 38vh, 380px); margin-top: 22px; padding: 0; overflow: hidden; touch-action: pan-y; }
+.hgard .hgt { position: absolute; z-index: 3000; left: 12px; bottom: 12px; right: 12px; width: fit-content; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 14px; background: rgba(255,255,255,.72); font-size: 15px; pointer-events: none; }
+/* báo cáo: khảo sát */
+.svgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.svsum { padding: 14px; border-radius: 18px; background: rgba(255,255,255,.75); border: 1px solid var(--line); }
+.svbars { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.svbar { display: flex; align-items: center; gap: 10px; }
+.svbar .eb { height: 10px; border-radius: 9px; background: #EEEAF8; overflow: hidden; margin-top: 4px; }
+.svbar .eb i { display: block; height: 100%; border-radius: 9px; }
+.svbar .eb i.f1 { background: #8FB2F2; } .svbar .eb i.f2 { background: #F5D35A; } .svbar .eb i.f3 { background: #FFB938; } .svbar .eb i.f4 { background: linear-gradient(90deg, #FF8FC6, #B58BFF); }
+.tb td svg { vertical-align: middle; }

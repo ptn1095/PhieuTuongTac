@@ -9,6 +9,7 @@ import { selfPlay } from './hs-self.js';
 import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from './evo.js';
 import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
+import { LEVELS, faceSVG } from './faces.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -159,23 +160,55 @@ export async function studentView(app) {
     el.textContent = '⏱ ' + rem + 's'; el.classList.toggle('low', rem <= 5);
     if (rem <= 0 && st.qstatus === 'open' && mine[st.qid] == null && !pending()[st.qid]) $$('.ans').forEach(b => b.disabled = true);
   }
+  const SVK = 'classlive:sv:' + me.token, SVP = 'classlive:svpend';
+  let svOn = false;
+  // phiếu khảo sát cuối giờ: hiện trước phần tổng kết
+  function drawSurvey() {
+    if (svOn) return; svOn = true;
+    const qp = $('#qp'), ans = { fun: null, smooth: null };
+    const row = (q, t) => `<div class="svq" data-q="${q}"><b>${t}</b><div class="svf">${LEVELS.map(l => `<button type="button" data-v="${l.k}" class="f${l.k}">${faceSVG(l.k, 66)}<span>${l.n}</span></button>`).join('')}</div></div>`;
+    qp.innerHTML = `<div class="glass res svy">
+      <div class="svhd">${pet(me.pet) ? `<img src="${petImg(me.pet)}" alt="">` : ''}<div><h2>Buổi học kết thúc rồi! 🎉</h2><div class="muted">Em cho cô biết cảm nhận của em nhé</div></div></div>
+      ${row('fun', '1. Em có hứng thú với buổi học hôm nay không?')}
+      ${row('smooth', '2. Chương trình chạy có mượt không?')}
+      <div class="svq"><b>3. Em muốn góp ý gì cho cô và chương trình?</b><textarea class="inp" id="svn" maxlength="1000" rows="3" placeholder="Em viết góp ý ở đây (không bắt buộc)"></textarea></div>
+      <button class="btn pri lg" id="svgo">Xem kết quả tổng kết ▶</button></div>`;
+    $$('.svq[data-q]', qp).forEach(r => $$('button', r).forEach(b => b.onclick = () => {
+      ans[r.dataset.q] = +b.dataset.v; r.classList.remove('need');
+      $$('button', r).forEach(x => x.classList.toggle('on', x === b));
+    }));
+    $('#svgo').onclick = async () => {
+      const miss = ['fun', 'smooth'].filter(k => !ans[k]);
+      if (miss.length) { miss.forEach(k => $(`.svq[data-q="${k}"]`).classList.add('need')); return toast('Em chọn một khuôn mặt cho câu ' + miss.map(k => k === 'fun' ? 1 : 2).join(' và ') + ' nhé'); }
+      const b = $('#svgo'); b.disabled = true; b.textContent = '⏳ Đang gửi…';
+      const x = { token: me.token, fun: ans.fun, smooth: ans.smooth, note: $('#svn').value };
+      try { await Store.survey(x.token, x.fun, x.smooth, x.note); } catch (e) { KV.setItem(SVP, JSON.stringify(x)); }   // mạng yếu: máy tự gửi lại sau
+      KV.setItem(SVK, '1'); toast('Cảm ơn em đã góp ý! 💜');
+      drawResult();
+    };
+  }
+  async function flushSurvey() {
+    const x = JSON.parse(KV.getItem(SVP) || 'null'); if (!x) return;
+    try { await Store.survey(x.token, x.fun, x.smooth, x.note); KV.removeItem(SVP); } catch (e) {}
+  }
   function drawResult() {
     stage.clear(); $('#hs').classList.remove('hasq'); box.style.display = 'none'; scene.show(false);
     const qp = $('#qp');
     if (!result) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; return; }
+    if (!result.survey && !KV.getItem(SVK)) return drawSurvey();
     if (drawn) return; drawn = true;
     const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
+      <a class="btn pri lg resbk" href="#/" id="bk">🏠 Về trang chủ</a>
       ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center;padding:34px 0 26px">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
       <div id="cert">${dat ? `<div class="state ok">🎓 Em đúng ${ok}/${T} câu – đạt chứng nhận! Đang tạo giấy chứng nhận…</div>`
         : `<div class="state">💪 Em đúng ${ok}/${T} câu. Cần đúng từ ${Math.ceil(PASS * T)} câu (80%) để nhận giấy chứng nhận – cố lên lần sau nhé!</div>`}</div>
-      <table class="tb" style="margin-top:14px">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[perm(d.qid, d.o).indexOf(d.choice)]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[perm(d.qid, d.o).indexOf(d.a)] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table>
-      <a class="btn" style="margin-top:16px" href="#/" id="bk">${ic('door', 18)} Về trang chủ</a></div>`;
-    $('#bk').onclick = () => KV.removeItem('classlive:me');
+      <table class="tb" style="margin-top:14px">${R.details.map((d, i) => `<tr><td>${i + 1}</td><td>${esc(d.q)}</td><td class="${d.choice == null ? 'c-none' : d.correct ? 'c-ok' : 'c-bad'}" style="white-space:nowrap;font-weight:800">${d.choice == null ? '–' : LET[perm(d.qid, d.o).indexOf(d.choice)]} ${d.choice == null ? '' : d.correct ? '✓' : '✗ (' + LET[perm(d.qid, d.o).indexOf(d.a)] + ')'}</td><td style="text-align:right">${d.points}/${d.max}</td></tr>`).join('')}</table></div>`;
+    $('#bk').onclick = () => { localStorage.setItem('classlive:back', JSON.stringify({ name: R.name, pet: me.pet, k: ek, at: Date.now() })); KV.removeItem('classlive:me'); };
     if (dat) showCert(R, ok, T);
   }
   async function showCert(R, ok, T) {
@@ -191,7 +224,7 @@ export async function studentView(app) {
   }
 
   const unlisten = Store.listen(me.sid, s => apply(s, Store.mode === 'cloud'));
-  const t1 = setInterval(refresh, 4000), t2 = setInterval(() => { tickTimer(); if (Object.keys(pending()).length) flush(); }, 1000);
+  const t1 = setInterval(() => { refresh(); flushSurvey(); }, 4000), t2 = setInterval(() => { tickTimer(); if (Object.keys(pending()).length) flush(); }, 1000);
   const onl = () => { refresh(); flush(); };
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);

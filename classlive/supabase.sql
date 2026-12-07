@@ -68,6 +68,11 @@ alter table public.participants add column if not exists pet text not null defau
 alter table public.participants add column if not exists self_idx int not null default 0;   -- số câu đã đi qua
 alter table public.participants add column if not exists self_qid text;                      -- câu đang làm
 alter table public.participants add column if not exists self_at  timestamptz;               -- lúc câu đang làm hiện ra
+-- khảo sát cuối giờ: 1 thất vọng • 2 bình thường • 3 vui vẻ • 4 hứng thú
+alter table public.participants add column if not exists sv_fun    smallint;   -- em có hứng thú với buổi học không
+alter table public.participants add column if not exists sv_smooth smallint;   -- chương trình chạy có mượt không
+alter table public.participants add column if not exists sv_note   text;       -- góp ý
+alter table public.participants add column if not exists sv_at     timestamptz;
 
 create table if not exists public.answers (
   id             bigserial primary key,
@@ -148,7 +153,7 @@ language sql stable as $$
 $$;
 
 -- phiên bản mã máy chủ (trang web kiểm tra trước khi dùng tính năng mới)
-create or replace function public.cl_version() returns int language sql immutable as $$ select 3 $$;
+create or replace function public.cl_version() returns int language sql immutable as $$ select 4 $$;
 
 -- ---------- Giáo viên ----------
 create or replace function public.cl_create_session(p_lecture uuid, p_title text, p_items jsonb, p_questions jsonb, p_settings jsonb)
@@ -471,7 +476,23 @@ begin
     into r
     from session_questions q left join answers a on a.qid = q.qid and a.participant_id = p.id
     where q.session_id = s.id and q.opened_at is not null;
-  return jsonb_build_object('name', p.name, 'lop', p.lop, 'title', s.title, 'total', v_total, 'rank', v_rank, 'of', v_n, 'details', r);
+  return jsonb_build_object('name', p.name, 'lop', p.lop, 'title', s.title, 'total', v_total, 'rank', v_rank, 'of', v_n, 'details', r, 'survey', p.sv_at is not null);
+end $$;
+
+-- học sinh gửi phiếu khảo sát cuối giờ (gửi lại thì ghi đè)
+create or replace function public.cl_survey(p_token uuid, p_fun int, p_smooth int, p_note text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare p participants;
+begin
+  select * into p from participants where token = p_token;
+  if p.id is null then raise exception 'Em chưa vào phòng'; end if;
+  update participants set
+    sv_fun = case when p_fun between 1 and 4 then p_fun end,
+    sv_smooth = case when p_smooth between 1 and 4 then p_smooth end,
+    sv_note = nullif(left(btrim(coalesce(p_note, '')), 1000), ''),
+    sv_at = now()
+  where id = p.id;
+  return jsonb_build_object('ok', true);
 end $$;
 
 -- ai được gọi hàm nào
@@ -482,7 +503,7 @@ grant execute on function public.cl_create_session(uuid, text, jsonb, jsonb, jso
   public.cl_open_question(uuid, text), public.cl_close_question(uuid, boolean, boolean), public.cl_reveal(uuid, boolean, boolean),
   public.cl_end(uuid) to authenticated;
 grant execute on function public.cl_join(text, text, text, uuid, text), public.cl_state(uuid), public.cl_answer(uuid, text, int, int),
-  public.cl_my_result(uuid), public.cl_self(uuid), public.cl_self_answer(uuid, text, int, int), public.cl_version() to anon, authenticated;
+  public.cl_my_result(uuid), public.cl_self(uuid), public.cl_self_answer(uuid, text, int, int), public.cl_survey(uuid, int, int, text), public.cl_version() to anon, authenticated;
 
 -- ---------- Thời gian thực: giáo viên nhận ngay học sinh vào phòng / gửi đáp án ----------
 do $$ begin

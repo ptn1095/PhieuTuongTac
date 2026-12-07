@@ -3,7 +3,7 @@ import { Store, MODE, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
-import { petPicker, petTag } from './pets.js';
+import { petPicker, petTag, pet, Garden, shortName } from './pets.js';
 import { fixedOrder } from './shuffle.js';
 
 const app = $('#app');
@@ -70,6 +70,9 @@ export const nameCase = s => String(s || '').replace(/\s+/g, ' ').trim().toLocal
 function home(code) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
   if (code && me && me.code === code) { location.hash = '#/hs'; return; }   // quét lại mã QR: vào thẳng phòng
+  // học sinh vừa học xong bấm "Về trang chủ": bạn đồng hành đi chơi trong vườn như phòng chờ
+  let back = null; try { back = JSON.parse(localStorage.getItem('classlive:back') || 'null'); } catch (e) {}
+  if (back && !pet(back.pet)) back = null;
   const deco = [['play', GR.sun, 'Trình chiếu'], ['users', GR.sea, 'Học sinh'], ['quiz', GR.grape, 'Câu hỏi'], ['chart', GR.lime, 'Thống kê'],
     ['clock', GR.sky, 'Hẹn giờ'], ['trophy', GR.gold, 'Xếp hạng'], ['zoom', GR.rose, 'Bài zoom'], ['folder', GR.fire, 'Bài giảng']];
   app.innerHTML = `${topbar(`<a class="btn sm" href="#/gv">${ic('book', 18)} Giáo viên</a>`)}
@@ -95,7 +98,16 @@ function home(code) {
         ${me ? `<div class="muted" style="margin-top:12px;font-size:14px;text-align:center">Đang ở phòng <b>${esc(me.code)}</b> với tên ${petTag(me.pet, 22)}<b>${esc(me.name)}</b> – <a href="#/hs">quay lại</a></div>` : ''}
       </form>
     </div>
+    ${back ? `<div class="glass hgard" id="hg"><div class="hgt">🌿 <b>${esc(pet(back.pet).name)}</b> của ${esc(shortName(back.name))} đang đi chơi trong vườn<span class="muted"> • di chuột hoặc chạm để dắt bạn ấy, bấm để nhảy</span></div></div>` : ''}
   </div>${footer()}`;
+  if (back) {
+    const hg = $('#hg'), g = new Garden(hg);
+    g.zoom = 1.7; g.measure();
+    if (Date.now() - (back.at || 0) < 15000 && innerWidth < 900) setTimeout(() => hg.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);   // vừa bấm Về trang chủ: cuộn tới vườn
+    g.update([{ key: 'me', name: back.name, pet: back.pet, me: true }]);
+    g.control(hg, null);
+    view = { destroy() { g.destroy(); } };
+  }
   const jc = $('#jc'), jn = $('#jn'), jl = $('#jl'), jerr = $('#jerr');
   const pk = petPicker($('#jp'), localStorage.getItem('classlive:pet') || '');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
@@ -293,9 +305,9 @@ export function startLive(lec) {
     if (onlyQ) localStorage.setItem('cl_mode', mode);
     if (self) localStorage.setItem('cl_selftime', st);
     {
-      if ((await Store.version()) < 3) {
+      if ((await Store.version()) < 4) {
         m.$('#go').disabled = false;
-        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Các tính năng mới (học sinh tự chơi, tiến hoá, đảo đáp án cho từng em) cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
+        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Các tính năng mới (khảo sát cuối giờ, học sinh tự chơi, tiến hoá, đảo đáp án cho từng em) cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
       }
     }
     const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');

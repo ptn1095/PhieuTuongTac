@@ -5,6 +5,7 @@ import { $, $$, esc, toast, fmtDate, errMsg, LET } from './ui.js';
 import { topbar } from './app.js';
 import { makeCert, zoomInfo } from './zoom.js';
 import { petTag } from './pets.js';
+import { LEVELS, faceSVG } from './faces.js';
 const PASS = 0.8;
 
 export function computeReport(D) {
@@ -14,7 +15,7 @@ export function computeReport(D) {
   const rows = D.participants.map(p => {
     const m = byP[p.id] || {}, list = qs.map(q => m[q.qid] || null), got = list.filter(Boolean);
     const correct = got.filter(a => a.correct).length;
-    return { id: p.id, name: p.name, pet: p.pet || '', lop: p.lop || '', total: got.reduce((s, a) => s + a.points, 0), correct, wrong: got.length - correct, none: qs.length - got.length,
+    return { id: p.id, name: p.name, pet: p.pet || '', lop: p.lop || '', sv: p.sv_at ? { fun: p.sv_fun, smooth: p.sv_smooth, note: p.sv_note || '' } : null, total: got.reduce((s, a) => s + a.points, 0), correct, wrong: got.length - correct, none: qs.length - got.length,
       acc: qs.length ? correct / qs.length : 0, dat: qs.length > 0 && correct / qs.length >= PASS - 1e-9, avg: got.length ? got.reduce((s, a) => s + a.ms, 0) / got.length : null, list };
   }).sort((a, b) => b.total - a.total || b.correct - a.correct || (a.avg ?? 1e12) - (b.avg ?? 1e12) || a.name.localeCompare(b.name, 'vi'));
   let rk = 0; rows.forEach((r, i) => { if (i === 0 || r.total !== rows[i - 1].total) rk = i + 1; r.rank = rk; });
@@ -43,7 +44,7 @@ export async function reportView(app, sid) {
       <div class="glass">${glass('trophy', GR.gold, 50)}<div><b class="nm">${R.rows[0] ? esc(R.rows[0].name) : '–'}</b><span class="muted">dẫn đầu${R.rows[0] ? ` • ${R.rows[0].total} điểm` : ''}</span></div></div>
     </div>
     <div class="glass row" style="padding:12px 16px;margin-bottom:14px" id="gs"></div>
-    <div class="tabs" style="margin-bottom:14px"><button data-t="bxh" class="on">Bảng xếp hạng</button><button data-t="cau">Từng câu hỏi</button><button data-t="ct">Chi tiết học sinh × câu</button></div>
+    <div class="tabs" style="margin-bottom:14px"><button data-t="bxh" class="on">Bảng xếp hạng</button><button data-t="cau">Từng câu hỏi</button><button data-t="ct">Chi tiết học sinh × câu</button><button data-t="ks">😊 Khảo sát trải nghiệm</button></div>
     <div class="glass" style="padding:8px"><div class="scroll" id="tb"></div></div>
   </div>`;
   const T = {
@@ -57,6 +58,20 @@ export async function reportView(app, sid) {
     ct: () => `<table class="tb mx"><tr><th>Học sinh</th><th>Lớp</th>${R.qs.map((q, i) => `<th title="${esc(q.body.q)}" style="text-align:center">C${i + 1}</th>`).join('')}<th>Tổng</th></tr>
       ${R.rows.map(r => `<tr><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td>${r.list.map(a => `<td class="c ${!a ? 'c-none' : a.correct ? 'c-ok' : 'c-bad'}">${!a ? '–' : LET[a.choice] + (a.correct ? ' ✓' : ' ✗')}</td>`).join('')}<td><b>${r.total}</b></td></tr>`).join('')}</table>`
   };
+  // khảo sát cuối giờ: 1 thất vọng • 2 bình thường • 3 vui vẻ • 4 hứng thú
+  const SV = R.rows.filter(r => r.sv), lvName = k => (LEVELS.find(l => l.k === k) || {}).n || '';
+  const svBlock = (key, title) => {
+    const vals = SV.map(r => r.sv[key]).filter(v => v >= 1 && v <= 4), n = vals.length, avg = n ? vals.reduce((a, b) => a + b, 0) / n : 0;
+    return `<div class="svsum"><div class="row" style="gap:10px"><b style="font-size:17px">${title}</b><span class="sp"></span><span class="muted">${n ? `trung bình <b style="color:var(--ink)">${avg.toFixed(1).replace('.', ',')}</b>/4 • ${pct(vals.filter(v => v >= 3).length / n)} hài lòng` : 'chưa có'}</span></div>
+      <div class="svbars">${LEVELS.map(l => { const c = vals.filter(v => v === l.k).length; return `<div class="svbar">${faceSVG(l.k, 46)}<div style="flex:1;min-width:0"><div class="row" style="gap:6px"><b>${l.n}</b><span class="sp"></span><span><b>${c}</b> <span class="dim">(${n ? pct(c / n) : '0%'})</span></span></div>
+        <div class="eb"><i class="f${l.k}" style="width:${n ? Math.round(100 * c / n) : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
+  };
+  T.ks = () => `<div style="padding:10px">
+    <div class="muted" style="margin-bottom:10px">Đã có <b style="color:var(--ink)">${SV.length}</b>/${R.rows.length} học sinh trả lời phiếu khảo sát.</div>
+    <div class="svgrid">${svBlock('fun', '1. Hứng thú với buổi học')}${svBlock('smooth', '2. Chương trình chạy mượt')}</div>
+    <h3 style="margin:16px 0 8px">💬 Góp ý của học sinh</h3>
+    <table class="tb"><tr><th>Học sinh</th><th>Lớp</th><th>Hứng thú</th><th>Chạy mượt</th><th>Góp ý</th></tr>
+    ${SV.map(r => `<tr><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td><td style="white-space:nowrap">${r.sv.fun ? faceSVG(r.sv.fun, 26) + ' ' + lvName(r.sv.fun) : '–'}</td><td style="white-space:nowrap">${r.sv.smooth ? faceSVG(r.sv.smooth, 26) + ' ' + lvName(r.sv.smooth) : '–'}</td><td>${r.sv.note ? esc(r.sv.note) : '<span class="dim">–</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Chưa có học sinh nào trả lời khảo sát</td></tr>'}</table></div>`;
   const show = t => {
     $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#tb').innerHTML = T[t]();
     $$('[data-cert]').forEach(b => b.onclick = async () => {
@@ -88,6 +103,10 @@ export async function reportView(app, sid) {
       const a = X.utils.aoa_to_sheet(sheetMain()); a['!cols'] = [{ wch: 6 }, { wch: 28 }, ...Array(6).fill({ wch: 13 }), ...R.qs.map(() => ({ wch: 20 }))];
       const b = X.utils.aoa_to_sheet(sheetQ()); b['!cols'] = [{ wch: 5 }, { wch: 50 }, ...Array(4).fill({ wch: 18 }), ...Array(10).fill({ wch: 11 })];
       X.utils.book_append_sheet(wb, a, 'Tổng kết'); X.utils.book_append_sheet(wb, b, 'Từng câu hỏi');
+      const c = X.utils.aoa_to_sheet([['Học sinh', 'Lớp', 'Hứng thú (1-4)', 'Hứng thú', 'Chạy mượt (1-4)', 'Chạy mượt', 'Góp ý'],
+        ...SV.map(r => [r.name, r.lop, r.sv.fun ?? '', lvName(r.sv.fun), r.sv.smooth ?? '', lvName(r.sv.smooth), r.sv.note])]);
+      c['!cols'] = [{ wch: 28 }, { wch: 8 }, { wch: 14 }, { wch: 13 }, { wch: 15 }, { wch: 13 }, { wch: 60 }];
+      X.utils.book_append_sheet(wb, c, 'Khảo sát');
       X.writeFile(wb, name + '.xlsx');
     } catch (e) { toast('Không tạo được Excel (' + errMsg(e) + '), tải CSV thay thế nhé', 5000); $('#csv').click(); }
   };

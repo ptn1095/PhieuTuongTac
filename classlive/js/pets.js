@@ -60,7 +60,7 @@ export class Garden {
     this.g = { w, h, s, ox: (w - IW * s) / 2, oy: (h - IH * s) / 2 };
     const g = this.g; this.u0 = Math.max(0, -g.ox / (IW * g.s)); this.u1 = Math.min(1, (w - g.ox) / (IW * g.s));
     this.v1 = Math.min(1, (h - g.oy) / (IH * g.s));
-    this.size = Math.max(46, Math.min(110, Math.min(h * .13, w * .11)));
+    this.size = Math.max(46, Math.min(110, Math.min(h * .13, w * .11))) * (this.zoom || 1);   // zoom: vườn nhỏ chỉ có một bạn (trang chủ) thì vẽ to hơn
   }
   // chọn một điểm trong vùng của bạn ấy
   spot(z) {
