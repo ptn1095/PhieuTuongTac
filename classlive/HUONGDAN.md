@@ -69,6 +69,7 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
   - Cần dán mã `tools/BaiGiang.gs` bản mới vào Apps Script của bảng Bài giảng zoom slide, chạy `caiDat` một lần, triển khai **Phiên bản mới**. Mã cũ thì trang báo cáo nhắc cô cập nhật.
 - Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, Bạn đồng hành, tiến độ tự chơi, khảo sát; dữ liệu cũ giữ nguyên). Máy chủ chưa cập nhật thì nút Bắt đầu Live sẽ nhắc cô..
 - **Bạn đồng hành & khu vườn chờ**: khi vào lớp, mỗi em chọn lớp → ghi tên → chọn một trái cây hoặc con vật thuỷ tinh (vào rồi không đổi được). Trong lúc chờ cô bấm *Bắt đầu*, màn hình cô và màn hình các em hiện khu vườn: con vật trên cạn đi trên bờ, con vật dưới nước bơi dưới hồ, trái cây đi cả hai nơi; trên đầu mỗi bạn có tên em. Màn hình cô ghi số học sinh đã vào.
+- **Trò chơi lúc chờ**: trong khu vườn chờ, học sinh bấm *🌲 Bay qua rừng* (chạm / bấm chuột / phím cách để bạn đồng hành bay lên, tránh các cột gỗ thuỷ tinh) hoặc *🏓 Đỡ bạn* (bạn đồng hành bay nảy trong khung, di chuột / kéo ngón tay đẩy thanh đỡ cho bạn ấy không rơi). Máy nhớ kỉ lục của em. Bạn đồng hành vẫn đi dạo trong vườn phía sau. Cô bấm **Bắt đầu** (cô điều khiển hay học sinh tự chơi đều vậy) là trò chơi tự đóng để vào học.
 
 ## 6. Tính điểm
 - Đúng: được điểm của câu; sai hoặc không trả lời: 0 điểm. Mỗi em chỉ gửi **một lần** cho mỗi câu.

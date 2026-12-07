@@ -10,6 +10,7 @@ import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from 
 import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
 import { LEVELS, faceSVG } from './faces.js';
+import { MiniGame, GAMES } from './games.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -36,6 +37,13 @@ export async function studentView(app) {
   const garden = new Garden(wait);
   const scene = new Scene($('#hs'));   // phong cảnh + bạn đồng hành đi lại dưới câu hỏi
   garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
+  // trò chơi nhỏ trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng)
+  let game = null, lbHtml = '';
+  wait.addEventListener('click', e => {
+    const b = e.target.closest('[data-game]'); if (!b) return;
+    if (game) game.destroy();
+    game = new MiniGame(wait, (st && st.me && st.me.pet) || me.pet, b.dataset.game, () => { game = null; });
+  });
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
   function apply(s, fromServer) {
@@ -94,10 +102,13 @@ export async function studentView(app) {
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
     garden.active(st.status === 'lobby');
+    if (game && st.status !== 'lobby') { game.destroy(); game = null; }
     if (st.status === 'lobby') {
       const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
-      $('.lbov', wait).innerHTML = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
-        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div><div class="ghint">👆 Di chuột hoặc chạm để dắt bạn của em, bấm để nhảy!</div></div>`;
+      const lh = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
+        <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div><div class="ghint">👆 Di chuột hoặc chạm để dắt bạn của em, bấm để nhảy!</div>
+        <div class="gmrow">🎮 Chơi trong lúc chờ:${GAMES.map(g => `<button class="btn sm" data-game="${g.id}">${g.i} ${g.n}</button>`).join('')}</div></div>`;
+      if (lh !== lbHtml) { lbHtml = lh; $('.lbov', wait).innerHTML = lh; }
       garden.update(ppl.map(x => ({ key: x.n, name: x.n, pet: x.p, me: x.m })));
     }
     if (st.mode === 'self' && st.status !== 'ended') {   // chế độ tự chơi
@@ -229,5 +240,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { if (game) game.destroy(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

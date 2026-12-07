@@ -164,12 +164,12 @@ export class Garden {
       else { pend = m; clearTimeout(pt); pt = setTimeout(() => { if (pend) { lastSent = performance.now(); send(pend); pend = null; } }, 900 - (t - lastSent)); }
     };
     const move = e => {
-      const s = me(); if (!s || e.target.closest('.lbov,button,a,input')) return;
+      const s = me(); if (!s || e.target.closest('.lbov,.mg,button,a,input')) return;
       const p = this.clampTo(s.z, ...Object.values(toUV(e))); s.tgt = p; s.ctl = performance.now();
       if (Math.abs(p.u - lastU) + Math.abs(p.v - lastV) > .01) { lastU = p.u; lastV = p.v; push({ u: +p.u.toFixed(3), v: +p.v.toFixed(3) }); }
     };
     const down = e => {
-      const s = me(); if (!s || e.target.closest('.lbov,button,a,input')) return;
+      const s = me(); if (!s || e.target.closest('.lbov,.mg,button,a,input')) return;
       move(e);
       const t = performance.now();
       if (t < sulk) return;
