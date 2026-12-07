@@ -7,7 +7,7 @@ import { pet, petImg } from './pets.js';
 export const EVO = [
   { n: 'Sơ sinh', d: 'Bạn đồng hành vừa chào đời' },
   { n: 'Tiến hoá cấp 1', d: 'Những ngôi sao lấp lánh xuất hiện quanh bạn ấy' },
-  { n: 'Tiến hoá cấp 2', d: 'Bạn ấy mọc thêm đôi cánh pha lê' },
+  { n: 'Tiến hoá cấp 2', d: 'Bạn ấy mọc thêm đôi cánh kì diệu' },
   { n: 'Tiến hoá cấp 3', d: 'Một vòng nền xanh kì diệu toả sáng phía sau bạn ấy' },
   { n: 'Tiến hoá cấp 4', d: 'Vòng nền xanh biến thành vòng cầu vồng rực rỡ' },
   { n: 'Tiến hoá cấp 5', d: 'Bạn ấy được đội vương miện vàng – tiến hoá cao nhất!' }
@@ -69,7 +69,7 @@ export function celebrateEvo(petId, from, to, ms, onClose) {
       <div class="swap"><div class="old">${evoHTML(petId, from, 170)}</div><div class="new">${evoHTML(petId, to, 170)}</div></div>
       <div class="n"><b>${esc((pet(petId) || {}).name || 'Bạn đồng hành')}</b> đã <b class="lv">${esc(EVO[to].n.toLowerCase())}</b></div>
       ${evoStars(to)}
-      <div class="ed">✨ ${esc(EVO[to].d)}</div>
+      <div class="evd">✨ ${esc(EVO[to].d)}</div>
       <button class="btn pri lg" id="cg">Tiếp tục ▶</button></div></div>`);
   document.body.append(el);
   let done = false;

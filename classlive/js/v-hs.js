@@ -167,7 +167,7 @@ export async function studentView(app) {
     const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
-      ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
+      ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center;padding:34px 0 26px">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="glass"><div><b class="c-ok">${ok}</b>đúng</div></div><div class="glass"><div><b class="c-bad">${wrong}</b>sai</div></div><div class="glass"><div><b class="c-none">${none}</b>chưa trả lời</div></div></div>
