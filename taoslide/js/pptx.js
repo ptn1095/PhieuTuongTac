@@ -152,18 +152,21 @@
     const tx = col('--tx'), mu = col('--mu'), fb = th.getPropertyValue('--fb').replace(/['"]/g, '').trim();
     const data = ch.series.map(s => ({ name: s.name, labels: ch.labels, values: s.values }));
     const kind = ch.kind;
-    const type = kind === 'donut' ? pptx.ChartType.doughnut : kind === 'pie' ? pptx.ChartType.pie : kind === 'line' ? pptx.ChartType.line : pptx.ChartType.bar;
+    const type = kind === 'donut' ? pptx.ChartType.doughnut : kind === 'pie' ? pptx.ChartType.pie : kind === 'line' ? pptx.ChartType.line : kind === 'area' ? pptx.ChartType.area : kind === 'radar' ? pptx.ChartType.radar : pptx.ChartType.bar;
     const o = Object.assign({}, p, {
-      chartColors: kind === 'line' || ch.series.length > 1 ? colors : ch.labels.map((_, i) => colors[i % 5]),
+      chartColors: ['line', 'area', 'radar'].includes(kind) || ch.series.length > 1 ? colors : ch.labels.map((_, i) => colors[i % 5]),
       showValue: true, dataLabelFontFace: fb, dataLabelFontSize: 13, dataLabelColor: kind === 'donut' || kind === 'pie' ? 'FFFFFF' : tx, dataLabelFontBold: true,
       catAxisLabelFontFace: fb, valAxisLabelFontFace: fb, catAxisLabelColor: tx, valAxisLabelColor: mu, catAxisLabelFontSize: 13, valAxisLabelFontSize: 12,
       showLegend: kind === 'donut' || kind === 'pie' || ch.series.length > 1, legendPos: kind === 'donut' || kind === 'pie' ? 'r' : 't', legendFontFace: fb, legendFontSize: 14, legendColor: tx,
       valGridLine: { color: 'D0D0D0', style: 'dash', size: .75 }, catGridLine: { style: 'none' },
     });
-    if (type === pptx.ChartType.bar) Object.assign(o, { barDir: kind === 'bar' ? 'bar' : 'col', barGapWidthPct: 60, catAxisOrientation: kind === 'bar' ? 'maxMin' : 'minMax', valAxisLabelFormatCode: '#,##0' });
+    if (type === pptx.ChartType.bar) Object.assign(o, { barDir: kind === 'bar' || kind === 'progress' ? 'bar' : 'col', barGrouping: kind === 'stacked' ? 'stacked' : 'clustered', barGapWidthPct: 60, catAxisOrientation: kind === 'bar' || kind === 'progress' ? 'maxMin' : 'minMax', valAxisLabelFormatCode: '#,##0' });
     if (kind === 'donut') Object.assign(o, { holeSize: 55, showPercent: true, showValue: false });
     if (kind === 'pie') Object.assign(o, { showPercent: true, showValue: false });
     if (kind === 'line') Object.assign(o, { lineSize: 4, lineDataSymbol: 'circle', lineDataSymbolSize: 10 });
+    if (kind === 'progress') Object.assign(o, { valAxisMaxVal: 100, valAxisMinVal: 0 });
+    if (kind === 'area') Object.assign(o, { showValue: false });
+    if (kind === 'radar') Object.assign(o, { radarStyle: 'marker', lineSize: 3, showValue: false });
     S.addChart(type, data, o);
   }
   function addTable(S, tbl, p) {

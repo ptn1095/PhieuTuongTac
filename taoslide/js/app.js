@@ -159,6 +159,7 @@
     box.onclick = e => { const b = e.target.closest('.o-mau'); if (!b) return; deck.mau = +b.dataset.d; veMau(); veDS(); luu(); };
   }
   const KIEU = { bullets: 'Gạch đầu dòng', cards: 'Thẻ có hình', steps: 'Các bước (mũi tên)', cycle: 'Chu trình (vòng)', questions: 'Câu hỏi', agenda: 'Mục lục đánh số', definition: 'Khái niệm (khung)', compare: 'So sánh 2 cột', chart: 'Biểu đồ', stats: 'Số liệu lớn', timeline: 'Trục thời gian', table: 'Bảng', quiz: 'Trắc nghiệm', image: 'Ảnh lớn', section: 'Trang mục lớn', cover: 'Trang bìa', end: 'Trang kết' };
+  const BD = [['column', 'Biểu đồ cột'], ['bar', 'Biểu đồ thanh ngang'], ['stacked', 'Cột chồng (cơ cấu)'], ['line', 'Biểu đồ đường'], ['area', 'Biểu đồ vùng'], ['donut', 'Biểu đồ vành khuyên'], ['pie', 'Biểu đồ tròn'], ['radar', 'Biểu đồ mạng nhện'], ['progress', 'Thanh tỉ lệ %']];
   const DOI_DUOC = ['bullets', 'cards', 'steps', 'cycle', 'questions', 'agenda'];
   function veDS() {
     const box = $('dsSlide'); box.innerHTML = '';
@@ -167,14 +168,15 @@
       const k = document.createElement('div'); k.className = 'khung';
       const xem = document.createElement('div'); xem.className = 'xem'; xem.title = 'Bấm để phóng to và sửa';
       k.appendChild(xem);
-      const opts = (DOI_DUOC.includes(s.type) ? DOI_DUOC : [s.type, ...(texts(s).length ? ['bullets'] : [])]).map(t => `<option value="${t}"${t === s.type ? ' selected' : ''}>${KIEU[t] || t}</option>`).join('');
+      const opts = s.type === 'chart' && s.chart ? BD.map(([k, t]) => `<option value="chart:${k}"${s.chart.kind === k ? ' selected' : ''}>${t}</option>`).join('') + (texts(s).length ? `<option value="bullets">${KIEU.bullets}</option>` : '')
+        : (DOI_DUOC.includes(s.type) ? DOI_DUOC : [s.type, ...(texts(s).length ? ['bullets'] : [])]).map(t => `<option value="${t}"${t === s.type ? ' selected' : ''}>${KIEU[t] || t}</option>`).join('');
       const cc = document.createElement('div'); cc.className = 'cc';
       cc.innerHTML = `<span class="so">${i + 1}</span><select title="Kiểu trình bày">${opts}</select><button type="button" data-a="hinh" title="Đổi hình minh hoạ">🖼 Hình</button><button type="button" data-a="len" title="Lên">▲</button><button type="button" data-a="xuong" title="Xuống">▼</button><button type="button" data-a="nhan" title="Nhân đôi">⧉</button><button type="button" data-a="xoa" class="xoa" title="Xoá slide">✕</button>`;
       k.appendChild(cc); box.appendChild(k);
       const el = mkSlide(s, i, th, ctx);
       xem.appendChild(el);
       xem.onclick = () => moSua(i);
-      cc.querySelector('select').onchange = e => { deck.slides[i] = doiKieu(s, e.target.value); veDS(); luu(); };
+      cc.querySelector('select').onchange = e => { const v = e.target.value; if (v.startsWith('chart:')) s.chart.kind = v.slice(6); else deck.slides[i] = doiKieu(s, v); veDS(); luu(); };
       cc.onclick = e => {
         const a = e.target.dataset && e.target.dataset.a; if (!a) return;
         if (a === 'xoa') { if (deck.slides.length > 1) deck.slides.splice(i, 1); }

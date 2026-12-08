@@ -179,7 +179,7 @@
     return FALLBACK[(idx || 0) % FALLBACK.length];
   }
   function palette(theme, shift) {
-    const a = theme.c.a, s = shift || 0, dark = /^#(0|1|2)/.test(theme.c.bg) && !theme.c.card.startsWith('#F');
+    const a = theme.icMau || theme.c.a, s = shift || 0, dark = /^#(0|1|2)/.test(theme.c.bg) && !theme.c.card.startsWith('#F');
     return {
       a: a[s % 5], b: a[(s + 1) % 5], c: a[(s + 2) % 5],
       l: '#FFFFFF', d: dark ? '#1E2238' : '#2F2A3A', k: '#F7C9A1',

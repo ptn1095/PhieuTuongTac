@@ -436,6 +436,103 @@
         return o;
       },
     },
+    {
+      id: 'congso', ten: 'Công sở xanh navy', mo: 'Chuyên nghiệp, gọn gàng, dải navy, nhấn xanh ngọc', pro: true, nhanXet: 'Nhận xét chính',
+      f: { t: 'Montserrat', b: 'Open Sans', url: ['Montserrat:wght@600;700;800', 'Open+Sans:wght@400;600;700'] },
+      c: { bg: '#FFFFFF', tx: '#1E2A3A', mu: '#5B6B7F', ti: '#14324F', a: ['#14508C', '#1FA2A6', '#F2A541', '#6C7A89', '#C8553D'], card: '#F5F7FA', cardTx: '#1E2A3A', line: '#D5DCE4' },
+      icMau: ['#14508C', '#1FA2A6', '#8FB3D9', '#14508C', '#1FA2A6'],
+      k: { rad: 6, bw: 1, bs: 'solid', sh: '0 2px 6px rgba(20,50,80,.08)', bc: '#D5DCE4' },
+      b: { canh: 'left', tieuDe: 'pro', anh: 'right' }, ic: { s: '#14324F', w: 0 },
+      decor(kind, w, h) {
+        let o = `<rect width="${w}" height="${h}" fill="#FFFFFF"/><rect width="16" height="${h}" fill="#14324F"/><rect x="16" width="6" height="${h}" fill="#1FA2A6"/>`;
+        if (kind === 'content') {
+          o += `<path d="M78 ${h - 44}H${w - 78}" stroke="#D5DCE4" stroke-width="1.5"/>`;
+          for (let i = 0; i < 4; i++) o += `<path d="M${w - 150 + i * 26} 0L${w - 60 + i * 26} 90" stroke="#E3E8EE" stroke-width="2"/>`;
+        } else {
+          o += `<path d="M${w * .64} 0H${w}V${h}H${w * .56}Z" fill="#14324F"/><path d="M${w * .62} 0L${w * .54} ${h}" stroke="#1FA2A6" stroke-width="8"/>`;
+          for (let i = 0; i < 9; i++) o += `<path d="M${w * .7 + i * 50} 0L${w * .62 + i * 50} ${h}" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="2"/>`;
+          o += `<rect x="78" y="${h - 60}" width="120" height="6" fill="#F2A541"/>`;
+        }
+        return o;
+      },
+    },
+    {
+      id: 'baocao', ten: 'Báo cáo khoa học', mo: 'Kiểu bài báo khoa học: chữ có chân, đường kẻ mảnh, biểu đồ chuẩn', pro: true, nhanXet: 'Nhận xét',
+      f: { t: 'Noto Serif', b: 'Source Sans 3', url: ['Noto+Serif:wght@600;700', 'Source+Sans+3:wght@400;600;700'] },
+      c: { bg: '#FCFCFA', tx: '#222222', mu: '#555555', ti: '#7A1F1F', a: ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F'], card: '#FFFFFF', cardTx: '#222222', line: '#CFCFCF' },
+      icMau: ['#4E79A7', '#76B7B2', '#A0CBE8', '#4E79A7', '#E15759'],
+      k: { rad: 2, bw: 1, bs: 'solid', sh: 'none', bc: '#BFBFBF' },
+      b: { canh: 'left', tieuDe: 'baocao', anh: 'right' }, ic: { s: '#222222', w: 0 },
+      decor(kind, w, h) {
+        let o = `<rect width="${w}" height="${h}" fill="#FCFCFA"/>`;
+        o += `<path d="M60 30H${w - 60}" stroke="#222" stroke-width="2"/><path d="M60 36H${w - 60}" stroke="#222" stroke-width=".8"/><path d="M60 ${h - 36}H${w - 60}" stroke="#222" stroke-width=".8"/>`;
+        if (kind !== 'content') {
+          o += `<rect x="60" y="70" width="8" height="${h - 140}" fill="#7A1F1F"/>`;
+          let d = ''; for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) d += `<circle cx="${w - 380 + i * 28}" cy="${80 + j * 28}" r="${(1 + (i + j) % 3 * .6).toFixed(1)}"/>`;
+          o += `<g fill="#4E79A7" opacity=".35">${d}</g>`;
+          o += `<path d="M${w - 400} ${h - 110}C${w - 320} ${h - 160} ${w - 260} ${h - 70} ${w - 180} ${h - 140}S${w - 90} ${h - 120} ${w - 60} ${h - 170}" fill="none" stroke="#E15759" stroke-width="2.5" opacity=".6"/>`;
+        }
+        return o;
+      },
+    },
+    {
+      id: 'dieuhanh', ten: 'Điều hành nền tối', mo: 'Nền than chì, nhấn xanh lơ, kiểu bảng điều khiển số liệu', pro: true, nhanXet: 'Nhận xét chính',
+      f: { t: 'IBM Plex Sans', b: 'IBM Plex Sans', url: ['IBM+Plex+Sans:wght@400;500;600;700'] },
+      c: { bg: '#141A22', tx: '#E8EDF2', mu: '#9AA7B4', ti: '#FFFFFF', a: ['#00B4D8', '#F4B942', '#7BD389', '#FF6B6B', '#A78BFA'], card: '#1E2630', cardTx: '#E8EDF2', line: '#2E3A47' },
+      icMau: ['#00B4D8', '#F4B942', '#5FD3EC', '#00B4D8', '#F4B942'],
+      k: { rad: 8, bw: 1, bs: 'solid', sh: '0 8px 20px rgba(0,0,0,.35)', bc: '#2E3A47' },
+      b: { canh: 'left', tieuDe: 'pro', anh: 'right' }, ic: { s: '#E8EDF2', w: 0 },
+      decor(kind, w, h) {
+        let o = `<defs><linearGradient id="dhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18202A"/><stop offset="1" stop-color="#0F141B"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#dhg)"/>`;
+        let g = ''; for (let x = 0; x < w; x += 64) g += `M${x} 0V${h}`; for (let y = 0; y < h; y += 64) g += `M0 ${y}H${w}`;
+        o += `<path d="${g}" stroke="#FFFFFF" stroke-opacity=".035" stroke-width="1"/>`;
+        o += `<rect x="0" y="0" width="${w}" height="4" fill="#00B4D8"/>`;
+        if (kind === 'content') o += `<path d="M78 ${h - 44}H${w - 78}" stroke="#2E3A47" stroke-width="1.5"/>`;
+        else {
+          [260, 200, 140].forEach((r, i) => { o += `<circle cx="${w - 230}" cy="${h / 2}" r="${r}" fill="none" stroke="${['#00B4D8', '#F4B942', '#7BD389'][i]}" stroke-opacity="${.25 + i * .15}" stroke-width="${2 + i}" stroke-dasharray="${i === 1 ? '6 10' : 'none'}"/>`; });
+          o += `<path d="M${w - 230 - 260} ${h / 2}A260 260 0 0 1 ${w - 230} ${h / 2 - 260}" fill="none" stroke="#00B4D8" stroke-width="8" stroke-linecap="round"/>`;
+        }
+        return o;
+      },
+    },
+    {
+      id: 'benvung', ten: 'Xanh bền vững', mo: 'Xanh lá đậm, đường cong mềm, kiểu báo cáo môi trường', pro: true, nhanXet: 'Nhận xét chính',
+      f: { t: 'Barlow', b: 'Work Sans', url: ['Barlow:wght@600;700', 'Work+Sans:wght@400;500;600'] },
+      c: { bg: '#F7F9F4', tx: '#1F2D24', mu: '#56665B', ti: '#0B6E4F', a: ['#0B6E4F', '#8DB600', '#E0A100', '#2C7DA0', '#B5651D'], card: '#FFFFFF', cardTx: '#1F2D24', line: '#D6E2D3' },
+      icMau: ['#0B6E4F', '#8DB600', '#BFD99A', '#0B6E4F', '#2C7DA0'],
+      k: { rad: 12, bw: 1, bs: 'solid', sh: '0 4px 12px rgba(11,110,79,.08)', bc: '#D6E2D3' },
+      b: { canh: 'left', tieuDe: 'pro', anh: 'right' }, ic: { s: '#1F2D24', w: 0 },
+      decor(kind, w, h) {
+        let o = `<rect width="${w}" height="${h}" fill="#F7F9F4"/>`;
+        if (kind === 'content') {
+          o += `<path d="M${w - 150} ${h}C${w - 110} ${h - 60} ${w - 50} ${h - 80} ${w} ${h - 90}V${h}Z" fill="#0B6E4F"/><path d="M${w - 260} ${h}C${w - 200} ${h - 40} ${w - 120} ${h - 50} ${w - 60} ${h - 30}" fill="none" stroke="#8DB600" stroke-width="4"/>`;
+          o += `<path d="M78 ${h - 44}H${w - 300}" stroke="#D6E2D3" stroke-width="1.5"/>`;
+        } else {
+          o += `<path d="M${w * .58} ${h}C${w * .62} ${h * .55} ${w * .78} ${h * .2} ${w} ${h * .12}V${h}Z" fill="#0B6E4F"/>`;
+          o += `<path d="M${w * .5} ${h}C${w * .56} ${h * .6} ${w * .7} ${h * .3} ${w} ${h * .25}" fill="none" stroke="#8DB600" stroke-width="10"/>`;
+          o += `<path d="M${w * .66} ${h}C${w * .72} ${h * .7} ${w * .85} ${h * .5} ${w} ${h * .48}V${h}Z" fill="#0A5C42"/>`;
+        }
+        return o;
+      },
+    },
+    {
+      id: 'tuvan', ten: 'Tư vấn chiến lược', mo: 'Tối giản kiểu công ty tư vấn: tiêu đề kết luận, nhiều khoảng trắng', pro: true, nhanXet: 'Điều rút ra',
+      f: { t: 'Inter', b: 'Inter', url: ['Inter:wght@400;500;600;700;800'] },
+      c: { bg: '#FFFFFF', tx: '#051C2C', mu: '#4A5A68', ti: '#051C2C', a: ['#2251FF', '#00A9F4', '#051C2C', '#8C9BA8', '#E5546C'], card: '#F2F5F8', cardTx: '#051C2C', line: '#DCE3EA' },
+      icMau: ['#2251FF', '#051C2C', '#9DB4FF', '#2251FF', '#00A9F4'],
+      k: { rad: 0, bw: 1, bs: 'solid', sh: 'none', bc: '#DCE3EA' },
+      b: { canh: 'left', tieuDe: 'tuvan', anh: 'right' }, ic: { s: '#051C2C', w: 0 },
+      decor(kind, w, h) {
+        let o = `<rect width="${w}" height="${h}" fill="#FFFFFF"/>`;
+        if (kind === 'content') o += `<path d="M78 ${h - 44}H${w - 78}" stroke="#051C2C" stroke-width="1"/>`;
+        else {
+          o += `<rect x="${w * .6}" y="0" width="${w * .4}" height="${h}" fill="#051C2C"/>`;
+          for (let i = 0; i < 14; i++) o += `<path d="M${w * .6 + i * 40} ${h}L${w * .6 + i * 40 + 260} 0" stroke="#2251FF" stroke-opacity="${(.08 + (i % 4) * .05).toFixed(2)}" stroke-width="2"/>`;
+          o += `<rect x="78" y="${h - 70}" width="64" height="4" fill="#2251FF"/>`;
+        }
+        return o;
+      },
+    },
   ];
 
 

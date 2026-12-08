@@ -16,7 +16,7 @@
     const id = 'r' + (++uid), I = ICONS(), a = theme.c.a;
     const inner = I.svg(name, theme, shift || 0, 120).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     const blobs = ['M100 8C150 4 196 40 194 98S152 196 98 194S6 156 8 100S50 12 100 8Z', 'M104 6c46 6 92 40 88 96c-4 52-48 92-98 90C42 190 4 150 8 98C12 46 56 0 104 6Z', 'M98 10c52-6 98 36 94 92c-4 50-46 90-96 88S8 152 10 100C12 52 48 16 98 10Z'];
-    const blob = opts.noBlob ? '' : `<path d="${blobs[(shift || 0) % 3]}" fill="${a[(shift || 0) % 5]}" opacity="${/^#[0-2]/.test(theme.c.bg) ? .22 : .16}"/><circle cx="170" cy="34" r="9" fill="${a[((shift || 0) + 1) % 5]}" opacity=".7"/><circle cx="26" cy="168" r="6" fill="${a[((shift || 0) + 2) % 5]}" opacity=".7"/>`;
+    const blob = opts.noBlob ? '' : theme.pro ? `<circle cx="100" cy="100" r="90" fill="${theme.c.card.startsWith('#') ? theme.c.card : '#fff'}" stroke="${theme.c.line}" stroke-width="2"/><path d="M100 10A90 90 0 0 1 190 100" fill="none" stroke="${a[(shift || 0) % 2]}" stroke-width="6" stroke-linecap="round"/><circle cx="190" cy="100" r="6" fill="${a[(shift || 0) % 2]}"/>` : `<path d="${blobs[(shift || 0) % 3]}" fill="${a[(shift || 0) % 5]}" opacity="${/^#[0-2]/.test(theme.c.bg) ? .22 : .16}"/><circle cx="170" cy="34" r="9" fill="${a[((shift || 0) + 1) % 5]}" opacity=".7"/><circle cx="26" cy="168" r="6" fill="${a[((shift || 0) + 2) % 5]}" opacity=".7"/>`;
     return `<svg class="ill-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${roughDef(theme, id)}${blob}<g${theme.rough ? ` filter="url(#${id})"` : ''}><svg x="28" y="28" width="144" height="144" viewBox="0 0 120 120"><g${theme.ic.w ? ` stroke="${theme.ic.s}" stroke-width="${theme.ic.w}" stroke-linejoin="round"` : ''}>${inner.replace(/^<g[^>]*>/, '').replace(/<\/g>$/, '')}</g></svg></g></svg>`;
   }
   function pickIcon(s, ctx, i) {
@@ -34,8 +34,9 @@
     const a = theme.c.a, tx = theme.c.tx, mu = theme.c.mu, line = theme.c.line, fb = theme.f.b, u = ch.unit || '';
     const id = 'c' + (++uid);
     let o = `<svg class="chart-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" font-family="'${fb}'">${roughDef(theme, id)}<g${theme.rough ? ` filter="url(#${id})"` : ''}>`;
-    const vals = ch.series.flatMap(s => s.values), max = Math.max(...vals, 0) || 1;
-    const nice = (m => { const p = Math.pow(10, Math.floor(Math.log10(m))); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(max);
+    const ns0 = () => ch.series.length;
+    const vals = ch.kind === 'stacked' ? ch.labels.map((_, i) => ch.series.reduce((t, s) => t + (s.values[i] || 0), 0)) : ch.series.flatMap(s => s.values), max = Math.max(...vals, 0) || 1;
+    const nice = (m => { const p = Math.pow(10, Math.floor(Math.log10(m))); const f = m / p; return ([1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].find(x => f <= x) || 10) * p; })(max);
     const sw = theme.ic.w ? Math.max(2, theme.ic.w * .8) : 0, sc = theme.ic.s;
     if (ch.kind === 'donut' || ch.kind === 'pie') {
       const cx = h / 2 + 10, cy = h / 2, r = h / 2 - 14, ri = ch.kind === 'donut' ? r * .55 : 0, vs = ch.series[0].values, tot = vs.reduce((x, y) => x + y, 0) || 1;
@@ -57,6 +58,27 @@
       });
       return o + '</g></svg>';
     }
+    // ----- radar (đánh giá nhiều tiêu chí) -----
+    if (ch.kind === 'radar') {
+      const n = ch.labels.length, cx = w / 2, cy = h / 2 + (ns0() > 1 ? 14 : 4), R0 = Math.min(h / 2 - 40, w / 2 - 170);
+      const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n, pt = (i, k) => [(cx + Math.cos(ang(i)) * R0 * k).toFixed(1), (cy + Math.sin(ang(i)) * R0 * k).toFixed(1)];
+      for (let g = 1; g <= 4; g++) o += `<path d="M${ch.labels.map((_, i) => pt(i, g / 4).join(' ')).join('L')}Z" fill="none" stroke="${line}" stroke-width="1.2"${g < 4 ? ' stroke-dasharray="4 5"' : ''}/>`;
+      ch.labels.forEach((l, i) => { const [x, y] = pt(i, 1), [lx, ly] = pt(i, 1.13), c = Math.cos(ang(i)); o += `<path d="M${cx} ${cy}L${x} ${y}" stroke="${line}" stroke-width="1.2"/><text x="${lx}" y="${(+ly + 6).toFixed(1)}" text-anchor="${Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end'}" font-size="17" fill="${tx}">${esc(l.length > 18 ? l.slice(0, 17) + '…' : l)}</text>`; });
+      ch.series.forEach((sr, j) => { const d = sr.values.map((v, i) => pt(i, v / nice).join(' ')).join('L'); o += `<path class="ch-el" d="M${d}Z" fill="${a[j % 5]}" fill-opacity=".22" stroke="${a[j % 5]}" stroke-width="4" stroke-linejoin="round"/>`; sr.values.forEach((v, i) => { const [x, y] = pt(i, v / nice); o += `<circle cx="${x}" cy="${y}" r="6" fill="${a[j % 5]}"/>`; if (ch.series.length === 1) o += `<text x="${x}" y="${(+y - 12).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="${tx}">${fmt(v)}</text>`; }); });
+      if (ch.series.length > 1) ch.series.forEach((sr, j) => { o += `<rect x="${20 + j * 200}" y="6" width="18" height="18" rx="4" fill="${a[j % 5]}"/><text x="${46 + j * 200}" y="21" font-size="17" fill="${tx}">${esc(sr.name.slice(0, 22))}</text>`; });
+      return o + '</g></svg>';
+    }
+    // ----- thanh tiến độ (mỗi mục một tỉ lệ % riêng) -----
+    if (ch.kind === 'progress') {
+      const n = ch.labels.length, vs = ch.series[0].values, gh = Math.min(84, (h - 20) / n), y0 = (h - gh * n) / 2, bx = Math.min(320, w * .38), bw = w - bx - 90;
+      ch.labels.forEach((l, i) => {
+        const y = y0 + gh * i + gh / 2, v = Math.max(0, Math.min(100, vs[i]));
+        o += `<text x="${bx - 18}" y="${(y + 6).toFixed(1)}" text-anchor="end" font-size="19" fill="${tx}">${esc(l.length > 26 ? l.slice(0, 25) + '…' : l)}</text>`;
+        o += `<rect x="${bx}" y="${(y - 13).toFixed(1)}" width="${bw}" height="26" rx="13" fill="${line}" opacity=".55"/><rect class="ch-bar-h" style="animation-delay:${i * .1}s" x="${bx}" y="${(y - 13).toFixed(1)}" width="${(bw * v / 100).toFixed(1)}" height="26" rx="13" fill="${a[i % 5]}"/>`;
+        o += `<text x="${bx + bw + 14}" y="${(y + 7).toFixed(1)}" font-size="20" font-weight="700" fill="${tx}">${fmt(vs[i])}%</text>`;
+      });
+      return o + '</g></svg>';
+    }
     const L = ch.kind === 'bar' ? Math.min(260, Math.max(...ch.labels.map(l => l.length)) * 10 + 20) : 64, T = ch.series.length > 1 ? 50 : 20, B = ch.kind === 'bar' ? 30 : 56, Rr = 30;
     const pw = w - L - Rr, ph = h - T - B, n = ch.labels.length, ns = ch.series.length;
     // lưới
@@ -66,11 +88,11 @@
       else { const y = T + ph - ph * i / 4; o += `<path d="M${L} ${y}H${L + pw}" stroke="${line}" stroke-width="1.2" stroke-dasharray="${i ? '4 5' : ''}"/><text x="${L - 10}" y="${y + 5}" text-anchor="end" font-size="15" fill="${mu}">${fmt(v)}</text>`; }
     }
     if (ns > 1) ch.series.forEach((s, j) => { o += `<rect x="${L + j * 200}" y="6" width="18" height="18" rx="5" fill="${a[j % 5]}"/><text x="${L + j * 200 + 26}" y="21" font-size="17" fill="${tx}">${esc(s.name.slice(0, 22))}</text>`; });
-    if (ch.kind === 'line') {
+    if (ch.kind === 'line' || ch.kind === 'area') {
       ch.series.forEach((s, j) => {
         const pts = s.values.map((v, i) => [L + (n === 1 ? pw / 2 : pw * i / (n - 1)), T + ph - ph * v / nice]);
         o += `<path class="ch-line" d="M${pts.map(p => p.map(x => x.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${a[j % 5]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-        if (ns === 1) o += `<path d="M${pts[0][0]} ${T + ph}L${pts.map(p => p.map(x => x.toFixed(1)).join(' ')).join('L')}L${pts[n - 1][0]} ${T + ph}Z" fill="${a[0]}" opacity=".12"/>`;
+        if (ns === 1 || ch.kind === 'area') o += `<path d="M${pts[0][0]} ${T + ph}L${pts.map(p => p.map(x => x.toFixed(1)).join(' ')).join('L')}L${pts[n - 1][0]} ${T + ph}Z" fill="${a[j % 5]}" opacity="${ch.kind === 'area' ? .28 : .12}"/>`;
         pts.forEach((p, i) => { o += `<circle class="ch-el" style="animation-delay:${i * .08}s" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8" fill="${theme.c.bg.startsWith('#') ? theme.c.bg : '#fff'}" stroke="${a[j % 5]}" stroke-width="4"/>`; if (ns === 1) o += `<text x="${p[0].toFixed(1)}" y="${(p[1] - 16).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="${tx}">${fmt(s.values[i])}${esc(u)}</text>`; });
       });
       ch.labels.forEach((l, i) => { o += `<text x="${(L + (n === 1 ? pw / 2 : pw * i / (n - 1))).toFixed(1)}" y="${T + ph + 28}" text-anchor="middle" font-size="16" fill="${tx}">${esc(l.slice(0, 14))}</text>`; });
@@ -84,6 +106,21 @@
           const bw = pw * s.values[i] / nice, y = T + gh * i + (gh - bh * ns) / 2 + j * bh;
           o += `<rect class="ch-bar-h" style="animation-delay:${i * .08}s" x="${L}" y="${y.toFixed(1)}" width="${Math.max(2, bw).toFixed(1)}" height="${(bh - 4).toFixed(1)}" rx="${Math.min(10, bh / 3).toFixed(1)}" fill="${a[(ns > 1 ? j : i) % 5]}"${sw ? ` stroke="${sc}" stroke-width="${sw}"` : ''}/><text x="${(L + bw + 8).toFixed(1)}" y="${(y + bh / 2 + 4).toFixed(1)}" font-size="16" font-weight="700" fill="${tx}">${fmt(s.values[i])}${esc(u)}</text>`;
         });
+      });
+      return o + '</g></svg>';
+    }
+    // cột chồng (cơ cấu nhiều thành phần)
+    if (ch.kind === 'stacked') {
+      const gw = pw / n, bw = Math.min(110, gw * .6);
+      ch.labels.forEach((l, i) => {
+        let acc = 0; const x = L + gw * i + (gw - bw) / 2;
+        ch.series.forEach((s, j) => {
+          const v = s.values[i] || 0, bh = ph * v / nice, y = T + ph - ph * acc / nice - bh; acc += v;
+          o += `<rect class="ch-bar" style="animation-delay:${i * .08}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" fill="${a[j % 5]}" stroke="${theme.c.bg.startsWith('#') ? theme.c.bg : '#fff'}" stroke-width="2"/>`;
+          if (bh > 24) o += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y + bh / 2 + 6).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${fmt(v)}</text>`;
+        });
+        o += `<text x="${(x + bw / 2).toFixed(1)}" y="${(T + ph - ph * acc / nice - 10).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="${tx}">${fmt(acc)}${esc(u)}</text>`;
+        o += `<text x="${(L + gw * i + gw / 2).toFixed(1)}" y="${T + ph + 24}" text-anchor="middle" font-size="16" fill="${tx}">${esc(l.slice(0, 16))}</text>`;
       });
       return o + '</g></svg>';
     }
@@ -101,21 +138,24 @@
   }
   // Nhận xét tự động cho biểu đồ (không cần AI)
   function insight(ch) {
-    const s = ch.series[0], vs = s.values, u = ch.unit || '';
+    const s = ch.series[0], u = ch.unit || '';
+    const vs = ch.kind === 'stacked' ? ch.labels.map((_, i) => ch.series.reduce((t, x) => t + (x.values[i] || 0), 0)) : s.values;
     if (!vs.length) return [];
     const mx = vs.indexOf(Math.max(...vs)), mn = vs.indexOf(Math.min(...vs)), tot = vs.reduce((a, b) => a + b, 0);
     const out = [];
-    if (ch.kind === 'line') {
+    if (ch.kind === 'line' || ch.kind === 'area') {
       const d = vs[vs.length - 1] - vs[0];
-      out.push(`Từ ${ch.labels[0]} đến ${ch.labels[vs.length - 1]}: ${d > 0 ? 'tăng' : d < 0 ? 'giảm' : 'không đổi'} ${d ? fmt(Math.abs(d)) + u : ''}`.trim());
+      out.push(`Từ ${ch.labels[0]} đến ${ch.labels[vs.length - 1]}: ${d > 0 ? 'tăng' : d < 0 ? 'giảm' : 'không đổi'} ${d ? fmt(Math.abs(d)) + u : ''}${d && vs[0] > 0 && u !== '%' ? ` (${d > 0 ? '+' : '−'}${fmt(Math.abs(d) / vs[0] * 100)}%)` : ''}`.trim());
       out.push(`Cao nhất: ${ch.labels[mx]} (${fmt(vs[mx])}${u})`);
     } else {
       out.push(`Cao nhất: ${ch.labels[mx]} (${fmt(vs[mx])}${u})`);
       out.push(`Thấp nhất: ${ch.labels[mn]} (${fmt(vs[mn])}${u})`);
+      if (ch.kind === 'stacked') out.push(`Mỗi cột gồm: ${ch.series.map(x => x.name).join(', ')}`);
+      if (ch.kind === 'progress') out.push(`Trung bình: ${fmt(tot / vs.length)}%`);
       if (ch.kind === 'donut') out.push(`${ch.labels[mx]} chiếm phần lớn nhất`);
-      else if (u !== '%' && vs.length > 2) out.push(`Tổng cộng: ${fmt(tot)}${u}`);
+      else if (u !== '%' && vs.length > 2 && ch.kind !== 'radar') out.push(`Tổng cộng: ${fmt(tot)}${u}`);
     }
-    if (ch.series.length > 1) out.push(`So sánh ${ch.series.length} nhóm: ${ch.series.map(x => x.name).join(', ')}`);
+    if (ch.series.length > 1 && ch.kind !== 'stacked') out.push(`So sánh ${ch.series.length} nhóm: ${ch.series.map(x => x.name).join(', ')}`);
     return out;
   }
 
@@ -207,7 +247,7 @@
     },
     chart(s, th) {
       const ins = insight(s.chart);
-      return T(s) + lead(s) + `<div class="chart-row"><div class="chart-box" data-x="chart">${chartSVG(s.chart, th, 820, 470)}</div><div class="ins" data-x="box"><div class="ins-h" data-x="text">📊 Em thấy gì?</div>${ins.map((t, i) => `<p class="an" style="--i:${i}" data-x="text">${esc(t)}</p>`).join('')}</div></div>`;
+      return T(s) + lead(s) + `<div class="chart-row"><div class="chart-box" data-x="chart">${chartSVG(s.chart, th, 820, 470)}</div><div class="ins" data-x="box"><div class="ins-h" data-x="text">${th.nhanXet || '📊 Em thấy gì?'}</div>${ins.map((t, i) => `<p class="an" style="--i:${i}" data-x="text">${esc(t)}</p>`).join('')}</div></div>`;
     },
     stats(s) {
       return T(s) + `<div class="stats n${s.stats.length}">${s.stats.map((x, i) => `<div class="stat an" style="--i:${i};--m:var(--a${i % 5 + 1})" data-x="box"><b data-x="text">${esc(x.num)}<small>${esc(x.unit)}</small></b><span data-x="text">${esc(x.label)}</span></div>`).join('')}</div>`;

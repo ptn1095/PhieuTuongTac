@@ -24,7 +24,7 @@ tools/NhanDiem.gs     Apps Script nhận điểm + số liệu cho trang tổng 
 tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
-taoslide/             Tạo slide từ giáo án Word/PDF/link web: 18 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
+taoslide/             Tạo slide từ giáo án Word/PDF/link web: 23 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
 nganhang/             Ngân hàng câu hỏi: lọc theo môn, khối, bài, mức độ; nhập Excel/Word/PDF; tạo đề nhiều mã; đưa câu sang ClassLive, Góc trò chơi, phiếu
   kho/                Câu có sẵn – tự sinh bởi tools/build_nganhang.mjs, không sửa tay
   soansan/            Câu soạn sẵn theo SGK (cùng cách viết với mẫu Word) – sửa / thêm ở đây

@@ -173,10 +173,13 @@
   function chartKind(labels, series, unit, title) {
     const tt = bo(title || '');
     const timeLab = labels.every(l => /^(năm\s*)?\d{4}$|^(tháng|tuần|ngày|lần|học kì|hk|kì)\s*\d+|^(t|q)\d+$/i.test(l.trim()));
-    if (timeLab && labels.length >= 3) return 'line';
+    if (timeLab && labels.length >= 3) return series.length === 1 && labels.length >= 6 ? 'area' : 'line';
+    if (labels.length >= 3 && labels.length <= 8 && series.length <= 3 && /(danh gia|nang luc|tieu chi|ki nang|ky nang|pham chat|muc do|diem manh)/.test(tt)) return 'radar';
+    if (series.length > 1 && /(co cau|thanh phan|gom|bao gom|phan bo)/.test(tt)) return 'stacked';
     if (series.length === 1) {
       const s = series[0].values.reduce((a, b) => a + b, 0);
-      if ((unit === '%' && s > 90 && s < 110) || /(ti le|co cau|thanh phan|chiem)/.test(tt)) return labels.length <= 6 ? 'donut' : 'bar';
+      if ((unit === '%' && s > 90 && s < 110) || /(co cau|thanh phan|chiem)/.test(tt) || (/ti le/.test(tt) && unit !== '%')) return labels.length <= 6 ? (labels.length <= 3 ? 'pie' : 'donut') : 'bar';
+      if (unit === '%' && series[0].values.every(v => v >= 0 && v <= 100)) return 'progress';
     }
     if (labels.some(l => l.length > 14) || labels.length > 7) return 'bar';
     return 'column';

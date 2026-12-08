@@ -236,3 +236,17 @@
 .th-cotien .hd{font-size:56px}
 .th-cotien .cv-title,.th-cotien .sec-title,.th-cotien .end-title{font-weight:700;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 34px rgba(255,154,203,.6)}
 .th-cotien .cv-title{font-size:84px}
+/* ===== Theme công sở / báo cáo ===== */
+.tt-pro .hd{font-weight:700;letter-spacing:-.01em;padding-bottom:12px;border-bottom:3px solid var(--line)}
+.tt-pro .hd::before{content:"";display:inline-block;width:14px;height:14px;background:var(--a1);margin-right:16px;vertical-align:.12em}
+.tt-baocao .hd{font-weight:700;padding-bottom:10px;border-bottom:3px double var(--tx)}
+.tt-tuvan .hd{font-weight:700;letter-spacing:-.02em}
+.tt-tuvan .hd::before{content:"";display:block;width:48px;height:4px;background:var(--a1);margin-bottom:16px}
+.th-tuvan .cv-title,.th-congso .cv-title,.th-dieuhanh .cv-title,.th-benvung .cv-title{letter-spacing:-.02em}
+.th-baocao .kicker,.th-tuvan .kicker,.th-congso .kicker{border-radius:2px}
+.th-dieuhanh .kicker{border-radius:4px}
+.th-congso .cv-txt,.th-benvung .cv-txt,.th-tuvan .cv-txt{flex:0 1 590px;margin-right:auto}
+.th-congso .sec-txt,.th-benvung .sec-txt,.th-tuvan .sec-txt{flex:0 1 430px;margin-right:auto}
+.th-congso .cv-title,.th-benvung .cv-title,.th-tuvan .cv-title{font-size:64px}
+.th-congso .sec-title,.th-benvung .sec-title,.th-tuvan .sec-title{font-size:54px}
+.th-congso .cv-ill,.th-tuvan .cv-ill,.th-benvung .cv-ill{flex-basis:360px;height:360px}
