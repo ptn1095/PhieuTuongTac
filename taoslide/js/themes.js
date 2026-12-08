@@ -388,6 +388,54 @@
         return o + (r() > 2 ? '' : '');
       },
     },
+    {
+      id: 'cotien', ten: 'Cô tiên', mo: 'Cô tiên nhỏ nét mảnh, ánh sáng lấp lánh, lá và hoa bay',
+      f: { t: 'Dancing Script', b: 'Quicksand', url: ['Dancing+Script:wght@600;700', 'Quicksand:wght@500;600;700'] },
+      c: { bg: '#FBEFFF', tx: '#3B2A5C', mu: '#6D5A8E', ti: '#C2368C', a: ['#E25BB0', '#7B6CF6', '#2EC4B6', '#F7A928', '#FF7F6E'], card: 'rgba(255,255,255,.82)', cardTx: '#3B2A5C', line: '#F1C6E7' },
+      k: { rad: 20, bw: 1.5, bs: 'solid', sh: '0 6px 22px rgba(194,54,140,.16)', bc: '#F1C6E7' },
+      b: { canh: 'left', tieuDe: 'tien', anh: 'right' }, ic: { s: '#3B2A5C', w: 0 },
+      decor(kind, w, h, seed) {
+        const r = rng(seed), big = kind !== 'content';
+        let o = `<defs><linearGradient id="tnbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE6F6"/><stop offset=".5" stop-color="#EDE9FF"/><stop offset="1" stop-color="#E2F7FF"/></linearGradient>`;
+        o += ['#FF9ACB', '#9CF0E6', '#FFD86B', '#B9A8FF'].map((c, k) => `<radialGradient id="tng${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+        o += `<filter id="tnsa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+        o += `<rect width="${w}" height="${h}" fill="url(#tnbg)"/>`;
+        // quầng sáng mộng mơ
+        o += `<circle cx="${w - 120}" cy="90" r="${big ? 300 : 200}" fill="url(#tng0)"/><circle cx="80" cy="${h - 60}" r="${big ? 280 : 180}" fill="url(#tng1)"/><circle cx="${w * .45}" cy="-40" r="220" fill="url(#tng2)"/>${big ? `<circle cx="${w * .3}" cy="${h + 40}" r="260" fill="url(#tng3)"/>` : ''}`;
+        const spark = (x, y, s, c) => `<g filter="url(#tnsa)"><path d="M${x} ${R(y - s)}Q${x} ${y} ${R(x + s * .28)} ${y}Q${x} ${y} ${x} ${R(y + s)}Q${x} ${y} ${R(x - s * .28)} ${y}Q${x} ${y} ${x} ${R(y - s)}Z" fill="${c}"/><circle cx="${x}" cy="${y}" r="${R(s * .16)}" fill="#fff"/></g>`;
+        const leaf = (x, y, s, rot, c) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="none" stroke="${c}" stroke-width="${R(1.4 / s)}" stroke-linecap="round"><path d="M0 0C8-12 26-12 34 0C26 12 8 12 0 0Z" fill="${c}" fill-opacity=".18"/><path d="M-6 0H30M12 0l7-6M12 0l7 6M22 0l5-4M22 0l5 4"/></g>`;
+        const flower = (x, y, s, c) => { let p = ''; for (let k = 0; k < 5; k++) p += `<ellipse cx="0" cy="-7" rx="4.2" ry="7" transform="rotate(${k * 72})" fill="${c}" fill-opacity=".55" stroke="${c}" stroke-width=".9"/>`; return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${R(r() * 70)})">${p}<circle r="3" fill="#FFD86B" stroke="#F7A928" stroke-width=".8"/></g>`; };
+        // cô tiên nét mảnh
+        const fairy = (x, y, s, flip) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" stroke="#6E4FA0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-2-8C-30-46-58-30-46-8C-40 2-18-2-2-8Z" fill="#BDEBFF" fill-opacity=".55" stroke="#7CCBEB"/><path d="M-2-6C-26 0-40 22-26 28C-16 32-6 14-2-6Z" fill="#FFD1EC" fill-opacity=".55" stroke="#F49AC8"/>
+          <path d="M-8-14C-22-30-36-30-40-20M-10-4C-20 8-26 16-24 22" fill="none" stroke="#9CC9E0" stroke-width=".8"/>
+          <path d="M4-8C28-50 58-36 48-10C42 2 20-2 4-8Z" fill="#BDEBFF" fill-opacity=".45" stroke="#7CCBEB"/>
+          <path d="M0 -6L-12 30Q4 36 18 30Z" fill="#FF9ACB" fill-opacity=".85"/><path d="M-6 14Q4 18 14 14M-9 22Q4 27 16 22" fill="none" stroke="#fff" stroke-width=".9"/>
+          <path d="M-4 31L-8 46M10 31L14 44" fill="none"/>
+          <circle cx="2" cy="-18" r="9" fill="#FFE6D8"/><path d="M-7-20C-8-32 10-34 11-20C8-26 0-27-7-20Z" fill="#F7A928" stroke="#D9861A"/><circle cx="-2" cy="-31" r="4" fill="#F7A928" stroke="#D9861A"/>
+          <circle cx="-1" cy="-17" r=".9" fill="#3B2A5C" stroke="none"/><circle cx="6" cy="-17" r=".9" fill="#3B2A5C" stroke="none"/><path d="M0-13q2.5 2 5 0" fill="none" stroke-width="1"/>
+          <path d="M6 2L22-10" fill="none"/><path d="M22-10L34-26" stroke="#D9A21A" stroke-width="1.6"/>
+          ${star(34, -28, 6, '#FFD86B', 'stroke="#F7A928" stroke-width="1"')}
+          <path d="M-4 2L-16 10" fill="none"/></g>`;
+        const trail = (x1, y1, x2, y2, cy) => `<path d="M${x1} ${y1}Q${(x1 + x2) / 2} ${cy} ${x2} ${y2}" fill="none" stroke="#F7C948" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9" filter="url(#tnsa)"/>`;
+        // lá và hoa bay quanh mép
+        const n = big ? 40 : 22, cols = ['#2EC4B6', '#7B6CF6', '#E25BB0', '#F7A928'];
+        for (let i = 0; i < n; i++) {
+          const x = R(r() * w), y = R(r() * h);
+          if (x > 150 && x < w - 150 && y > 110 && y < h - 90) continue;
+          const t = r();
+          if (t < .4) o += leaf(x, y, R(.7 + r() * .6), R(r() * 360), cols[i % 2 ? 0 : 1]);
+          else if (t < .7) o += flower(x, y, R(.7 + r() * .6), ['#FF9ACB', '#B9A8FF', '#FFB38A', '#7FDCD0'][i % 4]);
+          else o += spark(x, y, R(8 + r() * 12), ['#FFFFFF', '#FFD86B', '#FFB3DE'][i % 3]);
+        }
+        // bụi sáng lấp lánh
+        for (let i = 0; i < (big ? 46 : 22); i++) { const x = R(r() * w), y = R(r() * h); if (x > 170 && x < w - 170 && y > 120 && y < h - 100) continue; o += `<circle cx="${x}" cy="${y}" r="${R(1 + r() * 2.2)}" fill="#fff" filter="url(#tnsa)" opacity="${R(.6 + r() * .4)}"/>`; }
+        if (kind === 'cover') o += trail(w - 520, 70, 120, 120, -20) + fairy(w - 560, 120, 1.6, true) + spark(w - 640, 60, 14, '#FFD86B') + spark(170, 80, 11, '#fff');
+        else if (kind === 'section') o += trail(80, h - 150, w * .45, h - 40, h + 20) + fairy(70, h - 130, 1.25, false);
+        else o += trail(40, h - 24, 260, h - 18, h + 8) + fairy(38, h - 52, .55, false);
+        return o;
+      },
+    },
   ];
 
   // CSS biến cho từng theme

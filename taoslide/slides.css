@@ -231,3 +231,8 @@
 .dl-kv{position:absolute;right:-12px;top:-12px;width:92px;height:auto;z-index:1;transform:rotate(8deg)}
 .th-dl2627 .pg{color:#CFE0FF;bottom:14px}
 .th-dl2627 .ins-h{color:#1A4FE0}
+.tt-tien .hd{display:flex;align-items:center;gap:12px;text-shadow:0 0 14px rgba(255,255,255,.95),0 0 26px rgba(255,154,203,.55)}
+.tt-tien .hd::before{content:"✧";flex:none;color:var(--a4);font-size:.62em;text-shadow:0 0 10px #FFD86B}
+.th-cotien .hd{font-size:56px}
+.th-cotien .cv-title,.th-cotien .sec-title,.th-cotien .end-title{font-weight:700;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 34px rgba(255,154,203,.6)}
+.th-cotien .cv-title{font-size:84px}
