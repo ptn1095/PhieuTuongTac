@@ -91,6 +91,7 @@ function cacBo(tro) {
   return [...co, ...rieng, ...san, ...cl];
 }
 async function timBo(tro, id) {
+  if (id && id.startsWith('cl-') && !BO_CL.length) await taiBoClassLive();   // bộ câu hỏi ClassLive (trang học sinh chưa tải sẵn)
   let b = cacBo(tro).find(x => x.id === id);
   if (!b && id && !id.startsWith('san-') && !id.startsWith('cl-')) { const r = await taiBoCo(id); if (r[0]) b = { ...r[0], loai: 'co' }; }
   if (b && b.loai === 'cl') await napClassLive(b);
@@ -273,6 +274,11 @@ function giaoLink(tro, bo, md) {
     <p class="ghi">Học sinh quét mã hoặc mở link, nhập họ tên và chọn lớp rồi chơi. Chơi xong, điểm tự gửi về Google Sheet của cô (trang tính <b>TroChoi</b>). Em chơi lại bao nhiêu lần cũng được, lần nào cũng được ghi.</p>
     <div class="hang"><a class="nut" href="${esc(link)}" target="_blank" rel="noopener">👀 Mở thử</a><button class="nut mo" id="dong">Đóng</button></div>`, { rong: 560 });
   try { const q = qrcode(0, 'M'); q.addData(link); q.make(); $('#qr', h.el).innerHTML = q.createImgTag(6, 8); } catch (e) { $('#qr', h.el).remove(); }
+  if (bo && bo.loai === 'co') {   // thử đọc bộ như học sinh sẽ đọc
+    const kt = the('p', 'ghi', '⏳ Đang kiểm tra học sinh mở được bộ này chưa…'); $('#qr', h.el) ? $('#qr', h.el).before(kt) : h.el.append(kt);
+    taiBoCo(bo.id).then(r => { kt.innerHTML = r.length ? '<span class="ok">✓ Học sinh mở được bộ này.</span>'
+      : '<span class="loi">⚠️ Học sinh chưa mở được bộ này (mã nhận điểm Apps Script chưa cập nhật hoặc mạng yếu). Học sinh sẽ chơi tạm bộ có sẵn.</span>'; });
+  }
   $('#dong', h.el).onclick = h.tat;
   $('#chep', h.el).onclick = () => { const i = $('#lk', h.el); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).catch(() => document.execCommand('copy')); bao('Đã chép link.'); };
 }
@@ -406,7 +412,10 @@ async function trangHocSinh() {
   if (tro.coBo) {
     const id = Q.get('bo') || (KHO[tro.id] || [])[0].id;
     try { bo = await timBo(tro, id); } catch (e) {}
-    if (!bo) { $('#tenBo').textContent = ''; $('#loi').textContent = 'Không mở được bộ câu hỏi. Em kiểm tra mạng rồi tải lại trang nhé.'; return; }
+    if (!bo) {   // không đọc được bộ của cô (mạng yếu / mã nhận điểm chưa cập nhật) → vẫn cho chơi bộ có sẵn
+      bo = await timBo(tro, (KHO[tro.id] || [])[0].id);
+      $('#loi').innerHTML = '<span style="color:#8A6100">⚠️ Chưa mở được bộ câu hỏi cô giao, em chơi tạm bộ có sẵn nhé.</span>';
+    }
     $('#tenBo').textContent = bo.ten;
   } else $('#tenBo').textContent = MUC.some(m => m[0] === Q.get('md')) ? 'Mức độ: ' + MUC.find(m => m[0] === Q.get('md'))[1] : '';
   $("#vaoHS").disabled = false;
