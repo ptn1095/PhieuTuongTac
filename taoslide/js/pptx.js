@@ -140,7 +140,8 @@
       if (!(hasFill || hasLine)) { /* chữ trơn */ }
       S.addText(textRuns, o);
     }
-    if (model.type === 'quiz' && model.quiz && model.quiz.ans >= 0) S.addNotes('Đáp án: ' + 'ABCD'[model.quiz.ans]);
+    const nt = [model.note, model.type === 'quiz' && model.quiz && model.quiz.ans >= 0 ? 'Đáp án: ' + 'ABCD'[model.quiz.ans] : ''].filter(Boolean).join('\n');
+    if (nt) S.addNotes(nt.split(/\n+/).filter(Boolean).join('  •  '));
   }
   async function toData(im) {
     try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL('image/png'); } catch (e) { return im.src; }

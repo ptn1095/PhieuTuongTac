@@ -5,7 +5,7 @@
   'use strict';
   const nfc = s => String(s || '').normalize('NFC').replace(/[   \t]/g, ' ').replace(/\s+/g, ' ').trim();
   const bo = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-  const BULLET = /^([-+•*–—●○■□◆◇►▪✓✔➢➤→·∙]|\d{1,2}\s*[.)]|[a-zđ]\s*\))\s+/i;
+  const BULLET = /^([-+•*–—●○■□◆◇►▪✓✔➢➤→·∙\uF000-\uF0FF]|\d{1,2}\s*[.)]|[a-zđ]\s*\))\s+/i;
 
   // ---------- 1. HTML (từ mammoth) → khối ----------
   function blocksFrom(root, depth) {
@@ -131,6 +131,7 @@
             else if (tl && tl.keep) out.push({ k: 'p', text: tl.keep, chot: tl.chot });
             else if (!tl && /\?$/.test(b.text) && b.text.length < 200) out.push({ k: 'p', text: b.text.replace(BULLET, ''), q: true });
             else if (!tl && /^(Nhiệm vụ|Yêu cầu|Câu \d+|[A-D][.)]\s)/.test(b.text)) out.push(b);
+            else out.push({ k: 'note', text: b.text });
           } else if (b.k === 'table' || b.k === 'img') out.push(b);
         });
       });
@@ -386,6 +387,7 @@
       }
       if (/^(Môn|MÔN|Môn học|Lớp|LỚP|Khối|KHỐI|Thời lượng|Thời gian thực hiện|Số tiết)\b/.test(t) && t.length < 120) sub.push(t.replace(/\s*[;,.]\s*$/, ''));
     }
+    if (!title && opt.title) title = opt.title;
     if (!title) {
       const h = blocks.find(b => b.k === 'h' && b.text.length < 140 && !/muc tieu/.test(bo(b.text)));
       title = h ? h.text : (opt.fileName || 'Bài giảng');
@@ -408,6 +410,7 @@
     }
     secs.push(cur);
 
+    const notes = [];
     const slides = [{ type: 'cover', title, sub: sub.slice(0, 2).join(' · ') }];
     const ctx = { ga };
     let parentSkip = false, inMucTieu = false, mtItems = [], acts = [], curL1 = '';
@@ -448,18 +451,23 @@
     }
     function pushBlocks(s, fallbackTitle) {
       const blocks = ga ? gaFilter(s.blocks) : s.blocks;
-      if (!blocks.length) return;
+      if (!blocks.length) { if (notes.length && slides.length > 1) { const tgt = slides[slides.length - 1]; tgt.note = ((tgt.note ? tgt.note + '\n' : '') + notes.join('\n')).slice(0, 3000); notes.length = 0; } return; }
       let t = s.title ? sentenceCase(cleanTitle(s.title)) : '';
       t = t.replace(/^(Nội dung|NỘI DUNG)\s*[:.]?\s*$/i, '').replace(/^(b\s*[).]\s*)?Nội dung\s*[:.]?\s*/i, '');
       if (!t) t = fallbackTitle || (slides[slides.length - 1] || {}).title || title;
-      slides.push(...slidesFromSection(t, blocks, ctx));
+      const made = slidesFromSection(t, blocks, ctx);
+      // lời hướng dẫn của giáo viên → ghi chú của slide (hiện trong PowerPoint, phần Notes)
+      if (notes.length) { const tgt = made[0] || slides[slides.length - 1]; if (tgt) tgt.note = ((tgt.note ? tgt.note + '\n' : '') + notes.join('\n')).slice(0, 3000); notes.length = 0; }
+      slides.push(...made);
     }
     function gaFilter(blocks) {
       const out = [];
       for (const b of blocks) {
+        if (b.k === 'note') { notes.push(b.text); continue; }
         if (b.k !== 'p' && b.k !== 'li') { out.push(b); continue; }
         if (/^([a-d]\s*\)\s*)?(Mục tiêu|Sản phẩm|Phương pháp|Hình thức)\s*:/i.test(b.text)) continue;
         const tl = teacherLine(b.text);
+        if (tl && tl.drop) notes.push(b.text);
         if (!tl) out.push(b);
         else if (tl.qs) tl.qs.forEach(q => out.push({ k: 'p', text: q, q: true }));
         else if (tl.keep) out.push(Object.assign({}, b, { text: tl.keep, chot: tl.chot }));

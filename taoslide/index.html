@@ -39,6 +39,9 @@ main{max-width:1240px;margin:0 auto;padding:18px}
 #tha b{display:block;font-size:20px;margin:8px 0 4px}
 #tha .bieu{font-size:52px}
 .nho{font-size:13.5px;color:var(--phu)}
+#link{flex:1;min-width:200px;padding:9px 12px;border:1.5px solid var(--vien);border-radius:12px}
+.link-o{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FBF9FF;border:1px solid var(--vien)}
+#ghiChu{width:min(900px,92vw);min-height:54px;margin-top:8px;background:rgba(255,255,255,.95);font-size:14px}
 textarea{width:100%;min-height:150px;border:1.5px solid var(--vien);border-radius:12px;padding:10px;resize:vertical}
 .hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);background:#fff}
@@ -110,7 +113,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 </head>
 <body>
 <header class="dau"><div class="trong">
-  <h1>🪄 Tạo slide từ giáo án<small>Đưa file Word lên → chọn phong cách → trình chiếu hoặc tải PowerPoint. Chạy ngay trên máy, không cần AI.</small></h1>
+  <h1>🪄 Tạo slide từ giáo án<small>Đưa file Word, PDF hoặc link trang web → chọn phong cách → trình chiếu hoặc tải PowerPoint. Chạy ngay trên máy, không cần AI.</small></h1>
   <a href="../cothuytools/">🧰 CoThuyTools</a>
 </div></header>
 
@@ -120,9 +123,9 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
       <h2>1. Đưa giáo án / tài liệu lên</h2>
       <label id="tha" tabindex="0">
         <div class="bieu">📄</div>
-        <b>Bấm để chọn file Word (.docx)</b>
+        <b>Bấm để chọn file Word (.docx) hoặc PDF</b>
         <span class="nho">hoặc kéo thả file vào đây</span>
-        <input id="file" type="file" accept=".docx,.txt,.md" hidden>
+        <input id="file" type="file" accept=".docx,.pdf,.txt,.md,.html,.htm" hidden>
       </label>
       <div class="hang">
         <span class="nho">Loại tài liệu:</span>
@@ -133,8 +136,14 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
         </select>
         <button class="nut phu" id="moLai" type="button">↺ Mở bài đang làm dở</button>
       </div>
-      <details style="margin-top:12px"><summary class="nho" style="cursor:pointer">…hoặc dán nội dung vào đây</summary>
-        <textarea id="dan" placeholder="Dán nội dung bài học. Mỗi ý một dòng. Dòng bắt đầu bằng I., 1., Hoạt động… sẽ thành đề mục."></textarea>
+      <div class="link-o">
+        <label for="link" class="nho"><b>🔗 Hoặc dán link trang web</b> (bài viết, Google Tài liệu đã chia sẻ công khai)</label>
+        <div class="hang" style="margin-top:6px"><input id="link" type="url" inputmode="url" placeholder="https://…" autocomplete="off"><button class="nut" id="layLink" type="button">Lấy nội dung</button></div>
+        <div class="nho" style="margin-top:6px">Link sẽ được gửi qua dịch vụ đọc trang công cộng. Nếu trang không cho đọc: cô bôi đen nội dung trên trang → Copy → dán vào ô bên dưới.</div>
+      </div>
+      <details id="hopDan" style="margin-top:12px"><summary class="nho" style="cursor:pointer">📋 …hoặc dán nội dung (copy từ trang web, Word, Google Tài liệu – giữ nguyên đề mục, gạch đầu dòng, bảng)</summary>
+        <textarea id="dan" placeholder="Bấm vào đây rồi Ctrl + V. Mỗi ý một dòng. Dòng bắt đầu bằng I., 1., Hoạt động… sẽ thành đề mục."></textarea>
+        <div class="nho" id="danGhi"></div>
         <div class="hang"><button class="nut" id="taoDan" type="button">Tạo slide từ nội dung dán</button></div>
       </details>
     </div>
@@ -146,6 +155,8 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
         <li><b>Các bước</b> → sơ đồ mũi tên; <b>chu trình</b> → vòng tròn; <b>năm, mốc</b> → trục thời gian; <b>nên / không nên</b> → bảng so sánh.</li>
         <li><b>Câu 1… A. B. C. D.</b> → slide trắc nghiệm bấm chọn đáp án.</li>
         <li>Tự chọn <b>hình minh hoạ</b> theo nội dung (hơn 60 hình); ảnh có trong file Word được giữ lại.</li>
+        <li>Đọc được <b>Word, PDF, link trang web</b> hoặc nội dung dán vào.</li>
+        <li>Lời hướng dẫn của giáo viên trong giáo án được cất vào <b>ghi chú</b> của slide (xem khi trình chiếu PowerPoint).</li>
         <li><b>14 phong cách</b>, phông chữ có dấu tiếng Việt đầy đủ. Sửa chữ ngay trên slide.</li>
       </ul>
     </div>
@@ -167,6 +178,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 
 <div id="sua" class="hidden" role="dialog" aria-label="Sửa slide">
   <div class="vung" id="suaVung"></div>
+  <textarea id="ghiChu" placeholder="Ghi chú cho cô (không hiện trên slide, có trong phần Notes của PowerPoint)"></textarea>
   <div class="goi">✏️ Bấm vào chữ trên slide để sửa. <button class="nut phu" id="suaTruoc" type="button">‹ Trước</button><button class="nut phu" id="suaSau" type="button">Sau ›</button><button class="nut" id="suaXong" type="button">Xong</button></div>
 </div>
 <div id="khoHinh" class="hidden" role="dialog" aria-label="Chọn hình"><div class="o">
@@ -182,6 +194,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 <script src="js/themes.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/parse.js"></script>
+<script src="js/nguon.js"></script>
 <script src="js/render.js"></script>
 <script src="js/pptx.js"></script>
 <script src="js/app.js"></script>

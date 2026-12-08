@@ -21,9 +21,17 @@
     dangLam('Đang đọc ' + f.name + '…');
     try {
       const opt = { mode: $('cheDo').value, fileName: f.name.replace(/\.[^.]+$/, '') };
-      deck = /\.docx$/i.test(f.name) ? await PS.fromDocx(await f.arrayBuffer(), opt) : PS.fromText(await f.text(), opt);
+      if (/\.docx$/i.test(f.name)) deck = await PS.fromDocx(await f.arrayBuffer(), opt);
+      else if (/\.pdf$/i.test(f.name)) deck = await window.TS_NGUON.fromPdf(await f.arrayBuffer(), opt, (i, n) => dangLam(`Đang đọc PDF… trang ${i}/${n}`));
+      else if (/\.html?$/i.test(f.name)) deck = window.TS_NGUON.fromHtml(await f.text(), Object.assign({ web: true }, opt));
+      else deck = PS.fromText(await f.text(), opt);
       batDau();
-    } catch (e) { console.error(e); bao('Chưa đọc được file này. Cô kiểm tra lại đúng file Word .docx nhé.', 6000); }
+    } catch (e) {
+      console.error(e);
+      if (e && e.message === 'scan') bao('File PDF này là ảnh chụp/scan nên chưa đọc được chữ. Cô dùng file Word hoặc PDF xuất từ Word nhé.', 9000);
+      else if (e && e.name === 'PasswordException') bao('File PDF có mật khẩu, cô bỏ mật khẩu rồi thử lại nhé.', 7000);
+      else bao('Chưa đọc được file này. Cô kiểm tra lại đúng file Word (.docx) hoặc PDF nhé.', 6000);
+    }
     dangLam('');
   }
   $('file').onchange = e => docFile(e.target.files[0]);
@@ -32,7 +40,37 @@
   ['dragleave', 'drop'].forEach(ev => tha.addEventListener(ev, e => { e.preventDefault(); tha.classList.remove('keo'); }));
   tha.addEventListener('drop', e => docFile(e.dataTransfer.files[0]));
   tha.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
-  $('taoDan').onclick = () => { const t = $('dan').value.trim(); if (!t) return bao('Cô dán nội dung vào ô trước nhé.'); deck = PS.fromText(t, { mode: $('cheDo').value }); batDau(); };
+  // dán: giữ định dạng (đề mục, gạch đầu dòng, bảng) nếu có
+  let danHtml = '', danText = '';
+  $('dan').addEventListener('paste', e => {
+    const h = e.clipboardData && e.clipboardData.getData('text/html');
+    if (h && /<(h\d|li|table|p|div)\b/i.test(h)) {
+      e.preventDefault();
+      danHtml = h; danText = e.clipboardData.getData('text/plain') || new DOMParser().parseFromString(h, 'text/html').body.innerText;
+      $('dan').value = danText;
+      $('danGhi').textContent = '✓ Đã giữ định dạng của nội dung dán (đề mục, gạch đầu dòng, bảng).';
+    } else { danHtml = ''; $('danGhi').textContent = ''; }
+  });
+  $('taoDan').onclick = () => {
+    const t = $('dan').value.trim(); if (!t) return bao('Cô dán nội dung vào ô trước nhé.');
+    const opt = { mode: $('cheDo').value };
+    deck = danHtml && t === danText.trim() ? window.TS_NGUON.fromHtml(danHtml, opt) : PS.fromText(t, opt);
+    batDau();
+  };
+  // link trang web
+  async function layLink() {
+    const u = $('link').value.trim(); if (!u) return bao('Cô dán link vào ô trước nhé.');
+    dangLam('Đang đọc trang web…');
+    try { deck = await window.TS_NGUON.fromUrl(u, { mode: $('cheDo').value }); await batDau(); }
+    catch (e) {
+      console.error(e);
+      if (e && e.message === 'pdf-link') bao('Đây là link file PDF: cô tải file về máy rồi bấm chọn file nhé.', 8000);
+      else { bao('Trang này không cho đọc tự động. Cô bôi đen nội dung trên trang → Copy → dán vào ô "dán nội dung" nhé.', 10000); $('hopDan').open = true; }
+    }
+    dangLam('');
+  }
+  $('layLink').onclick = layLink;
+  $('link').addEventListener('keydown', e => { if (e.key === 'Enter') layLink(); });
   $('moLai').onclick = () => {
     try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.deck) { deck = d.deck; themeId = d.themeId || themeId; batDau(true); return; } } catch (e) { }
     bao('Chưa có bài nào làm dở trên máy này.');
@@ -149,7 +187,7 @@
   function moSua(i) {
     editIdx = i;
     const s = deck.slides[i], v = $('suaVung');
-    const sc = Math.min((innerWidth - 40) / RD.W, (innerHeight - 90) / RD.H);
+    const sc = Math.min((innerWidth - 40) / RD.W, (innerHeight - 170) / RD.H);
     v.style.width = RD.W * sc + 'px'; v.style.height = RD.H * sc + 'px';
     v.innerHTML = '';
     const el = mkSlide(s, i, theme(), newCtx(), sc);
@@ -161,6 +199,8 @@
       x.addEventListener('blur', () => { const val = x.innerText.replace(/\s+/g, ' ').trim(); setPath(s, x.dataset.ed, val); if (x.dataset.ed === 'def') s.term = s.term && val.includes(s.term) ? s.term : ''; if (i === 0 && x.dataset.ed === 'title') deck.title = val; luu(); });
       x.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); x.blur(); } e.stopPropagation(); });
     });
+    $('ghiChu').value = s.note || '';
+    $('ghiChu').oninput = () => { s.note = $('ghiChu').value; luu(); };
     $('sua').classList.remove('hidden');
   }
   function dongSua() { if (document.activeElement) document.activeElement.blur(); $('sua').classList.add('hidden'); editIdx = -1; veDS(); if (iconFor < 0) veTheme(); }
