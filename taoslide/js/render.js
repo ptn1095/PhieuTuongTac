@@ -160,8 +160,8 @@
   }
 
   // ---------- Khối dùng chung ----------
-  const T = (s, cls) => `<h2 class="hd ${cls || ''}" data-x="text" data-fit="1">${esc(s.title)}</h2>`;
-  const lead = s => s.lead ? `<p class="lead" data-x="text">${esc(s.lead)}</p>` : '';
+  const T = (s, cls) => `<h2 class="hd ${cls || ''}" data-x="text" data-fit="1" data-ed="title">${esc(s.title)}</h2>`;
+  const lead = s => s.lead ? `<p class="lead" data-x="text" data-ed="lead">${esc(s.lead)}</p>` : '';
   const ed = (s, path) => ` data-ed="${path}"`;
 
   function bulletsHTML(items) {

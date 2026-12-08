@@ -366,9 +366,35 @@
 
   // ---------- 6. Toàn bộ tài liệu ----------
   const SKIP_GA = /(thiet bi|hoc lieu|chuan bi cua|^chuan bi|phuong phap|ki thuat day|ky thuat day|dieu chinh|rut kinh nghiem|^muc tieu$|^san pham$|to chuc thuc hien|hinh thuc to chuc)/;
+
+  // ---------- Sửa lỗi chữ do phông cũ / PDF: "trqng" → "trưng", bỏ kí hiệu công thức hỏng ----------
+  const CHU = 'a-zA-Zà-ỹÀ-Ỹđ';
+  const Q_SAI = new RegExp(`(?<=[${CHU}])[qQ]|[qQ](?![uU])(?=[${CHU}])`, 'g');
+  const RAC = /[-□�☐]/g;
+  function suaChu(blocks) {
+    const all = blocks.map(b => b.text || (b.rows ? b.rows.map(r => r.map(c => c.text).join(' ')).join(' ') : '')).join(' ');
+    const loiQ = (all.match(Q_SAI) || []).length >= 2;
+    const sua = t => { if (typeof t !== 'string') return t; t = t.replace(RAC, ''); if (loiQ) t = t.replace(Q_SAI, c => c === 'q' ? 'ư' : 'Ư'); return t.replace(/[ \t]{2,}/g, ' ').trim(); };
+    const out = [];
+    for (const b of blocks) {
+      if (b.k === 'table' && b.rows) {
+        b.rows.forEach(r => r.forEach(c => { c.text = sua(c.text); }));
+        const cells = b.rows.flat(), hong = cells.filter(c => (c.text || '').replace(/[^\p{L}\p{N}]/gu, '').length <= 3).length;
+        if (cells.length && hong / cells.length > .5) {
+          // bảng toàn công thức/kí hiệu không đọc được → đổi thành gạch đầu dòng từ những ô còn chữ
+          b.rows.forEach(r => { const t = r.map(c => c.text).filter(x => x && x.replace(/[^\p{L}]/gu, '').length > 3).join(' – '); if (t) out.push({ k: 'li', text: t.replace(/^[•\-–]\s*/, ''), d: 0 }); });
+          continue;
+        }
+        out.push(b); continue;
+      }
+      if (b.text != null) { const t = sua(b.text); if (!t && b.k !== 'img') continue; out.push(Object.assign({}, b, { text: t })); }
+      else out.push(b);
+    }
+    return out;
+  }
   function build(blocks, opt) {
     opt = opt || {};
-    blocks = normalize(blocks);
+    blocks = normalize(suaChu(blocks));
     const all = bo(blocks.map(b => b.text || (b.rows ? b.rows.map(r => r.map(c => c.text).join(' ')).join(' ') : '')).join(' '));
     const ga = opt.mode === 'ga' || (opt.mode !== 'tl' && /muc tieu/.test(all) && /(tien trinh|hoat dong)/.test(all));
     // phẳng hoá bảng hoạt động của giáo án
