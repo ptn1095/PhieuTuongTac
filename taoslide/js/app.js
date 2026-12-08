@@ -296,6 +296,7 @@
   }
   function tatChieu() { $('chieu').classList.add('hidden'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
   $('nutChieu').onclick = () => batChieu(0);
+  $('nutPrezi').onclick = () => window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0 });
   $('cTruoc').onclick = e => { e.stopPropagation(); chieu(showIdx - 1); };
   $('cSau').onclick = e => { e.stopPropagation(); chieu(showIdx + 1); };
   $('cThoat').onclick = e => { e.stopPropagation(); tatChieu(); };

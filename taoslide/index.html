@@ -109,6 +109,18 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .luoi-hinh button:hover{border-color:var(--tim)}
 .luoi-hinh svg{width:100%;height:76px;display:block}
 /* Trình chiếu */
+#prezi{position:fixed;inset:0;z-index:85;overflow:hidden;cursor:none;background:var(--pzbg)}
+#prezi.chuot{cursor:default}
+#prezi .pz-nen{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--pza) 22%,transparent),transparent 55%),radial-gradient(circle at 75% 80%,color-mix(in srgb,var(--pzb) 22%,transparent),transparent 55%)}
+#prezi .pz-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#prezi .pz-noi{position:absolute;left:0;top:0;overflow:visible}
+#prezi .pz-o{position:absolute;width:1280px;height:720px;transform-origin:50% 50%;cursor:pointer}
+#prezi .pz-o>.sl{box-shadow:0 30px 80px rgba(0,0,0,.28);border-radius:6px;overflow:hidden}
+#prezi .pz-o.dang{cursor:default}
+#prezi .pz-dk{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:opacity .3s;z-index:2}
+#prezi.chuot .pz-dk{opacity:1}
+#prezi .pz-dk button{background:rgba(20,20,40,.55);color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;backdrop-filter:blur(4px)}
+#prezi .pz-tien{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--pza),var(--pzb));transition:width .6s;z-index:2}
 #chieu{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;cursor:none}
 #chieu.chuot{cursor:default}
 #chieu .vung{position:relative;overflow:hidden}
@@ -181,6 +193,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
         <li>Tự chọn <b>hình minh hoạ</b> theo nội dung (hơn 60 hình); ảnh có trong file Word được giữ lại.</li>
         <li>Đọc được <b>Word, PDF, link trang web</b> hoặc nội dung dán vào.</li>
         <li>Lời hướng dẫn của giáo viên trong giáo án được cất vào <b>ghi chú</b> của slide (xem khi trình chiếu PowerPoint).</li>
+        <li><b>🪐 Chiếu kiểu Prezi</b>: cả bài thành bản đồ, camera bay và phóng to từ slide này sang slide kia (phím O xem toàn cảnh).</li>
         <li><b>18 phong cách</b>, mỗi kiểu có 6 bộ màu; phông chữ có dấu tiếng Việt đầy đủ. Sửa chữ ngay trên slide.</li>
       </ul>
     </div>
@@ -197,6 +210,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
       <span class="nho" id="trangThaiLuu"></span>
       <button class="nut phu" id="moiFile" type="button">📂 Bài khác</button>
       <button class="nut xanh" id="nutChieu" type="button">▶ Trình chiếu</button>
+      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Chiếu kiểu Prezi</button>
       <button class="nut cam" id="nutPptx" type="button">⬇ PowerPoint</button>
       <button class="nut phu" id="nutIn" type="button">🖨 In / PDF</button>
     </div>
@@ -228,6 +242,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 <script src="js/nguon.js"></script>
 <script src="js/render.js"></script>
 <script src="js/pptx.js"></script>
+<script src="js/prezi.js"></script>
 <script src="js/kho.js"></script>
 <script src="js/app.js"></script>
 </body>
