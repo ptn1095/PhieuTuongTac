@@ -1,0 +1,67 @@
+Môn: Tin học | Khối: 5
+Câu soạn sẵn theo SGK Tin học 5 – Kết nối tri thức.
+
+Bài: Bài 1. Em có thể làm gì với máy tính?
+Câu 1 (Đúng/Sai) [Hiểu]: Cho các nhận định về việc dùng máy tính:
+a) Máy tính giúp em học tập, tra cứu thông tin. (Đ)
+b) Máy tính có thể làm thay mọi việc của con người. (S)
+c) Dùng máy tính quá lâu có thể ảnh hưởng đến mắt và sức khoẻ. (Đ)
+d) Máy tính giúp em liên lạc với người thân ở xa. (Đ)
+
+Bài: Bài 2. Tìm kiếm thông tin trên website
+Câu 2 (Trắc nghiệm) [Vận dụng]: Em muốn tìm thông tin về “Vịnh Hạ Long”. Từ khoá nào giúp tìm đúng nhất?
+A. đi chơi
+B. vịnh
+*C. Vịnh Hạ Long Quảng Ninh
+D. ảnh đẹp
+Câu 3 (Điền từ) [Biết]: Để tìm thông tin trên Internet, em gõ …… vào ô tìm kiếm của máy tìm kiếm.
+Đáp án: từ khoá | tu khoa | từ khóa
+
+Bài: Bài 4. Cây thư mục
+Câu 4 (Ghép cặp) [Biết]: Ghép mỗi thao tác với lệnh tương ứng (thao tác với thư mục).
+Tạo thư mục mới = New folder
+Đổi tên thư mục = Rename
+Xoá thư mục = Delete
+Sao chép thư mục = Copy
+Câu 5 (Đúng/Sai) [Hiểu]: Trong cùng một thư mục, hai thư mục con không được trùng tên.
+Đáp án: Đúng
+
+Bài: Bài 5. Bản quyền nội dung thông tin
+Câu 6 (Trắc nghiệm) [Vận dụng]: Em muốn dùng một bức ảnh tìm được trên Internet cho bài trình chiếu của mình. Em nên làm gì?
+A. Lấy dùng và ghi đó là ảnh em chụp
+*B. Chỉ dùng ảnh được phép sử dụng và ghi rõ nguồn
+C. Sửa ảnh một chút để không ai nhận ra
+D. Tải về rồi bán lại cho bạn
+Câu 7 (Đúng/Sai) [Biết]: Sao chép bài văn của bạn rồi ghi tên mình là vi phạm bản quyền.
+Đáp án: Đúng
+
+Bài: Bài 6. Định dạng kí tự và bố trí hình ảnh trong văn bản
+Câu 8 (Ghép cặp) [Biết]: Ghép tổ hợp phím với tác dụng định dạng chữ.
+Ctrl + B = Chữ đậm
+Ctrl + I = Chữ nghiêng
+Ctrl + U = Chữ gạch chân
+Câu 9 (Điền từ) [Hiểu]: Để chữ “Tin học” vừa đậm vừa nghiêng, em chọn chữ rồi nhấn Ctrl + B và Ctrl + ……
+Đáp án: I
+
+Bài: Bài 10. Cấu trúc tuần tự
+Câu 10 (Đúng/Sai) [Hiểu]: Trong cấu trúc tuần tự, các lệnh được thực hiện lần lượt từ trên xuống dưới.
+Đáp án: Đúng
+
+Bài: Bài 11. Cấu trúc lặp
+Câu 11 (Trắc nghiệm) [Vận dụng]: Muốn nhân vật vẽ hình vuông, em dùng khối lặp mấy lần với lệnh “di chuyển 100 bước, xoay 90 độ”?
+A. 2 lần
+B. 3 lần
+*C. 4 lần
+D. 5 lần
+Giải thích: Hình vuông có 4 cạnh và 4 góc vuông 90 độ.
+
+Bài: Bài 13. Cấu trúc rẽ nhánh
+Câu 12 (Điền từ) [Biết]: Khối lệnh “nếu … thì … nếu không thì …” là cấu trúc ……
+Đáp án: rẽ nhánh | re nhanh
+
+Bài: Bài 14. Sử dụng biến trong chương trình
+Câu 13 (Trắc nghiệm) [Vận dụng]: Biến “điểm” đang bằng 5. Chương trình chạy lệnh “thay đổi điểm một lượng 3”. Biến “điểm” bằng bao nhiêu?
+A. 3
+B. 5
+*C. 8
+D. 15

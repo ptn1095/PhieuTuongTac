@@ -25,6 +25,10 @@ tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
 taoslide/             Tạo slide từ giáo án Word: 14 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
+nganhang/             Ngân hàng câu hỏi: lọc theo môn, khối, bài, mức độ; nhập Excel/Word/PDF; tạo đề nhiều mã; đưa câu sang ClassLive, Góc trò chơi, phiếu
+  kho/                Câu có sẵn – tự sinh bởi tools/build_nganhang.mjs, không sửa tay
+  soansan/            Câu soạn sẵn theo SGK (cùng cách viết với mẫu Word) – sửa / thêm ở đây
+  mau/                Tệp mẫu Excel, Word cho cô (tạo lại: python3 tools/tao_mau_nganhang.py nganhang/mau)
 trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiêng đầu qua webcam, tìm từ khoá, ô chữ…), kho câu sẵn ở trochoi/js/kho.js
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
 ```
@@ -41,6 +45,16 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyToo
 - Điểm (thang 10) ghi vào trang tính **TroChoi** của Google Sheet nhận điểm; cô xem ở trang Giáo viên → thẻ **🎮 Góc trò chơi**.
 - Bộ câu cô tự soạn (nút **Soạn bộ mới**) lưu ở trang tính **NoiDungTroChoi**. Cần mã `tools/NhanDiem.gs` bản mới: dán lại vào Apps Script → Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới → Triển khai (link nhận điểm giữ nguyên).
 - Trò *Nghiêng đầu* dùng webcam, nhận diện ngay trên máy (MediaPipe), không gửi hình đi đâu. Không có webcam thì chơi bằng phím A/D, ←/→.
+
+## Ngân hàng câu hỏi
+Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTools).
+- Kho sẵn hơn 2.300 câu Tin học, Công nghệ khối 3–9: gom từ các bài giảng zoom, phiếu, bộ câu ClassLive của cô, cộng câu soạn sẵn theo SGK Kết nối tri thức (Đúng/Sai 4 ý theo Công văn 7991, Điền từ, Ghép cặp). Mỗi lần đăng web, bộ tự động gom lại câu mới.
+- Mức độ: Biết – Hiểu – Vận dụng (tiểu học hiện Mức 1 – 2 – 3). Câu gom từ bài giảng / phiếu do máy đoán mức, cô bấm ✏️ để sửa.
+- **Nhập câu hỏi**: tải mẫu Excel hoặc Word, soạn theo mẫu rồi tải lên (Excel, Word, PDF có chữ, hoặc dán chữ). Máy đọc ngay trên trình duyệt, không gọi AI, không tốn token.
+- Câu cô thêm / sửa / ẩn / ⭐ lưu ở máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, dòng `nganhang-cua-co`) khi cô đăng nhập bằng mật khẩu trang Giáo viên. Không cần cập nhật Apps Script. Lưu ý: dòng này ai có link nhận điểm cũng đọc được (giống bộ câu trò chơi).
+- **Tạo đề kiểm tra**: chọn bài, số câu theo dạng × mức độ, điểm mỗi câu, số mã đề → bốc câu, đảo câu, đảo A/B/C/D → tải Word các mã đề, Word đáp án (kèm bảng số câu theo mức độ), hoặc In / Lưu PDF.
+- Chọn câu → **Sang ClassLive** (thành bài giảng mới), **Sang Góc trò chơi** (Nghiêng đầu, Lật thẻ, Giải mật thư), **Thành phiếu bài tập** (mở GitHub đã điền sẵn `config.json`, cô bấm Commit), **Tải Word / Excel**.
+- Thử: `node tools/build_nganhang.mjs` rồi `node tools/kiem_tra_nganhang.js <thư-mục-ảnh>` (đặt `PDFJS_DIR` nếu máy không vào được mạng để thử đọc PDF).
 
 ## Tạo phiếu khi chỉ có chat Claude (gói Free)
 1. Ở chat claude.ai (đã bật skill **phieu-tuong-tac** và *Code execution*), gửi file Word/PDF → Claude đưa file `config.json`.

@@ -1,0 +1,70 @@
+{
+ "kho": [
+  {
+   "file": "cn-3.json",
+   "mon": "Công nghệ",
+   "khoi": "3",
+   "so": 72
+  },
+  {
+   "file": "cn-4.json",
+   "mon": "Công nghệ",
+   "khoi": "4",
+   "so": 60
+  },
+  {
+   "file": "cn-5.json",
+   "mon": "Công nghệ",
+   "khoi": "5",
+   "so": 139
+  },
+  {
+   "file": "tin-3.json",
+   "mon": "Tin học",
+   "khoi": "3",
+   "so": 342
+  },
+  {
+   "file": "tin-4.json",
+   "mon": "Tin học",
+   "khoi": "4",
+   "so": 170
+  },
+  {
+   "file": "tin-5.json",
+   "mon": "Tin học",
+   "khoi": "5",
+   "so": 417
+  },
+  {
+   "file": "tin-6.json",
+   "mon": "Tin học",
+   "khoi": "6",
+   "so": 170
+  },
+  {
+   "file": "tin-7.json",
+   "mon": "Tin học",
+   "khoi": "7",
+   "so": 232
+  },
+  {
+   "file": "tin-8.json",
+   "mon": "Tin học",
+   "khoi": "8",
+   "so": 196
+  },
+  {
+   "file": "tin-9.json",
+   "mon": "Tin học",
+   "khoi": "9",
+   "so": 293
+  },
+  {
+   "file": "tin-cd.json",
+   "mon": "Tin học",
+   "khoi": "cd",
+   "so": 283
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+Môn: Tin học | Khối: 9
+Câu soạn sẵn theo SGK Tin học 9 – Kết nối tri thức. Câu Đúng/Sai 4 ý theo cấu trúc đề mới (Công văn 7991/BGDĐT-GDTrH).
+
+Bài: Bài 1. Thế giới kĩ thuật số
+Câu 1 (Đúng/Sai) [Hiểu]: Về bộ xử lí trong các thiết bị số:
+a) Máy giặt, điều hoà hiện đại có thể có bộ xử lí bên trong. (Đ)
+b) Chỉ máy tính để bàn mới có bộ xử lí. (S)
+c) Bộ xử lí giúp thiết bị tự động thực hiện công việc theo chương trình. (Đ)
+d) Điện thoại thông minh không phải là máy tính. (S)
+
+Bài: Bài 4. Một số vấn đề pháp lí về sử dụng dịch vụ Internet
+Câu 2 (Đúng/Sai) [Vận dụng]: Bạn An nhận được tin nhắn lạ chứa đường link “nhận thưởng”. Các việc nên làm:
+a) Bấm vào link để xem phần thưởng. (S)
+b) Không bấm link, báo cho thầy cô hoặc bố mẹ. (Đ)
+c) Chia sẻ link cho cả lớp cùng nhận. (S)
+d) Chặn hoặc báo cáo tài khoản gửi tin nhắn. (Đ)
+
+Bài: Bài 5. Tìm hiểu phần mềm mô phỏng
+Câu 3 (Điền từ) [Biết]: Phần mềm …… giúp quan sát trực quan các hiện tượng khó thấy hoặc nguy hiểm trong thực tế.
+Đáp án: mô phỏng | mo phong
+
+Bài: Bài 9a. Sử dụng công cụ xác thực dữ liệu
+Câu 4 (Đúng/Sai) [Hiểu]: Về công cụ xác thực dữ liệu (Data Validation):
+a) Giúp hạn chế nhập sai dữ liệu vào ô tính. (Đ)
+b) Có thể tạo danh sách thả xuống để chọn dữ liệu. (Đ)
+c) Tự động sửa các dữ liệu đã nhập sai từ trước. (S)
+d) Có thể hiện thông báo lỗi khi nhập sai. (Đ)
+
+Bài: Bài 10a. Sử dụng hàm COUNTIF
+Câu 5 (Trắc nghiệm) [Vận dụng]: Cột C (C2:C40) ghi xếp loại học sinh. Công thức nào đếm số bạn xếp loại “Tốt”?
+*A. =COUNTIF(C2:C40,"Tốt")
+B. =COUNTIF("Tốt",C2:C40)
+C. =SUMIF(C2:C40,"Tốt")
+D. =COUNT(C2:C40,"Tốt")
+Câu 6 (Điền từ) [Vận dụng]: Điểm ở D2:D40. Công thức đếm số bạn đạt từ 8 điểm trở lên là =COUNTIF(D2:D40,"……")
+Đáp án: >=8
+
+Bài: Bài 11a. Sử dụng hàm SUMIF
+Câu 7 (Ghép cặp) [Hiểu]: Ghép mỗi phần của hàm =SUMIF(B2:B10,"Sách",C2:C10) với ý nghĩa của nó.
+B2:B10 = Vùng chứa điều kiện
+"Sách" = Điều kiện cần thoả mãn
+C2:C10 = Vùng chứa các số cần tính tổng
+
+Bài: Bài 12a. Sử dụng hàm IF
+Câu 8 (Trắc nghiệm) [Vận dụng]: Ô E2 chứa điểm trung bình 6,5. Công thức =IF(E2>=5,"Đạt","Chưa đạt") cho kết quả gì?
+*A. Đạt
+B. Chưa đạt
+C. 6,5
+D. TRUE
+
+Bài: Bài 14. Giải quyết vấn đề
+Câu 9 (Trắc nghiệm) [Biết]: Bước đầu tiên khi giải quyết một vấn đề là gì?
+*A. Xác định rõ vấn đề cần giải quyết
+B. Thực hiện ngay giải pháp đầu tiên nghĩ ra
+C. Đánh giá kết quả
+D. Viết chương trình máy tính
+
+Bài: Bài 15. Bài toán tin học
+Câu 10 (Đúng/Sai) [Hiểu]: Một bài toán tin học cần xác định rõ đầu vào (input) và đầu ra (output).
+Đáp án: Đúng
+
+Bài: Bài 16. Thực hành: Lập chương trình máy tính
+Câu 11 (Trắc nghiệm) [Vận dụng]: Chương trình cần tính tổng các số từ 1 đến 100. Cấu trúc điều khiển nào phù hợp nhất?
+A. Tuần tự, không lặp
+*B. Lặp
+C. Rẽ nhánh
+D. Không cần cấu trúc điều khiển
+
+Bài: Bài 17. Tin học và thế giới nghề nghiệp
+Câu 12 (Ghép cặp) [Biết]: Ghép mỗi nghề với công việc chính.
+Lập trình viên = Viết chương trình phần mềm
+Kĩ thuật viên phần cứng = Lắp ráp, sửa chữa máy tính
+Quản trị mạng = Vận hành, bảo vệ hệ thống mạng
+Thiết kế đồ hoạ = Tạo hình ảnh, giao diện

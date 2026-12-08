@@ -1,0 +1,83 @@
+Môn: Tin học | Khối: 3
+Câu soạn sẵn theo SGK Tin học 3 – Kết nối tri thức. Cách viết giống tệp mẫu Word.
+
+Bài: Bài 1. Thông tin và quyết định
+Câu 1 (Đúng/Sai) [Biết]: Tiếng chuông báo hết giờ ra chơi là một thông tin.
+Đáp án: Đúng
+Câu 2 (Ghép cặp) [Hiểu]: Ghép mỗi thông tin với quyết định phù hợp.
+Đèn giao thông chuyển sang màu đỏ = Dừng lại chờ đèn xanh
+Trời có nhiều mây đen = Mang theo ô khi ra ngoài
+Tiếng trống vào lớp = Về lớp, ngồi vào chỗ
+Bạn bị ngã đau = Đỡ bạn dậy và báo thầy cô
+Câu 3 (Trắc nghiệm) [Vận dụng]: Sáng nay đài báo trời rét đậm. Em nên quyết định thế nào?
+A. Mặc áo cộc đi học
+*B. Mặc áo ấm, đội mũ khi đi học
+C. Nghỉ học ở nhà
+D. Đi tắm ở bể bơi ngoài trời
+Giải thích: Thông tin “trời rét” giúp em chọn quần áo phù hợp.
+
+Bài: Bài 2. Xử lí thông tin
+Câu 4 (Điền từ) [Biết]: Thông tin có ba dạng thường gặp là: chữ, …… và âm thanh.
+Đáp án: hình ảnh | hinh anh | ảnh
+Câu 5 (Đúng/Sai) [Hiểu]: Cho các nhận định về xử lí thông tin:
+a) Bộ não của con người xử lí thông tin. (Đ)
+b) Máy tính cũng có thể xử lí thông tin. (Đ)
+c) Mắt và tai là bộ phận xử lí thông tin. (S)
+d) Kết quả xử lí thông tin giúp em ra quyết định. (Đ)
+
+Bài: Bài 3. Máy tính và em
+Câu 6 (Ghép cặp) [Biết]: Ghép mỗi bộ phận của máy tính với việc của nó.
+Màn hình = Hiển thị chữ và hình ảnh
+Bàn phím = Gõ chữ, số vào máy tính
+Chuột = Điều khiển con trỏ
+Thân máy = Chứa bộ xử lí của máy tính
+Câu 7 (Đúng/Sai) [Vận dụng]: Khi dùng máy tính, em nên ngồi thẳng lưng, mắt cách màn hình khoảng 50 đến 80 cm.
+Đáp án: Đúng
+Câu 8 (Trắc nghiệm) [Vận dụng]: Em thấy dây điện của máy tính bị hở. Em nên làm gì?
+A. Tự lấy băng dính quấn lại
+B. Vẫn bật máy lên dùng bình thường
+*C. Không chạm vào và báo ngay cho người lớn
+D. Rút dây ra bằng tay ướt
+Giải thích: Dây điện hở rất nguy hiểm, em cần báo người lớn xử lí.
+
+Bài: Bài 5. Sử dụng bàn phím
+Câu 9 (Điền từ) [Biết]: Hai phím có gai nổi trên hàng phím cơ sở là phím …… và phím ……
+Đáp án: F; J
+Câu 10 (Đúng/Sai) [Hiểu]: Khi gõ phím, các ngón tay đặt sẵn ở hàng phím cơ sở.
+Đáp án: Đúng
+
+Bài: Bài 7. Sắp xếp để dễ tìm
+Câu 11 (Trắc nghiệm) [Vận dụng]: Thư viện lớp có nhiều truyện. Cách nào giúp tìm truyện nhanh nhất?
+A. Để lẫn tất cả truyện vào một thùng
+*B. Xếp truyện theo từng loại, mỗi loại một ngăn có ghi tên
+C. Mỗi lần đọc xong để truyện ở bất kì đâu
+D. Cất hết truyện vào tủ khoá lại
+Câu 12 (Đúng/Sai) [Biết]: Đồ vật được sắp xếp gọn gàng thì dễ tìm hơn.
+Đáp án: Đúng
+
+Bài: Bài 8. Sơ đồ hình cây. Tổ chức thông tin trong máy tính
+Câu 13 (Điền từ) [Biết]: Trong máy tính, thông tin được lưu trong các …… và được sắp xếp vào các thư mục.
+Đáp án: tệp | tep | tệp tin
+Câu 14 (Đúng/Sai) [Hiểu]: Một thư mục có thể chứa các tệp và các thư mục khác.
+Đáp án: Đúng
+
+Bài: Bài 10. Bảo vệ thông tin khi dùng máy tính
+Câu 15 (Trắc nghiệm) [Vận dụng]: Bạn cùng lớp muốn mượn máy tính của em và hỏi mật khẩu. Em nên làm gì?
+A. Đọc mật khẩu cho bạn
+B. Viết mật khẩu lên giấy dán cạnh màn hình
+*C. Không cho mật khẩu, tự mở máy giúp bạn khi có người lớn đồng ý
+D. Đổi mật khẩu thành 123456 cho dễ nhớ
+Câu 16 (Đúng/Sai) [Biết]: Không được xem, sửa hay xoá thông tin trong máy tính của người khác khi chưa được phép.
+Đáp án: Đúng
+
+Bài: Bài 14. Em thực hiện công việc như thế nào?
+Câu 17 (Đúng/Sai) [Hiểu]: Muốn làm xong một việc lớn, em có thể chia thành các việc nhỏ và làm lần lượt từng bước.
+Đáp án: Đúng
+
+Bài: Bài 15. Công việc được thực hiện theo điều kiện
+Câu 18 (Trắc nghiệm) [Vận dụng]: “Nếu trời mưa thì em mặc áo mưa.” Điều kiện trong câu này là gì?
+*A. Trời mưa
+B. Em mặc áo mưa
+C. Em đi học
+D. Trời nắng
+Giải thích: Phần đứng sau “nếu” là điều kiện; phần sau “thì” là việc làm.

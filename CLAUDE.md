@@ -14,3 +14,5 @@ Tóm tắt:
 
 Không sửa tay `phieu.json`, `phieu/*/index.html`, bảng trong README; chúng được tự sinh.
 Sửa skill thì cũng cập nhật lại bản trong tài khoản claude.ai của cô (gửi cô file .zip của thư mục skill).
+
+Ngân hàng câu hỏi (`nganhang/`): câu soạn sẵn thêm vào `nganhang/soansan/*.txt`, rồi `node tools/build_nganhang.mjs` và `node tools/kiem_tra_nganhang.js`. Không sửa tay `nganhang/kho/`.
