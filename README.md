@@ -25,6 +25,7 @@ tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
 taoslide/             Tạo slide từ giáo án Word: 14 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
+trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiêng đầu qua webcam, tìm từ khoá, ô chữ…), kho câu sẵn ở trochoi/js/kho.js
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
 ```
 
@@ -32,6 +33,14 @@ taoslide/             Tạo slide từ giáo án Word: 14 theme, tự vẽ biể
 1. Tạo/sửa `phieu/<tên>/config.json`.
 2. Chạy `python3 tools/build_phieu.py` rồi `node tools/kiem_tra.js`.
 3. Commit và push lên `main`. Khoảng 1–2 phút sau trang web cập nhật; link phiếu giữ nguyên.
+
+## Góc trò chơi
+Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
+- Chơi trên máy cô: chọn trò → chọn bộ câu, mức độ, lớp và tên học sinh (hoặc *Cả lớp*, không lưu điểm) → **Bắt đầu**.
+- Giao cho cả lớp: chọn trò → **Giao link cho học sinh** (có mã QR). Học sinh nhập họ tên, chọn lớp rồi chơi.
+- Điểm (thang 10) ghi vào trang tính **TroChoi** của Google Sheet nhận điểm; cô xem ở trang Giáo viên → thẻ **🎮 Góc trò chơi**.
+- Bộ câu cô tự soạn (nút **Soạn bộ mới**) lưu ở trang tính **NoiDungTroChoi**. Cần mã `tools/NhanDiem.gs` bản mới: dán lại vào Apps Script → Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới → Triển khai (link nhận điểm giữ nguyên).
+- Trò *Nghiêng đầu* dùng webcam, nhận diện ngay trên máy (MediaPipe), không gửi hình đi đâu. Không có webcam thì chơi bằng phím A/D, ←/→.
 
 ## Tạo phiếu khi chỉ có chat Claude (gói Free)
 1. Ở chat claude.ai (đã bật skill **phieu-tuong-tac** và *Code execution*), gửi file Word/PDF → Claude đưa file `config.json`.

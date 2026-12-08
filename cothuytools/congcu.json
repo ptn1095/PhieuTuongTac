@@ -59,6 +59,16 @@
    "loi": "Gắp tên bạn may mắn!"
   },
   {
+   "ten": "Góc trò chơi",
+   "mota": "11 trò khởi động, ôn bài: nghiêng đầu chọn đáp án qua webcam, tìm từ khoá, ô chữ, đuổi hình bắt chữ… Chơi trên máy cô hoặc gửi link cho cả lớp, có lưu điểm.",
+   "icon": "🎮",
+   "mau": "#B388FF",
+   "nhom": "day",
+   "link": "../trochoi/",
+   "dungcu": "thuocthuy",
+   "loi": "Chơi mà học nào!"
+  },
+  {
    "ten": "Phiếu tương tác – Giáo viên",
    "mota": "Giao phiếu, xem điểm từng phiếu, tổng hợp nhiều phiếu, em chưa nộp.",
    "icon": "📊",

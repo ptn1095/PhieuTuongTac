@@ -11,6 +11,8 @@
  * - Tin nhắn học sinh gửi cô (nút trên phiếu) tự ghi vào trang tính "TinNhan" – chỉ cô đọc được.
  * - Giao phiếu: trang tổng hợp tự tạo trang tính "GiaoPhieu". Cô "Công bố lên web" RIÊNG trang tính này (dạng CSV)
  *   và gửi link cho Claude để trang của học sinh đọc được lịch giao.
+ * - Góc trò chơi: điểm trò chơi ghi vào trang tính "TroChoi" (mỗi lần chơi một dòng, không chặn chơi lại);
+ *   bộ câu hỏi cô tự soạn lưu ở trang tính "NoiDungTroChoi" (cô đừng sửa tay trang này).
  */
 const MAT_KHAU = 'doi-mat-khau-nay';   // ← CÔ ĐỔI thành mật khẩu riêng (ít nhất 6 ký tự), chỉ cô biết
 const CHAN_NOP_TRUNG = true;           // true: mỗi em chỉ nộp được 1 lần cho mỗi phiếu
@@ -26,6 +28,8 @@ const TRANG_TIN = 'TinNhan';
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'tinnhan') return nhanTin_(p);
+  if (p.action === 'ndluu' || p.action === 'ndxoa') return docDiem_(p);   // cô lưu / xoá bộ câu hỏi trò chơi (cần mật khẩu)
+  if (p.action === 'trochoi') return ghiTroChoi_(p);
   return ContentService.createTextOutput('ok');
 }
 function an_(s, n) {   // cắt độ dài + chặn công thức (=, +, -, @ ở đầu) để Sheet không chạy nội dung học sinh gõ
@@ -60,7 +64,9 @@ function nhanTin_(p) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (['kiemtra', 'tonghop', 'datgiao', 'ghepten', 'doilop'].includes(p.action)) return docDiem_(p);
+  if (['kiemtra', 'tonghop', 'datgiao', 'ghepten', 'doilop', 'dslop', 'ndluu', 'ndxoa'].includes(p.action)) return docDiem_(p);
+  if (p.action === 'trochoi') return ghiTroChoi_(p);
+  if (p.action === 'nddoc') return docND_(p);
   if (!p.phieu || !p.ten) return trang_('Trang nhận điểm đang hoạt động', 'Chưa có dữ liệu bài làm được gửi tới.', '#168DCE');
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -111,12 +117,15 @@ function docDiem_(p) {
   if (p.action === 'datgiao') return datGiao_(p);
   if (p.action === 'ghepten') return ghepTen_(p);
   if (p.action === 'doilop') return doiLop_(p);
+  if (p.action === 'dslop') return json_({ ok: true, danhSach: docDanhSach_(), ghep: docGhep_() });
+  if (p.action === 'ndluu') return luuND_(p);
+  if (p.action === 'ndxoa') return xoaND_(p);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const phieu = [];
   let danhSach = [];
   ss.getSheets().forEach(sh => {
     const ten = sh.getName(), n = sh.getLastRow();
-    if (ten === TRANG_GIAO || ten === TRANG_TIN || ten === TRANG_GHEP) return;
+    if (ten === TRANG_GIAO || ten === TRANG_TIN || ten === TRANG_GHEP || ten === TRANG_TC || ten === TRANG_ND) return;
     if (ten === 'DanhSach') {
       if (n > 1) danhSach = sh.getRange(2, 1, n - 1, 2).getValues().filter(r => r[0] && r[1]).map(r => [String(r[0]).trim(), String(r[1]).trim()]);
       return;
@@ -126,7 +135,7 @@ function docDiem_(p) {
       r[0] instanceof Date ? r[0].toISOString() : String(r[0]), String(r[1]), String(r[2]), r[3], String(r[4]), String(r[5]), String(r[6]), String(r[7] || ''), String(r[8] || '')]) : [];
     phieu.push({ ten, hang });
   });
-  return json_({ ok: true, phieu, danhSach, giao: docGiao_(), ghep: docGhep_(), luc: new Date().toISOString() });
+  return json_({ ok: true, phieu, danhSach, giao: docGiao_(), ghep: docGhep_(), trochoi: docTroChoi_(), luc: new Date().toISOString() });
 }
 
 /* ===== Lịch giao phiếu =====
@@ -172,6 +181,102 @@ function datGiao_(p) {
       sh.getRange(r, 1, 1, dong.length).setNumberFormat('@').setValues([dong]);   // '@' = giữ nguyên chữ, không đổi thành ngày
     });
     return json_({ ok: true, giao: docGiao_() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ===== Góc trò chơi =====
+ * Điểm: trang tính "TroChoi", mỗi lần chơi một dòng. Học sinh chơi lại bao nhiêu lần cũng được.
+ * Bộ câu hỏi cô soạn: trang tính "NoiDungTroChoi": id | trò | tên | cập nhật | nội dung (JSON, cắt thành nhiều ô nếu dài).
+ */
+const TRANG_TC = 'TroChoi';
+const TIEU_DE_TC = ['Thời gian chơi', 'Họ và tên', 'Lớp', 'Trò chơi', 'Bộ câu hỏi', 'Điểm', 'Chi tiết', 'Chơi ở', 'Tên trong danh sách', 'Mức khớp'];
+function ghiTroChoi_(p) {
+  const ten = an_(p.ten, 80), lop = an_(p.lop, 30);
+  if (!ten || !p.tro) return ContentService.createTextOutput('thieu');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(TRANG_TC);
+    if (!sh) {
+      sh = ss.insertSheet(TRANG_TC);
+      sh.appendRow(TIEU_DE_TC);
+      sh.getRange(1, 1, 1, TIEU_DE_TC.length).setFontWeight('bold').setBackground('#E8FCEB');
+      sh.setFrozenRows(1); sh.setColumnWidth(1, 150); sh.setColumnWidth(2, 180); sh.setColumnWidth(4, 170); sh.setColumnWidth(5, 200); sh.setColumnWidth(7, 360);
+    }
+    const dsLop = docDanhSach_(), k = dsLop.length ? khopTen(ten, lop, dsLop, docGhep_()) : { ten: '', muc: '' };
+    const diem = Number(String(p.diem || '').replace(',', '.'));
+    sh.appendRow([new Date(), ten, lop, an_(p.tro, 60), an_(p.bo, 120), isNaN(diem) ? an_(p.diem, 10) : diem, an_(p.chitiet, 500),
+      p.o === 'may-co' ? 'Máy cô' : 'Link', k.muc === 'chac' || k.muc === 'gan' ? k.ten : '', MUC_KHOP[k.muc] || '']);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+function docTroChoi_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRANG_TC);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, TIEU_DE_TC.length).getValues().map(r =>
+    [r[0] instanceof Date ? r[0].toISOString() : String(r[0]), String(r[1]), String(r[2]), String(r[3]), String(r[4]), r[5], String(r[6]), String(r[7]), String(r[8] || ''), String(r[9] || '')]);
+}
+const TRANG_ND = 'NoiDungTroChoi', O_ND = 45000;   // một ô Google Sheet chứa tối đa 50 000 kí tự
+function trangND_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(TRANG_ND);
+  if (!sh) {
+    sh = ss.insertSheet(TRANG_ND);
+    sh.getRange(1, 1, 1, 5).setValues([['id', 'Trò chơi', 'Tên bộ', 'Cập nhật', 'Nội dung (máy tự ghi – cô đừng sửa tay)']]).setFontWeight('bold').setBackground('#F1E8FF');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+/** Ai cũng đọc được (học sinh mở link trò chơi cần đọc bộ câu hỏi của cô). p.id: chỉ đọc một bộ. */
+function docND_(p) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRANG_ND);
+  if (!sh || sh.getLastRow() < 2) return json_({ ok: true, bo: [] });
+  const n = sh.getLastRow() - 1, m = Math.max(5, sh.getLastColumn ? sh.getLastColumn() : 5);
+  const bo = [];
+  sh.getRange(2, 1, n, m).getValues().forEach(r => {
+    if (!r[0] || (p.id && String(r[0]) !== String(p.id))) return;
+    try { bo.push({ id: String(r[0]), tro: String(r[1]), ten: String(r[2]), capnhat: String(r[3]), nd: JSON.parse(r.slice(4).join('')) }); } catch (e) {}
+  });
+  return json_({ ok: true, bo });
+}
+/** p.id (rỗng = bộ mới), p.tro, p.ten, p.nd (JSON). Cần mật khẩu. */
+function luuND_(p) {
+  const tro = String(p.tro || '').replace(/[^a-z0-9-]/gi, ''), ten = an_(p.ten, 120), nd = String(p.nd || '');
+  if (!tro || !ten || !nd) return json_({ ok: false, loi: 'Thiếu tên bộ hoặc nội dung.' });
+  try { JSON.parse(nd); } catch (e) { return json_({ ok: false, loi: 'Nội dung bị lỗi.' }); }
+  if (nd.length > O_ND * 40) return json_({ ok: false, loi: 'Bộ này quá nặng (ảnh quá nhiều hoặc quá to).' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = trangND_(), n = sh.getLastRow();
+    const ids = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues().map(r => String(r[0])) : [];
+    const id = String(p.id || '').replace(/[^a-z0-9-]/gi, '') || (tro + '-' + Date.now().toString(36));
+    const i = ids.indexOf(id), r = i >= 0 ? i + 2 : n + 1;
+    const phan = [];
+    for (let j = 0; j < nd.length; j += O_ND) phan.push(nd.slice(j, j + O_ND));
+    const luc = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+    if (i >= 0 && sh.getLastColumn && sh.getLastColumn() > 4) sh.getRange(r, 5, 1, sh.getLastColumn() - 4).clearContent();
+    sh.getRange(r, 1, 1, 4 + phan.length).setNumberFormat('@').setValues([[id, tro, ten, luc].concat(phan)]);
+    return json_({ ok: true, id, capnhat: luc });
+  } finally {
+    lock.releaseLock();
+  }
+}
+function xoaND_(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRANG_ND);
+    if (!sh || sh.getLastRow() < 2) return json_({ ok: true });
+    const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().map(r => String(r[0]));
+    const i = ids.indexOf(String(p.id || ''));
+    if (i >= 0) sh.deleteRow(i + 2);
+    return json_({ ok: true });
   } finally {
     lock.releaseLock();
   }
