@@ -53,6 +53,11 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .nho-nut{padding:6px 12px;font-size:13px}
 .kho-dn{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kho-dn input{padding:9px 12px;border:1.5px solid var(--vien);border-radius:12px;min-width:200px}
+.hang-mau{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+#dsMau{display:flex;gap:8px;flex-wrap:wrap}
+.o-mau{width:58px;height:38px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--vien);cursor:pointer;display:grid;place-items:center;padding:0}
+.o-mau i{font-size:11px;font-style:normal;font-weight:700;background:#fff;border-radius:6px;padding:1px 5px;color:#333}
+.o-mau.chon{box-shadow:0 0 0 3px var(--tim)}
 .ds-bai{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .bai{border:1.5px solid var(--vien);border-radius:14px;padding:12px 14px;background:#FBF9FF;display:flex;flex-direction:column;gap:6px}
 .bai b{font-size:15.5px;line-height:1.3}
@@ -176,7 +181,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
         <li>Tự chọn <b>hình minh hoạ</b> theo nội dung (hơn 60 hình); ảnh có trong file Word được giữ lại.</li>
         <li>Đọc được <b>Word, PDF, link trang web</b> hoặc nội dung dán vào.</li>
         <li>Lời hướng dẫn của giáo viên trong giáo án được cất vào <b>ghi chú</b> của slide (xem khi trình chiếu PowerPoint).</li>
-        <li><b>18 phong cách</b>, phông chữ có dấu tiếng Việt đầy đủ. Sửa chữ ngay trên slide.</li>
+        <li><b>18 phong cách</b>, mỗi kiểu có 6 bộ màu; phông chữ có dấu tiếng Việt đầy đủ. Sửa chữ ngay trên slide.</li>
       </ul>
     </div>
   </section>
@@ -195,7 +200,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
       <button class="nut cam" id="nutPptx" type="button">⬇ PowerPoint</button>
       <button class="nut phu" id="nutIn" type="button">🖨 In / PDF</button>
     </div>
-    <div id="hopTheme"><h2>🎨 Hộp theme <span class="nho" style="font-weight:500">– bấm để đổi phong cách cho cả bài</span></h2><div class="ds-theme" id="dsTheme"></div></div>
+    <div id="hopTheme"><h2>🎨 Hộp theme <span class="nho" style="font-weight:500">– bấm để đổi phong cách cho cả bài</span></h2><div class="ds-theme" id="dsTheme"></div><div class="hang-mau"><b>🖌 Đổi màu (giữ nguyên phong cách):</b><span id="dsMau"></span></div></div>
     <p class="nho" style="margin:14px 0 0">Bấm vào một slide để <b>phóng to và sửa chữ</b>. Dưới mỗi slide: đổi kiểu trình bày, đổi hình, đổi chỗ, xoá.</p>
     <div class="ds-slide" id="dsSlide"></div>
   </section>

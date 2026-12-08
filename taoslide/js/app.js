@@ -33,7 +33,7 @@
   }
   addEventListener('beforeunload', e => { if (henT && dangLuuCho()) { e.preventDefault(); e.returnValue = ''; } });
   const dangLuuCho = () => /chờ lưu|Đang lưu/.test($('trangThaiLuu').textContent);
-  const theme = () => TH.byId(themeId);
+  const theme = () => TH.doiMau(TH.byId(themeId), deck && deck.mau);
 
   // ---------- Bước 1: đọc file ----------
   async function docFile(f) {
@@ -114,7 +114,7 @@
     $('buoc1').classList.add('hidden'); $('khoBai').classList.add('hidden'); $('buoc2').classList.remove('hidden');
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     await document.fonts.ready;
-    veTheme(); veDS(); luu();
+    veTheme(); veMau(); veDS(); luu();
     bao('Đã tạo ' + deck.slides.length + ' slide. Cô chọn phong cách trong Hộp theme nhé!');
   }
   // gợi ý theme theo môn học
@@ -147,9 +147,16 @@
       const c = JSON.parse(JSON.stringify(cover));
       b.firstChild.appendChild(mkSlide(c, 0, th, newCtx()));
       requestAnimationFrame(() => RD.fit(b.firstChild));
-      b.onclick = () => { themeId = th.id; box.querySelectorAll('.th-the').forEach(x => x.classList.toggle('chon', x === b)); veDS(); luu(); };
+      b.onclick = () => { themeId = th.id; deck.mau = 0; box.querySelectorAll('.th-the').forEach(x => x.classList.toggle('chon', x === b)); veMau(); veDS(); luu(); };
       box.appendChild(b);
     });
+  }
+  // bộ màu của theme đang chọn
+  function veMau() {
+    const box = $('dsMau'); if (!box) return;
+    const th = TH.byId(themeId);
+    box.innerHTML = TH.MAU.map(d => { const t = TH.doiMau(th, d); return `<button type="button" class="o-mau${(+deck.mau || 0) === d ? ' chon' : ''}" data-d="${d}" title="${d ? 'Đổi màu' : 'Màu gốc'}" style="background:linear-gradient(135deg,${t.c.bg} 0 34%,${t.c.a[0]} 34% 56%,${t.c.a[1]} 56% 78%,${t.c.a[2]} 78%)">${d ? '' : '<i>gốc</i>'}</button>`; }).join('');
+    box.onclick = e => { const b = e.target.closest('.o-mau'); if (!b) return; deck.mau = +b.dataset.d; veMau(); veDS(); luu(); };
   }
   const KIEU = { bullets: 'Gạch đầu dòng', cards: 'Thẻ có hình', steps: 'Các bước (mũi tên)', cycle: 'Chu trình (vòng)', questions: 'Câu hỏi', agenda: 'Mục lục đánh số', definition: 'Khái niệm (khung)', compare: 'So sánh 2 cột', chart: 'Biểu đồ', stats: 'Số liệu lớn', timeline: 'Trục thời gian', table: 'Bảng', quiz: 'Trắc nghiệm', image: 'Ảnh lớn', section: 'Trang mục lớn', cover: 'Trang bìa', end: 'Trang kết' };
   const DOI_DUOC = ['bullets', 'cards', 'steps', 'cycle', 'questions', 'agenda'];

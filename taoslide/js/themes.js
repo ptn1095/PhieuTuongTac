@@ -438,6 +438,38 @@
     },
   ];
 
+
+  // ĐỔI MÀU CÙNG THEME: xoay sắc màu (giữ phông, nét vẽ, bố cục). Nền vẽ dùng bộ lọc cùng ma trận nên màu khớp nhau.
+  function hueMat(deg) {
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return [.213 + c * .787 - s * .213, .715 - c * .715 - s * .715, .072 - c * .072 + s * .928,
+      .213 - c * .213 + s * .143, .715 + c * .285 + s * .140, .072 - c * .072 - s * .283,
+      .213 - c * .213 - s * .787, .715 - c * .715 + s * .715, .072 + c * .928 + s * .072];
+  }
+  function xoayMau(str, deg) {
+    if (!deg || typeof str !== 'string') return str;
+    const m = hueMat(deg), cl = v => Math.max(0, Math.min(255, Math.round(v)));
+    const rot = (r, g, b) => [cl(m[0] * r + m[1] * g + m[2] * b), cl(m[3] * r + m[4] * g + m[5] * b), cl(m[6] * r + m[7] * g + m[8] * b)];
+    return str.replace(/#([0-9a-f]{6})\b/gi, (_, h) => { const n = parseInt(h, 16); return '#' + rot(n >> 16, n >> 8 & 255, n & 255).map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase(); })
+      .replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g, (_, r, g, b) => (_.startsWith('rgba') ? 'rgba(' : 'rgb(') + rot(+r, +g, +b).join(','));
+  }
+  const MAU = [0, 40, 100, 160, 210, 290];
+  const daDoi = {};
+  function doiMau(t, deg) {
+    deg = +deg || 0; if (!deg) return t;
+    const key = t.id + '@' + deg; if (daDoi[key]) return daDoi[key];
+    const n = Object.create(t);
+    n.c = {}; Object.keys(t.c).forEach(k => n.c[k] = Array.isArray(t.c[k]) ? t.c[k].map(x => xoayMau(x, deg)) : xoayMau(t.c[k], deg));
+    n.k = {}; Object.keys(t.k).forEach(k => n.k[k] = xoayMau(t.k[k], deg));
+    n.ic = Object.assign({}, t.ic, { s: xoayMau(t.ic.s, deg) });
+    n.decor = function (kind, w, h, seed) {
+      const m = hueMat(deg).map(v => v.toFixed(4));
+      const row = i => m.slice(i * 3, i * 3 + 3).join(' ') + ' 0 0';
+      return `<defs><filter id="hr${deg}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${row(0)} ${row(1)} ${row(2)} 0 0 0 1 0"/></filter></defs><g filter="url(#hr${deg})">${t.decor(kind, w, h, seed)}</g>`;
+    };
+    return (daDoi[key] = n);
+  }
+
   // CSS biến cho từng theme
   function cssVars(t) {
     const c = t.c, k = t.k;
@@ -454,5 +486,5 @@
     list.forEach(t => t.f.url.forEach(u => fam.add(u)));
     return 'https://fonts.googleapis.com/css2?' + [...fam].map(x => 'family=' + x).join('&') + '&subset=vietnamese&display=swap';
   }
-  window.TS_THEMES = { list: THEMES, byId: id => THEMES.find(t => t.id === id) || THEMES[0], cssVars, fontUrl, rng, star };
+  window.TS_THEMES = { MAU, doiMau, xoayMau, list: THEMES, byId: id => THEMES.find(t => t.id === id) || THEMES[0], cssVars, fontUrl, rng, star };
 })();
