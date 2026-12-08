@@ -42,6 +42,7 @@ trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiê
 Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
 - Chơi trên máy cô: chọn trò → chọn bộ câu, mức độ, lớp và tên học sinh (hoặc *Cả lớp*, không lưu điểm) → **Bắt đầu**.
 - Giao cho cả lớp: chọn trò → **Giao link cho học sinh** (có mã QR). Học sinh nhập họ tên, chọn lớp rồi chơi.
+- Mỗi lần giao link là một **lượt chơi**. Phần **📜 Lịch sử chơi** dưới mỗi trò liệt kê các lượt (thời gian mở / kết thúc, các lớp đã chơi, số em, điểm TB) và các buổi chơi trên máy cô; nút **⏹ Kết thúc lượt chơi** khoá link đó.
 - Điểm (thang 10) ghi vào trang tính **TroChoi** của Google Sheet nhận điểm; cô xem ở trang Giáo viên → thẻ **🎮 Góc trò chơi**.
 - Bộ câu cô tự soạn (nút **Soạn bộ mới**) lưu ở trang tính **NoiDungTroChoi**. Cần mã `tools/NhanDiem.gs` bản mới: dán lại vào Apps Script → Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới → Triển khai (link nhận điểm giữ nguyên).
 - Trò *Nghiêng đầu* dùng webcam, nhận diện ngay trên máy (MediaPipe), không gửi hình đi đâu. Không có webcam thì chơi bằng phím A/D, ←/→.

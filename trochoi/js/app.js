@@ -193,7 +193,9 @@ async function manChuanBi(tro) {
           ${tro.chiMayCo ? '' : '<button class="nut to troi" id="giaoLink">🔗 Giao link cho học sinh</button>'}</div>
         <div class="loi" id="cbLoi" style="color:#C0392B;font-weight:800"></div>
       </section>
-    </div></main>`;
+    </div>
+    ${tro.caLop ? '' : `<section class="khoi clay ls" id="lichSu"><div class="hang" style="justify-content:space-between"><h3 style="margin:0">📜 Lịch sử chơi</h3>
+      <button class="nut nho" id="lsTai">↻ Tải lại</button></div><div id="lsND" class="ghi">Đang tải…</div></section>`}</main>`;
   ganDau();
   $$('#mucDo .chip').forEach(b => b.onclick = () => { c.md = b.dataset.md; $$('#mucDo .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); am('bam'); });
   $$('#soNguoi .chip').forEach(b => b.onclick = () => { c.soNguoi = +b.dataset.n; $$('#soNguoi .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); veNguoi(); });
@@ -258,21 +260,56 @@ async function manChuanBi(tro) {
     ghiLS(KEY_CHON, CHON);
     choi(tro, { bo, md: c.md, soNguoi: tro.haiNguoi ? c.soNguoi : 1, nguoi: ng.nguoi, luu: ng.luu, o: 'may-co' }, () => manChuanBi(tro));
   };
-  const gl = $('#giaoLink'); if (gl) gl.onclick = () => giaoLink(tro, tro.coBo ? cacBo(tro).find(b => b.id === c.bo) : null, c.md);
+  const gl = $('#giaoLink'); if (gl) gl.onclick = () => giaoLink(tro, tro.coBo ? cacBo(tro).find(b => b.id === c.bo) : null, c.md, () => veLichSu(tro));
+  if ($('#lichSu')) { $('#lsTai').onclick = () => veLichSu(tro, true); veLichSu(tro); }
 }
 
 /* ===== Giao link cho học sinh ===== */
-function giaoLink(tro, bo, md) {
+/* ===== Lượt chơi (mỗi lần cô giao link) – lưu ở trang tính NoiDungTroChoi, dòng có "Trò chơi" = luot ===== */
+const cacLuot = tro => BO_CO.filter(b => b.tro === 'luot' && b.nd && b.nd.tro === tro.id).sort((a, b) => String(b.nd.mo).localeCompare(String(a.nd.mo)));
+async function luuLuot(l) {
+  const d = await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndluu', mk: GV.mk, id: l.id || '', tro: 'luot', ten: l.ten, nd: JSON.stringify(l.nd) }) }).then(x => x.json());
+  if (!d.ok) throw new Error(d.loi || 'loi');
+  l.id = d.id; BO_CO = BO_CO.filter(x => x.id !== d.id).concat(l);
+  return l;
+}
+async function taoLuot(tro, bo, md) {
+  if (!GV) return null;
+  // còn lượt đang mở cùng trò, cùng bộ, cùng mức độ thì dùng lại
+  const cu = cacLuot(tro).find(l => !l.nd.dong && (l.nd.bo || '') === (bo ? bo.id : '') && (l.nd.md || '') === (tro.khongMucDo ? '' : md));
+  if (cu) return cu;
+  try { return await luuLuot({ tro: 'luot', ten: tro.ten + (bo ? ' – ' + bo.ten : ''), nd: { tro: tro.id, bo: bo ? bo.id : '', boTen: bo ? bo.ten : '', md: tro.khongMucDo ? '' : md, mo: new Date().toISOString(), dong: '' } }); }
+  catch (e) { return null; }
+}
+function linkLuot(tro, l, bo, md) {
   const u = new URL(location.href.split('#')[0].split('?')[0]);
-  u.searchParams.set('choi', tro.id); if (bo) u.searchParams.set('bo', bo.id); if (!tro.khongMucDo) u.searchParams.set('md', md);
-  const link = u.toString();
+  u.searchParams.set('choi', tro.id); if (bo || (l && l.nd.bo)) u.searchParams.set('bo', bo ? bo.id : l.nd.bo);
+  if (!tro.khongMucDo) u.searchParams.set('md', md || (l && l.nd.md) || 'vua');
+  if (l) u.searchParams.set('luot', l.id);
+  return u.toString();
+}
+async function ketThucLuot(l) {
+  l.nd.dong = new Date().toISOString();
+  try { await luuLuot(l); bao('Đã kết thúc lượt chơi. Học sinh mở link này sẽ không chơi được nữa.'); }
+  catch (e) { l.nd.dong = ''; bao('Chưa kết thúc được, cô kiểm tra mạng rồi thử lại.', 'loi'); }
+}
+async function giaoLink(tro, bo, md, sau, luotCo) {
+  const cho = hop('<h2>🔗 Đang tạo lượt chơi…</h2>', { rong: 400 });
+  const luot = luotCo || await taoLuot(tro, bo, md);
+  cho.tat();
+  sau && sau();
+  const link = linkLuot(tro, luot, bo, md);
+  if (luotCo && !bo) { bo = cacBo(tro).find(b => b.id === luotCo.nd.bo) || null; md = luotCo.nd.md; }
   const canhBao = bo && bo.loai === 'may' ? '<p class="loi">⚠️ Bộ này mới chỉ lưu trên máy cô, học sinh mở link sẽ không thấy. Cô mở bộ, bấm Lưu lại khi có mạng.</p>' : '';
   const h = hop(`<h2>🔗 Giao link: ${esc(tro.ten)}</h2>
     <div class="ghi">${bo ? 'Bộ: <b>' + esc(bo.ten) + '</b> • ' : ''}${tro.khongMucDo ? '' : 'Mức độ: <b>' + MUC.find(m => m[0] === md)[1] + '</b>'}</div>${canhBao}
     <div class="qr" id="qr"></div>
     <div class="link-o"><input class="o-nhap" readonly value="${esc(link)}" id="lk"><button class="nut tim" id="chep">Chép link</button></div>
     <p class="ghi">Học sinh quét mã hoặc mở link, nhập họ tên và chọn lớp rồi chơi. Chơi xong, điểm tự gửi về Google Sheet của cô (trang tính <b>TroChoi</b>). Em chơi lại bao nhiêu lần cũng được, lần nào cũng được ghi.</p>
-    <div class="hang"><a class="nut" href="${esc(link)}" target="_blank" rel="noopener">👀 Mở thử</a><button class="nut mo" id="dong">Đóng</button></div>`, { rong: 560 });
+    ${luot ? `<p class="ghi">🕒 Lượt chơi mở lúc <b>${gio(luot.nd.mo)}</b>. Hết giờ, cô bấm <b>⏹ Kết thúc lượt chơi</b> (ở đây hoặc trong Lịch sử chơi) để khoá link.</p>`
+      : `<p class="ghi">${GV ? '⚠️ Chưa tạo được lượt chơi (mạng yếu hoặc mã nhận điểm chưa cập nhật), link vẫn dùng được nhưng không kết thúc được.' : '💡 Cô đăng nhập để theo dõi lịch sử và kết thúc lượt chơi.'}</p>`}
+    <div class="hang"><a class="nut" href="${esc(link)}" target="_blank" rel="noopener">👀 Mở thử</a>${luot ? '<button class="nut" id="ketThuc">⏹ Kết thúc lượt chơi</button>' : ''}<button class="nut mo" id="dong">Đóng</button></div>`, { rong: 560 });
+  if ($('#ketThuc', h.el)) $('#ketThuc', h.el).onclick = async () => { if (!confirm('Kết thúc lượt chơi này? Học sinh mở link sẽ không chơi được nữa.')) return; await ketThucLuot(luot); h.tat(); sau && sau(); };
   try { const q = qrcode(0, 'M'); q.addData(link); q.make(); $('#qr', h.el).innerHTML = q.createImgTag(6, 8); } catch (e) { $('#qr', h.el).remove(); }
   if (bo && bo.loai === 'co') {   // thử đọc bộ như học sinh sẽ đọc
     const kt = the('p', 'ghi', '⏳ Đang kiểm tra học sinh mở được bộ này chưa…'); $('#qr', h.el) ? $('#qr', h.el).before(kt) : h.el.append(kt);
@@ -281,6 +318,57 @@ function giaoLink(tro, bo, md) {
   }
   $('#dong', h.el).onclick = h.tat;
   $('#chep', h.el).onclick = () => { const i = $('#lk', h.el); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).catch(() => document.execCommand('copy')); bao('Đã chép link.'); };
+}
+
+const gio = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); };
+const ngayKhoa = s => { const d = new Date(s); return isNaN(d) ? '' : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+let DIEM_TC = null;   // các dòng điểm trò chơi (trang tính TroChoi), cần cô đăng nhập
+async function taiDiemTC(moi) {
+  if (!GV) return null;
+  if (DIEM_TC && !moi) return DIEM_TC;
+  try { const d = await fetch(URL_GS() + '?action=tonghop&mk=' + encodeURIComponent(GV.mk), { cache: 'no-store' }).then(r => r.json()); if (d.ok) DIEM_TC = d.trochoi || []; } catch (e) {}
+  return DIEM_TC;
+}
+/** Gom các lượt chơi theo lớp: [{lop, so (số lượt), em (số học sinh), tb}] */
+function theoLop(dong) {
+  const m = new Map();
+  dong.forEach(r => { const l = r[2] || '?'; if (!m.has(l)) m.set(l, []); m.get(l).push(r); });
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'vi', { numeric: true })).map(([lop, ds]) => {
+    const d = ds.map(r => Number(String(r[5]).replace(',', '.'))).filter(v => !isNaN(v));
+    return { lop, so: ds.length, em: new Set(ds.map(r => (r[8] || r[1]).toLowerCase())).size, tb: d.length ? d.reduce((a, b) => a + b, 0) / d.length : NaN };
+  });
+}
+const chipLop = ds => ds.length ? ds.map(x => `<span class="ls-lop"><b>${esc(x.lop)}</b> ${x.em} em${isNaN(x.tb) ? '' : ' • TB ' + soVN(Math.round(x.tb * 10) / 10)}</span>`).join('') : '<span class="ghi">Chưa có lớp nào chơi</span>';
+async function veLichSu(tro, moi) {
+  const el = $('#lsND'); if (!el) return;
+  if (!GV) { el.innerHTML = '💡 Cô <a href="#" id="lsDN">đăng nhập</a> để xem lịch sử chơi và kết thúc lượt chơi.'; $('#lsDN').onclick = e => { e.preventDefault(); dangNhap(); }; return; }
+  el.textContent = 'Đang tải lịch sử…';
+  if (moi || !daTaiBo) await taiBoCo();
+  const diem = await taiDiemTC(moi);
+  if (!$('#lsND')) return;
+  const cuaTro = (diem || []).filter(r => r[3] === tro.ten);
+  const luot = cacLuot(tro), dungLuot = new Set();
+  let h = '';
+  if (luot.length) h += '<h4>🔗 Các lượt giao link</h4>' + luot.map(l => {
+    const mo = new Date(l.nd.mo).getTime(), dong = l.nd.dong ? new Date(l.nd.dong).getTime() : Infinity;
+    const ds = cuaTro.filter((r, i) => { const t = new Date(r[0]).getTime(); const ok = r[7] === 'Link' && t >= mo - 60000 && t <= dong + 5 * 60000 && (!l.nd.boTen || r[4] === l.nd.boTen); if (ok) dungLuot.add(i); return ok; });
+    return `<div class="ls-luot${l.nd.dong ? ' xong' : ''}"><div class="ls-dau"><span class="ls-tt">${l.nd.dong ? '⏹ Đã kết thúc' : '🟢 Đang mở'}</span>
+      <b>${esc(l.nd.boTen || tro.ten)}</b>${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}
+      <span class="ghi">🕒 ${gio(l.nd.mo)}${l.nd.dong ? ' → ' + gio(l.nd.dong) : ''} • ${ds.length} lượt chơi</span>
+      <span class="ls-nut">${l.nd.dong ? '' : `<button class="nut nho" data-link="${esc(l.id)}">🔗 Link</button><button class="nut nho chinh" data-kt="${esc(l.id)}">⏹ Kết thúc lượt chơi</button>`}</span></div>
+      <div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`;
+  }).join('');
+  // chơi trên máy cô: gom theo ngày
+  const mayCo = cuaTro.filter(r => r[7] !== 'Link'), ngay = new Map();
+  mayCo.forEach(r => { const k = ngayKhoa(r[0]); if (!ngay.has(k)) ngay.set(k, []); ngay.get(k).push(r); });
+  if (ngay.size) h += '<h4>🖥️ Chơi trên máy cô</h4>' + [...ngay.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([k, ds]) =>
+    `<div class="ls-luot"><div class="ls-dau"><b>📅 ${k.split('-').reverse().join('/')}</b><span class="ghi">${ds.length} lượt chơi</span></div><div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`).join('');
+  const conLai = cuaTro.filter((r, i) => r[7] === 'Link' && !dungLuot.has(i));
+  if (conLai.length) h += '<h4>🔗 Link giao trước đây (chưa có lượt)</h4>' + `<div class="ls-luot"><div class="ls-dau"><span class="ghi">${conLai.length} lượt chơi • ${gio(conLai[0][0])} → ${gio(conLai[conLai.length - 1][0])}</span></div><div class="ls-lops">${chipLop(theoLop(conLai))}</div></div>`;
+  el.innerHTML = h || 'Trò này chưa có ai chơi. Cô bấm <b>Giao link</b> hoặc <b>Bắt đầu</b> để mở lượt đầu tiên nhé.';
+  if (diem === null) el.insertAdjacentHTML('beforeend', '<p class="loi">Chưa đọc được điểm từ Google Sheet nên chưa hiện được các lớp đã chơi.</p>');
+  $$('[data-kt]', el).forEach(b => b.onclick = async () => { if (!confirm('Kết thúc lượt chơi này? Học sinh mở link sẽ không chơi được nữa.')) return; b.disabled = true; await ketThucLuot(luot.find(l => l.id === b.dataset.kt)); veLichSu(tro); });
+  $$('[data-link]', el).forEach(b => b.onclick = () => giaoLink(tro, null, null, () => veLichSu(tro), luot.find(l => l.id === b.dataset.link)));
 }
 
 /* ===== Soạn bộ câu hỏi ===== */
@@ -418,6 +506,10 @@ async function trangHocSinh() {
     }
     $('#tenBo').textContent = bo.ten;
   } else $('#tenBo').textContent = MUC.some(m => m[0] === Q.get('md')) ? 'Mức độ: ' + MUC.find(m => m[0] === Q.get('md'))[1] : '';
+  if (Q.get('luot')) {
+    const r = await taiBoCo(Q.get('luot'));
+    if (r[0] && r[0].nd && r[0].nd.dong) { $('#fVao').innerHTML = '<div class="cach" style="text-align:center">⏹ Lượt chơi này cô đã <b>kết thúc</b> lúc ' + gio(r[0].nd.dong) + '.<br>Em chờ cô giao lượt mới nhé!</div>'; return; }
+  }
   $("#vaoHS").disabled = false;
   $('#fVao').onsubmit = e => {
     e.preventDefault();
