@@ -1,5 +1,7 @@
 // Lật thẻ tìm cặp – lật hai thẻ, ghép đúng cặp
 import { $, $$, esc, tron, am, DongHo, cho, hinhHTML, tachDong, lamTron } from '../chung.js';
+// Mỗi cặp ghép đúng một màu (hai thẻ cùng cặp cùng màu)
+const MAU_CAP = [['#FFD1E3', '#F27BA8'], ['#C9F2D0', '#4FB860'], ['#CDEBFF', '#3FA6D6'], ['#FFF0B8', '#D9A12E'], ['#E3D4FF', '#8E5EE6'], ['#FFD9C7', '#E57A57'], ['#C8F4F5', '#2FAEB4'], ['#F6D0FF', '#B65BD0'], ['#E2F7B5', '#8BB82E'], ['#FFE1E1', '#E57373']];
 export default {
   id: 'latthe', ten: 'Lật thẻ tìm cặp', icon: '🃏', mau: '#70D6FF', mauNhat: '#E3F6FF', nhan: 'Trí nhớ',
   mota: 'Lật hai thẻ một lần, tìm các cặp đi với nhau: thiết bị và tên gọi, phím tắt và công dụng…',
@@ -31,7 +33,7 @@ export default {
       if (mo.length < 2) return;
       luot++; $('#dt').textContent = 'Lượt: ' + luot;
       const [x, y] = mo.map(e => the[e.dataset.k]); mo = mo.slice();
-      if (x.i === y.i) { mo.forEach(e => e.classList.add('xong')); mo = []; tim++; am('dung'); if (tim === n) { await cho(500); ket(); } }
+      if (x.i === y.i) { const m = MAU_CAP[tim % MAU_CAP.length]; mo.forEach(e => { e.classList.add('xong'); e.style.setProperty('--mc', m[0]); e.style.setProperty('--md', m[1]); }); mo = []; tim++; am('dung'); if (tim === n) { await cho(500); ket(); } }
       else { khoa = true; await cho(950); mo.forEach(e => e.classList.remove('mo')); mo = []; khoa = false; }
     });
     return () => { xong_ = true; dh && dh.dung(); };
