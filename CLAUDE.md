@@ -16,3 +16,5 @@ Không sửa tay `phieu.json`, `phieu/*/index.html`, bảng trong README; chúng
 Sửa skill thì cũng cập nhật lại bản trong tài khoản claude.ai của cô (gửi cô file .zip của thư mục skill).
 
 Ngân hàng câu hỏi (`nganhang/`): câu soạn sẵn thêm vào `nganhang/soansan/*.txt`, rồi `node tools/build_nganhang.mjs` và `node tools/kiem_tra_nganhang.js`. Không sửa tay `nganhang/kho/`.
+
+Góc trò chơi (`trochoi/`): thư viện mẫu `trochoi/kho/` tự sinh bằng `node tools/build_trochoi.mjs` (chạy lại sau khi đổi ngân hàng câu hỏi hoặc `trochoi/js/thuvien-tay.js`); không sửa tay `trochoi/kho/`.

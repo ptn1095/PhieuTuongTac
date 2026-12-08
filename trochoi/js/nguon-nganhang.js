@@ -14,14 +14,15 @@ function dapNgan(ds, max = 14) {
     if (c.loai === 'dien' && c.da && c.da.length === 1) { const d = sach(c.da[0][0]); if (soChu(d) >= 2 && soChu(d) <= max) r.push({ hoi: sach(c.q), dap: d }); }
     else if (c.loai === 'tn' && c.o && c.o[c.a] != null) { const d = boCham(c.o[c.a]); if (soChu(d) >= 3 && soChu(d) <= max && d.split(' ').length <= 3 && !/^\d+$/.test(chuHoa(d))) r.push({ hoi: sach(c.q), dap: d }); }
   });
+  // chỉ giữ đáp án là chữ (không số, ngoặc, dấu câu), không phải Đúng/Sai/Có/Không – hợp cho ô chữ, tìm từ
   const thay = new Set();
-  return r.filter(x => { const k = chuHoa(x.dap); if (thay.has(k)) return false; thay.add(k); return true; });
+  return r.filter(x => { const k = chuHoa(x.dap); if (/[^\p{Script=Latin}\s-]/u.test(x.dap) || /^(DUNG|SAI|CO|KHONG)$/.test(k)) return false; if (thay.has(k)) return false; thay.add(k); return true; });
 }
 /** Ô chữ tự xếp: chọn một từ khoá, mỗi chữ cái tìm một câu có đáp án chứa chữ đó */
 function xepOChuTuDong(ung) {
   const tron_ = tron(ung);
   // từ khoá: chỉ gồm chữ cái, ưu tiên từ dài (6–9 chữ cái) cho ô chữ đẹp
-  const khoaUng = tron_.filter(x => { const k = chuHoa(x.dap); return k.length >= 4 && k.length <= 9 && /^[A-Z]+$/.test(k); })
+  const khoaUng = tron_.filter(x => { const k = chuHoa(x.dap); return x.dap.split(/\s+/).length <= 2 && k.length >= 4 && k.length <= 9 && /^[A-Z]+$/.test(k); })
     .sort((a, b) => (soChu(b.dap) >= 6) - (soChu(a.dap) >= 6));
   for (const k of khoaUng) {
     const K = chuHoa(k.dap), dung = new Set([k]), hang = [];

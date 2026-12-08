@@ -1,0 +1,164 @@
+{
+ "nhom": [
+  {
+   "id": "cn3",
+   "ten": "Công nghệ 3",
+   "cap": "th"
+  },
+  {
+   "id": "cn4",
+   "ten": "Công nghệ 4",
+   "cap": "th"
+  },
+  {
+   "id": "cn5",
+   "ten": "Công nghệ 5",
+   "cap": "th"
+  },
+  {
+   "id": "tin3",
+   "ten": "Tin học 3",
+   "cap": "th"
+  },
+  {
+   "id": "tin4",
+   "ten": "Tin học 4",
+   "cap": "th"
+  },
+  {
+   "id": "tin5",
+   "ten": "Tin học 5",
+   "cap": "th"
+  },
+  {
+   "id": "tin6",
+   "ten": "Tin học 6",
+   "cap": "thcs"
+  },
+  {
+   "id": "tin7",
+   "ten": "Tin học 7",
+   "cap": "thcs"
+  },
+  {
+   "id": "tin8",
+   "ten": "Tin học 8",
+   "cap": "thcs"
+  },
+  {
+   "id": "tin9",
+   "ten": "Tin học 9",
+   "cap": "thcs"
+  },
+  {
+   "id": "scratch",
+   "ten": "Lập trình Scratch",
+   "cap": "cd"
+  },
+  {
+   "id": "minecraft",
+   "ten": "MakeCode Minecraft",
+   "cap": "cd"
+  }
+ ],
+ "tro": {
+  "nghieng": {
+   "cn3": 6,
+   "cn4": 6,
+   "cn5": 6,
+   "tin3": 18,
+   "scratch": 22,
+   "tin4": 17,
+   "tin5": 20,
+   "tin6": 17,
+   "tin7": 22,
+   "tin8": 19,
+   "tin9": 14,
+   "minecraft": 15
+  },
+  "timtu": {
+   "cn3": 1,
+   "cn4": 1,
+   "cn5": 1,
+   "tin3": 6,
+   "scratch": 4,
+   "tin4": 4,
+   "tin5": 4,
+   "tin6": 4,
+   "tin7": 5,
+   "tin8": 4,
+   "tin9": 2,
+   "minecraft": 3
+  },
+  "matthu": {
+   "cn3": 3,
+   "cn4": 2,
+   "cn5": 2,
+   "tin3": 9,
+   "scratch": 7,
+   "tin4": 8,
+   "tin5": 7,
+   "tin6": 5,
+   "tin7": 8,
+   "tin8": 6,
+   "tin9": 5,
+   "minecraft": 5
+  },
+  "latthe": {
+   "cn3": 2,
+   "cn4": 1,
+   "cn5": 4,
+   "tin3": 5,
+   "tin4": 1,
+   "tin5": 4,
+   "tin6": 1,
+   "tin7": 1,
+   "tin8": 1,
+   "tin9": 5,
+   "scratch": 2
+  },
+  "ochu": {
+   "cn3": 2,
+   "cn4": 1,
+   "cn5": 1,
+   "tin3": 7,
+   "scratch": 4,
+   "tin4": 5,
+   "tin5": 6,
+   "tin6": 4,
+   "tin7": 6,
+   "tin8": 4,
+   "tin9": 2,
+   "minecraft": 4
+  },
+  "sapxep": {
+   "cn3": 1,
+   "cn4": 1,
+   "cn5": 1,
+   "tin3": 1,
+   "tin4": 1,
+   "tin5": 1,
+   "tin6": 1,
+   "tin7": 1,
+   "tin8": 1,
+   "tin9": 1,
+   "scratch": 1
+  },
+  "duoihinh": {
+   "cn3": 1,
+   "cn4": 1,
+   "cn5": 1,
+   "tin6": 1,
+   "tin7": 1,
+   "tin8": 1,
+   "tin9": 1,
+   "scratch": 1
+  },
+  "bienmat": {
+   "cn3": 1,
+   "cn4": 1,
+   "cn5": 1,
+   "scratch": 1
+  }
+ }
+}

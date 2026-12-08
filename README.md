@@ -30,6 +30,7 @@ nganhang/             Ngân hàng câu hỏi: lọc theo môn, khối, bài, m�
   soansan/            Câu soạn sẵn theo SGK (cùng cách viết với mẫu Word) – sửa / thêm ở đây
   mau/                Tệp mẫu Excel, Word cho cô (tạo lại: python3 tools/tao_mau_nganhang.py nganhang/mau)
 trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiêng đầu qua webcam, tìm từ khoá, ô chữ…), kho câu sẵn ở trochoi/js/kho.js
+  kho/                Thư viện mẫu theo khối – tự sinh bởi tools/build_trochoi.mjs (từ ngân hàng câu hỏi + trochoi/js/thuvien-tay.js), không sửa tay
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
 ```
 
@@ -40,6 +41,8 @@ trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiê
 
 ## Góc trò chơi
 Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
+- Trang chủ có hai cách chọn: **🎮 Chọn theo trò chơi**, hoặc **📚 Chọn theo nội dung bài học** (Công nghệ 3–5, Tin học 3–9, chuyên đề Scratch, MakeCode Minecraft) → hiện các trò có sẵn bộ cho nội dung đó, kèm số bộ, và các trò dùng cho mọi khối.
+- **Thư viện mẫu**: mỗi trò có sẵn bộ theo từng khối và Scratch (gắn nhãn *Thư viện*). Ở màn chọn bộ, cô lọc theo khối hoặc gõ tên bài để tìm; nút ⧉ chép bộ ra để sửa thành bộ của cô. Bộ Nghiêng đầu, Tìm từ, Ô chữ, Mật thư, Lật thẻ tự tạo lại từ ngân hàng câu hỏi mỗi lần đăng web; bộ Lật thẻ hình, Sắp xếp, Đuổi hình, Hình biến mất soạn tay trong `trochoi/js/thuvien-tay.js`.
 - Chơi trên máy cô: chọn trò → chọn bộ câu, mức độ, lớp và tên học sinh (hoặc *Cả lớp*, không lưu điểm) → **Bắt đầu**.
 - Giao cho cả lớp: chọn trò → **Giao link cho học sinh** (có mã QR). Học sinh nhập họ tên, chọn lớp rồi chơi.
 - Mỗi lần giao link là một **lượt chơi**. Phần **📜 Lịch sử chơi** dưới mỗi trò liệt kê các lượt (thời gian mở / kết thúc, các lớp đã chơi, số em, điểm TB) và các buổi chơi trên máy cô; nút **⏹ Kết thúc lượt chơi** khoá link đó.

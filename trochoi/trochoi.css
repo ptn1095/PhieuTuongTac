@@ -322,3 +322,14 @@ img.dh-nho{width:100%;height:100%;object-fit:cover}
 .nh-1 span{flex:1}
 .nh-1 small{color:var(--mo);font-weight:700;white-space:nowrap}
 .nh-1.it{opacity:.6}
+/* Chọn theo nội dung / thư viện mẫu */
+.tab-xem{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 16px}
+.tab-xem .chip{font-size:16px;padding:10px 20px}
+.chon-nd{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.cap-hoc{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cap-hoc>b{min-width:110px}
+.tieu-nd{margin:16px 6px 10px}
+.nhan-the.so-bo{background:var(--tim);color:#fff}
+.loc-bo{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.chip.nho{padding:4px 11px;font-size:12.5px}
+.bo .loai.tv{background:#E9F7EF;color:#1E7A46}
