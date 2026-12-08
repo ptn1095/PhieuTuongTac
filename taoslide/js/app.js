@@ -18,21 +18,27 @@
   const gio = t => { const d = new Date(t); return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); };
   const ngay = t => { const d = new Date(t), h = new Date(); return d.toDateString() === h.toDateString() ? 'hôm nay ' + gio(t) : d.toLocaleDateString('vi-VN') + ' ' + gio(t); };
   function ttLuu(t) { $('trangThaiLuu').textContent = t; }
+  let chuaNhap = false; // có thay đổi chưa bấm Lưu nháp
   function henLuuMay() {
-    if (!deck || !nguoiDung) { if (deck && !nguoiDung) ttLuu('💾 Chỉ lưu trên máy này'); return; }
-    ttLuu('… đang chờ lưu'); clearTimeout(henT); henT = setTimeout(luuMay, 2000);
+    if (!deck) return;
+    chuaNhap = true;
+    ttLuu(nguoiDung ? (deck.id ? '✎ Có thay đổi chưa lưu nháp' : '✎ Chưa lưu nháp') : '💾 Giữ tạm trên máy');
   }
   async function luuMay() {
     if (!deck || !nguoiDung) return;
     if (dangLuu) { canLuuLai = true; return; }
     dangLuu = true; ttLuu('☁ Đang lưu…');
-    try { const r = await KHO.luu(deck, themeId); deck.id = r.id; try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { } ttLuu('☁ Đã lưu lúc ' + gio(r.updated_at || Date.now())); }
-    catch (e) { console.error(e); ttLuu(e.code === 'chuaCaiDat' ? '⚠ Cần chạy lại đoạn lệnh Supabase (xem mục Bài đang làm)' : '⚠ Chưa lưu được – sẽ thử lại'); if (e.code !== 'chuaCaiDat') { clearTimeout(henT); henT = setTimeout(luuMay, 15000); } }
+    try { const r = await KHO.luu(deck, themeId); deck.id = r.id; try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { } chuaNhap = false; ttLuu('☁ Đã lưu nháp lúc ' + gio(r.updated_at || Date.now())); }
+    catch (e) { console.error(e); ttLuu(e.code === 'chuaCaiDat' ? '⚠ Cần chạy lại đoạn lệnh Supabase (xem mục Bài đang làm)' : '⚠ Chưa lưu được, cô bấm Lưu nháp lại nhé'); }
     dangLuu = false;
     if (canLuuLai) { canLuuLai = false; luuMay(); }
   }
-  addEventListener('beforeunload', e => { if (henT && dangLuuCho()) { e.preventDefault(); e.returnValue = ''; } });
-  const dangLuuCho = () => /chờ lưu|Đang lưu/.test($('trangThaiLuu').textContent);
+  addEventListener('beforeunload', e => { if (chuaNhap && nguoiDung && !$('buoc2').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; } });
+  $('nutLuuNhap').onclick = async () => {
+    if (!nguoiDung) { try { nguoiDung = await KHO.user(); } catch (e) { } }
+    if (!nguoiDung) return bao('Cô bấm "📂 Bài khác" rồi đăng nhập ở mục Bài đang làm (tài khoản ClassLive) để lưu nháp lên mạng. Bài vẫn đang được giữ tạm trên máy này.', 6000);
+    await luuMay(); if (!chuaNhap) bao('Đã lưu nháp vào mục Bài đang làm.');
+  };
   const theme = () => TH.doiMau(TH.byId(themeId), deck && deck.mau);
 
   // ---------- Bước 1: đọc file ----------
@@ -98,7 +104,7 @@
     try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.deck) { deck = d.deck; themeId = d.themeId || themeId; batDau(true); return; } } catch (e) { }
     bao('Chưa có bài nào làm dở trên máy này.');
   };
-  $('moiFile').onclick = async () => { if (henT && dangLuuCho()) { clearTimeout(henT); await luuMay(); } $('buoc2').classList.add('hidden'); $('buoc1').classList.remove('hidden'); $('khoBai').classList.remove('hidden'); $('file').value = ''; veKho(); };
+  $('moiFile').onclick = async () => { if (chuaNhap && nguoiDung && !confirm('Bài này có thay đổi chưa bấm "Lưu nháp". Vẫn sang bài khác?\n(Bài vẫn được giữ tạm trên máy này, mở lại bằng nút "Mở bài đang làm dở".)')) return; $('buoc2').classList.add('hidden'); $('buoc1').classList.remove('hidden'); $('khoBai').classList.remove('hidden'); $('file').value = ''; veKho(); };
 
   let nguonMoi = '';
   // ảnh lớn trong file → thu nhỏ cho nhẹ (lưu nhanh, tốn ít chỗ)
@@ -265,15 +271,52 @@
     if (!deck.goc) deck.goc = JSON.parse(JSON.stringify(deck.slides));
     const n = deck.goc.length, r = $('soSl');
     r.max = n; r.min = Math.min(3, n); r.value = Math.min(n, deck.slides.length);
-    $('soGoc').textContent = n; $('soSlSo').textContent = r.value + ' slide';
+    const so = $('soSlN'); so.max = n; so.min = r.min; so.value = r.value;
+    $('soGoc').textContent = n;
   }
-  $('soSl').oninput = () => { $('soSlSo').textContent = $('soSl').value + ' slide'; };
+  $('soSl').oninput = () => { $('soSlN').value = $('soSl').value; };
+  $('soSlN').oninput = () => { $('soSl').value = $('soSlN').value; };
+  $('soSlN').onkeydown = e => { if (e.key === 'Enter') $('apSo').click(); };
   $('apSo').onclick = () => {
-    const N = +$('soSl').value;
+    const N = Math.max(3, Math.min(deck.goc.length, Math.round(+$('soSlN').value || deck.goc.length)));
     deck.slides = N >= deck.goc.length ? JSON.parse(JSON.stringify(deck.goc)) : rutGon(deck.goc, N);
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     veTheme(); veDS(); luu(); veSo();
     bao(deck.slides.length > N ? `Đã rút gọn còn ${deck.slides.length} slide (không gộp thêm được mà vẫn giữ biểu đồ, trắc nghiệm).` : `Bài còn ${deck.slides.length} slide.`);
+  };
+
+  // ---------- Sửa nội dung cả bài rồi tạo lại ----------
+  function mdTuSlide(d) {
+    const o = [];
+    d.slides.forEach((s, i) => {
+      if (i === 0 && s.type === 'cover') { o.push('# ' + s.title); if (s.sub) o.push(s.sub); return; }
+      if (s.type === 'end') return;
+      o.push('', (s.type === 'section' ? '## ' : '### ') + s.title);
+      if (s.lead) o.push(s.lead);
+      if (s.quiz) { o.push(s.quiz.q); s.quiz.opts.forEach((x, k) => o.push('ABCD'[k] + '. ' + x)); if (s.quiz.ans >= 0) o.push('Đáp án: ' + 'ABCD'[s.quiz.ans]); return; }
+      if (s.chart) { o.push('| ' + (s.chart.labelHead || '') + ' | ' + s.chart.series.map(x => x.name).join(' | ') + ' |', '|' + '---|'.repeat(s.chart.series.length + 1)); s.chart.labels.forEach((l, k) => o.push('| ' + l + ' | ' + s.chart.series.map(x => x.values[k]).join(' | ') + ' |')); return; }
+      if (s.table) { const rs = [s.table.head, ...s.table.rows].filter(Boolean); rs.forEach((r, k) => { o.push('| ' + r.join(' | ') + ' |'); if (!k) o.push('|' + r.map(() => '---').join('|') + '|'); }); return; }
+      if (s.items && s.items[0] && s.items[0].t != null) s.items.forEach(x => o.push('  '.repeat(x.d || 0) + '- ' + x.t));
+      else texts(s).forEach(x => o.push('- ' + x));
+    });
+    return o.join('\n').trim() + '\n';
+  }
+  $('nutSuaND').onclick = () => { $('ndText').value = deck.md || mdTuSlide(deck); $('suaND').classList.remove('hidden'); $('ndText').focus(); };
+  $('ndHuy').onclick = () => $('suaND').classList.add('hidden');
+  $('ndText').addEventListener('keydown', e => e.stopPropagation());
+  $('ndTao').onclick = async () => {
+    const t = $('ndText').value;
+    if (!t.trim()) return bao('Ô nội dung đang trống.');
+    const cu = deck;
+    let moi;
+    try { moi = PS.build(window.TS_NGUON.mdBlocks(t), { mode: cu.ga ? 'ga' : '' }); } catch (e) { console.error(e); return bao('Chưa tạo lại được: ' + e.message); }
+    if (!moi.slides.length) return bao('Không thấy nội dung để tạo slide.');
+    moi.md = t; moi.id = cu.id; moi.nguon = cu.nguon; moi.mau = cu.mau;
+    moi.goc = JSON.parse(JSON.stringify(moi.slides));
+    deck = moi;
+    $('suaND').classList.add('hidden');
+    await batDau(true);
+    bao('Đã tạo lại ' + deck.slides.length + ' slide từ nội dung mới. Bấm 💾 Lưu nháp để lưu vào Bài đang làm.', 5000);
   };
 
   // ---------- Sửa ----------
@@ -394,7 +437,7 @@
     try {
       await window.TS_PPTX.xuat(deck, theme(), (i, n) => dangLam(`Đang làm PowerPoint… ${i}/${n}`), newCtx, mkSlide);
       bao('Đã tải file PowerPoint. Chữ, bảng, biểu đồ trong file đều sửa được.', 6000);
-      if (nguoiDung) { if (!deck.id) await luuMay(); if (deck.id) KHO.daTai(deck.id).catch(() => { }); }
+      if (nguoiDung && deck.id) KHO.daTai(deck.id).catch(() => { });
     } catch (e) { console.error(e); bao('Chưa tạo được file PowerPoint: ' + e.message, 8000); }
     dangLam(''); b.disabled = false;
   };
@@ -437,7 +480,7 @@
         const r = await KHO.lay(id); if (!r) throw new Error('không thấy bài');
         deck = r.deck; deck.id = r.id; deck.title = r.title; if (deck.slides[0] && deck.slides[0].type === 'cover' && a === 'mo') { /* giữ tiêu đề bìa */ }
         themeId = r.theme; dangLam('');
-        await batDau(true);
+        await batDau(true); chuaNhap = false; ttLuu('☁ Đã lưu nháp');
         if (a === 'tai') $('nutPptx').click();
       } catch (er) { dangLam(''); bao('Chưa mở được bài: ' + er.message); }
     });

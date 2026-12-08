@@ -392,9 +392,24 @@
     }
     return out;
   }
+
+  // nội dung nguồn dạng chữ (để cô sửa cả bài rồi tạo lại slide)
+  function toMd(blocks) {
+    const cellT = c => (c.blocks && c.blocks.length ? c.blocks : [{ k: 'p', text: c.text || '' }]).map(b => b.k === 'img' ? '' : (b.k === 'li' ? '- ' : b.k === 'h' || b.bold ? '**' : '') + String(b.text || '').replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ') + (b.k === 'h' || (b.k !== 'li' && b.bold) ? '**' : '')).filter(x => x && x !== '****').join('<br>');
+    const out = [];
+    for (const b of blocks) {
+      if (b.k === 'h') out.push('', '#'.repeat(Math.min(4, (b.lv || 1) + 1)) + ' ' + b.text);
+      else if (b.k === 'li') out.push('  '.repeat(b.d || 0) + '- ' + b.text);
+      else if (b.k === 'table' && b.rows) { out.push(''); b.rows.forEach((r, i) => { out.push('| ' + r.map(cellT).join(' | ') + ' |'); if (!i) out.push('|' + r.map(() => '---').join('|') + '|'); }); out.push(''); }
+      else if (b.k === 'p' && b.text) out.push(b.text);
+      else if (b.k === 'note' && b.text) out.push('> GV: ' + b.text);
+    }
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
   function build(blocks, opt) {
     opt = opt || {};
     blocks = normalize(suaChu(blocks));
+    const nguonMd = toMd(blocks);
     const all = bo(blocks.map(b => b.text || (b.rows ? b.rows.map(r => r.map(c => c.text).join(' ')).join(' ') : '')).join(' '));
     const ga = opt.mode === 'ga' || (opt.mode !== 'tl' && /muc tieu/.test(all) && /(tien trinh|hoat dong)/.test(all));
     // phẳng hoá bảng hoạt động của giáo án
@@ -513,7 +528,7 @@
     // bỏ slide trùng/rỗng; mục chỉ có tiêu đề mà ngay sau là slide cùng tên thì giữ
     const clean = slides.filter((s, i) => !(s.type === 'section' && slides[i + 1] && slides[i + 1].type === 'section' && !ga));
     clean.push({ type: 'end', title: 'Cảm ơn các em!', sub: 'Chúc các em học tốt' });
-    return { title, ga, slides: clean };
+    return { title, ga, slides: clean, md: nguonMd };
   }
   function romanOrNum(t) { const m = String(t).match(/^([IVX]{1,4}|\d{1,2})\s*[.\-–:)]/); return m ? m[1] : ''; }
 
@@ -523,5 +538,5 @@
     return build(blocksFrom(doc.body.firstChild), opt);
   }
   function fromText(txt, opt) { return build(blocksFromText(txt), opt); }
-  window.TS_PARSE = { fromDocx, fromText, build, blocksFrom, normalize, classify, nfc, bo };
+  window.TS_PARSE = { toMd, fromDocx, fromText, build, blocksFrom, normalize, classify, nfc, bo };
 })();

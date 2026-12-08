@@ -184,9 +184,12 @@
       const l = raw.trimEnd();
       if (/^\s*\|.*\|\s*$/.test(l)) {
         if (/^\s*\|[\s:|-]+\|\s*$/.test(l)) continue;
-        const cells = l.trim().slice(1, -1).split('|').map(c => strip(c));
+        const raw = l.trim().slice(1, -1).split('|');
         if (!tbl) { tbl = { k: 'table', rows: [] }; out.push(tbl); }
-        tbl.rows.push(cells.map(t => ({ text: t, blocks: t ? [{ k: 'p', text: t }] : [] })));
+        tbl.rows.push(raw.map(c => {
+          const bs = c.split(/<br\s*\/?>/i).map(x => x.trim()).filter(Boolean).map(x => { const li = /^[-•]\s+/.test(x), bold = /^\*\*.+\*\*$/.test(x), t = strip(x.replace(/^[-•]\s+/, '')); return li ? { k: 'li', text: t, d: 0 } : { k: 'p', text: t, bold }; }).filter(b => b.text);
+          return { text: bs.map(b => b.text).join(' '), blocks: bs };
+        }));
         continue;
       }
       tbl = null;

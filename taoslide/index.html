@@ -72,7 +72,10 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 #trangThaiLuu{white-space:nowrap}
 /* Bước 2 */
 .thanh{position:sticky;top:0;z-index:20;background:rgba(247,244,252,.95);backdrop-filter:blur(6px);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--vien)}
-.thanh .ten{flex:1;min-width:200px;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thanh .nut{padding:8px 12px;font-size:14.5px}
+.thanh{gap:8px!important}
+#trangThaiLuu{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.thanh .ten{flex:1;min-width:160px;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hopTheme{margin:14px 0 6px}
 #hopTheme h2{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .ds-theme{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
@@ -94,6 +97,12 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .khung .cc .xoa:hover{background:#FFE4E4}
 .them{border:2px dashed #C9B6F0;border-radius:14px;display:grid;place-items:center;min-height:200px;cursor:pointer;color:var(--tim-dam);font-weight:700;background:transparent}
 /* Sửa */
+#suaND{position:fixed;inset:0;z-index:55;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#suaND .hop-nd{background:#fff;border-radius:16px;padding:18px 20px;width:min(1000px,100%);height:min(860px,100%);display:flex;flex-direction:column;gap:10px}
+#suaND h2{margin:0;font-size:20px}
+#suaND p{margin:0}
+#ndText{flex:1;width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:12px 14px;font:15px/1.55 'Be Vietnam Pro',sans-serif;resize:none}
+#suaND .goi-nd{display:flex;gap:10px;justify-content:flex-end}
 #sua{position:fixed;inset:0;z-index:50;background:rgba(20,12,40,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #sua .vung{position:relative;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #sua .vung>.sl{transform-origin:0 0;position:absolute;left:0;top:0}
@@ -208,19 +217,27 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
     <div class="thanh">
       <div class="ten" id="tenBai"></div>
       <span class="nho" id="trangThaiLuu"></span>
+      <button class="nut" id="nutLuuNhap" type="button" title="Lưu bài vào mục Bài đang làm">💾 Lưu nháp</button>
+      <button class="nut phu" id="nutSuaND" type="button" title="Sửa chữ cả bài rồi tạo lại slide">✏️ Sửa nội dung</button>
       <button class="nut phu" id="moiFile" type="button">📂 Bài khác</button>
       <button class="nut xanh" id="nutChieu" type="button">▶ Trình chiếu</button>
-      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Chiếu kiểu Prezi</button>
+      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Prezi</button>
       <button class="nut cam" id="nutPptx" type="button">⬇ PowerPoint</button>
-      <button class="nut phu" id="nutIn" type="button">🖨 In / PDF</button>
+      <button class="nut phu" id="nutIn" type="button">🖨 In</button>
     </div>
     <div id="hopTheme"><h2>🎨 Hộp theme <span class="nho" style="font-weight:500">– bấm để đổi phong cách cho cả bài</span></h2><div class="ds-theme" id="dsTheme"></div><div class="hang-mau"><b>🖌 Đổi màu (giữ nguyên phong cách):</b><span id="dsMau"></span></div></div>
-    <div class="hang-mau" id="hangSo"><b>✂️ Số slide mong muốn:</b><input type="range" id="soSl" min="3" max="20" value="20" style="width:260px"><b id="soSlSo" style="min-width:64px">20 slide</b><button class="nut" id="apSo" type="button">Áp dụng</button><span class="nho">Bản đầy đủ: <span id="soGoc"></span> slide. Ít slide hơn thì tự gộp slide và giữ ý chính. Kéo hết sang phải để lấy lại đủ nội dung (chữ đã sửa tay sẽ trở về như bản đầu).</span></div>
+    <div class="hang-mau" id="hangSo"><b>✂️ Số slide mong muốn:</b><input type="range" id="soSl" min="3" max="20" value="20" style="width:260px"><input type="number" id="soSlN" min="3" max="20" value="20" style="width:70px;padding:6px 8px;border:1.5px solid var(--vien);border-radius:8px;font:inherit;font-weight:700"><b id="soSlSo">slide</b><button class="nut" id="apSo" type="button">Áp dụng</button><span class="nho">Bản đầy đủ: <span id="soGoc"></span> slide. Ít slide hơn thì tự gộp slide và giữ ý chính. Kéo hết sang phải để lấy lại đủ nội dung (chữ đã sửa tay sẽ trở về như bản đầu).</span></div>
     <p class="nho" style="margin:14px 0 0">Bấm vào một slide để <b>phóng to và sửa chữ</b>. Dưới mỗi slide: đổi kiểu trình bày, đổi hình, đổi chỗ, xoá.</p>
     <div class="ds-slide" id="dsSlide"></div>
   </section>
 </main>
 
+<div id="suaND" class="hidden" role="dialog" aria-label="Sửa nội dung cả bài"><div class="hop-nd">
+  <h2>✏️ Sửa nội dung cả bài</h2>
+  <p class="nho">Sửa thẳng trong ô dưới rồi bấm <b>Tạo lại slide</b>. Phong cách, bộ màu và chỗ lưu của bài giữ nguyên. Cách viết: dòng bắt đầu bằng <b>##</b> là một mục / một slide mới, <b>-</b> là gạch đầu dòng, <b>| ô | ô |</b> là bảng (có số thì tự vẽ biểu đồ), <b>Câu 1… A. B. C. D.</b> là trắc nghiệm. Ảnh trong file gốc sẽ không được giữ khi tạo lại.</p>
+  <textarea id="ndText" spellcheck="false"></textarea>
+  <div class="goi-nd"><button class="nut phu" id="ndHuy" type="button">Đóng, không đổi</button><button class="nut" id="ndTao" type="button">🔄 Tạo lại slide</button></div>
+</div></div>
 <div id="sua" class="hidden" role="dialog" aria-label="Sửa slide">
   <div class="vung" id="suaVung"></div>
   <textarea id="ghiChu" placeholder="Ghi chú cho cô (không hiện trên slide, có trong phần Notes của PowerPoint)"></textarea>
