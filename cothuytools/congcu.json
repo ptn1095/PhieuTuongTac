@@ -39,6 +39,16 @@
    "loi": "Lên lớp Live nào!"
   },
   {
+   "ten": "Tạo slide từ giáo án",
+   "mota": "Đưa file Word lên, chọn 1 trong 14 phong cách, tự vẽ biểu đồ, sơ đồ, hình minh hoạ. Tải PowerPoint.",
+   "icon": "🪄",
+   "mau": "#8338EC",
+   "nhom": "day",
+   "link": "../taoslide/",
+   "dungcu": "butchi",
+   "loi": "Biến giáo án thành slide!"
+  },
+  {
    "ten": "Ngẫu nhiên cùng cô Thùy Tin",
    "mota": "Chia nhóm ngẫu nhiên, gọi học sinh bằng trò chơi.",
    "icon": "🎲",

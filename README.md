@@ -24,6 +24,7 @@ tools/NhanDiem.gs     Apps Script nhận điểm + số liệu cho trang tổng 
 tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
+taoslide/             Tạo slide từ giáo án Word: 14 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
 ```
 
