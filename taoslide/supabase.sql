@@ -29,3 +29,10 @@ alter table public.ts_decks enable row level security;
 drop policy if exists own_ts_decks on public.ts_decks;
 create policy own_ts_decks on public.ts_decks for all to authenticated
   using (owner = auth.uid()) with check (owner = auth.uid());
+
+-- Cho phép trang web (tài khoản đã đăng nhập) đọc/ghi bảng này – dự án tắt quyền mặc định nên phải cấp rõ
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.ts_decks to authenticated;
+
+-- Báo cho máy chủ nhận bảng mới ngay
+notify pgrst, 'reload schema';

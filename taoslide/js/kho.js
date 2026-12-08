@@ -4,7 +4,9 @@
   const CFG = window.CLASSLIVE || {};
   let sb = null, loading = null;
   const loi = (m, code) => Object.assign(new Error(m), { code });
-  const chuaCaiDat = e => /ts_decks|schema cache|does not exist|relation/i.test((e && (e.message || e.details || e.hint)) || '');
+  const msg = e => ((e && [e.message, e.details, e.hint, e.code].filter(Boolean).join(' ')) || '');
+  const chuaCaiDat = e => /schema cache|does not exist|could not find the table|PGRST205|42P01/i.test(msg(e));
+  const chuaQuyen = e => /permission denied|42501/i.test(msg(e)) && !/row-level security/i.test(msg(e));
   async function init() {
     if (sb) return sb;
     if (!CFG.url || !CFG.anonKey) throw loi('Chưa cấu hình Supabase', 'khongCo');
@@ -12,7 +14,7 @@
     return loading;
   }
   const ok = ({ data, error }) => {
-    if (error) { if (chuaCaiDat(error)) throw loi('Máy chủ chưa có chỗ lưu bài', 'chuaCaiDat'); throw loi(error.message || String(error)); }
+    if (error) { if (chuaCaiDat(error)) throw loi('Máy chủ chưa có chỗ lưu bài', 'chuaCaiDat'); if (chuaQuyen(error)) throw loi('Chỗ lưu bài chưa được cấp quyền', 'chuaCaiDat'); throw loi(error.message || String(error)); }
     return data;
   };
   const api = {

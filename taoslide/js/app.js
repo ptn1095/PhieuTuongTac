@@ -27,7 +27,7 @@
     if (dangLuu) { canLuuLai = true; return; }
     dangLuu = true; ttLuu('☁ Đang lưu…');
     try { const r = await KHO.luu(deck, themeId); deck.id = r.id; try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { } ttLuu('☁ Đã lưu lúc ' + gio(r.updated_at || Date.now())); }
-    catch (e) { console.error(e); ttLuu(e.code === 'chuaCaiDat' ? '⚠ Máy chủ chưa có chỗ lưu bài' : '⚠ Chưa lưu được – sẽ thử lại'); if (e.code !== 'chuaCaiDat') { clearTimeout(henT); henT = setTimeout(luuMay, 15000); } }
+    catch (e) { console.error(e); ttLuu(e.code === 'chuaCaiDat' ? '⚠ Cần chạy lại đoạn lệnh Supabase (xem mục Bài đang làm)' : '⚠ Chưa lưu được – sẽ thử lại'); if (e.code !== 'chuaCaiDat') { clearTimeout(henT); henT = setTimeout(luuMay, 15000); } }
     dangLuu = false;
     if (canLuuLai) { canLuuLai = false; luuMay(); }
   }
@@ -110,11 +110,11 @@
   }
   async function batDau(giuTheme) {
     if (!deck || !deck.slides.length) return bao('Không tìm thấy nội dung trong file.');
-    if (!giuTheme) { themeId = goiYTheme(deck); delete deck.id; deck.nguon = nguonMoi; await nenAnh(deck); }
+    if (!giuTheme) { themeId = goiYTheme(deck); delete deck.id; deck.nguon = nguonMoi; await nenAnh(deck); deck.goc = JSON.parse(JSON.stringify(deck.slides)); }
     $('buoc1').classList.add('hidden'); $('khoBai').classList.add('hidden'); $('buoc2').classList.remove('hidden');
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     await document.fonts.ready;
-    veTheme(); veMau(); veDS(); luu();
+    veTheme(); veMau(); veSo(); veDS(); luu();
     bao('Đã tạo ' + deck.slides.length + ' slide. Cô chọn phong cách trong Hộp theme nhé!');
   }
   // gợi ý theme theo môn học
@@ -217,6 +217,64 @@
     if (t === 'questions' || t === 'agenda') return Object.assign(base, { items: L.slice(0, 8) });
     return s;
   }
+
+
+  // ---------- Rút gọn theo số slide mong muốn ----------
+  const GOP = ['bullets', 'cards', 'steps', 'cycle', 'questions', 'definition'];
+  const BO_TRUOC = ['section', 'agenda'];
+  const HANG = ['image', 'questions', 'definition', 'stats', 'timeline', 'table', 'compare', 'cycle', 'steps', 'cards', 'bullets', 'chart', 'quiz'];
+  function topItems(s) { return s.items && s.items[0] && s.items[0].t != null ? s.items.filter(x => !x.d).map(x => x.t) : texts(s); }
+  function rutGon(goc, N) {
+    let sl = JSON.parse(JSON.stringify(goc));
+    const coDinh = (x, i) => i === 0 || x.type === 'end' || x.type === 'cover';
+    N = Math.max(3, N);
+    // 1. bỏ trang mục lớn, mục lục
+    for (const t of BO_TRUOC) for (let i = sl.length - 1; i >= 0 && sl.length > N; i--) if (sl[i].type === t && !coDinh(sl[i], i)) {
+      if (t === 'section' && sl[i + 1] && sl[i].note) sl[i + 1].note = [sl[i].note, sl[i + 1].note].filter(Boolean).join('\n');
+      sl.splice(i, 1);
+    }
+    // 2. gộp hai slide chữ liền nhau (ưu tiên cặp ít chữ nhất)
+    while (sl.length > N) {
+      let best = -1, cost = Infinity;
+      for (let i = 1; i < sl.length - 1; i++) {
+        const a = sl[i], b = sl[i + 1];
+        if (!GOP.includes(a.type) || !GOP.includes(b.type) || coDinh(b, i + 1) || a.img && b.img) continue;
+        const n = topItems(a).length + topItems(b).length, c = n * 10 + (topItems(a).join(' ').length + topItems(b).join(' ').length) / 40 + (n > 6 ? 40 : 0);
+        if (c < cost) { cost = c; best = i; }
+      }
+      if (best < 0) break;
+      const a = sl[best], b = sl[best + 1], ia = topItems(a), ib = topItems(b);
+      let items;
+      if (ia.length + ib.length <= 6) items = [...ia, ...ib];
+      else { const ka = Math.max(2, Math.min(ia.length, 6 - Math.min(ib.length, 3))); items = [...ia.slice(0, ka), ...ib.slice(0, 6 - ka)]; }
+      const ten = b.title && b.title !== a.title && ib.length ? b.title : '';
+      const m = { type: 'bullets', title: a.title, lead: a.lead || '', items: items.map(t => ({ t, d: 0 })), img: a.img || b.img, note: [a.note, ten ? '(' + ten + ')' : '', b.note].filter(Boolean).join('\n') };
+      if (!m.img) delete m.img;
+      sl.splice(best, 2, m);
+    }
+    // 3. còn nhiều thì bỏ slide ít quan trọng nhất
+    while (sl.length > N) {
+      let best = -1, r = Infinity;
+      sl.forEach((x, i) => { if (coDinh(x, i)) return; const h = HANG.indexOf(x.type), v = (h < 0 ? 0 : h) * 1000 + texts(x).join(' ').length / 10; if (v < r) { r = v; best = i; } });
+      if (best < 0) break;
+      sl.splice(best, 1);
+    }
+    return sl;
+  }
+  function veSo() {
+    if (!deck.goc) deck.goc = JSON.parse(JSON.stringify(deck.slides));
+    const n = deck.goc.length, r = $('soSl');
+    r.max = n; r.min = Math.min(3, n); r.value = Math.min(n, deck.slides.length);
+    $('soGoc').textContent = n; $('soSlSo').textContent = r.value + ' slide';
+  }
+  $('soSl').oninput = () => { $('soSlSo').textContent = $('soSl').value + ' slide'; };
+  $('apSo').onclick = () => {
+    const N = +$('soSl').value;
+    deck.slides = N >= deck.goc.length ? JSON.parse(JSON.stringify(deck.goc)) : rutGon(deck.goc, N);
+    $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
+    veTheme(); veDS(); luu(); veSo();
+    bao(deck.slides.length > N ? `Đã rút gọn còn ${deck.slides.length} slide (không gộp thêm được mà vẫn giữ biểu đồ, trắc nghiệm).` : `Bài còn ${deck.slides.length} slide.`);
+  };
 
   // ---------- Sửa ----------
   function setPath(o, path, v) {
@@ -362,7 +420,7 @@
     try { ds = await KHO.ds(); }
     catch (e) {
       if (e.code === 'chuaCaiDat') {
-        box.innerHTML = `<div class="bao-sql"><b>Cần cài chỗ lưu bài một lần (khoảng 1 phút):</b><ol><li>Bấm nút <b>Chép đoạn lệnh</b> bên dưới.</li><li>Mở <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> → dự án ClassLive → <b>SQL Editor</b> → <b>New query</b>.</li><li>Dán vào (Ctrl + V) → bấm <b>Run</b>. Thấy <i>Success</i> là xong, quay lại đây tải lại trang.</li></ol><button class="nut" id="chepSql" type="button">📋 Chép đoạn lệnh</button> <span class="nho" id="chepOk"></span></div>`;
+        box.innerHTML = `<div class="bao-sql"><b>Cần cài (hoặc cài lại) chỗ lưu bài một lần (khoảng 1 phút):</b> <span class="nho">Đoạn lệnh đã được cập nhật, cô chép bản mới nhé.</span><ol><li>Bấm nút <b>Chép đoạn lệnh</b> bên dưới.</li><li>Mở <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> → dự án ClassLive → <b>SQL Editor</b> → <b>New query</b>.</li><li>Dán vào (Ctrl + V) → bấm <b>Run</b>. Thấy <i>Success</i> là xong, quay lại đây tải lại trang.</li></ol><button class="nut" id="chepSql" type="button">📋 Chép đoạn lệnh</button> <span class="nho" id="chepOk"></span></div>`;
         $('chepSql').onclick = async () => { try { const t = await (await fetch('supabase.sql?v=' + Date.now())).text(); await navigator.clipboard.writeText(t); $('chepOk').textContent = '✓ Đã chép, cô dán vào Supabase nhé.'; } catch (er) { window.open('supabase.sql', '_blank'); } };
       } else box.innerHTML = '<div class="nho">Chưa tải được danh sách bài (' + RD.esc(e.message) + '). Cô tải lại trang sau ít phút nhé.</div>';
       return;
