@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
 <link rel="stylesheet" href="slides.css">
+<link rel="stylesheet" href="prezi.css">
 <style>
 *{box-sizing:border-box}
 :root{--tim:#8338EC;--tim-dam:#5B1FB0;--cam:#F28C28;--chu:#251E33;--phu:#6C6480;--vien:#E6DEF5;--nen:#F7F4FC}
@@ -97,6 +98,18 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .khung .cc .xoa:hover{background:#FFE4E4}
 .them{border:2px dashed #C9B6F0;border-radius:14px;display:grid;place-items:center;min-height:200px;cursor:pointer;color:var(--tim-dam);font-weight:700;background:transparent}
 /* Sửa */
+#zoomHop{position:fixed;inset:0;z-index:56;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#zoomHop .hop-z{background:#fff;border-radius:18px;padding:20px 22px;width:min(980px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#zoomHop h2{margin:0;font-size:21px}#zoomHop h3{margin:0 0 6px;font-size:17px}
+#zoomHop .hai-cot{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}
+#zoomHop section{border:1.5px solid var(--vien);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#zoomHop .o-z{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;font-size:14.5px}
+#zoomHop .o-z input[type=text],#zoomHop .o-z input:not([type]),#zoomHop label.o-z input{flex:1;min-width:180px;border:1.5px solid var(--vien);border-radius:9px;padding:8px 10px;font:inherit}
+#zoomHop .o-z input[type=radio]{flex:none;min-width:0}
+#zoomHop .nut-z{display:flex;gap:10px;flex-wrap:wrap}
+#zKq .ket{background:#F1FBF4;border:1.5px solid #9AD9AE;border-radius:12px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:8px;width:100%}
+#zKq .ket a.lk{word-break:break-all;font-weight:700;color:#0F7A36}
+@media (max-width:760px){#zoomHop .hai-cot{grid-template-columns:1fr}}
 #suaND{position:fixed;inset:0;z-index:55;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #suaND .hop-nd{background:#fff;border-radius:16px;padding:18px 20px;width:min(1000px,100%);height:min(860px,100%);display:flex;flex-direction:column;gap:10px}
 #suaND h2{margin:0;font-size:20px}
@@ -118,18 +131,6 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .luoi-hinh button:hover{border-color:var(--tim)}
 .luoi-hinh svg{width:100%;height:76px;display:block}
 /* Trình chiếu */
-#prezi{position:fixed;inset:0;z-index:85;overflow:hidden;cursor:none;background:var(--pzbg)}
-#prezi.chuot{cursor:default}
-#prezi .pz-nen{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--pza) 22%,transparent),transparent 55%),radial-gradient(circle at 75% 80%,color-mix(in srgb,var(--pzb) 22%,transparent),transparent 55%)}
-#prezi .pz-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-#prezi .pz-noi{position:absolute;left:0;top:0;overflow:visible}
-#prezi .pz-o{position:absolute;width:1280px;height:720px;transform-origin:50% 50%;cursor:pointer}
-#prezi .pz-o>.sl{box-shadow:0 30px 80px rgba(0,0,0,.28);border-radius:6px;overflow:hidden}
-#prezi .pz-o.dang{cursor:default}
-#prezi .pz-dk{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:opacity .3s;z-index:2}
-#prezi.chuot .pz-dk{opacity:1}
-#prezi .pz-dk button{background:rgba(20,20,40,.55);color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;backdrop-filter:blur(4px)}
-#prezi .pz-tien{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--pza),var(--pzb));transition:width .6s;z-index:2}
 #chieu{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;cursor:none}
 #chieu.chuot{cursor:default}
 #chieu .vung{position:relative;overflow:hidden}
@@ -221,7 +222,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
       <button class="nut phu" id="nutSuaND" type="button" title="Sửa chữ cả bài rồi tạo lại slide">✏️ Sửa nội dung</button>
       <button class="nut phu" id="moiFile" type="button">📂 Bài khác</button>
       <button class="nut xanh" id="nutChieu" type="button">▶ Trình chiếu</button>
-      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Prezi</button>
+      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Prezi / Zoom</button>
       <button class="nut cam" id="nutPptx" type="button">⬇ PowerPoint</button>
       <button class="nut phu" id="nutIn" type="button">🖨 In</button>
     </div>
@@ -237,6 +238,23 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
   <p class="nho">Sửa thẳng trong ô dưới rồi bấm <b>Tạo lại slide</b>. Phong cách, bộ màu và chỗ lưu của bài giữ nguyên. Cách viết: dòng bắt đầu bằng <b>##</b> là một mục / một slide mới, <b>-</b> là gạch đầu dòng, <b>| ô | ô |</b> là bảng (có số thì tự vẽ biểu đồ), <b>Câu 1… A. B. C. D.</b> là trắc nghiệm. Ảnh trong file gốc sẽ không được giữ khi tạo lại.</p>
   <textarea id="ndText" spellcheck="false"></textarea>
   <div class="goi-nd"><button class="nut phu" id="ndHuy" type="button">Đóng, không đổi</button><button class="nut" id="ndTao" type="button">🔄 Tạo lại slide</button></div>
+</div></div>
+<div id="zoomHop" class="hidden" role="dialog" aria-label="Prezi và slide zoom"><div class="hop-z">
+  <h2>🪐 Chiếu Prezi &amp; tạo slide zoom</h2>
+  <div class="hai-cot">
+    <section><h3>▶ Giáo viên chiếu ngay</h3><p class="nho">Bay và phóng to giữa các slide, không chấm điểm. Phím O xem toàn cảnh.</p><button class="nut xanh" id="zChieu" type="button">▶ Chiếu kiểu Prezi</button></section>
+    <section><h3>🔍 Slide zoom cho học sinh</h3>
+      <p class="nho" id="zNhan"></p>
+      <label class="o-z">Tên bài <input id="zTen" maxlength="120"></label>
+      <label class="o-z">Môn / lớp <input id="zMon" maxlength="60" placeholder="VD: Công nghệ 5"></label>
+      <div class="o-z">Giấy chứng nhận: <label><input type="radio" name="zCert" value="1" checked> Có</label> <label><input type="radio" name="zCert" value="0"> Không</label>
+        <span id="zPassO"> · cần đúng <select id="zPass"><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="75" selected>75%</option><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option></select> số câu</span></div>
+      <p class="nho">Học sinh phải bấm xem hết phần bài học phía trước thì câu hỏi mới mở khoá. Câu trắc nghiệm có đáp án được chấm sao, có pháo giấy và âm thanh.</p>
+      <div class="nut-z"><button class="nut phu" id="zThu" type="button">👀 Xem thử như học sinh</button><button class="nut" id="zDang" type="button">📚 Tạo slide zoom &amp; đưa vào Thư viện</button></div>
+      <div id="zKq"></div>
+    </section>
+  </div>
+  <div class="nut-z" style="justify-content:flex-end"><button class="nut phu" id="zDong" type="button">Đóng</button></div>
 </div></div>
 <div id="sua" class="hidden" role="dialog" aria-label="Sửa slide">
   <div class="vung" id="suaVung"></div>

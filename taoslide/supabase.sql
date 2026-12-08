@@ -36,3 +36,11 @@ grant select, insert, update, delete on public.ts_decks to authenticated;
 
 -- Báo cho máy chủ nhận bảng mới ngay
 notify pgrst, 'reload schema';
+
+-- ===== Slide zoom cho học sinh (đưa vào Thư viện bài giảng) =====
+alter table public.ts_decks add column if not exists cong_khai boolean not null default false;
+alter table public.ts_decks add column if not exists zoom jsonb;
+drop policy if exists ts_decks_xem_cong_khai on public.ts_decks;
+create policy ts_decks_xem_cong_khai on public.ts_decks for select to anon, authenticated using (cong_khai);
+grant select on public.ts_decks to anon;
+notify pgrst, 'reload schema';

@@ -686,12 +686,15 @@ document.querySelectorAll('#xemPhieu th[data-c]').forEach(th=>th.onclick=()=>{co
 <div id="bgQR" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bgQRten"><div class="hop"><h3 id="bgQRten"></h3><div class="ma" id="bgQRma"></div><div class="lk" id="bgQRlk"></div>
   <div class="bg-nut" style="justify-content:center"><button type="button" class="nut phu" id="bgQRchep">Chép link</button><button type="button" class="nut" id="bgQRdong">Đóng</button></div></div></div>
 <script src="../assets/js/qrcode.js"></script>
+<script src="../classlive/cauhinh.js"></script>
+<script src="../baigiang/zoomslide/ds-mang.js"></script>
 <script>
 // ===== Tab Bài giảng: đọc baigiang/ds.json (+ danh sách bài con của từng app) =====
 let BG=null;const BG_GOC=new URL('../baigiang/',location.href).href;
 async function taiBG(){const ds=await (await fetch('../baigiang/ds.json?v='+Date.now())).json();
   await Promise.all(ds.map(async b=>{if(!b.ds)return;try{const t=await (await fetch('../baigiang/'+b.ds+'?v='+Date.now())).text();
     b.con=new Function(t.replace(/^const DS\s*=/m,'return ')).call().map(c=>({ten:c.title,link:b.link+c.key+'/'}));}catch(e){}}));
+  try{const z=window.taiZoomSlide&&await window.taiZoomSlide();if(z)ds.unshift(z);}catch(e){}
   return ds;}
 async function veBG(){const L=$('bgLuoi');
   if(!BG){try{BG=await taiBG();}catch(e){L.innerHTML='<div class="ghi-chu">⚠ Chưa tải được danh sách bài giảng. Cô bấm lại tab sau ít phút nhé.</div>';return;}}

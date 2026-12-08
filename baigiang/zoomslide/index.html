@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài giảng slide zoom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&subset=vietnamese&display=swap">
+<link id="fontLink" rel="stylesheet" href="">
+<link rel="stylesheet" href="../../taoslide/slides.css">
+<link rel="stylesheet" href="../../taoslide/prezi.css">
+<style>
+  html,body{margin:0;height:100%;font-family:'Be Vietnam Pro',sans-serif;background:#1B1440;color:#fff}
+  #batdau{position:fixed;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:radial-gradient(circle at 30% 20%,#5B2BD6,#1B1440 70%)}
+  #batdau .hop{max-width:760px}
+  #batdau .nhan{display:inline-block;background:#FF5DA2;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  #batdau h1{font-size:clamp(30px,5vw,56px);line-height:1.2;margin:16px 0 8px}
+  #batdau p{opacity:.85;font-size:17px;margin:0 0 22px}
+  #batdau button{border:0;border-radius:999px;padding:16px 40px;font:800 22px 'Be Vietnam Pro',sans-serif;background:linear-gradient(90deg,#FFB703,#FF5DA2);color:#fff;cursor:pointer;box-shadow:0 10px 0 #9C2B66,0 18px 30px rgba(0,0,0,.35)}
+  #batdau button:active{transform:translateY(4px);box-shadow:0 6px 0 #9C2B66}
+  #batdau .meo{margin-top:24px;font-size:14px;opacity:.7}
+  .an{display:none!important}
+</style>
+</head>
+<body>
+<div id="batdau"><div class="hop"><span class="nhan" id="nhan">Bài giảng slide zoom</span><h1 id="ten">Đang mở bài…</h1><p id="mo"></p><button id="nutBD" type="button" class="an">▶ BẮT ĐẦU</button><div class="meo" id="meo"></div></div></div>
+
+<script src="../../classlive/cauhinh.js"></script>
+<script src="ds-mang.js"></script>
+<script src="../../taoslide/js/themes.js"></script>
+<script src="../../taoslide/js/icons.js"></script>
+<script src="../../taoslide/js/render.js"></script>
+<script src="../../taoslide/js/prezi.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const id = new URLSearchParams(location.search).get('id');
+  const loi = t => { $('ten').textContent = t; $('mo').textContent = 'Em hỏi lại cô đường link bài giảng nhé.'; };
+  if (!id) {
+    // không có mã bài: hiện danh sách các bài slide zoom
+    $('ten').textContent = 'Bài giảng zoom tự tạo';
+    try {
+      const z = await window.taiZoomSlide();
+      if (!z) return loi('Chưa có bài nào');
+      $('mo').innerHTML = z.con.map(c => `<a href="${c.link.replace('zoomslide/', '')}" style="display:block;margin:8px auto;max-width:560px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:700">🪐 ${c.ten.replace(/[<>&]/g, '')}</a>`).join('');
+    } catch (e) { loi('Chưa tải được danh sách bài'); }
+    return;
+  }
+  const C = window.CLASSLIVE || {};
+  let row;
+  try {
+    const r = await fetch(`${C.url}/rest/v1/ts_decks?select=zoom&id=eq.${encodeURIComponent(id)}&cong_khai=eq.true`, { headers: { apikey: C.anonKey, Authorization: 'Bearer ' + C.anonKey } });
+    const ds = await r.json(); row = Array.isArray(ds) && ds[0];
+  } catch (e) { }
+  if (!row || !row.zoom || !row.zoom.deck) return loi('Không mở được bài giảng này');
+  const Z = row.zoom, info = Z.info || {}, TH = window.TS_THEMES, RD = window.TS_RENDER;
+  const theme = TH.doiMau(TH.byId(Z.theme), Z.mau || 0);
+  $('fontLink').href = TH.fontUrl([theme]);
+  document.title = info.ten || Z.deck.title;
+  $('ten').textContent = info.ten || Z.deck.title;
+  if (info.mon) $('nhan').textContent = info.mon;
+  $('mo').textContent = info.cau ? `Xem bài học rồi trả lời ${info.cau} câu đố để nhận sao${info.cert ? ' và giấy chứng nhận' : ''}!` : 'Bay qua từng phần của bài học nhé!';
+  $('meo').textContent = 'Bấm ▶ hoặc phím → để đi tiếp · phím A–D để trả lời · 🗺 để xem toàn cảnh';
+  $('nutBD').classList.remove('an');
+  const deck = Z.deck;
+  const newCtx = () => ({ used: {}, docTitle: deck.title, kicker: deck.ga ? 'Bài học hôm nay' : 'Bài giảng' });
+  const mkSlide = (s, i, th, ctx) => { const w = document.createElement('div'); w.innerHTML = RD.slideHTML(s, th, i, ctx); return w.firstChild; };
+  $('nutBD').onclick = async () => {
+    try { await document.fonts.ready; } catch (e) { }
+    $('batdau').classList.add('an');
+    window.TS_PREZI.bat({ deck, theme, mkSlide, newCtx, RD, start: 0, tenBai: info.ten || deck.title, hoc: { cert: info.cert !== false, pass: info.pass || 75, khongThoat: true } });
+  };
+})();
+</script>
+</body>
+</html>

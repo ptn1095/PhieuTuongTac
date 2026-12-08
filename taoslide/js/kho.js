@@ -5,7 +5,7 @@
   let sb = null, loading = null;
   const loi = (m, code) => Object.assign(new Error(m), { code });
   const msg = e => ((e && [e.message, e.details, e.hint, e.code].filter(Boolean).join(' ')) || '');
-  const chuaCaiDat = e => /schema cache|does not exist|could not find the table|PGRST205|42P01/i.test(msg(e));
+  const chuaCaiDat = e => /schema cache|does not exist|could not find the table|PGRST205|PGRST204|42P01|42703/i.test(msg(e));
   const chuaQuyen = e => /permission denied|42501/i.test(msg(e)) && !/row-level security/i.test(msg(e));
   async function init() {
     if (sb) return sb;
@@ -26,7 +26,7 @@
       return data.user;
     },
     async dangXuat() { await init(); await sb.auth.signOut(); },
-    async ds() { await init(); return ok(await sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').order('updated_at', { ascending: false }).limit(200)); },
+    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at'); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
     async lay(id) { await init(); return ok(await sb.from('ts_decks').select('*').eq('id', id).maybeSingle()); },
     async luu(deck, theme) {
       await init();
@@ -42,6 +42,10 @@
     },
     async doiTen(id, title) { await init(); ok(await sb.from('ts_decks').update({ title }).eq('id', id)); },
     async xoa(id) { await init(); ok(await sb.from('ts_decks').delete().eq('id', id)); },
+    // đưa bài thành slide zoom cho học sinh (bản chụp riêng, sửa nháp sau không ảnh hưởng)
+    async congKhai(id, zoom) { await init(); ok(await sb.from('ts_decks').update({ zoom, cong_khai: true }).eq('id', id)); },
+    async goKhoi(id) { await init(); ok(await sb.from('ts_decks').update({ cong_khai: false }).eq('id', id)); },
+    async trangThaiZoom(id) { await init(); return ok(await sb.from('ts_decks').select('cong_khai,zoom->info').eq('id', id).maybeSingle()); },
     async daTai(id) { await init(); ok(await sb.from('ts_decks').update({ downloaded_at: new Date().toISOString() }).eq('id', id)); },
   };
   window.TS_KHO = api;

@@ -2,6 +2,8 @@
 // Mỗi theme: màu (c), phông (f), khung thẻ (k), bố cục (b), trang trí nền decor(kind,w,h,seed) trả về SVG.
 (function () {
   'use strict';
+  // thư mục gốc của công cụ (để trang khác như bài slide zoom dùng chung ảnh)
+  const GOC_TS = (document.currentScript && document.currentScript.src) ? new URL('../', document.currentScript.src).href : '';
   // số ngẫu nhiên lặp lại được (cùng slide luôn ra cùng hình)
   function rng(seed) { let s = (seed * 9301 + 49297) % 233280 || 1; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
   const R = (n) => Math.round(n * 10) / 10;
@@ -349,7 +351,7 @@
       c: { bg: '#1A4FE0', tx: '#FFFFFF', mu: '#CFE0FF', ti: '#FFFFFF', a: ['#FF7A1A', '#8BE03C', '#38C6FF', '#FFC83D', '#FF5FA2'], card: '#FFFFFF', cardTx: '#0B1E5B', line: 'rgba(255,255,255,.45)' },
       k: { rad: 18, bw: 2, bs: 'solid', sh: '0 10px 24px rgba(5,15,70,.35)', bc: '#FFFFFF' },
       b: { canh: 'left', tieuDe: 'dl', anh: 'right' }, ic: { s: '#0B1E5B', w: 0 },
-      anhDir: 'assets/dl2627/',
+      anhDir: GOC_TS + 'assets/dl2627/',
       mascot(kind, s, i) {
         if (s.type === 'cover') return '41';
         if (s.type === 'end') return '45';

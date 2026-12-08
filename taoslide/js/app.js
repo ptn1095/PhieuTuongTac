@@ -399,7 +399,51 @@
   }
   function tatChieu() { $('chieu').classList.add('hidden'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
   $('nutChieu').onclick = () => batChieu(0);
-  $('nutPrezi').onclick = () => window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0 });
+  // ---------- Prezi + slide zoom cho học sinh ----------
+  const linkZoom = id => new URL('../baigiang/zoomslide/?id=' + id, location.href).href;
+  function zCfg() { return { ten: $('zTen').value.trim() || deck.title, mon: $('zMon').value.trim(), cert: document.querySelector('[name=zCert]:checked').value === '1', pass: +$('zPass').value }; }
+  function veZKq(id, cu) {
+    const u = linkZoom(id);
+    $('zKq').innerHTML = `<div class="ket"><b>${cu ? '📚 Bài này đang có trong Thư viện bài giảng.' : '✅ Đã đưa vào Thư viện bài giảng!'}</b><a class="lk" href="${u}" target="_blank" rel="noopener">${u}</a><div class="nut-z"><a class="nut xanh" href="${u}" target="_blank" rel="noopener">▶ Mở</a><button class="nut phu" type="button" data-z="chep">🔗 Chép link</button><button class="nut phu" type="button" data-z="go">Gỡ khỏi thư viện</button></div><span class="nho">Sửa slide xong muốn học sinh thấy bản mới thì bấm lại nút "Tạo slide zoom" (link giữ nguyên).</span></div>`;
+    $('zKq').onclick = async e => {
+      const a = e.target.dataset.z; if (!a) return;
+      if (a === 'chep') { try { await navigator.clipboard.writeText(u); e.target.textContent = '✓ Đã chép'; } catch (er) { prompt('Chép link:', u); } }
+      if (a === 'go') { if (!confirm('Gỡ bài này khỏi Thư viện? Học sinh sẽ không mở được link nữa.')) return; try { await KHO.goKhoi(id); $('zKq').innerHTML = '<div class="nho">Đã gỡ khỏi thư viện.</div>'; } catch (er) { bao('Chưa gỡ được: ' + er.message); } }
+    };
+  }
+  function boSqlZ() {
+    $('zKq').innerHTML = `<div class="bao-sql"><b>Cần chạy thêm đoạn lệnh Supabase một lần</b> để học sinh mở được bài: bấm <b>Chép đoạn lệnh</b> → Supabase → SQL Editor → New query → dán → <b>Run</b>, rồi bấm lại nút Tạo slide zoom.<br><button class="nut" id="chepSqlZ" type="button" style="margin-top:8px">📋 Chép đoạn lệnh</button> <span class="nho" id="chepOkZ"></span></div>`;
+    $('chepSqlZ').onclick = async () => { try { const t = await (await fetch('supabase.sql?v=' + Date.now())).text(); await navigator.clipboard.writeText(t); $('chepOkZ').textContent = '✓ Đã chép'; } catch (er) { window.open('supabase.sql', '_blank'); } };
+  }
+  $('nutPrezi').onclick = async () => {
+    const qs = deck.slides.filter(s => s.type === 'quiz'), co = qs.filter(s => s.quiz && s.quiz.ans >= 0).length;
+    $('zNhan').innerHTML = `Bài có <b>${deck.slides.length} slide</b>, nhận diện được <b>${qs.length} câu trắc nghiệm</b>${qs.length ? ` (${co} câu có đáp án để chấm sao)` : ''}.${qs.length ? '' : ' Muốn có câu hỏi tương tác, cô thêm vào nội dung dạng "Câu 1: … A. … B. … C. … D. … Đáp án: B".'}`;
+    const c = deck.zoomCfg || {};
+    $('zTen').value = c.ten || deck.title; $('zMon').value = c.mon || '';
+    document.querySelector(`[name=zCert][value="${c.cert === false ? 0 : 1}"]`).checked = true; $('zPass').value = String(c.pass || 75);
+    $('zPassO').style.display = c.cert === false ? 'none' : '';
+    $('zKq').innerHTML = '';
+    $('zoomHop').classList.remove('hidden');
+    if (deck.id && nguoiDung) { try { const r = await KHO.trangThaiZoom(deck.id); if (r && r.cong_khai) veZKq(deck.id, true); } catch (e) { } }
+  };
+  document.querySelectorAll('[name=zCert]').forEach(r => r.onchange = () => { $('zPassO').style.display = document.querySelector('[name=zCert]:checked').value === '1' ? '' : 'none'; });
+  $('zDong').onclick = () => $('zoomHop').classList.add('hidden');
+  $('zChieu').onclick = () => { $('zoomHop').classList.add('hidden'); window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0 }); };
+  $('zThu').onclick = () => { const c = zCfg(); $('zoomHop').classList.add('hidden'); window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0, tenBai: c.ten, hoc: { cert: c.cert, pass: c.pass } }); };
+  $('zDang').onclick = async () => {
+    if (!nguoiDung) { try { nguoiDung = await KHO.user(); } catch (e) { } }
+    if (!nguoiDung) { $('zKq').innerHTML = '<div class="nho" style="color:#C0392B;font-weight:700">Cô cần đăng nhập (tài khoản ClassLive) ở mục Bài đang làm: bấm "📂 Bài khác" → đăng nhập → mở lại bài này.</div>'; return; }
+    const c = zCfg(); deck.zoomCfg = c;
+    const b = $('zDang'); b.disabled = true; b.textContent = '⏳ Đang đưa lên…';
+    try {
+      await luuMay(); if (!deck.id) throw Object.assign(new Error('Chưa lưu được bài'), { code: '' });
+      const th = theme(), qs = deck.slides.filter(s => s.type === 'quiz');
+      const ban = JSON.parse(JSON.stringify({ title: deck.title, ga: deck.ga, slides: deck.slides }));
+      await KHO.congKhai(deck.id, { info: { ten: c.ten, mon: c.mon, cert: c.cert, pass: c.pass, mau: th.c.a[0], so: deck.slides.length, cau: qs.length, at: new Date().toISOString() }, deck: ban, theme: themeId, mau: deck.mau || 0 });
+      veZKq(deck.id, false);
+    } catch (e) { console.error(e); if (e.code === 'chuaCaiDat') boSqlZ(); else $('zKq').innerHTML = '<div class="nho" style="color:#C0392B">Chưa đưa lên được: ' + RD.esc(e.message) + '</div>'; }
+    b.disabled = false; b.textContent = '📚 Tạo slide zoom & đưa vào Thư viện';
+  };
   $('cTruoc').onclick = e => { e.stopPropagation(); chieu(showIdx - 1); };
   $('cSau').onclick = e => { e.stopPropagation(); chieu(showIdx + 1); };
   $('cThoat').onclick = e => { e.stopPropagation(); tatChieu(); };

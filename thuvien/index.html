@@ -189,6 +189,8 @@ h1{margin:0;font-family:'Playfair Display',serif;font-weight:800;font-size:clamp
   <div class="cuon" id="cuon"></div>
 </div>
 
+<script src="../classlive/cauhinh.js"></script>
+<script src="../baigiang/zoomslide/ds-mang.js"></script>
 <script>
 // ===== Dữ liệu: đọc chung baigiang/ds.json với tab Bài giảng của trang giáo viên =====
 const GOC=new URL('../baigiang/',location.href).href;
@@ -198,6 +200,7 @@ async function tai(){
   const ds=await (await fetch(GOC+'ds.json?v='+Date.now())).json();
   await Promise.all(ds.map(async b=>{if(!b.ds)return;try{const t=await (await fetch(GOC+b.ds+'?v='+Date.now())).text();
     b.con=new Function(t.replace(/^const DS\s*=/m,'return ')).call().map(c=>({ten:c.title,link:b.link+c.key+'/',nhom:c.lop||'',so:c.num}));}catch(e){}}));
+  try{const z=window.taiZoomSlide&&await window.taiZoomSlide();if(z)ds.unshift(z);}catch(e){}
   return ds;
 }
 
