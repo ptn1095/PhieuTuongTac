@@ -138,7 +138,7 @@ function home(code) {
 
 /* ---------------- Đăng nhập giáo viên ---------------- */
 function login() {
-  app.innerHTML = `${topbar(`<a class="btn sm ghost" href="#/">Trang học sinh</a>`)}
+  app.innerHTML = `${topbar(`<a class="btn sm ghost" href="../cothuytools/">🧰 CoThuyTools</a><a class="btn sm ghost" href="#/">Trang học sinh</a>`)}
   <div class="wrap" style="max-width:480px;padding-top:8vh">
     ${demoBanner()}
     <form class="glass" style="padding:28px" id="lf">
@@ -164,7 +164,7 @@ function login() {
 
 /* ---------------- Bảng điều khiển giáo viên ---------------- */
 async function dashboard(tab) {
-  app.innerHTML = `${topbar(`<button class="btn sm ghost" id="out">${ic('door', 18)} Đăng xuất</button>`)}
+  app.innerHTML = `${topbar(`<a class="btn sm ghost" href="../cothuytools/">🧰 CoThuyTools</a><button class="btn sm ghost" id="out">${ic('door', 18)} Đăng xuất</button>`)}
   <div class="wrap">${demoBanner()}
     <div class="row" style="margin-bottom:18px">
       <div><h1 style="font-size:30px">Bài giảng của tôi</h1><div class="muted">Tải PDF, chọn bài slide zoom, chèn câu hỏi rồi bấm Bắt đầu Live</div></div>
