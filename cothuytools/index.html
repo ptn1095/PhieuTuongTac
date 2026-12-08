@@ -143,6 +143,11 @@ a.dc:focus-visible .ten-dc{outline:3px solid var(--tim);outline-offset:2px}
 /* Pomodoro */
 .man{padding:20px;text-align:center;position:relative;overflow:hidden;margin:14px 0}
 .so-lon{font-family:var(--hien);font-size:58px;font-weight:800;letter-spacing:.04em;line-height:1.1}
+.pm-tu{display:flex;flex-direction:row;gap:8px;margin-top:10px;align-items:center}
+.pm-tu input.hoc{flex:1;min-width:0;text-align:center;font-family:var(--hien);font-size:17px;padding:8px 10px}
+.pm-tu .nut{flex:none}
+.man.reo{animation:reo .5s ease-in-out 6}
+@keyframes reo{0%,100%{transform:none;background:#fff}25%{transform:rotate(-2deg);background:var(--dau-n)}75%{transform:rotate(2deg);background:var(--dau-n)}}
 .vach{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--dau),var(--dao));transition:width .5s}
 /* Máy tính */
 .mt-man{padding:10px 16px;text-align:right;margin-bottom:14px}
@@ -297,6 +302,8 @@ body.khoa{overflow:hidden}
             <button type="button" class="nut nho2" data-pm="5" style="--bs:#E6C3D3">5p Nghỉ ngắn</button>
             <button type="button" class="nut nho2" data-pm="15" style="--bs:#E6C3D3">15p Nghỉ dài</button>
           </div>
+          <form class="pm-tu" id="pmForm"><input class="hoc" id="pmNhap" type="text" inputmode="numeric" placeholder="Tự chọn: 7 hoặc 2:30" aria-label="Số phút tự chọn (phút hoặc phút:giây)" maxlength="6" autocomplete="off">
+            <button type="submit" class="nut nho2" style="background:var(--dau);color:#fff;--bs:#D14782">⏰ Đặt giờ</button></form>
           <div class="hoc man"><i class="vach" id="pmVach" style="width:100%"></i><div class="so-lon" id="pmSo" aria-live="off">25:00</div><div class="nho" id="pmNhan">Phiên tập trung 25 phút</div></div>
           <div style="display:flex;gap:10px">
             <button type="button" class="nut to" id="pmChay" style="flex:1;background:var(--dau);color:#fff;--bs:#D14782">▶ Bắt đầu</button>
@@ -489,17 +496,31 @@ $('tim').oninput=()=>DL&&ve();
 let pmTong=1500,pmCon=1500,pmHen=null;
 const pmVe=()=>{$('pmSo').textContent=String(Math.floor(pmCon/60)).padStart(2,'0')+':'+String(pmCon%60).padStart(2,'0');$('pmVach').style.width=(pmCon/pmTong*100)+'%';};
 function pmDung(){clearInterval(pmHen);pmHen=null;}
-document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{pmDung();const p=+b.dataset.pm;pmTong=pmCon=p*60;
-  $('pmNhan').textContent=p===25?'Phiên tập trung 25 phút':'Nghỉ '+(p===5?'ngắn':'dài')+' '+p+' phút';$('pmTT').textContent='Sẵn sàng';$('pmChay').textContent='▶ Bắt đầu';pmVe();});
+function pmDat(giay,nhan){pmDung();pmTong=pmCon=giay;$('pmNhan').textContent=nhan;$('pmTT').textContent='Sẵn sàng';$('pmChay').textContent='▶ Bắt đầu';$('pmVach').parentNode.classList.remove('reo');pmVe();}
+function amBaoThuc(){if(!coAm)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  for(let l=0;l<4;l++)[880,1174.66,880,1174.66].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+l*.9+i*.16;o.type='triangle';o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.52);});}catch(e){}}
+$('pmNhap').value=doc('ctt_pm_tu','');
+$('pmForm').onsubmit=e=>{e.preventDefault();const v=$('pmNhap').value.trim().replace(/[.,'hp ]+/gi,':').replace(/:+$/,'');
+  const m=/^(\d{1,3})(?::(\d{1,2}))?$/.exec(v);
+  if(!m||+m[2]>59){bao('Cô nhập số phút, ví dụ 7 hoặc 2:30 nhé');$('pmNhap').select();return;}
+  const giay=(+m[1])*60+(+(m[2]||0));
+  if(giay<1||giay>600*60){bao('Chọn từ 1 giây đến 600 phút nhé');$('pmNhap').select();return;}
+  luu('ctt_pm_tu',$('pmNhap').value.trim());
+  const mm=Math.floor(giay/60),ss=giay%60;
+  pmDat(giay,'Hẹn giờ '+(mm?mm+' phút':'')+(mm&&ss?' ':'')+(ss?ss+' giây':''));$('pmNhap').blur();};
+document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const p=+b.dataset.pm;
+  pmDat(p*60,p===25?'Phiên tập trung 25 phút':'Nghỉ '+(p===5?'ngắn':'dài')+' '+p+' phút');});
 $('pmChay').onclick=()=>{
   if(pmHen){pmDung();$('pmChay').textContent='▶ Tiếp tục';$('pmTT').textContent='Tạm dừng';return;}
   if(pmCon<=0)pmCon=pmTong;
+  $('pmVach').parentNode.classList.remove('reo');
   $('pmChay').textContent='⏸ Tạm dừng';$('pmTT').textContent='Đang chạy…';
   const ket=Date.now()+pmCon*1000;
   pmHen=setInterval(()=>{pmCon=Math.max(0,Math.round((ket-Date.now())/1000));pmVe();
-    if(pmCon<=0){pmDung();$('pmChay').textContent='▶ Bắt đầu';$('pmTT').textContent='Hoàn thành!';amChuong();bao('Tuyệt vời! Hết giờ rồi 🎉');}},250);
+    if(pmCon<=0){pmDung();$('pmChay').textContent='▶ Bắt đầu';$('pmTT').textContent='Hết giờ!';amBaoThuc();const man=$('pmVach').parentNode;man.classList.remove('reo');void man.offsetWidth;man.classList.add('reo');bao('Reng reng! Hết giờ rồi ⏰');}},250);
 };
-$('pmLai').onclick=()=>{pmDung();pmCon=pmTong;$('pmChay').textContent='▶ Bắt đầu';$('pmTT').textContent='Sẵn sàng';pmVe();};
+$('pmLai').onclick=()=>{pmDung();$('pmVach').parentNode.classList.remove('reo');pmCon=pmTong;$('pmChay').textContent='▶ Bắt đầu';$('pmTT').textContent='Sẵn sàng';pmVe();};
 
 /* ================= 2. MÁY TÍNH ================= */
 let mtSo='0',mtTruoc='',mtPhep=null,mtMoi=false;
