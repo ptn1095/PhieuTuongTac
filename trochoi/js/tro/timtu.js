@@ -70,10 +70,13 @@ export default {
       const d = duong(), khoa = d.map(x => x.join(',')).join(';');
       dau = cuoi = null; $$('.tt-o.chon', bang).forEach(e => e.classList.remove('chon'));
       if (d.length < 2) return;
-      const i = B.dat.findIndex((w, k) => !tim.has(k) && (w.o.map(x => x.join(',')).join(';') === khoa || w.o.slice().reverse().map(x => x.join(',')).join(';') === khoa));
+      // Khoanh ở đâu cũng được: chỉ cần các chữ đọc (xuôi hoặc ngược) đúng một từ khoá chưa tìm
+      const chu = d.map(([r, c]) => B.g[r][c]).join(''), nguoc = chu.split('').reverse().join('');
+      let i = B.dat.findIndex((w, k) => !tim.has(k) && (w.o.map(x => x.join(',')).join(';') === khoa || w.o.slice().reverse().map(x => x.join(',')).join(';') === khoa));
+      if (i < 0) i = B.dat.findIndex((w, k) => !tim.has(k) && (w.chu === chu || w.chu === nguoc));
       if (i < 0) { am('sai'); return; }
       tim.add(i); am('dung');
-      B.dat[i].o.forEach(([r, c]) => { const e = o(r, c); e.classList.add('tim'); e.style.background = MAU[i % MAU.length]; });
+      d.forEach(([r, c]) => { const e = o(r, c); e.classList.add('tim'); e.style.background = MAU[i % MAU.length]; });
       $(`.tt-tu[data-i="${i}"]`, san).classList.add('xong');
       $('#dt').textContent = tim.size + '/' + N;
       if (tim.size === N) ket();
