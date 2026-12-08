@@ -378,8 +378,9 @@
     const out = [];
     for (const b of blocks) {
       if (b.k === 'table' && b.rows) {
-        b.rows.forEach(r => r.forEach(c => { c.text = sua(c.text); }));
-        const cells = b.rows.flat(), hong = cells.filter(c => (c.text || '').replace(/[^\p{L}\p{N}]/gu, '').length <= 3).length;
+        let rac = 0;
+        b.rows.forEach(r => r.forEach(c => { if (RAC.test(c.text || '')) rac++; RAC.lastIndex = 0; c.text = sua(c.text); }));
+        const cells = b.rows.flat().filter(c => c.text), hong = rac + cells.filter(c => /^[A-Za-z]{1,4}(\s+[A-Za-z]{1,4}){0,2}$/.test(c.text) && !/\d/.test(c.text)).length;
         if (cells.length && hong / cells.length > .5) {
           // bảng toàn công thức/kí hiệu không đọc được → đổi thành gạch đầu dòng từ những ô còn chữ
           b.rows.forEach(r => { const t = r.map(c => c.text).filter(x => x && x.replace(/[^\p{L}]/gu, '').length > 3).join(' – '); if (t) out.push({ k: 'li', text: t.replace(/^[•\-–]\s*/, ''), d: 0 }); });
@@ -494,7 +495,7 @@
       pushBlocks(s);
     }
     function pushBlocks(s, fallbackTitle) {
-      const blocks = ga ? gaFilter(s.blocks) : s.blocks;
+      const blocks = ga ? gaFilter(s.blocks) : s.blocks.filter(b => { if (b.k === 'note') { notes.push(b.text); return false; } return true; });
       if (!blocks.length) { if (notes.length && slides.length > 1) { const tgt = slides[slides.length - 1]; tgt.note = ((tgt.note ? tgt.note + '\n' : '') + notes.join('\n')).slice(0, 3000); notes.length = 0; } return; }
       let t = s.title ? sentenceCase(cleanTitle(s.title)) : '';
       t = t.replace(/^(Nội dung|NỘI DUNG)\s*[:.]?\s*$/i, '').replace(/^(b\s*[).]\s*)?Nội dung\s*[:.]?\s*/i, '');

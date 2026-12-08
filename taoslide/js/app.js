@@ -44,12 +44,14 @@
   // ---------- Bước 1: đọc file ----------
   async function docFile(f) {
     if (!f) return;
+    if (/\.ppt$/i.test(f.name)) { bao('File .ppt (PowerPoint cũ) chưa đọc được. Cô mở file trong PowerPoint → Lưu thành → chọn .pptx rồi thử lại nhé.', 7000); return; }
     if (/\.doc$/i.test(f.name)) { bao('File .doc (Word cũ) chưa đọc được. Cô mở file trong Word → Lưu thành → chọn .docx rồi thử lại nhé.', 7000); return; }
     dangLam('Đang đọc ' + f.name + '…');
     try {
       const opt = { mode: $('cheDo').value, fileName: f.name.replace(/\.[^.]+$/, '') };
       nguonMoi = f.name;
       if (/\.docx$/i.test(f.name)) deck = await PS.fromDocx(await f.arrayBuffer(), opt);
+      else if (/\.pptx$/i.test(f.name)) deck = await window.TS_DOCPPTX.fromPptx(await f.arrayBuffer(), opt, (i, n) => dangLam(`Đang đọc PowerPoint… slide ${i}/${n}`));
       else if (/\.pdf$/i.test(f.name)) deck = await window.TS_NGUON.fromPdf(await f.arrayBuffer(), opt, (i, n) => dangLam(`Đang đọc PDF… trang ${i}/${n}`));
       else if (/\.html?$/i.test(f.name)) deck = window.TS_NGUON.fromHtml(await f.text(), Object.assign({ web: true }, opt));
       else deck = PS.fromText(await f.text(), opt);
