@@ -1,20 +1,122 @@
 {
-  "_huongdan": "Danh sách công cụ hiện trên CoThuyTools. Thêm công cụ mới: thêm một mục vào 'congcu' (nhom phải là một id trong 'nhom'). link để trống = hiện 'Chưa gắn link'.",
-  "nhom": [
-    { "id": "day", "ten": "Dạy học trên lớp", "icon": "🎓" },
-    { "id": "cham", "ten": "Chấm điểm & nhận xét", "icon": "📝" },
-    { "id": "quanly", "ten": "Quản lý", "icon": "🗂️" }
-  ],
-  "congcu": [
-    { "ten": "Thư viện bài giảng", "mota": "Giá sách các bài giảng zoom, slide tương tác theo khối lớp.", "icon": "📚", "mau": "#B9832C", "nhom": "day", "link": "../thuvien/" },
-    { "ten": "ClassLive", "mota": "Trình chiếu bài giảng và trắc nghiệm Live, học sinh vào bằng mã lớp.", "icon": "🎬", "mau": "#FF3D7F", "nhom": "day", "link": "../classlive/#/gv" },
-    { "ten": "Ngẫu nhiên cùng cô Thùy Tin", "mota": "Chia nhóm ngẫu nhiên, gọi học sinh bằng trò chơi.", "icon": "🎲", "mau": "#8338EC", "nhom": "day", "link": "https://ptn1095.github.io/NgauNhienCoThuyTin/" },
-    { "ten": "Phiếu tương tác – Giáo viên", "mota": "Giao phiếu, xem điểm từng phiếu, tổng hợp nhiều phiếu, em chưa nộp.", "icon": "📊", "mau": "#168DCE", "nhom": "cham", "link": "../giaovien/" },
-    { "ten": "Chấm điểm thường xuyên – Tiểu học", "mota": "Bảng điểm phiếu và bài ClassLive của các lớp tiểu học.", "icon": "⭐", "mau": "#65B843", "nhom": "cham", "link": "https://docs.google.com/spreadsheets/d/1D1zD5fKwvyaZwwASRTUgQw6X3WwTH4JdGEnjtVJ9kuk/edit" },
-    { "ten": "Nộp bài thường xuyên – THCS", "mota": "Bảng chấm bài tập thường xuyên khối 9 (trang 9A…).", "icon": "📥", "mau": "#2457A6", "nhom": "cham", "link": "https://docs.google.com/spreadsheets/d/1XsYHpKyu0AiHK0pKeBR57GsFEunrwUR0TTfxpq1vdec/edit" },
-    { "ten": "Nhật kí nhận xét", "mota": "Nhận xét tuần, tháng cho từng học sinh.", "icon": "📔", "mau": "#E8762B", "nhom": "cham", "link": "https://docs.google.com/spreadsheets/d/1IXbxEP6V3fCZYfXKQPh2fNHeCogtmfcoHnZrAGy-JEE/edit" },
-    { "ten": "Xuất phiếu nhận xét PDF", "mota": "Tải Excel nhận xét lên, xuất phiếu PDF cho cả lớp, cả trường.", "icon": "🖨️", "mau": "#C0392B", "nhom": "cham", "link": "https://ptn1095.github.io/xuat-phieu-nhan-xet/" },
-    { "ten": "Quản lý phòng máy", "mota": "Lịch và đăng ký mượn Phòng máy 1 (117T), Phòng máy 2 (119T).", "icon": "🖥️", "mau": "#0F9D8A", "nhom": "quanly", "link": "https://ptn1095.github.io/phong-may/" },
-    { "ten": "Kho phiếu học sinh", "mota": "Trang học sinh chọn khối, lớp để làm phiếu.", "icon": "🏫", "mau": "#F28C28", "nhom": "quanly", "link": "../" }
-  ]
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi (để trống thì tự chọn). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "nhom": [
+  {
+   "id": "day",
+   "ten": "Dạy học trên lớp",
+   "icon": "🎓"
+  },
+  {
+   "id": "cham",
+   "ten": "Chấm điểm & nhận xét",
+   "icon": "📝"
+  },
+  {
+   "id": "quanly",
+   "ten": "Quản lý",
+   "icon": "🗂️"
+  }
+ ],
+ "congcu": [
+  {
+   "ten": "Thư viện bài giảng",
+   "mota": "Giá sách các bài giảng zoom, slide tương tác theo khối lớp.",
+   "icon": "📚",
+   "mau": "#B9832C",
+   "nhom": "day",
+   "link": "../thuvien/",
+   "dungcu": "bua",
+   "loi": "Xây bài giảng hay!"
+  },
+  {
+   "ten": "ClassLive",
+   "mota": "Trình chiếu bài giảng và trắc nghiệm Live, học sinh vào bằng mã lớp.",
+   "icon": "🎬",
+   "mau": "#FF3D7F",
+   "nhom": "day",
+   "link": "../classlive/#/gv",
+   "dungcu": "khoan",
+   "loi": "Lên lớp Live nào!"
+  },
+  {
+   "ten": "Ngẫu nhiên cùng cô Thùy Tin",
+   "mota": "Chia nhóm ngẫu nhiên, gọi học sinh bằng trò chơi.",
+   "icon": "🎲",
+   "mau": "#8338EC",
+   "nhom": "day",
+   "link": "https://ptn1095.github.io/NgauNhienCoThuyTin/",
+   "dungcu": "kim",
+   "loi": "Gắp tên bạn may mắn!"
+  },
+  {
+   "ten": "Phiếu tương tác – Giáo viên",
+   "mota": "Giao phiếu, xem điểm từng phiếu, tổng hợp nhiều phiếu, em chưa nộp.",
+   "icon": "📊",
+   "mau": "#168DCE",
+   "nhom": "cham",
+   "link": "../giaovien/",
+   "dungcu": "cole",
+   "loi": "Giao phiếu, xem điểm!"
+  },
+  {
+   "ten": "Chấm điểm thường xuyên – Tiểu học",
+   "mota": "Bảng điểm phiếu và bài ClassLive của các lớp tiểu học.",
+   "icon": "⭐",
+   "mau": "#65B843",
+   "nhom": "cham",
+   "link": "https://docs.google.com/spreadsheets/d/1D1zD5fKwvyaZwwASRTUgQw6X3WwTH4JdGEnjtVJ9kuk/edit",
+   "dungcu": "tuavit",
+   "loi": "Chấm điểm tiểu học!"
+  },
+  {
+   "ten": "Nộp bài thường xuyên – THCS",
+   "mota": "Bảng chấm bài tập thường xuyên khối 9 (trang 9A…).",
+   "icon": "📥",
+   "mau": "#2457A6",
+   "nhom": "cham",
+   "link": "https://docs.google.com/spreadsheets/d/1XsYHpKyu0AiHK0pKeBR57GsFEunrwUR0TTfxpq1vdec/edit",
+   "dungcu": "thuoc",
+   "loi": "Đo bài nộp THCS!"
+  },
+  {
+   "ten": "Nhật kí nhận xét",
+   "mota": "Nhận xét tuần, tháng cho từng học sinh.",
+   "icon": "📔",
+   "mau": "#E8762B",
+   "nhom": "cham",
+   "link": "https://docs.google.com/spreadsheets/d/1IXbxEP6V3fCZYfXKQPh2fNHeCogtmfcoHnZrAGy-JEE/edit",
+   "dungcu": "co",
+   "loi": "Tô lời nhận xét!"
+  },
+  {
+   "ten": "Xuất phiếu nhận xét PDF",
+   "mota": "Tải Excel nhận xét lên, xuất phiếu PDF cho cả lớp, cả trường.",
+   "icon": "🖨️",
+   "mau": "#C0392B",
+   "nhom": "cham",
+   "link": "https://ptn1095.github.io/xuat-phieu-nhan-xet/",
+   "dungcu": "cua",
+   "loi": "Cắt phiếu ra PDF!"
+  },
+  {
+   "ten": "Quản lý phòng máy",
+   "mota": "Lịch và đăng ký mượn Phòng máy 1 (117T), Phòng máy 2 (119T).",
+   "icon": "🖥️",
+   "mau": "#0F9D8A",
+   "nhom": "quanly",
+   "link": "https://ptn1095.github.io/phong-may/",
+   "dungcu": "denpin",
+   "loi": "Soi lịch phòng máy!"
+  },
+  {
+   "ten": "Kho phiếu học sinh",
+   "mota": "Trang học sinh chọn khối, lớp để làm phiếu.",
+   "icon": "🏫",
+   "mau": "#F28C28",
+   "nhom": "quanly",
+   "link": "../",
+   "dungcu": "kinhlup",
+   "loi": "Tìm phiếu cho trò!"
+  }
+ ]
 }
