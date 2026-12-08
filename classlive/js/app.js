@@ -258,6 +258,16 @@ async function dashboard(tab) {
   $('#nq').onclick = async () => (await import('./nhapcauhoi.js')).nhapCauHoi(async (title, items) => {
     const l = await Store.saveLecture({ title, items }); toast(`Đã tạo bài với ${items.length} câu hỏi`); location.hash = '#/gv/bai/' + l.id;
   });
+  // câu cô chọn ở Ngân hàng câu hỏi (../nganhang/) gửi sang: tạo thành bài giảng mới
+  try {
+    const gui = JSON.parse(localStorage.getItem('nganhang_classlive') || 'null');
+    if (gui && Array.isArray(gui.items) && gui.items.length) {
+      localStorage.removeItem('nganhang_classlive');
+      const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: gui.items.map(i => ({ ...i, id: rid() })) });
+      toast(`Đã tạo bài từ Ngân hàng câu hỏi (${gui.items.filter(i => i.type === 'quiz').length} câu)`);
+      location.hash = '#/gv/bai/' + l.id; return;
+    }
+  } catch (e) { toast('Chưa tạo được bài từ Ngân hàng câu hỏi: ' + errMsg(e), 4500); }
   $$('[data-del]').forEach(b => b.onclick = async () => {
     const ids = b.dataset.del.split(',');
     if (await confirmBox(ids.length > 1 ? `Xoá bài giảng này (gồm ${ids.length} bản đã mở)?` : 'Xoá bài giảng này?', 'Xoá', 'danger')) { for (const id of ids) await Store.deleteLecture(id); dashboard('bai'); }

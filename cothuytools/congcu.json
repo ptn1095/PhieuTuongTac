@@ -59,6 +59,26 @@
    "loi": "Gắp tên bạn may mắn!"
   },
   {
+   "ten": "Góc trò chơi",
+   "mota": "11 trò khởi động, ôn bài: nghiêng đầu chọn đáp án qua webcam, tìm từ khoá, ô chữ, đuổi hình bắt chữ… Chơi trên máy cô hoặc gửi link cho cả lớp, có lưu điểm.",
+   "icon": "🎮",
+   "mau": "#B388FF",
+   "nhom": "day",
+   "link": "../trochoi/",
+   "dungcu": "thuocthuy",
+   "loi": "Chơi mà học nào!"
+  },
+  {
+   "ten": "Ngân hàng câu hỏi",
+   "mota": "Hơn 2.300 câu Tin học, Công nghệ (khối 3–9) theo bài, mức Biết – Hiểu – Vận dụng. Nhập từ Excel, Word, PDF; tạo đề nhiều mã kèm đáp án; đưa câu sang ClassLive, Góc trò chơi, phiếu.",
+   "icon": "🏦",
+   "mau": "#2FAEB4",
+   "nhom": "day",
+   "link": "../nganhang/",
+   "dungcu": "",
+   "loi": "Kho câu hỏi đây rồi!"
+  },
+  {
    "ten": "Phiếu tương tác – Giáo viên",
    "mota": "Giao phiếu, xem điểm từng phiếu, tổng hợp nhiều phiếu, em chưa nộp.",
    "icon": "📊",

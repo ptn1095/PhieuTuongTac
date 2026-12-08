@@ -2,9 +2,9 @@
 const fs=require('fs'),vm=require('vm');
 const src=fs.readFileSync(process.argv[2] || require('path').join(__dirname, 'NhanDiem.gs'),'utf8').replace("const MAT_KHAU = 'doi-mat-khau-nay'","const MAT_KHAU = 'matkhau123'");
 function Sheet(name){this.name=name;this.rows=[];}
-Sheet.prototype={getName(){return this.name},getLastRow(){return this.rows.length},appendRow(r){this.rows.push(r)},
+Sheet.prototype={getName(){return this.name},getLastRow(){return this.rows.length},getLastColumn(){return Math.max(0,...this.rows.map(r=>r.length))},deleteRow(i){this.rows.splice(i-1,1)},appendRow(r){this.rows.push(r)},
  getRange(r,c,nr,nc){const sh=this;nr=nr||1;nc=nc||1;return{getValues(){return sh.rows.slice(r-1,r-1+nr).map(x=>x.slice(c-1,c-1+nc))},getDisplayValues(){return this.getValues().map(x=>x.map(v=>v==null?'':String(v)))},
- setValues(v){v.forEach((row,i)=>{sh.rows[r-1+i]=sh.rows[r-1+i]||[];row.forEach((x,j)=>sh.rows[r-1+i][c-1+j]=x);});return this},setNumberFormat(){return this},setValue(x){return this.setValues([[x]])},insertCheckboxes(){return this},setWrap(){return this},getValue(){return (sh.rows[r-1]||[])[c-1]},setFontWeight(){return this},setBackground(){return this}}},
+ setValues(v){v.forEach((row,i)=>{sh.rows[r-1+i]=sh.rows[r-1+i]||[];row.forEach((x,j)=>sh.rows[r-1+i][c-1+j]=x);});return this},setNumberFormat(){return this},clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)if(sh.rows[r-1+i])sh.rows[r-1+i][c-1+j]='';return this},setValue(x){return this.setValues([[x]])},insertCheckboxes(){return this},setWrap(){return this},getValue(){return (sh.rows[r-1]||[])[c-1]},setFontWeight(){return this},setBackground(){return this}}},
  setFrozenRows(){},setColumnWidths(){},setColumnWidth(){}};
 const sheets=[new Sheet('Trang tính1'),new Sheet('GiaoPhieu')];  // GiaoPhieu: cô tạo sẵn, còn trống
 const ds=new Sheet('DanhSach');ds.rows=[['Lớp','Họ và tên'],['5A1','An'],['5A1','Bình']];sheets.push(ds);
@@ -82,3 +82,23 @@ const kWeb=require('../assets/js/khopten.js');
 const DS2=[['5A2','Nguyễn Văn An'],['5A2','Lê Văn Tâm'],['5A2','Lê Văn Tám'],['5A2','Phạm Gia Huy'],['5A2','Đỗ Hoàng Huy']];
 const ca=['Nguyen Van An','An Nguyễn','Huy','Le Van Tam','Nguễn Văn An','xyz','Lê Văn Tám'];
 ok(ca.every(t=>JSON.stringify(kWeb(t,'5A2',DS2,[]))===JSON.stringify(vm.runInContext('khopTen('+JSON.stringify(t)+',"5A2",'+JSON.stringify(DS2)+',[])',ctx))),'hàm khopTen ở trang web và ở Google Sheet cho cùng kết quả');
+
+// Góc trò chơi
+const sTC=ctx.doGet({parameter:{action:'trochoi',ten:'binh',lop:'5A1',tro:'Tìm từ khoá',bo:'Kho sẵn: Phần cứng',diem:'8,5',chitiet:'6/7 từ',o:'link'}}).t;
+ctx.doGet({parameter:{action:'trochoi',ten:'binh',lop:'5A1',tro:'Tìm từ khoá',bo:'Kho sẵn: Phần cứng',diem:'10',o:'may-co'}});
+const shTC=sheets.find(s=>s.name==='TroChoi');
+ok(sTC==='ok'&&shTC.rows.length===3&&shTC.rows[1][5]===8.5&&shTC.rows[1][8]==='Bình'&&shTC.rows[2][7]==='Máy cô','trò chơi: ghi điểm vào TroChoi, chơi lại vẫn ghi, khớp tên "binh" → Bình');
+const thTC=JSON.parse(ctx.doGet({parameter:{action:'tonghop',mk:'matkhau123'}}).t);
+ok(thTC.trochoi.length===2&&!thTC.phieu.some(p=>p.ten==='TroChoi'||p.ten==='NoiDungTroChoi'),'tổng hợp trả kèm điểm trò chơi, không coi TroChoi là phiếu');
+ok(!JSON.parse(ctx.doPost({parameter:{action:'ndluu',mk:'sai',tro:'timtu',ten:'Bộ A',nd:'{}'}}).t).ok,'lưu bộ câu hỏi: sai mật khẩu → từ chối');
+const dai='{"tu":["'+'x'.repeat(100000)+'"]}';
+const lu=JSON.parse(ctx.doPost({parameter:{action:'ndluu',mk:'matkhau123',tro:'timtu',ten:'Bộ A',nd:dai}}).t);
+let rd=JSON.parse(ctx.doGet({parameter:{action:'nddoc'}}).t);
+ok(lu.ok&&rd.bo.length===1&&rd.bo[0].nd.tu[0].length===100000&&rd.bo[0].ten==='Bộ A','lưu bộ dài (cắt nhiều ô) → học sinh đọc lại đủ');
+ctx.doPost({parameter:{action:'ndluu',mk:'matkhau123',id:lu.id,tro:'timtu',ten:'Bộ A sửa',nd:'{"tu":["CPU"]}'}});
+rd=JSON.parse(ctx.doGet({parameter:{action:'nddoc',id:lu.id}}).t);
+ok(rd.bo.length===1&&rd.bo[0].nd.tu[0]==='CPU'&&rd.bo[0].ten==='Bộ A sửa','sửa bộ → ghi đè, xoá phần cũ thừa');
+ctx.doPost({parameter:{action:'ndxoa',mk:'matkhau123',id:lu.id}});
+ok(JSON.parse(ctx.doGet({parameter:{action:'nddoc'}}).t).bo.length===0,'xoá bộ câu hỏi');
+const dsl=JSON.parse(ctx.doGet({parameter:{action:'dslop',mk:'matkhau123'}}).t);
+ok(dsl.ok&&dsl.danhSach.length>=2&&!JSON.parse(ctx.doGet({parameter:{action:'dslop',mk:'x'}}).t).ok,'danh sách lớp cho máy cô: cần mật khẩu');
