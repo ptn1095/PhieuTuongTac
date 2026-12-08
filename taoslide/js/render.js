@@ -132,14 +132,19 @@
     return `<div class="ill${big ? ' big' : ''}" data-x="img" data-icon="${pickIcon(s, ctx, idx)}">${illus(pickIcon(s, ctx, idx), theme, idx % 5)}</div>`;
   }
 
+  // theme có linh vật riêng (ảnh) cho trang bìa / mục / kết – trừ khi cô đã tự chọn hình
+  function masc(s, th, i, cls) {
+    const m = th.mascot && !s.iconTay && !s.img && th.mascot(null, s, i);
+    return m ? `<div class="ill ${cls} masc" data-x="img"><img src="${th.anhDir}${m}.png" alt=""></div>` : '';
+  }
   const LAYOUT = {
     cover(s, th, ctx) {
       const ic = pickIcon(s, ctx, 0);
-      return `<div class="cv-wrap"><div class="cv-txt"><div class="kicker" data-x="text">${esc(ctx.kicker || 'Bài giảng')}</div><h1 class="cv-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div><div class="ill cv-ill" data-x="img" data-icon="${ic}">${illus(ic, th, 0)}</div></div>`;
+      return `<div class="cv-wrap"><div class="cv-txt"><div class="kicker" data-x="text">${esc(ctx.kicker || 'Bài giảng')}</div><h1 class="cv-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div>${masc(s, th, 0, 'cv-ill') || `<div class="ill cv-ill" data-x="img" data-icon="${ic}">${illus(ic, th, 0)}</div>`}</div>`;
     },
     section(s, th, ctx, i) {
       const ic = pickIcon(s, ctx, i);
-      return `<div class="sec-wrap"><div class="sec-num" data-x="box"><span data-x="text">${esc(s.num || '★')}</span></div><div class="sec-txt">${s.kicker ? `<div class="kicker" data-x="text">${esc(s.kicker)}</div>` : ''}<h2 class="sec-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h2>${s.time ? `<span class="chip" data-x="text">⏱ ${esc(s.time)}</span>` : ''}</div><div class="ill sec-ill" data-x="img" data-icon="${ic}">${illus(ic, th, i % 5)}</div></div>`;
+      return `<div class="sec-wrap"><div class="sec-num" data-x="box"><span data-x="text">${esc(s.num || '★')}</span></div><div class="sec-txt">${s.kicker ? `<div class="kicker" data-x="text">${esc(s.kicker)}</div>` : ''}<h2 class="sec-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h2>${s.time ? `<span class="chip" data-x="text">⏱ ${esc(s.time)}</span>` : ''}</div>${masc(s, th, i, 'sec-ill') || `<div class="ill sec-ill" data-x="img" data-icon="${ic}">${illus(ic, th, i % 5)}</div>`}</div>`;
     },
     bullets(s, th, ctx, i) {
       const side = (th.b.anh === 'left') !== (i % 2 === 1) ? 'left' : 'right';
@@ -222,7 +227,7 @@
       return T(s) + `<div class="pic full" data-x="img"><img src="${s.img}" alt=""></div>`;
     },
     end(s, th, ctx) {
-      return `<div class="end-wrap"><div class="ill end-ill" data-x="img" data-icon="ngoisao">${illus(s.icon || 'ngoisao', th, 3)}</div><h1 class="end-title" data-x="text"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div>`;
+      return `<div class="end-wrap">${masc(s, th, 0, 'end-ill') || `<div class="ill end-ill" data-x="img" data-icon="ngoisao">${illus(s.icon || 'ngoisao', th, 3)}</div>`}<h1 class="end-title" data-x="text"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div>`;
     },
   };
 
@@ -235,7 +240,7 @@
     const body = fn(s, theme, ctx, i);
     const k = theme.k;
     const cls = ['sl', 'th-' + theme.id, 't-' + s.type, 'tt-' + theme.b.tieuDe, 'al-' + theme.b.canh, k.tay || theme.rough > 1 ? 'tay' : '', k.cat ? 'cat' : '', k.doi ? 'doi' : '', k.bang ? 'bangdinh' : '', theme.hoa ? 'hoa' : '', /^#[0-2]/.test(theme.c.bg) ? 'toi' : ''].filter(Boolean).join(' ');
-    return `<section class="${cls}" data-i="${i}" style="${THEMES().cssVars(theme)}"><svg class="decor" data-x="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" id="${id}">${deco}</svg>${roughWrap}<div class="sl-in">${body}</div>${s.type !== 'cover' && s.type !== 'end' ? `<div class="pg" data-x="text">${i + 1}</div>` : ''}</section>`;
+    return `<section class="${cls}" data-i="${i}" style="${THEMES().cssVars(theme)}"><svg class="decor" data-x="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" id="${id}">${deco}</svg>${theme.extra ? theme.extra(kind, s, i) : ''}${roughWrap}<div class="sl-in">${body}</div>${s.type !== 'cover' && s.type !== 'end' ? `<div class="pg" data-x="text">${i + 1}</div>` : ''}</section>`;
   }
 
   // co chữ cho vừa khung

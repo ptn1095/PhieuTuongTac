@@ -276,6 +276,118 @@
         return o + (r() > 2 ? '' : '');
       },
     },
+    {
+      id: 'noi3d', ten: '3D rực rỡ', mo: 'Khối cầu, khối hộp bóng bẩy, màu chói, chữ nổi',
+      f: { t: 'Paytone One', b: 'Nunito', url: ['Paytone+One', 'Nunito:wght@500;600;700;800'] },
+      c: { bg: '#FFF4E6', tx: '#22164A', mu: '#5B4E86', ti: '#5B2BD6', a: ['#FF4D6D', '#3A86FF', '#FFB703', '#06D6A0', '#8338EC'], card: '#FFFFFF', cardTx: '#22164A', line: '#D9C9FF' },
+      k: { rad: 24, bw: 2, bs: 'solid', sh: '0 9px 0 #CDB8FF, 0 18px 26px rgba(58,30,140,.22)', bc: '#EDE4FF' },
+      b: { canh: 'left', tieuDe: 'noi', anh: 'right' }, ic: { s: '#22164A', w: 0 },
+      decor(kind, w, h, seed) {
+        const r = rng(seed), A = this.c.a;
+        const sh = (hex, f) => { const n = parseInt(hex.slice(1), 16); const ch = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))))); return '#' + ch.map(v => v.toString(16).padStart(2, '0')).join(''); };
+        let o = '<defs><linearGradient id="b3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1D6"/><stop offset=".5" stop-color="#FFE3F0"/><stop offset="1" stop-color="#DCEBFF"/></linearGradient>';
+        A.forEach((c, k) => { o += `<radialGradient id="b3s${k}" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="${sh(c, .35)}"/><stop offset=".7" stop-color="${c}"/><stop offset="1" stop-color="${sh(c, -.35)}"/></radialGradient>`; });
+        o += `<radialGradient id="b3sd" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A1E8C" stop-opacity=".28"/><stop offset="1" stop-color="#3A1E8C" stop-opacity="0"/></radialGradient></defs>`;
+        o += `<rect width="${w}" height="${h}" fill="url(#b3bg)"/>`;
+        const ball = (x, y, rr, k) => `<ellipse cx="${x}" cy="${y + rr * 1.08}" rx="${R(rr * .9)}" ry="${R(rr * .2)}" fill="url(#b3sd)"/><circle cx="${x}" cy="${y}" r="${rr}" fill="url(#b3s${k})"/><ellipse cx="${R(x - rr * .32)}" cy="${R(y - rr * .4)}" rx="${R(rr * .22)}" ry="${R(rr * .12)}" fill="#fff" opacity=".75" transform="rotate(-30 ${R(x - rr * .32)} ${R(y - rr * .4)})"/>`;
+        const cube = (x, y, s, k, rot) => { const c = A[k], d = s * .5; return `<g transform="rotate(${rot || 0} ${x} ${y})"><path d="M${x} ${y}l${s} ${-d}l${s} ${d}l${-s} ${d}Z" fill="${sh(c, .35)}"/><path d="M${x} ${y}l${s} ${d}v${s * 1.1}l${-s} ${-d}Z" fill="${c}"/><path d="M${x + s} ${y + d}l${s} ${-d}v${s * 1.1}l${-s} ${d}Z" fill="${sh(c, -.3)}"/><path d="M${x + s * .3} ${y - d * .05}l${s * .45} ${-d * .22}" stroke="#fff" stroke-width="${R(s * .08)}" stroke-linecap="round" opacity=".7"/></g>`; };
+        const ring = (x, y, rr, k, rot) => `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y + 6}" rx="${rr}" ry="${R(rr * .42)}" fill="none" stroke="${sh(A[k], -.35)}" stroke-width="${R(rr * .28)}"/><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${R(rr * .42)}" fill="none" stroke="${A[k]}" stroke-width="${R(rr * .26)}"/><ellipse cx="${x}" cy="${y - rr * .1}" rx="${R(rr * .9)}" ry="${R(rr * .34)}" fill="none" stroke="#fff" stroke-width="${R(rr * .05)}" opacity=".55" stroke-dasharray="${R(rr * .9)} ${R(rr * 4)}"/></g>`;
+        if (kind === 'content') {
+          o += ball(w - 34, 40, 62, seed % 5) + ball(w - 120, 18, 22, (seed + 2) % 5);
+          o += cube(-26, h - 70, 46, (seed + 1) % 5, 0) + ball(80, h - 26, 16, (seed + 3) % 5);
+          o += ring(w - 34, h - 150, 30, (seed + 4) % 5, -60);
+        } else {
+          o += ball(w - 150, 140, 110, 0) + ball(w - 330, 70, 40, 2) + ball(130, h - 90, 70, 1) + ball(60, 70, 34, 3);
+          o += cube(w - 300, h - 190, 78, 4, 0) + cube(250, h - 130, 44, 2, 0) + ring(w - 110, h - 110, 70, 3, -20) + ring(w * .46, h - 50, 40, 0, 12);
+          for (let i = 0; i < 10; i++) { const x = R(r() * w), y = R(r() * h); if (x > 220 && x < w - 220 && y > 160 && y < h - 140) continue; o += ball(x, y, R(6 + r() * 10), i % 5); }
+        }
+        return o;
+      },
+    },
+    {
+      id: 'cotich', ten: 'Cổ tích', mo: 'Lâu đài, trăng sao lấp lánh, đồi tím hồng, chữ uốn lượn',
+      f: { t: 'Lobster', b: 'Quicksand', url: ['Lobster', 'Quicksand:wght@500;600;700'] },
+      c: { bg: '#F3E8FF', tx: '#3D2466', mu: '#6E5A92', ti: '#8E3FD0', a: ['#8E5BD8', '#FF7EB6', '#F5B700', '#4BB7E8', '#48C49A'], card: 'rgba(255,255,255,.86)', cardTx: '#3D2466', line: '#E2C8F5' },
+      k: { rad: 26, bw: 2.5, bs: 'solid', sh: '0 8px 24px rgba(142,91,216,.22)', bc: '#E7C6F2' },
+      b: { canh: 'left', tieuDe: 'cotich', anh: 'right' }, ic: { s: '#3D2466', w: 0 },
+      decor(kind, w, h, seed) {
+        const r = rng(seed);
+        const spark = (x, y, s, c) => `<path d="M${x} ${R(y - s)}Q${x} ${y} ${R(x + s * .32)} ${y}Q${x} ${y} ${x} ${R(y + s)}Q${x} ${y} ${R(x - s * .32)} ${y}Q${x} ${y} ${x} ${R(y - s)}Z" fill="${c}"/>`;
+        let o = `<defs><linearGradient id="ctbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D6FF"/><stop offset=".55" stop-color="#F7E6FF"/><stop offset="1" stop-color="#FFE0EF"/></linearGradient><radialGradient id="ctmo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient></defs>`;
+        o += `<rect width="${w}" height="${h}" fill="url(#ctbg)"/>`;
+        const big = kind !== 'content';
+        // trăng
+        const mx = w - (big ? 150 : 70), my = big ? 120 : 64, mr = big ? 54 : 30;
+        o += `<circle cx="${mx}" cy="${my}" r="${mr * 2.2}" fill="url(#ctmo)"/><circle cx="${mx}" cy="${my}" r="${mr}" fill="#FFE27A"/><circle cx="${R(mx + mr * .45)}" cy="${R(my - mr * .25)}" r="${R(mr * .86)}" fill="#E9D9FF"/>`;
+        // sao lấp lánh
+        for (let i = 0; i < (big ? 22 : 12); i++) { const x = R(r() * w), y = R(r() * h * .8); if (x > 160 && x < w - 160 && y > 110 && y < h - 120) continue; o += spark(x, y, R(6 + r() * (big ? 14 : 9)), ['#FFFFFF', '#F5B700', '#FF7EB6', '#B794F4'][i % 4]); }
+        // đồi
+        const hh = big ? 130 : 46;
+        o += `<path d="M0 ${h - hh * .7}C${w * .2} ${h - hh * 1.3} ${w * .4} ${h - hh * .2} ${w * .62} ${h - hh * .8}S${w * .9} ${h - hh * 1.1} ${w} ${h - hh * .6}V${h}H0Z" fill="#D9C2FA"/>`;
+        o += `<path d="M0 ${h - hh * .3}C${w * .25} ${h - hh * .8} ${w * .5} ${h} ${w * .75} ${h - hh * .45}S${w} ${h - hh * .25} ${w} ${h - hh * .25}V${h}H0Z" fill="#F7C6E0"/>`;
+        // lâu đài
+        if (big) {
+          const cx = w - 150, base = h - 40, c1 = '#B48CF0', c2 = '#9A6BE0', roof = '#FF7EB6';
+          const tower = (x, tw, th) => `<rect x="${x}" y="${base - th}" width="${tw}" height="${th}" fill="${c1}"/><path d="M${x - 8} ${base - th}L${x + tw / 2} ${base - th - tw * 1.3}L${x + tw + 8} ${base - th}Z" fill="${roof}"/><path d="M${x + tw / 2} ${base - th - tw * 1.3}v-26" stroke="#6E4AB0" stroke-width="3"/><path d="M${x + tw / 2} ${base - th - tw * 1.3 - 26}l20 7l-20 7Z" fill="#F5B700"/><rect x="${x + tw / 2 - 7}" y="${base - th + 26}" width="14" height="22" rx="7" fill="#FFF3B0"/>`;
+          o += `<g transform="translate(${cx} ${base}) scale(.7) translate(${-cx} ${-base})">`;
+          o += `<rect x="${cx - 110}" y="${base - 120}" width="220" height="120" fill="${c2}"/>`;
+          for (let k = 0; k < 7; k++) o += `<rect x="${cx - 110 + k * 33}" y="${base - 136}" width="20" height="18" fill="${c2}"/>`;
+          o += tower(cx - 160, 64, 190) + tower(cx + 96, 64, 190) + tower(cx - 36, 72, 250);
+          o += `<path d="M${cx - 30} ${base}v-56a30 30 0 0 1 60 0v56Z" fill="#6E4AB0"/>`;
+          o += spark(cx - 200, base - 260, 16, '#fff') + spark(cx + 190, base - 230, 12, '#F5B700') + '</g>';
+        } else {
+          // lâu đài nhỏ ở góc
+          const x0 = w - 120, b0 = h - 22;
+          o += `<g opacity=".55"><rect x="${x0}" y="${b0 - 46}" width="64" height="46" fill="#B48CF0"/><rect x="${x0 - 12}" y="${b0 - 70}" width="22" height="70" fill="#B48CF0"/><rect x="${x0 + 54}" y="${b0 - 70}" width="22" height="70" fill="#B48CF0"/><path d="M${x0 - 16} ${b0 - 70}l15 -28l15 28Z M${x0 + 50} ${b0 - 70}l15 -28l15 28Z" fill="#FF7EB6"/></g>`;
+        }
+        return o;
+      },
+    },
+    {
+      id: 'dl2627', ten: 'Deep Learning with Love', mo: 'Mẫu 2026–2027: xanh hoàng gia, linh vật, khối 3D',
+      f: { t: 'Montserrat', b: 'Be Vietnam Pro', url: ['Montserrat:wght@700;800;900', 'Be+Vietnam+Pro:wght@400;500;600;700'] },
+      c: { bg: '#1A4FE0', tx: '#FFFFFF', mu: '#CFE0FF', ti: '#FFFFFF', a: ['#FF7A1A', '#8BE03C', '#38C6FF', '#FFC83D', '#FF5FA2'], card: '#FFFFFF', cardTx: '#0B1E5B', line: 'rgba(255,255,255,.45)' },
+      k: { rad: 18, bw: 2, bs: 'solid', sh: '0 10px 24px rgba(5,15,70,.35)', bc: '#FFFFFF' },
+      b: { canh: 'left', tieuDe: 'dl', anh: 'right' }, ic: { s: '#0B1E5B', w: 0 },
+      anhDir: 'assets/dl2627/',
+      mascot(kind, s, i) {
+        if (s.type === 'cover') return '41';
+        if (s.type === 'end') return '45';
+        if (s.type === 'section') return ['43', '50', '42', '48', '51', '46', '49'][(i || 0) % 7];
+        return null;
+      },
+      extra(kind, s, i) {
+        const d = this.anhDir;
+        let o = `<img class="dl-logo" data-x="img" src="${d}13.png" alt="">`;
+        if (kind === 'content') o += `<img class="dl-kv" data-x="img" src="${d}${['35', '36', '37', '33', '34'][i % 5]}.png" alt="">`;
+        return o;
+      },
+      decor(kind, w, h, seed) {
+        const r = rng(seed);
+        let o = `<defs><linearGradient id="dlbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D6BFF"/><stop offset=".55" stop-color="#1A4FE0"/><stop offset="1" stop-color="#0E2FA8"/></linearGradient><radialGradient id="dlgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7FD3FF" stop-opacity=".45"/><stop offset="1" stop-color="#7FD3FF" stop-opacity="0"/></radialGradient></defs>`;
+        o += `<rect width="${w}" height="${h}" fill="url(#dlbg)"/>`;
+        // lưới kĩ thuật số
+        let g = '';
+        for (let x = 40; x < w; x += 40) g += `M${x} 0V${h}`;
+        for (let y = 40; y < h; y += 40) g += `M0 ${y}H${w}`;
+        o += `<path d="${g}" stroke="#FFFFFF" stroke-width="1" opacity=".07"/>`;
+        o += `<circle cx="${kind === 'content' ? 120 : 260}" cy="${kind === 'content' ? 60 : 180}" r="${kind === 'content' ? 260 : 420}" fill="url(#dlgl)"/>`;
+        // chấm halftone
+        const dots = (x0, y0, cols, rows, sz, dir) => { let s = ''; for (let a = 0; a < cols; a++) for (let b = 0; b < rows; b++) { const k = 1 - (dir ? (a + b) / (cols + rows) : (cols - a + b) / (cols + rows)); const rr = R(sz * k); if (rr > .6) s += `<circle cx="${x0 + a * sz * 2.4}" cy="${y0 + b * sz * 2.4}" r="${rr}"/>`; } return `<g fill="#BFE3FF" opacity=".55">${s}</g>`; };
+        // dải chân trang
+        o += `<rect x="0" y="${h - 50}" width="${w}" height="50" fill="#0A1B57"/><rect x="0" y="${h - 54}" width="${w * .5}" height="4" fill="#FF7A1A"/><rect x="${w * .5}" y="${h - 54}" width="${w * .25}" height="4" fill="#8BE03C"/><rect x="${w * .75}" y="${h - 54}" width="${w * .25}" height="4" fill="#38C6FF"/>`;
+        if (kind === 'content') {
+          o += `<g opacity=".55">${dots(w - 260, h - 128, 10, 4, 5, 1)}</g>`;
+        } else {
+          o += dots(w - 470, 40, 16, 10, 7, 0) + dots(30, h - 150, 12, 5, 6, 1);
+          // khối hình học kiểu KV
+          const tile = (x, y, s, bg, f1, f2, k) => `<g transform="translate(${x} ${y})"><rect x="6" y="10" width="${s}" height="${s}" rx="${s * .18}" fill="#06133F" opacity=".35"/><rect width="${s}" height="${s}" rx="${s * .18}" fill="${bg}"/>${k === 0 ? `<path d="M${s * .12} ${s * .5}A${s * .38} ${s * .38} 0 0 1 ${s * .88} ${s * .5}Z" fill="${f1}"/><path d="M${s * .12} ${s * .5}H${s * .5}V${s * .88}A${s * .38} ${s * .38} 0 0 1 ${s * .12} ${s * .5}Z" fill="${f2}"/>` : `<path d="M${s * .12} ${s * .12}H${s * .5}V${s * .5}A${s * .38} ${s * .38} 0 0 1 ${s * .12} ${s * .12}Z" fill="${f1}"/><path d="M${s * .5} ${s * .5}H${s * .88}A${s * .38} ${s * .38} 0 0 1 ${s * .5} ${s * .88}Z" fill="${f2}"/>`}</g>`;
+          if (kind === 'section') o += tile(w - 150, 40, 90, '#FFD27A', '#FFA200', '#FF7A1A', 0) + tile(60, h - 190, 76, '#C6EA8A', '#5FBF2A', '#2E9A1F', 0) + tile(w - 250, h - 170, 64, '#4FB6FF', '#1450E6', '#0B2FA0', 1);
+          else o += tile(70, 60, 70, '#FFD27A', '#FFA200', '#FF7A1A', 0) + tile(w - 140, h - 200, 84, '#4FB6FF', '#1450E6', '#0B2FA0', 1);
+        }
+        return o + (r() > 2 ? '' : '');
+      },
+    },
   ];
 
   // CSS biến cho từng theme

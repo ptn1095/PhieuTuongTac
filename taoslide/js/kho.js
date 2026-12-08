@@ -1,0 +1,46 @@
+// KHO "BÀI ĐANG LÀM": lưu bài trên Supabase (cùng dự án, cùng tài khoản với ClassLive), mở được ở máy khác.
+(function () {
+  'use strict';
+  const CFG = window.CLASSLIVE || {};
+  let sb = null, loading = null;
+  const loi = (m, code) => Object.assign(new Error(m), { code });
+  const chuaCaiDat = e => /ts_decks|schema cache|does not exist|relation/i.test((e && (e.message || e.details || e.hint)) || '');
+  async function init() {
+    if (sb) return sb;
+    if (!CFG.url || !CFG.anonKey) throw loi('Chưa cấu hình Supabase', 'khongCo');
+    if (!loading) loading = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => (sb = createClient(CFG.url, CFG.anonKey)));
+    return loading;
+  }
+  const ok = ({ data, error }) => {
+    if (error) { if (chuaCaiDat(error)) throw loi('Máy chủ chưa có chỗ lưu bài', 'chuaCaiDat'); throw loi(error.message || String(error)); }
+    return data;
+  };
+  const api = {
+    async user() { await init(); const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
+    async dangNhap(email, mk) {
+      await init();
+      const { data, error } = await sb.auth.signInWithPassword({ email: String(email).trim(), password: mk });
+      if (error) throw loi(/invalid/i.test(error.message) ? 'Email hoặc mật khẩu chưa đúng.' : error.message);
+      return data.user;
+    },
+    async dangXuat() { await init(); await sb.auth.signOut(); },
+    async ds() { await init(); return ok(await sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').order('updated_at', { ascending: false }).limit(200)); },
+    async lay(id) { await init(); return ok(await sb.from('ts_decks').select('*').eq('id', id).maybeSingle()); },
+    async luu(deck, theme) {
+      await init();
+      const row = { title: (deck.title || 'Bài mới').slice(0, 200), theme, so_slide: deck.slides.length, deck, nguon: deck.nguon || '' };
+      if (deck.id) {
+        const r = ok(await sb.from('ts_decks').update(row).eq('id', deck.id).select('id,updated_at'));
+        if (r && r.length) return r[0];
+        // bài đã bị xoá ở máy khác → lưu thành bài mới
+        delete deck.id;
+      }
+      const r = ok(await sb.from('ts_decks').insert(row).select('id,updated_at').single());
+      return r;
+    },
+    async doiTen(id, title) { await init(); ok(await sb.from('ts_decks').update({ title }).eq('id', id)); },
+    async xoa(id) { await init(); ok(await sb.from('ts_decks').delete().eq('id', id)); },
+    async daTai(id) { await init(); ok(await sb.from('ts_decks').update({ downloaded_at: new Date().toISOString() }).eq('id', id)); },
+  };
+  window.TS_KHO = api;
+})();

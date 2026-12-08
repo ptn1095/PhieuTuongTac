@@ -212,3 +212,22 @@
 @keyframes tsHien{from{opacity:0}}
 @keyframes tsVe{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.choi *{animation:none!important}}
+
+/* ===== Theme mới: 3D rực rỡ, Cổ tích, Deep Learning with Love ===== */
+.masc{display:grid;place-items:center}
+.masc img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(5,15,70,.35))}
+.th-noi3d .hd,.th-noi3d .cv-title,.th-noi3d .sec-title,.th-noi3d .end-title,.th-cotich .hd,.th-cotich .cv-title,.th-cotich .sec-title,.th-cotich .end-title{font-weight:400}
+.tt-noi .hd{text-shadow:0 3px 0 #FFD166,0 6px 0 #FF8FAB}
+.th-noi3d .cv-title,.th-noi3d .end-title,.th-noi3d .sec-title{text-shadow:0 4px 0 #FFD166,0 8px 0 #FF8FAB,0 14px 18px rgba(58,30,140,.25)}
+.th-noi3d .ill-svg{filter:drop-shadow(0 10px 0 rgba(91,43,214,.18))}
+.tt-cotich .hd{display:flex;align-items:center;gap:14px}
+.tt-cotich .hd::before{content:"✦";flex:none;color:var(--a3);font-size:.7em;text-shadow:0 0 10px #fff}
+.th-cotich .cv-title,.th-cotich .end-title{color:#7A2FC0;text-shadow:0 3px 0 #fff,0 0 22px rgba(255,255,255,.9)}
+.tt-dl .hd{font-weight:900;letter-spacing:-.5px}
+.tt-dl .hd::before{content:"";display:block;width:96px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--a1) 0 58%,var(--a2) 58% 80%,var(--a3) 80%);margin-bottom:14px}
+.th-dl2627 .cv-title,.th-dl2627 .sec-title,.th-dl2627 .end-title{font-weight:900;text-shadow:0 4px 0 #0A1B57}
+.th-dl2627 .kicker{color:#fff}
+.dl-logo{position:absolute;left:34px;bottom:7px;height:36px;width:auto;z-index:1}
+.dl-kv{position:absolute;right:-12px;top:-12px;width:92px;height:auto;z-index:1;transform:rotate(8deg)}
+.th-dl2627 .pg{color:#CFE0FF;bottom:14px}
+.th-dl2627 .ins-h{color:#1A4FE0}

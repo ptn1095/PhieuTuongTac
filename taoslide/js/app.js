@@ -11,7 +11,28 @@
 
   function bao(t, ms) { const b = $('bao'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(bao.t); bao.t = setTimeout(() => b.classList.add('hidden'), ms || 3500); }
   function dangLam(t) { $('dangLamChu').textContent = t || ''; $('dangLam').classList.toggle('hidden', !t); }
-  function luu() { try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { /* ảnh quá lớn thì thôi không lưu */ } }
+  function luu() { try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { /* ảnh quá lớn thì thôi không lưu ở máy */ } henLuuMay(); }
+  // ---------- Lưu lên "Bài đang làm" (Supabase) ----------
+  const KHO = window.TS_KHO;
+  let nguoiDung = null, henT = null, dangLuu = false, canLuuLai = false;
+  const gio = t => { const d = new Date(t); return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); };
+  const ngay = t => { const d = new Date(t), h = new Date(); return d.toDateString() === h.toDateString() ? 'hôm nay ' + gio(t) : d.toLocaleDateString('vi-VN') + ' ' + gio(t); };
+  function ttLuu(t) { $('trangThaiLuu').textContent = t; }
+  function henLuuMay() {
+    if (!deck || !nguoiDung) { if (deck && !nguoiDung) ttLuu('💾 Chỉ lưu trên máy này'); return; }
+    ttLuu('… đang chờ lưu'); clearTimeout(henT); henT = setTimeout(luuMay, 2000);
+  }
+  async function luuMay() {
+    if (!deck || !nguoiDung) return;
+    if (dangLuu) { canLuuLai = true; return; }
+    dangLuu = true; ttLuu('☁ Đang lưu…');
+    try { const r = await KHO.luu(deck, themeId); deck.id = r.id; try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { } ttLuu('☁ Đã lưu lúc ' + gio(r.updated_at || Date.now())); }
+    catch (e) { console.error(e); ttLuu(e.code === 'chuaCaiDat' ? '⚠ Máy chủ chưa có chỗ lưu bài' : '⚠ Chưa lưu được – sẽ thử lại'); if (e.code !== 'chuaCaiDat') { clearTimeout(henT); henT = setTimeout(luuMay, 15000); } }
+    dangLuu = false;
+    if (canLuuLai) { canLuuLai = false; luuMay(); }
+  }
+  addEventListener('beforeunload', e => { if (henT && dangLuuCho()) { e.preventDefault(); e.returnValue = ''; } });
+  const dangLuuCho = () => /chờ lưu|Đang lưu/.test($('trangThaiLuu').textContent);
   const theme = () => TH.byId(themeId);
 
   // ---------- Bước 1: đọc file ----------
@@ -21,6 +42,7 @@
     dangLam('Đang đọc ' + f.name + '…');
     try {
       const opt = { mode: $('cheDo').value, fileName: f.name.replace(/\.[^.]+$/, '') };
+      nguonMoi = f.name;
       if (/\.docx$/i.test(f.name)) deck = await PS.fromDocx(await f.arrayBuffer(), opt);
       else if (/\.pdf$/i.test(f.name)) deck = await window.TS_NGUON.fromPdf(await f.arrayBuffer(), opt, (i, n) => dangLam(`Đang đọc PDF… trang ${i}/${n}`));
       else if (/\.html?$/i.test(f.name)) deck = window.TS_NGUON.fromHtml(await f.text(), Object.assign({ web: true }, opt));
@@ -54,6 +76,7 @@
   $('taoDan').onclick = () => {
     const t = $('dan').value.trim(); if (!t) return bao('Cô dán nội dung vào ô trước nhé.');
     const opt = { mode: $('cheDo').value };
+    nguonMoi = 'Nội dung dán';
     deck = danHtml && t === danText.trim() ? window.TS_NGUON.fromHtml(danHtml, opt) : PS.fromText(t, opt);
     batDau();
   };
@@ -61,7 +84,7 @@
   async function layLink() {
     const u = $('link').value.trim(); if (!u) return bao('Cô dán link vào ô trước nhé.');
     dangLam('Đang đọc trang web…');
-    try { deck = await window.TS_NGUON.fromUrl(u, { mode: $('cheDo').value }); await batDau(); }
+    try { nguonMoi = u; deck = await window.TS_NGUON.fromUrl(u, { mode: $('cheDo').value }); await batDau(); }
     catch (e) {
       console.error(e);
       if (e && e.message === 'pdf-link') bao('Đây là link file PDF: cô tải file về máy rồi bấm chọn file nhé.', 8000);
@@ -75,12 +98,20 @@
     try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.deck) { deck = d.deck; themeId = d.themeId || themeId; batDau(true); return; } } catch (e) { }
     bao('Chưa có bài nào làm dở trên máy này.');
   };
-  $('moiFile').onclick = () => { $('buoc2').classList.add('hidden'); $('buoc1').classList.remove('hidden'); $('file').value = ''; };
+  $('moiFile').onclick = async () => { if (henT && dangLuuCho()) { clearTimeout(henT); await luuMay(); } $('buoc2').classList.add('hidden'); $('buoc1').classList.remove('hidden'); $('khoBai').classList.remove('hidden'); $('file').value = ''; veKho(); };
 
+  let nguonMoi = '';
+  // ảnh lớn trong file → thu nhỏ cho nhẹ (lưu nhanh, tốn ít chỗ)
+  async function nenAnh(d) {
+    for (const s of d.slides) {
+      if (!s.img || !/^data:image/.test(s.img) || s.img.length < 250000) continue;
+      s.img = await new Promise(ok => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); if (!/png/.test(s.img.slice(0, 20))) { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(im, 0, 0, c.width, c.height); const png = c.toDataURL('image/png'); ok(png.length < s.img.length * .8 && /png/.test(s.img.slice(0, 20)) ? png : c.toDataURL('image/jpeg', .85)); }; im.onerror = () => ok(s.img); im.src = s.img; });
+    }
+  }
   async function batDau(giuTheme) {
     if (!deck || !deck.slides.length) return bao('Không tìm thấy nội dung trong file.');
-    if (!giuTheme) themeId = goiYTheme(deck);
-    $('buoc1').classList.add('hidden'); $('buoc2').classList.remove('hidden');
+    if (!giuTheme) { themeId = goiYTheme(deck); delete deck.id; deck.nguon = nguonMoi; await nenAnh(deck); }
+    $('buoc1').classList.add('hidden'); $('khoBai').classList.add('hidden'); $('buoc2').classList.remove('hidden');
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     await document.fonts.ready;
     veTheme(); veDS(); luu();
@@ -216,7 +247,7 @@
     box.innerHTML = IC.list.map(n => `<button type="button" data-n="${n}">${RD.illus(n, th, 0)}${RD.esc(IC.TEN[n] || n)}</button>`).join('');
     $('khoHinh').classList.remove('hidden');
   }
-  $('luoiHinh').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = deck.slides[iconFor]; s.icon = b.dataset.n; delete s.img; dongKho(); };
+  $('luoiHinh').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = deck.slides[iconFor]; s.icon = b.dataset.n; s.iconTay = 1; delete s.img; dongKho(); };
   function dongKho() { $('khoHinh').classList.add('hidden'); iconFor = -1; veDS(); luu(); }
   $('dongKho').onclick = () => { $('khoHinh').classList.add('hidden'); iconFor = -1; };
   $('anhRieng').onchange = e => {
@@ -295,12 +326,56 @@
     try {
       await window.TS_PPTX.xuat(deck, theme(), (i, n) => dangLam(`Đang làm PowerPoint… ${i}/${n}`), newCtx, mkSlide);
       bao('Đã tải file PowerPoint. Chữ, bảng, biểu đồ trong file đều sửa được.', 6000);
+      if (nguoiDung) { if (!deck.id) await luuMay(); if (deck.id) KHO.daTai(deck.id).catch(() => { }); }
     } catch (e) { console.error(e); bao('Chưa tạo được file PowerPoint: ' + e.message, 8000); }
     dangLam(''); b.disabled = false;
   };
 
   // phông chữ tải xong → co chữ lại cho đúng
   let refitT; document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { clearTimeout(refitT); refitT = setTimeout(() => document.querySelectorAll('#dsTheme .sl,#dsSlide .sl').forEach(RD.fit), 150); });
+  // ---------- Mục "Bài đang làm" ----------
+  async function veKho() {
+    const box = $('khoNoi');
+    try { nguoiDung = await KHO.user(); } catch (e) { box.innerHTML = '<div class="nho">Chưa kết nối được chỗ lưu bài. Bài vẫn được lưu trên máy này.</div>'; return; }
+    $('khoXuat').classList.toggle('hidden', !nguoiDung);
+    $('khoAi').textContent = nguoiDung ? '· ' + nguoiDung.email : '';
+    if (!nguoiDung) {
+      box.innerHTML = `<p class="nho" style="margin:0 0 10px">Đăng nhập (dùng chung tài khoản ClassLive) để lưu mọi bài lên mạng: mở lại, đổi tên, xoá, tải lại PowerPoint ở bất kì máy nào.</p>
+        <form class="kho-dn" id="fKho"><input id="khoEmail" type="email" placeholder="Email" autocomplete="username" required><input id="khoMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="nut" type="submit">Đăng nhập</button><span class="nho" id="khoLoi" style="color:#C0392B;font-weight:700"></span></form>`;
+      $('fKho').onsubmit = async e => {
+        e.preventDefault(); $('khoLoi').textContent = '';
+        try { await KHO.dangNhap($('khoEmail').value, $('khoMk').value); veKho(); } catch (er) { $('khoLoi').textContent = er.message; }
+      };
+      return;
+    }
+    let ds;
+    try { ds = await KHO.ds(); }
+    catch (e) {
+      if (e.code === 'chuaCaiDat') {
+        box.innerHTML = `<div class="bao-sql"><b>Cần cài chỗ lưu bài một lần (khoảng 1 phút):</b><ol><li>Bấm nút <b>Chép đoạn lệnh</b> bên dưới.</li><li>Mở <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> → dự án ClassLive → <b>SQL Editor</b> → <b>New query</b>.</li><li>Dán vào (Ctrl + V) → bấm <b>Run</b>. Thấy <i>Success</i> là xong, quay lại đây tải lại trang.</li></ol><button class="nut" id="chepSql" type="button">📋 Chép đoạn lệnh</button> <span class="nho" id="chepOk"></span></div>`;
+        $('chepSql').onclick = async () => { try { const t = await (await fetch('supabase.sql?v=' + Date.now())).text(); await navigator.clipboard.writeText(t); $('chepOk').textContent = '✓ Đã chép, cô dán vào Supabase nhé.'; } catch (er) { window.open('supabase.sql', '_blank'); } };
+      } else box.innerHTML = '<div class="nho">Chưa tải được danh sách bài (' + RD.esc(e.message) + '). Cô tải lại trang sau ít phút nhé.</div>';
+      return;
+    }
+    if (!ds.length) { box.innerHTML = '<div class="nho">Chưa có bài nào. Cô đưa file lên ở trên, bài sẽ tự lưu vào đây.</div>'; return; }
+    box.innerHTML = '<div class="ds-bai">' + ds.map(b => `<div class="bai" data-id="${b.id}"><b>${RD.esc(b.title)}</b><div class="tt"><span>🎨 ${RD.esc(TH.byId(b.theme).ten)}</span><span>${b.so_slide} slide</span><span>✏️ ${ngay(b.updated_at)}</span>${b.downloaded_at ? `<span class="tai">⬇ Đã tải ${ngay(b.downloaded_at)}</span>` : ''}</div>${b.nguon ? `<div class="tt">📄 ${RD.esc(b.nguon.length > 60 ? b.nguon.slice(0, 57) + '…' : b.nguon)}</div>` : ''}<div class="nut-hang"><button class="mo" data-a="mo" type="button">Mở</button><button data-a="tai" type="button">⬇ PowerPoint</button><button data-a="ten" type="button">Đổi tên</button><button data-a="xoa" class="xoa" type="button">Xoá</button></div></div>`).join('') + '</div>';
+    box.querySelectorAll('.bai').forEach(el => el.onclick = async e => {
+      const a = e.target.dataset && e.target.dataset.a; if (!a) return;
+      const id = el.dataset.id, b = ds.find(x => x.id === id);
+      if (a === 'xoa') { if (!confirm('Xoá bài "' + b.title + '"? Không lấy lại được.')) return; try { await KHO.xoa(id); if (deck && deck.id === id) delete deck.id; veKho(); } catch (er) { bao('Chưa xoá được: ' + er.message); } return; }
+      if (a === 'ten') { const t = prompt('Tên mới cho bài:', b.title); if (!t || !t.trim()) return; try { await KHO.doiTen(id, t.trim()); veKho(); } catch (er) { bao('Chưa đổi được tên: ' + er.message); } return; }
+      dangLam('Đang mở bài…');
+      try {
+        const r = await KHO.lay(id); if (!r) throw new Error('không thấy bài');
+        deck = r.deck; deck.id = r.id; deck.title = r.title; if (deck.slides[0] && deck.slides[0].type === 'cover' && a === 'mo') { /* giữ tiêu đề bìa */ }
+        themeId = r.theme; dangLam('');
+        await batDau(true);
+        if (a === 'tai') $('nutPptx').click();
+      } catch (er) { dangLam(''); bao('Chưa mở được bài: ' + er.message); }
+    });
+  }
+  $('khoXuat').onclick = async () => { await KHO.dangXuat(); nguoiDung = null; veKho(); };
+  veKho();
   // mở thẳng bài làm dở nếu có ?moLai
   if (/[?&]molai/i.test(location.search)) $('moLai').click();
   window.TS_APP = { get deck() { return deck; }, set deck(d) { deck = d; }, batDau, setTheme(id) { themeId = id; veTheme(); veDS(); }, batChieu };
