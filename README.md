@@ -45,6 +45,8 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyToo
 - Mỗi lần giao link là một **lượt chơi**. Phần **📜 Lịch sử chơi** dưới mỗi trò liệt kê các lượt (thời gian mở / kết thúc, các lớp đã chơi, số em, điểm TB) và các buổi chơi trên máy cô; nút **⏹ Kết thúc lượt chơi** khoá link đó.
 - Điểm (thang 10) ghi vào trang tính **TroChoi** của Google Sheet nhận điểm; cô xem ở trang Giáo viên → thẻ **🎮 Góc trò chơi**.
 - Bộ câu cô tự soạn (nút **Soạn bộ mới**) lưu ở trang tính **NoiDungTroChoi**. Cần mã `tools/NhanDiem.gs` bản mới: dán lại vào Apps Script → Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới → Triển khai (link nhận điểm giữ nguyên).
+- Nút **📚 Lấy từ Ngân hàng câu hỏi** (trò Nghiêng đầu, Tìm từ khoá, Ô chữ, Giải mật thư, Lật thẻ): chọn môn, khối, bài (đề cương ôn tập học kì xếp đầu) → máy tự đổi câu thành bộ của trò.
+- Học sinh mở link trên máy đã nhớ tên thấy lời chào và nút **🔄 Đổi tên – Lớp** (bạn khác dùng chung máy); tên nhớ chung cho mọi trò.
 - Trò *Nghiêng đầu* dùng webcam, nhận diện ngay trên máy (MediaPipe), không gửi hình đi đâu. Không có webcam thì chơi bằng phím A/D, ←/→.
 
 ## Ngân hàng câu hỏi

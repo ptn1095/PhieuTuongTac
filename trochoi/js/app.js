@@ -3,6 +3,7 @@
 // Điểm gửi về Google Sheet nhận điểm phiếu (trang tính "TroChoi"); bộ câu cô soạn lưu ở trang tính "NoiDungTroChoi".
 import { $, $$, esc, the, hop, bao, am, amTat, datAm, phaoGiay, soVN } from './chung.js';
 import { KHO } from './kho.js';
+import { coTheLay, layTuNganHang } from './nguon-nganhang.js';
 import nghieng from './tro/nghieng.js';
 import timtu from './tro/timtu.js';
 import ochu from './tro/ochu.js';
@@ -178,7 +179,7 @@ async function manChuanBi(tro) {
         <div class="dau-tro"><div class="icon emo" style="background:${tro.mau}">${tro.icon}</div><div><h2>${esc(tro.ten)}</h2><div class="ghi">${esc(tro.mota)}</div></div></div>
         <div class="cach">${tro.cach}</div>
         ${tro.coBo ? `<h3>📚 Chọn bộ câu hỏi</h3><div class="ds-bo" id="dsBo"></div>
-          <div class="hang"><button class="nut nho tim" id="soanMoi">✏️ Soạn bộ mới</button><span class="ghi" id="ghiBo"></span></div>` : ''}
+          <div class="hang"><button class="nut nho tim" id="soanMoi">✏️ Soạn bộ mới</button>${coTheLay(tro) ? '<button class="nut nho troi" id="layNH">📚 Lấy từ Ngân hàng câu hỏi</button>' : ''}<span class="ghi" id="ghiBo"></span></div>` : ''}
       </section>
       <section class="khoi clay cot">
         ${tro.khongMucDo ? '' : `<h3>🎚️ Mức độ</h3><div class="nhom-chip" id="mucDo">${MUC.map(([k, n]) => `<button class="chip" data-md="${k}" aria-pressed="${c.md === k}">${n}</button>`).join('')}</div>`}
@@ -239,6 +240,7 @@ async function manChuanBi(tro) {
   if (tro.coBo) {
     veBo();
     $('#soanMoi').onclick = () => soanBo(tro, null, veBo);
+    if ($('#layNH')) $('#layNH').onclick = () => layTuNganHang(tro, async ({ ten, nd }) => { c.bo = await luuBoNhanh(tro, ten, nd); ghiLS(KEY_CHON, CHON); veBo(); bao('Đã tạo bộ “' + ten + '”.'); });
     if (!daTaiBo) taiBoCo().then(() => { if (location.hash === '#/tro/' + tro.id) veBo(); });
     if (tro.id === 'nghieng' && !BO_CL.length) taiBoClassLive().then(() => { if (location.hash === '#/tro/' + tro.id) veBo(); });
   }
@@ -371,6 +373,20 @@ async function veLichSu(tro, moi) {
   $$('[data-link]', el).forEach(b => b.onclick = () => giaoLink(tro, null, null, () => veLichSu(tro), luot.find(l => l.id === b.dataset.link)));
 }
 
+/** Lưu bộ mới: lên Google Sheet nếu cô đã đăng nhập (giao link được), không thì giữ trên máy này. Trả id. */
+async function luuBoNhanh(tro, ten, nd) {
+  if (GV && GV.mk) {
+    try {
+      const d = await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndluu', mk: GV.mk, id: '', tro: tro.id, ten, nd: JSON.stringify(nd) }) }).then(x => x.json());
+      if (d.ok) { BO_CO = BO_CO.filter(x => x.id !== d.id).concat({ id: d.id, tro: tro.id, ten, nd, capnhat: d.capnhat }); return d.id; }
+    } catch (e) {}
+  }
+  const id = 'may-' + Date.now().toString(36);
+  ghiLS(KEY_RIENG, boRieng().concat({ id, tro: tro.id, ten, nd }));
+  bao('Bộ mới chỉ lưu trên máy này' + (GV ? ' (chưa lưu lên Google Sheet được)' : ' – cô đăng nhập để giao link được'), 'loi');
+  return id;
+}
+
 /* ===== Soạn bộ câu hỏi ===== */
 function soanBo(tro, bo, xong) {
   if (!GV) { dangNhap(() => soanBo(tro, bo, xong)); return; }
@@ -469,11 +485,11 @@ function ketQua(tro, opt, kq, san, tt, choiLai, thoat) {
   else if (ds.length > 1) {
     h = `<div class="de">${kq.thang || 'Kết quả'}</div><div class="nhieu">${ds.map((x, i) => `<div>${esc((opt.nguoi[i] || {}).ten || (i ? 'Bạn bên phải' : 'Bạn bên trái'))}<b>${soVN(x.diem)}</b><span class="ghi">${esc(x.chitiet || '')}</span></div>`).join('')}</div>`;
   } else h = `<div class="sao emo">${sao(ds[0].diem)}</div><div class="so-diem">${soVN(ds[0].diem)}</div><div class="ct">${esc(ds[0].chitiet || '')}</div>`;
-  const nutDoi = opt.o === 'may-co' ? '<button class="nut to" id="doi">👥 Đổi bạn khác</button>' : '';
+  const nutDoi = opt.o === 'may-co' ? '<button class="nut to" id="doi">👥 Đổi bạn khác</button>' : '<button class="nut to" id="doi">🔄 Đổi tên – Lớp</button>';
   san.innerHTML = `<div class="kq clay">${h}<div id="guiTT"></div>
     <div class="hang" style="justify-content:center"><button class="nut to chinh" id="lai">🔁 Chơi lại</button>${nutDoi}${CHE_DO_HS ? '' : '<button class="nut to mo" id="ve">🏠 Trò khác</button>'}</div></div>`;
   $('#lai', san).onclick = choiLai;
-  if ($('#doi', san)) $('#doi', san).onclick = thoat;
+  if ($('#doi', san)) $('#doi', san).onclick = () => { if (opt.o === 'link') ghiLS(KEY_HS, null); thoat(); };
   if ($('#ve', san)) $('#ve', san).onclick = () => { dungChoi(); location.hash = '#/'; };
   if (opt.luu && opt.nguoi.length && !tro.caLop) {
     const g = $('#guiTT', san);
@@ -496,6 +512,12 @@ async function trangHocSinh() {
   const nho = docLS(KEY_HS, {});
   $('#ten').value = nho.ten || '';
   $('#lop').innerHTML = chonLopHTML(nho.lop || '');
+  // Máy đã nhớ em trước → hiện lời chào + nút Đổi tên – Lớp (bạn khác dùng chung máy)
+  if (nho.ten && nho.lop) {
+    $$('#fVao label').forEach(l => l.classList.add('an'));
+    $('#fVao').insertAdjacentHTML('afterbegin', `<div class="hs-nho" id="hsNho">👋 Em là <b>${esc(nho.ten)}</b> – lớp <b>${esc(nho.lop)}</b><button type="button" class="nut nho" id="doiTen">🔄 Đổi tên – Lớp</button></div>`);
+    $('#doiTen').onclick = () => { ghiLS(KEY_HS, null); $('#hsNho').remove(); $$('#fVao label').forEach(l => l.classList.remove('an')); $('#ten').value = ''; $('#lop').value = ''; $('#ten').focus(); };
+  }
   let bo = null;
   if (tro.coBo) {
     const id = Q.get('bo') || (KHO[tro.id] || [])[0].id;

@@ -81,7 +81,9 @@ export function hop(html, { rong = 560, dong = true } = {}) {
   return { el: h, tat };
 }
 export function bao(chu, loai = '') {
-  const b = the('div', 'bao ' + loai, esc(chu)); document.body.append(b);
+  const b = the('div', 'bao ' + loai, esc(chu));
+  b.style.bottom = (24 + 56 * document.querySelectorAll('.bao').length) + 'px';   // nhiều thông báo thì xếp chồng lên nhau
+  document.body.append(b);
   setTimeout(() => b.classList.add('hien'), 10); setTimeout(() => { b.classList.remove('hien'); setTimeout(() => b.remove(), 400); }, 2600);
 }
 /** Nén ảnh cô tải lên: cạnh dài tối đa `cd` px, JPEG */
