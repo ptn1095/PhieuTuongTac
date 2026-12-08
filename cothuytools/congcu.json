@@ -7,6 +7,7 @@
   ],
   "congcu": [
     { "ten": "Thư viện bài giảng", "mota": "Giá sách các bài giảng zoom, slide tương tác theo khối lớp.", "icon": "📚", "mau": "#B9832C", "nhom": "day", "link": "../thuvien/" },
+    { "ten": "Tạo slide từ giáo án", "mota": "Đưa file Word lên, chọn 1 trong 14 phong cách, tự vẽ biểu đồ, sơ đồ, hình minh hoạ. Tải PowerPoint.", "icon": "🪄", "mau": "#8338EC", "nhom": "day", "link": "../taoslide/" },
     { "ten": "ClassLive", "mota": "Trình chiếu bài giảng và trắc nghiệm Live, học sinh vào bằng mã lớp.", "icon": "🎬", "mau": "#FF3D7F", "nhom": "day", "link": "../classlive/#/gv" },
     { "ten": "Ngẫu nhiên cùng cô Thùy Tin", "mota": "Chia nhóm ngẫu nhiên, gọi học sinh bằng trò chơi.", "icon": "🎲", "mau": "#8338EC", "nhom": "day", "link": "https://ptn1095.github.io/NgauNhienCoThuyTin/" },
     { "ten": "Phiếu tương tác – Giáo viên", "mota": "Giao phiếu, xem điểm từng phiếu, tổng hợp nhiều phiếu, em chưa nộp.", "icon": "📊", "mau": "#168DCE", "nhom": "cham", "link": "../giaovien/" },
