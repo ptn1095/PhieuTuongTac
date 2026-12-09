@@ -64,7 +64,7 @@ async function taiDanhSach() {
 async function taiBoCo(id) {
   try {
     const d = await fetch(URL_GS() + '?action=nddoc' + (id ? '&id=' + encodeURIComponent(id) : ''), { cache: 'no-store' }).then(r => r.json());
-    if (d.ok) { if (!id) BO_CO = d.bo; daTaiBo = true; return d.bo; }
+    if (d.ok) { if (!id) { BO_CO = d.bo; if (napSao() && $('#xemTC') && !$('.man')) veXem(); } daTaiBo = true; return d.bo; }
   } catch (e) {}
   return [];
 }
@@ -105,8 +105,9 @@ const demBo = (tro, n) => (KHO[tro.id] || []).filter(b => (b.nhom || []).include
 function cacBo(tro) {
   const san = (KHO[tro.id] || []).map(b => ({ ...b, loai: 'san' }));
   const tv = tvDaTai(tro.id).map(b => ({ ...b, loai: 'tv' }));
-  const co = BO_CO.filter(b => b.tro === tro.id).map(b => ({ ...b, loai: 'co' }));
-  const rieng = boRieng().filter(b => b.tro === tro.id && !co.some(c => c.id === b.id)).map(b => ({ ...b, loai: 'may' }));
+  const nhan = b => ({ ...b, nhom: (b.nd && b.nd._nhom) || [] });
+  const co = BO_CO.filter(b => b.tro === tro.id).map(b => ({ ...nhan(b), loai: 'co' }));
+  const rieng = boRieng().filter(b => b.tro === tro.id && !co.some(c => c.id === b.id)).map(b => ({ ...nhan(b), loai: 'may' }));
   const cl = tro.id === 'nghieng' ? BO_CL : [];
   return [...co, ...rieng, ...san, ...tv, ...cl];
 }
@@ -212,20 +213,38 @@ const CHU_DE = [
 const CHU_CUA = new WeakMap();
 function chuDeBo(b) {
   if (CHU_CUA.has(b)) return CHU_CUA.get(b);
+  if (b.loai === 'co' || b.loai === 'may') { const r = (b.nd && b.nd._cd) || []; CHU_CUA.set(b, r); return r; }   // bộ của cô: chỉ theo chủ đề cô tự tích
   const ten = boDau(b.ten.toLowerCase()), nd = boDau((ten + ' ' + (b.mota || '') + ' ' + (b.nd ? JSON.stringify(b.nd) : '')).toLowerCase());
   const r = CHU_DE.filter(([k, , re]) => re.test(k === 'ontap' ? ten : nd)).map(x => x[0]);
   CHU_CUA.set(b, r); return r;
 }
 /* ⭐ Bộ hay dùng: nhớ trên máy, luôn xếp lên đầu */
-const KEY_SAO = 'gtc_sao';
-const SAO = docLS(KEY_SAO, {});
+/* ⭐ cả trò chơi lẫn bộ câu: lưu trên máy, cô đăng nhập thì lưu cả lên Google Sheet (dòng "trochoi-sao") để máy khác cũng thấy */
+const KEY_SAO = 'gtc_sao', KEY_SAO_TRO = 'gtc_sao_tro', ID_SAO = 'trochoi-sao';
+let SAO = docLS(KEY_SAO, {}), SAO_TRO = docLS(KEY_SAO_TRO, []);
 const coSao = (t, id) => (SAO[t] || []).includes(id);
-const doiSao = (t, id) => { const a = SAO[t] = SAO[t] || []; const i = a.indexOf(id); i < 0 ? a.unshift(id) : a.splice(i, 1); ghiLS(KEY_SAO, SAO); return i < 0; };
+let henSao;
+function guiSao() {
+  if (!GV || !GV.mk) return;
+  clearTimeout(henSao);
+  henSao = setTimeout(() => fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndluu', mk: GV.mk, id: ID_SAO, tro: 'sao', ten: 'Đánh dấu sao Góc trò chơi', nd: JSON.stringify({ bo: SAO, tro: SAO_TRO }) }) }).catch(() => {}), 800);
+}
+const doiSao = (t, id) => { const a = SAO[t] = SAO[t] || []; const i = a.indexOf(id); i < 0 ? a.unshift(id) : a.splice(i, 1); ghiLS(KEY_SAO, SAO); guiSao(); return i < 0; };
+const doiSaoTro = id => { const i = SAO_TRO.indexOf(id); i < 0 ? SAO_TRO.push(id) : SAO_TRO.splice(i, 1); ghiLS(KEY_SAO_TRO, SAO_TRO); guiSao(); return i < 0; };
+/** đọc sao đã lưu trên Google Sheet (sau khi tải các bộ của cô) */
+function napSao() {
+  const r = BO_CO.find(b => b.id === ID_SAO);
+  if (!r || !r.nd) return false;
+  SAO = r.nd.bo || {}; SAO_TRO = r.nd.tro || []; ghiLS(KEY_SAO, SAO); ghiLS(KEY_SAO_TRO, SAO_TRO);
+  return true;
+}
+const xepTro = ds => ds.map((t, i) => [t, i]).sort((a, b) => SAO_TRO.includes(b[0].id) - SAO_TRO.includes(a[0].id) || a[1] - b[1]).map(x => x[0]);
 
 /* ===== Trang chủ ===== */
 const KEY_XEM = 'gtc_xem';
 let XEM = docLS(KEY_XEM, { kieu: 'tro', nhom: '' });
-const theTro = (t, dem) => `<button class="the-tc clay" data-id="${t.id}" style="--c:${t.mau};--cn:${t.mauNhat}">
+const theTro = (t, dem) => `<button class="the-tc clay${SAO_TRO.includes(t.id) ? ' co-sao' : ''}" data-id="${t.id}" style="--c:${t.mau};--cn:${t.mauNhat}">
+      <span class="sao-tro" role="button" tabindex="0" data-saotro="${t.id}" title="${SAO_TRO.includes(t.id) ? 'Bỏ sao' : 'Đánh dấu trò hay dùng (lên đầu)'}">${SAO_TRO.includes(t.id) ? '★' : '☆'}</span>
       ${dem ? `<span class="nhan-the so-bo">${dem}</span>` : t.nhan ? `<span class="nhan-the ${t.nhan === 'Webcam' ? 'moi' : ''}">${esc(t.nhan)}</span>` : ''}
       <div class="icon emo">${t.icon}</div><h3>${esc(t.ten)}</h3><p>${esc(t.mota)}</p></button>`;
 function trangChu() {
@@ -243,12 +262,14 @@ function trangChu() {
 }
 async function veXem() {
   const el = $('#xemTC'); if (!el) return;
-  const ganThe = () => $$('.the-tc', el).forEach(b => b.onclick = () => {
+  const ganThe = () => $$('.the-tc', el).forEach(b => b.onclick = e => {
+    const s = e.target.closest('[data-saotro]');
+    if (s) { const co = doiSaoTro(s.dataset.saotro); am('bam'); bao(co ? '⭐ Đã đánh dấu trò hay dùng, trò này luôn lên đầu.' : 'Đã bỏ sao.'); veXem(); return; }
     am('bam');
     if (XEM.kieu === 'nd' && XEM.nhom) { const c = CHON[b.dataset.id] = CHON[b.dataset.id] || {}; c.loc = XEM.nhom; ghiLS(KEY_CHON, CHON); }
     location.hash = '#/tro/' + b.dataset.id;
   });
-  if (XEM.kieu !== 'nd') { el.innerHTML = `<div class="luoi">${TRO.map(t => theTro(t)).join('')}</div>`; return ganThe(); }
+  if (XEM.kieu !== 'nd') { el.innerHTML = `<div class="luoi">${xepTro(TRO).map(t => theTro(t)).join('')}</div>`; return ganThe(); }
   el.innerHTML = `<div class="khoi clay chon-nd">${CAP_HOC.map(([ten, ds]) => `<div class="cap-hoc"><b>${ten}</b><div class="nhom-chip">${ds.map(n => `<button class="chip" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(NHOM_TEN[n])}</button>`).join('')}</div></div>`).join('')}</div>
     <div id="ndTro"><div class="ghi" style="text-align:center;margin:18px">Cô chọn môn – khối lớp hoặc chuyên đề ở trên, máy sẽ hiện các trò chơi có sẵn nội dung phù hợp.</div></div>`;
   $$('.chon-nd .chip', el).forEach(b => b.onclick = () => { am('bam'); XEM.nhom = b.dataset.nhom; ghiLS(KEY_XEM, XEM); $$('.chon-nd .chip', el).forEach(x => x.setAttribute('aria-pressed', x === b)); veNd(); });
@@ -257,7 +278,7 @@ async function veXem() {
     $('#ndTro').innerHTML = '<div class="ghi" style="text-align:center;margin:18px">Đang tải thư viện…</div>';
     await taiMuc();
     if (XEM.nhom !== n || !$('#ndTro')) return;
-    const co = TRO.filter(t => !moiKhoi(t) && demBo(t, n) > 0), chung = TRO.filter(moiKhoi);
+    const co = xepTro(TRO.filter(t => !moiKhoi(t) && demBo(t, n) > 0)), chung = xepTro(TRO.filter(moiKhoi));
     $('#ndTro').innerHTML = `<h3 class="tieu-nd">🎯 Trò chơi có sẵn nội dung <b>${esc(NHOM_TEN[n])}</b></h3>
       ${co.length ? `<div class="luoi">${co.map(t => theTro(t, demBo(t, n) + ' bộ')).join('')}</div>` : '<div class="ghi">Chưa có bộ nào cho mục này.</div>'}
       <h3 class="tieu-nd">🌈 Trò dùng được cho mọi khối</h3><div class="luoi">${chung.map(t => theTro(t)).join('')}</div>`;
@@ -376,17 +397,18 @@ async function manChuanBi(tro) {
           const T = tim(b.dataset.doi), r = doi.find(x => x.tro === T.id).r;
           b.disabled = true;
           try {
-            const id = await luuBoNhanh(T, g.ten, r.nd);
+            const nhom = (g.nhom || []).filter(n => NHOM_TEN[n]), cd = chuDeBo(g);
+            const id = await luuBoNhanh(T, g.ten, { ...r.nd, ...(nhom.length ? { _nhom: nhom } : {}), ...(cd.length ? { _cd: cd } : {}) });
             const cT = CHON[T.id] = CHON[T.id] || {}; cT.bo = id; cT.loc = ''; ghiLS(KEY_CHON, CHON);
             h.tat(); bao('Đã tạo bộ “' + g.ten + '” cho trò ' + T.ten + '.'); location.hash = '#/tro/' + T.id;
           } catch (e) { b.disabled = false; bao('Chưa tạo được bộ: ' + e.message, 'loi'); }
         });
       }
       $('#xtChon', h.el).onclick = () => { c.bo = g.id; ghiLS(KEY_CHON, CHON); h.tat(); veBo(); am('bam'); };
-      $('#xtSua', h.el).onclick = () => { h.tat(); coSua ? soanBo(tro, g, veBo) : soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)) }, veBo); };
+      $('#xtSua', h.el).onclick = () => { h.tat(); coSua ? soanBo(tro, g, veBo) : soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)), nhom: g.nhom, cd: chuDeBo(g) }, veBo); };
     });
     $$('#dsBo [data-sua]').forEach(b => b.onclick = () => soanBo(tro, cacBo(tro).find(x => x.id === b.dataset.sua), veBo));
-    $$('#dsBo [data-chep]').forEach(b => b.onclick = () => { const g = cacBo(tro).find(x => x.id === b.dataset.chep); soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)) }, veBo); });
+    $$('#dsBo [data-chep]').forEach(b => b.onclick = () => { const g = cacBo(tro).find(x => x.id === b.dataset.chep); soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)), nhom: g.nhom, cd: chuDeBo(g) }, veBo); });
     $('#ghiBo').textContent = daTaiBo ? '' : 'Đang tải bộ câu hỏi của cô…';
     ghiCap();
   };
@@ -635,8 +657,27 @@ function soanBo(tro, bo, xong) {
   const h = hop(`<h2>${moi ? '✏️ Soạn bộ mới' : '✏️ Sửa bộ'}: ${esc(tro.ten)}</h2>
     <div class="cot"><label class="nhan">Tên bộ<input class="o-nhap" id="tenBo" value="${esc(bo ? bo.ten : '')}" placeholder="VD: Ôn tập Bài 5 – Khối 5"></label>
     <div class="ghi">${S.huongDan}</div><div id="vung"></div><ul class="kiem-tra" id="kt"></ul>
+    <div class="xep-kho"><label class="hang" style="cursor:pointer;font-weight:800"><input type="checkbox" id="coXep"> 📂 Xếp bộ này vào kho theo khối lớp / chủ đề để dễ tìm</label>
+      <div class="ghi" id="xepGhi">Không tích thì bộ nằm ở mục <b>👩‍🏫 Của cô</b>.</div>
+      <div id="xepChon" class="an"><div class="ghi" style="margin-top:6px">Khối lớp / chuyên đề:</div><div class="nhom-chip" id="xepNhom">${Object.entries(NHOM_TEN).map(([k, t]) => `<button type="button" class="chip nho" data-n="${k}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
+        <div class="ghi" style="margin-top:6px">Chủ đề:</div><div class="nhom-chip" id="xepCD">${CHU_DE.map(([k, t]) => `<button type="button" class="chip nho cd" data-c="${k}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div></div>
     <div class="hang"><button class="nut chinh" id="luu">💾 Lưu bộ</button>${moi ? '' : '<button class="nut" id="xoa">🗑️ Xoá bộ</button>'}<button class="nut mo" id="huy">Huỷ</button><span id="tt" class="ghi"></span></div></div>`, { rong: 760, dong: false });
   const vung = $('#vung', h.el);
+  // khối / chủ đề sẵn có: bộ của cô đã gắn, hoặc bộ chép từ thư viện
+  const nhomCu = (bo && bo.nd && bo.nd._nhom) || (bo && bo.nhom || []).filter(n => NHOM_TEN[n]);
+  const cdCu = (bo && bo.nd && bo.nd._cd) || (bo && bo.cd) || [];
+  $$('#xepNhom .chip', h.el).forEach(b => { b.setAttribute('aria-pressed', nhomCu.includes(b.dataset.n)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  $$('#xepCD .chip', h.el).forEach(b => { b.setAttribute('aria-pressed', cdCu.includes(b.dataset.c)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  $('#coXep', h.el).checked = !!(nhomCu.length || cdCu.length);
+  const hienXep = () => { const co = $('#coXep', h.el).checked; $('#xepChon', h.el).classList.toggle('an', !co); $('#xepGhi', h.el).classList.toggle('an', co); };
+  $('#coXep', h.el).onchange = hienXep; hienXep();
+  const ganNhan = nd => {
+    const o = { ...nd }; delete o._nhom; delete o._cd;
+    if (!$('#coXep', h.el).checked) return o;
+    const n = $$('#xepNhom .chip[aria-pressed=true]', h.el).map(b => b.dataset.n), c = $$('#xepCD .chip[aria-pressed=true]', h.el).map(b => b.dataset.c);
+    if (n.length) o._nhom = n; if (c.length) o._cd = c;
+    return o;
+  };
   let layND;
   if (S.giaoDien) layND = S.giaoDien(vung, bo && bo.nd);   // trò có ảnh: ô soạn riêng
   else {
@@ -658,6 +699,7 @@ function soanBo(tro, bo, xong) {
   };
   $('#luu', h.el).onclick = async () => {
     const ten = $('#tenBo', h.el).value.trim(), r = kiemTra();
+    if (r.nd) r.nd = ganNhan(r.nd);
     if (!ten) { $('#tt', h.el).innerHTML = '<span class="loi">Cô đặt tên cho bộ nhé.</span>'; return; }
     if (!r.nd || (r.loi || []).length) { $('#tt', h.el).innerHTML = '<span class="loi">Cô sửa các dòng báo đỏ ở trên nhé.</span>'; return; }
     $('#luu', h.el).disabled = true; $('#tt', h.el).textContent = 'Đang lưu lên Google Sheet…';
