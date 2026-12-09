@@ -1,7 +1,7 @@
 // Góc trò chơi – Cô Thùy Tin
 // Hai cách dùng: (1) trên máy cô, chiếu lên bảng; (2) cô gửi link ?choi=<trò>&bo=<bộ>, học sinh tự chơi trên máy mình.
 // Điểm gửi về Google Sheet nhận điểm phiếu (trang tính "TroChoi"); bộ câu cô soạn lưu ở trang tính "NoiDungTroChoi".
-import { $, $$, esc, the, hop, bao, am, amTat, datAm, phaoGiay, soVN, boDau } from './chung.js';
+import { $, $$, esc, the, hop, bao, am, amTat, datAm, phaoGiay, soVN, boDau, hinhHTML } from './chung.js';
 import { KHO } from './kho.js';
 import { coTheLay, layTuNganHang } from './nguon-nganhang.js';
 import nghieng from './tro/nghieng.js';
@@ -91,6 +91,7 @@ const CAP_HOC = [['🌱 Tiểu học', ['cn3', 'cn4', 'cn5', 'tin3', 'tin4', 'ti
 const moiKhoi = t => !t.coBo || t.id === 'cobao';   // trò không cần nội dung theo bài → dùng được cho mọi khối
 const TV = {}; let MUC_TV = null;
 async function taiTV(id) {
+  if (!TV[id] && !['nghieng', 'timtu', 'ochu', 'duoihinh', 'latthe', 'sapxep', 'matthu', 'bienmat'].includes(id)) TV[id] = Promise.resolve([]);   // trò không có thư viện
   if (!TV[id]) TV[id] = fetch('kho/' + id + '.json').then(r => r.ok ? r.json() : []).catch(() => []);
   return TV[id];
 }
@@ -168,6 +169,31 @@ function hopDangXuat() {
     <div class="hang"><button class="nut" id="dx">Đăng xuất</button><button class="nut mo" id="dong">Đóng</button></div>`, { rong: 420 });
   $('#dong', h.el).onclick = h.tat;
   $('#dx', h.el).onclick = () => { GV = null; DS_LOP = []; ghiLS(KEY_GV, null); h.tat(); veLai(); };
+}
+
+/* ===== Xem trước nội dung một bộ (từ khoá, câu hỏi…) ===== */
+const sachTT = x => String(x == null ? '' : x).replace(/<[^>]+>/g, '').trim();
+/** Vài mục đầu tiên của bộ – hiện ngay dưới tên bộ */
+function nganBo(nd) {
+  if (!nd) return '';
+  const ds = nd.tu ? nd.tu.map(t => typeof t === 'string' ? t : t.tu) : nd.hang ? nd.hang.map(h => h.dap) : nd.cap ? nd.cap.map(c => c.a + ' ↔ ' + c.b)
+    : nd.cau && nd.cau[0] && nd.cau[0].dap ? nd.cau.map(c => c.dap) : nd.cau ? nd.cau.map(c => c.hoi) : nd.bai ? nd.bai.map(b => b.ten) : nd.hinh ? nd.hinh : nd.lenh ? nd.lenh : [];
+  const n = nd.cau && !nd.cau[0].dap ? 2 : nd.hinh ? 14 : 6;
+  return ds.slice(0, n).map(sachTT).join(nd.hinh ? ' ' : ' • ') + (ds.length > n ? ' …' : '');
+}
+/** Toàn bộ nội dung – trong hộp Xem */
+function dayBo(nd) {
+  if (!nd) return '<p class="ghi">Bộ này chưa có nội dung.</p>';
+  const li = a => '<ol class="xt-ds">' + a.map(x => `<li>${x}</li>`).join('') + '</ol>';
+  if (nd.hang) return `<p>🔑 Từ khoá hàng dọc: <b class="xt-khoa">${esc(nd.khoa)}</b></p>` + li(nd.hang.map(h => `${esc(sachTT(h.hoi))} → <b>${esc(h.dap)}</b>`));
+  if (nd.tu) return `<div class="xt-chip">${nd.tu.map(t => typeof t === 'string' ? `<span>${esc(t)}</span>` : `<span title="${esc(t.goiy || '')}"><b>${esc(t.tu)}</b>${t.goiy ? ' – ' + esc(sachTT(t.goiy)) : ''}</span>`).join('')}</div>`;
+  if (nd.cap) return li(nd.cap.map(c => `${esc(c.a)} ↔ <b>${esc(c.b)}</b>`));
+  if (nd.cau && nd.cau[0] && nd.cau[0].dap) return li(nd.cau.map(c => `<span class="emo">${(c.hinh || []).map(esc).join(' + ')}</span> → <b>${esc(c.dap)}</b>${c.goiy ? ' <span class="ghi">(' + esc(c.goiy) + ')</span>' : ''}`));
+  if (nd.cau) return li(nd.cau.map(c => `${esc(sachTT(c.hoi))}<br><span class="xt-dung">✓ ${esc(sachTT(c.dung))}</span>${c.sai ? ` <span class="xt-sai">✗ ${esc(sachTT(c.sai))}</span>` : ''}`));
+  if (nd.bai) return nd.bai.map(b => `<h4>${esc(b.ten)}</h4>` + li(b.buoc.map(esc))).join('');
+  if (nd.hinh) return `<div class="xt-hinh">${nd.hinh.map(h => hinhHTML(h)).join('')}</div>`;
+  if (nd.lenh) return li(nd.lenh.map(esc));
+  return '';
 }
 
 /* ===== Trang chủ ===== */
@@ -287,13 +313,26 @@ async function manChuanBi(tro) {
     $('#dsBo').innerHTML = ds.length ? ds.map(b => {
       const tt = (b.nd ? tro.tomTat(b.nd) : (b.mota || '')) + (b.nhom && b.nhom[0] !== 'tatca' && !c.loc ? ' • ' + b.nhom.map(n => NHOM_TEN[n]).join(', ') : '');
       const loai = { san: ['Kho sẵn', ''], tv: ['Thư viện', 'tv'], co: ['Của cô', 'co'], may: ['Chỉ trên máy này', 'co'], cl: ['ClassLive', 'cl'] }[b.loai];
-      return `<div class="bo" role="radio" tabindex="0" aria-checked="${b.id === c.bo}" data-id="${esc(b.id)}"><div class="ten-bo">${esc(b.ten)}<small>${esc(tt)}</small></div>
+      return `<div class="bo" role="radio" tabindex="0" aria-checked="${b.id === c.bo}" data-id="${esc(b.id)}"><div class="ten-bo">${esc(b.ten)}<small>${esc(tt)}</small>${b.nd ? `<span class="xt-ngan">${esc(nganBo(b.nd))}</span>` : ''}</div>
+        <button class="nut nho" data-xem="${esc(b.id)}" title="Xem toàn bộ nội dung">👁 Xem</button>
         <span class="loai ${loai[1]}">${loai[0]}</span>${b.loai === 'co' || b.loai === 'may' ? `<button class="nut nho" data-sua="${esc(b.id)}" title="Sửa">✏️</button>` : ''}
         ${b.loai === 'san' || b.loai === 'tv' ? `<button class="nut nho mo" data-chep="${esc(b.id)}" title="Chép bộ này ra để sửa thành bộ của cô">⧉</button>` : ''}</div>`;
     }).join('') : '<div class="ghi" style="padding:10px">Không có bộ nào khớp. Cô chọn “Tất cả” hoặc xoá ô tìm kiếm nhé.</div>';
     $$('#dsBo .bo').forEach(el => {
       el.onclick = e => { if (e.target.closest('button')) return; c.bo = el.dataset.id; $$('#dsBo .bo').forEach(x => x.setAttribute('aria-checked', x === el)); am('bam'); ghiCap(); };
       el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } };
+    });
+    $$('#dsBo [data-xem]').forEach(b => b.onclick = async () => {
+      const g = cacBo(tro).find(x => x.id === b.dataset.xem); if (!g) return;
+      if (g.loai === 'cl') await napClassLive(g);
+      const coSua = g.loai === 'co' || g.loai === 'may';
+      const h = hop(`<h2>${tro.icon} ${esc(g.ten)}</h2><div class="ghi">${esc(tro.ten)} • ${esc(g.nd ? tro.tomTat(g.nd) : '')}${g.nhom && g.nhom[0] !== 'tatca' ? ' • ' + g.nhom.map(n => NHOM_TEN[n]).join(', ') : ''}</div>
+        <div class="xt-nd">${dayBo(g.nd)}</div>
+        <div class="hang" style="margin-top:12px"><button class="nut chinh" id="xtChon">✔ Chọn bộ này</button>
+          <button class="nut" id="xtSua">${coSua ? '✏️ Sửa bộ' : '⧉ Chép ra để sửa'}</button><button class="nut mo" id="xtDong">Đóng</button></div>`, { rong: 720 });
+      $('#xtDong', h.el).onclick = h.tat;
+      $('#xtChon', h.el).onclick = () => { c.bo = g.id; ghiLS(KEY_CHON, CHON); h.tat(); veBo(); am('bam'); };
+      $('#xtSua', h.el).onclick = () => { h.tat(); coSua ? soanBo(tro, g, veBo) : soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)) }, veBo); };
     });
     $$('#dsBo [data-sua]').forEach(b => b.onclick = () => soanBo(tro, cacBo(tro).find(x => x.id === b.dataset.sua), veBo));
     $$('#dsBo [data-chep]').forEach(b => b.onclick = () => { const g = cacBo(tro).find(x => x.id === b.dataset.chep); soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)) }, veBo); });
