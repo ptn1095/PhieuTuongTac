@@ -50,6 +50,9 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyToo
 - Bộ câu cô tự soạn (nút **Soạn bộ mới**) lưu ở trang tính **NoiDungTroChoi**. Cần mã `tools/NhanDiem.gs` bản mới: dán lại vào Apps Script → Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới → Triển khai (link nhận điểm giữ nguyên).
 - Nút **📚 Lấy từ Ngân hàng câu hỏi** (trò Nghiêng đầu, Tìm từ khoá, Ô chữ, Giải mật thư, Lật thẻ): chọn môn, khối, bài (đề cương ôn tập học kì xếp đầu) → máy tự đổi câu thành bộ của trò.
 - Học sinh mở link trên máy đã nhớ tên thấy lời chào và nút **🔄 Đổi tên – Lớp** (bạn khác dùng chung máy); tên nhớ chung cho mọi trò.
+- Cô đăng nhập thì trang chủ hiện **📜 Lượt chơi đang mở** của mọi trò: xem lớp nào đang chơi, mở lại link, kết thúc từng lượt hoặc **⏹ Kết thúc tất cả**.
+- *Lật thẻ*: cô chọn **số cặp thẻ** (4–12, hoặc theo mức độ); số cặp đi kèm link giao cho học sinh.
+- Nền màn chơi: pastel loang màu, hình máy tính, chuột, bàn phím, bút, sách và chữ CoThuyTin trắng mờ (`trochoi/nen.svg`).
 - Trò *Nghiêng đầu* dùng webcam, nhận diện ngay trên máy (MediaPipe), không gửi hình đi đâu. Không có webcam thì chơi bằng phím A/D, ←/→.
 
 ## Ngân hàng câu hỏi

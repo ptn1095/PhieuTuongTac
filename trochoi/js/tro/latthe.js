@@ -7,6 +7,7 @@ export default {
   mota: 'Lật hai thẻ một lần, tìm các cặp đi với nhau: thiết bị và tên gọi, phím tắt và công dụng…',
   cach: 'Các thẻ úp xuống. Mỗi lần em lật <b>2 thẻ</b>: nếu hai thẻ là một cặp (ví dụ 🖱️ và “Chuột”) thì thẻ được giữ lại, không thì úp xuống. Tìm hết các cặp với <b>ít lượt lật nhất</b>.',
   coBo: true,
+  soCap: [4, 6, 8, 10, 12],   // cô chọn số cặp thẻ hiện ra (bỏ trống = theo mức độ)
   tomTat: nd => (nd.cap || []).length + ' cặp',
   soan: {
     huongDan: 'Mỗi dòng một cặp, hai vế cách nhau bằng dấu | (hoặc dán 2 cột từ Excel). Vế có thể là emoji hoặc chữ ngắn. Cần ít nhất 4 cặp.',
@@ -16,11 +17,12 @@ export default {
     viet: nd => (nd.cap || []).map(c => c.a + ' | ' + c.b).join('\n')
   },
   choi(san, ctx) {
-    const n = Math.min(ctx.nd.cap.length, { de: 6, vua: 8, kho: 10 }[ctx.md]), giay = { de: 150, vua: 180, kho: 200 }[ctx.md];
+    const mac = { de: 6, vua: 8, kho: 10 }[ctx.md], n = Math.min(ctx.nd.cap.length, +ctx.soCap || mac);
+    const giay = Math.max(90, { de: 150, vua: 180, kho: 200 }[ctx.md] + 15 * (n - mac));   // nhiều cặp hơn thì thêm giờ
     const cap = tron(ctx.nd.cap).slice(0, n);
     const the = tron(cap.flatMap((c, i) => [{ i, t: c.a }, { i, t: c.b }]));
     let mo = [], tim = 0, luot = 0, khoa = false, xong_ = false, dh;
-    const cot = the.length <= 12 ? 4 : the.length <= 16 ? 4 : 5;
+    const cot = the.length <= 16 ? 4 : the.length <= 20 ? 5 : 6;
     san.innerHTML = `<div class="lt-luoi" style="grid-template-columns:repeat(${cot},1fr)">${the.map((x, k) => `<button class="lt" data-k="${k}"><div class="lt-trong"><div class="lt-sau">?</div><div class="lt-truoc ${x.t.length > 10 ? 'dai' : ''}">${hinhHTML(x.t, 'lt-h')}</div></div></button>`).join('')}</div>`;
     ctx.tt.innerHTML = '<span class="dem" id="dh"></span><span class="diem-tam" id="dt">Lượt: 0</span>';
     const ket = () => { xong_ = true; dh.dung();
