@@ -4,6 +4,8 @@
 import { $, $$, esc, the, hop, bao, am, amTat, datAm, phaoGiay, soVN, boDau, hinhHTML } from './chung.js';
 import { KHO } from './kho.js';
 import { coTheLay, layTuNganHang } from './nguon-nganhang.js';
+import { taoXlsx, taiXuong } from './xlsx.js';
+import { doiDuoc } from './doitro.js';
 import nghieng from './tro/nghieng.js';
 import timtu from './tro/timtu.js';
 import ochu from './tro/ochu.js';
@@ -196,6 +198,30 @@ function dayBo(nd) {
   return '';
 }
 
+/* Chủ đề (đoán theo tên và nội dung bộ) */
+const CHU_DE = [
+  ['thietbi', '💻 Máy tính, thiết bị', /may tinh|thiet bi|ban phim|chuot|man hinh|phan cung|phan mem|cpu|o cung|may in|laptop|webcam/],
+  ['internet', '🌐 Internet, an toàn mạng', /internet|mang may tinh|website|trang web|thu dien tu|email|tim kiem|an toan|mat khau|trinh duyet|wifi/],
+  ['vanban', '📝 Soạn thảo, trình chiếu', /soan thao|van ban|trinh chieu|trang chieu|dinh dang|powerpoint|slide|phong chu|hieu ung/],
+  ['bangtinh', '📊 Bảng tính', /bang tinh|o tinh|cong thuc|countif|sumif|\bsum\b|bieu do|excel|dia chi o/],
+  ['laptrinh', '🧩 Lập trình, thuật toán', /lap trinh|thuat toan|scratch|khoi lenh|vong lap|cau truc lap|re nhanh|chuong trinh|makecode|bien nho|su kien/],
+  ['thongtin', '💡 Thông tin, tệp, thư mục', /thong tin|tep|thu muc|du lieu|luu tru|so do/],
+  ['congnghe', '🔧 Công nghệ đời sống', /den hoc|quat dien|hoa|cay canh|do dung|san pham|thiet ke|lap rap|mo hinh|may thu|ti vi|sang che/],
+  ['ontap', '📘 Ôn tập, đề cương', /on tap|de cuong|hoc ki|danh gia/]
+];
+const CHU_CUA = new WeakMap();
+function chuDeBo(b) {
+  if (CHU_CUA.has(b)) return CHU_CUA.get(b);
+  const ten = boDau(b.ten.toLowerCase()), nd = boDau((ten + ' ' + (b.mota || '') + ' ' + (b.nd ? JSON.stringify(b.nd) : '')).toLowerCase());
+  const r = CHU_DE.filter(([k, , re]) => re.test(k === 'ontap' ? ten : nd)).map(x => x[0]);
+  CHU_CUA.set(b, r); return r;
+}
+/* ⭐ Bộ hay dùng: nhớ trên máy, luôn xếp lên đầu */
+const KEY_SAO = 'gtc_sao';
+const SAO = docLS(KEY_SAO, {});
+const coSao = (t, id) => (SAO[t] || []).includes(id);
+const doiSao = (t, id) => { const a = SAO[t] = SAO[t] || []; const i = a.indexOf(id); i < 0 ? a.unshift(id) : a.splice(i, 1); ghiLS(KEY_SAO, SAO); return i < 0; };
+
 /* ===== Trang chủ ===== */
 const KEY_XEM = 'gtc_xem';
 let XEM = docLS(KEY_XEM, { kieu: 'tro', nhom: '' });
@@ -253,7 +279,7 @@ async function manChuanBi(tro) {
       <section class="khoi clay cot">
         <div class="dau-tro"><div class="icon emo" style="background:${tro.mau}">${tro.icon}</div><div><h2>${esc(tro.ten)}</h2><div class="ghi">${esc(tro.mota)}</div></div></div>
         <div class="cach">${tro.cach}</div>
-        ${tro.coBo ? `<h3>📚 Chọn bộ câu hỏi</h3><div class="loc-bo"><div class="nhom-chip" id="locBo"></div><input class="o-nhap" id="timBo" placeholder="🔎 Tìm theo tên bài…"></div><div class="ds-bo" id="dsBo"></div>
+        ${tro.coBo ? `<h3>📚 Chọn bộ câu hỏi</h3><div class="loc-bo"><div class="nhom-chip" id="locBo"></div><div class="nhom-chip" id="locCD"></div><input class="o-nhap" id="timBo" placeholder="🔎 Tìm theo tên bài…"></div><div class="ds-bo" id="dsBo"></div>
           <div class="hang"><button class="nut nho tim" id="soanMoi">✏️ Soạn bộ mới</button>${coTheLay(tro) ? '<button class="nut nho troi" id="layNH">📚 Lấy từ Ngân hàng câu hỏi</button>' : ''}<span class="ghi" id="ghiBo"></span></div>` : ''}
       </section>
       <section class="khoi clay cot">
@@ -302,18 +328,25 @@ async function manChuanBi(tro) {
     const tat = cacBo(tro);
     // chip lọc: Tất cả • Của cô • các khối / chuyên đề có bộ
     const coNhom = Object.keys(NHOM_TEN).filter(n => tat.some(b => (b.nhom || []).includes(n)));
-    if (c.loc && c.loc !== 'co' && c.loc !== 'cl' && !coNhom.includes(c.loc)) c.loc = '';
-    const chips = [['', 'Tất cả'], ...(tat.some(b => b.loai === 'co' || b.loai === 'may') ? [['co', '⭐ Của cô']] : []), ...coNhom.map(n => [n, NHOM_TEN[n]]), ...(tat.some(b => b.loai === 'cl') ? [['cl', 'ClassLive']] : [])];
+    if (c.loc && !['co', 'cl', 'sao'].includes(c.loc) && !coNhom.includes(c.loc)) c.loc = '';
+    const chips = [['', 'Tất cả'], ...((SAO[tro.id] || []).some(id => tat.some(b => b.id === id)) ? [['sao', '⭐ Hay dùng']] : []), ...(tat.some(b => b.loai === 'co' || b.loai === 'may') ? [['co', '👩‍🏫 Của cô']] : []), ...coNhom.map(n => [n, NHOM_TEN[n]]), ...(tat.some(b => b.loai === 'cl') ? [['cl', 'ClassLive']] : [])];
     $('#locBo').innerHTML = chips.map(([k, t]) => `<button class="chip nho" data-loc="${k}" aria-pressed="${(c.loc || '') === k}">${esc(t)}</button>`).join('');
     $$('#locBo .chip').forEach(b => b.onclick = () => { c.loc = b.dataset.loc; ghiLS(KEY_CHON, CHON); am('bam'); veBo(); });
     const tu = boDau($('#timBo').value.trim().toLowerCase());
-    const ds = tat.filter(b => (!c.loc || (c.loc === 'co' ? (b.loai === 'co' || b.loai === 'may') : c.loc === 'cl' ? b.loai === 'cl' : (b.nhom || []).includes(c.loc) || (b.nhom || []).includes('tatca')))
-      && (!tu || boDau(b.ten.toLowerCase()).includes(tu)));
+    const quaKhoi = tat.filter(b => !c.loc || (c.loc === 'sao' ? coSao(tro.id, b.id) : c.loc === 'co' ? (b.loai === 'co' || b.loai === 'may') : c.loc === 'cl' ? b.loai === 'cl' : (b.nhom || []).includes(c.loc) || (b.nhom || []).includes('tatca')));
+    // chip chủ đề: chỉ hiện chủ đề có bộ trong phần đang lọc
+    const coCD = CHU_DE.filter(([k]) => quaKhoi.some(b => chuDeBo(b).includes(k)));
+    if (c.cd && !coCD.some(x => x[0] === c.cd)) c.cd = '';
+    $('#locCD').innerHTML = coCD.length > 1 ? '<span class="ghi">Chủ đề:</span>' + [['', 'Mọi chủ đề'], ...coCD].map(([k, t]) => `<button class="chip nho cd" data-cd="${k}" aria-pressed="${(c.cd || '') === k}">${esc(t)}</button>`).join('') : '';
+    $$('#locCD .chip').forEach(b => b.onclick = () => { c.cd = b.dataset.cd; ghiLS(KEY_CHON, CHON); am('bam'); veBo(); });
+    const ds = quaKhoi.filter(b => (!c.cd || chuDeBo(b).includes(c.cd)) && (!tu || boDau(b.ten.toLowerCase()).includes(tu)))
+      .map((b, i) => [b, i]).sort((x, y) => coSao(tro.id, y[0].id) - coSao(tro.id, x[0].id) || x[1] - y[1]).map(x => x[0]);   // ⭐ lên đầu
     if (!ds.some(b => b.id === c.bo) && !(tu && tat.some(b => b.id === c.bo))) c.bo = ds[0] && ds[0].id;
     $('#dsBo').innerHTML = ds.length ? ds.map(b => {
       const tt = (b.nd ? tro.tomTat(b.nd) : (b.mota || '')) + (b.nhom && b.nhom[0] !== 'tatca' && !c.loc ? ' • ' + b.nhom.map(n => NHOM_TEN[n]).join(', ') : '');
       const loai = { san: ['Kho sẵn', ''], tv: ['Thư viện', 'tv'], co: ['Của cô', 'co'], may: ['Chỉ trên máy này', 'co'], cl: ['ClassLive', 'cl'] }[b.loai];
-      return `<div class="bo" role="radio" tabindex="0" aria-checked="${b.id === c.bo}" data-id="${esc(b.id)}"><div class="ten-bo">${esc(b.ten)}<small>${esc(tt)}</small>${b.nd ? `<span class="xt-ngan">${esc(nganBo(b.nd))}</span>` : ''}</div>
+      const sao = coSao(tro.id, b.id);
+      return `<div class="bo${sao ? ' co-sao' : ''}" role="radio" tabindex="0" aria-checked="${b.id === c.bo}" data-id="${esc(b.id)}"><button class="nut-sao" data-sao="${esc(b.id)}" title="${sao ? 'Bỏ đánh dấu hay dùng' : 'Đánh dấu bộ hay dùng (luôn lên đầu)'}" aria-pressed="${sao}">${sao ? '★' : '☆'}</button><div class="ten-bo">${esc(b.ten)}<small>${esc(tt)}</small>${b.nd ? `<span class="xt-ngan">${esc(nganBo(b.nd))}</span>` : ''}</div>
         <button class="nut nho" data-xem="${esc(b.id)}" title="Xem toàn bộ nội dung">👁 Xem</button>
         <span class="loai ${loai[1]}">${loai[0]}</span>${b.loai === 'co' || b.loai === 'may' ? `<button class="nut nho" data-sua="${esc(b.id)}" title="Sửa">✏️</button>` : ''}
         ${b.loai === 'san' || b.loai === 'tv' ? `<button class="nut nho mo" data-chep="${esc(b.id)}" title="Chép bộ này ra để sửa thành bộ của cô">⧉</button>` : ''}</div>`;
@@ -322,15 +355,33 @@ async function manChuanBi(tro) {
       el.onclick = e => { if (e.target.closest('button')) return; c.bo = el.dataset.id; $$('#dsBo .bo').forEach(x => x.setAttribute('aria-checked', x === el)); am('bam'); ghiCap(); };
       el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } };
     });
+    $$('#dsBo [data-sao]').forEach(b => b.onclick = () => { const co = doiSao(tro.id, b.dataset.sao); am('bam'); bao(co ? '⭐ Đã đánh dấu bộ hay dùng, bộ này luôn nằm trên cùng.' : 'Đã bỏ đánh dấu.'); veBo(); });
     $$('#dsBo [data-xem]').forEach(b => b.onclick = async () => {
       const g = cacBo(tro).find(x => x.id === b.dataset.xem); if (!g) return;
       if (g.loai === 'cl') await napClassLive(g);
       const coSua = g.loai === 'co' || g.loai === 'may';
       const h = hop(`<h2>${tro.icon} ${esc(g.ten)}</h2><div class="ghi">${esc(tro.ten)} • ${esc(g.nd ? tro.tomTat(g.nd) : '')}${g.nhom && g.nhom[0] !== 'tatca' ? ' • ' + g.nhom.map(n => NHOM_TEN[n]).join(', ') : ''}</div>
         <div class="xt-nd">${dayBo(g.nd)}</div>
+        <div id="xtDoi"></div>
         <div class="hang" style="margin-top:12px"><button class="nut chinh" id="xtChon">✔ Chọn bộ này</button>
           <button class="nut" id="xtSua">${coSua ? '✏️ Sửa bộ' : '⧉ Chép ra để sửa'}</button><button class="nut mo" id="xtDong">Đóng</button></div>`, { rong: 720 });
       $('#xtDong', h.el).onclick = h.tat;
+      // Một bộ dùng cho nhiều trò
+      const doi = doiDuoc(tro.id, g.nd);
+      if (doi.length) {
+        $('#xtDoi', h.el).innerHTML = `<h4 style="margin:12px 0 6px">🔁 Dùng nội dung này cho trò khác</h4><div class="nhom-chip">${doi.map(({ tro: t, r }) => { const T = tim(t);
+          return `<button class="nut nho${r.nd ? '' : ' mo'}" data-doi="${t}" ${r.nd ? '' : 'disabled'} title="${esc(r.nd ? 'Tạo bộ ' + r.so + ' cho trò ' + T.ten : r.loi)}">${T.icon} ${esc(T.ten)}${r.nd ? ' <small>(' + esc(r.so) + ')</small>' : ''}</button>`; }).join('')}</div>
+          <div class="ghi">Máy tạo một bộ mới (của cô) cho trò đó từ các câu hỏi – đáp án ở trên, rồi chuyển sang trò đó. Nút mờ là bộ này chưa đủ nội dung hợp với trò.</div>`;
+        $$('[data-doi]', h.el).forEach(b => b.onclick = async () => {
+          const T = tim(b.dataset.doi), r = doi.find(x => x.tro === T.id).r;
+          b.disabled = true;
+          try {
+            const id = await luuBoNhanh(T, g.ten, r.nd);
+            const cT = CHON[T.id] = CHON[T.id] || {}; cT.bo = id; cT.loc = ''; ghiLS(KEY_CHON, CHON);
+            h.tat(); bao('Đã tạo bộ “' + g.ten + '” cho trò ' + T.ten + '.'); location.hash = '#/tro/' + T.id;
+          } catch (e) { b.disabled = false; bao('Chưa tạo được bộ: ' + e.message, 'loi'); }
+        });
+      }
       $('#xtChon', h.el).onclick = () => { c.bo = g.id; ghiLS(KEY_CHON, CHON); h.tat(); veBo(); am('bam'); };
       $('#xtSua', h.el).onclick = () => { h.tat(); coSua ? soanBo(tro, g, veBo) : soanBo(tro, { ten: g.ten + ' (bản của cô)', nd: JSON.parse(JSON.stringify(g.nd)) }, veBo); };
     });
@@ -467,17 +518,67 @@ async function veLuotMo(moi) {
     ${dsMo.map(({ t, l }, k) => { const ds = dongCuaLuot(l, (diem || []).filter(r => r[3] === t.ten));
       return `<div class="ls-luot"><div class="ls-dau"><span class="emo lm-icon">${t.icon}</span><b>${esc(t.ten)}</b><span>${esc(l.nd.boTen || '')}${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' cặp' : ''}</span>
         <span class="ghi">🕒 mở ${gio(l.nd.mo)} • ${ds.length} lượt chơi</span>
-        <span class="ls-nut"><button class="nut nho" data-link="${k}">🔗 Link</button><button class="nut nho chinh" data-kt="${k}">⏹ Kết thúc</button></span></div>
+        <span class="ls-nut"><button class="nut nho" data-kqmo="${k}">📊 Kết quả</button><button class="nut nho" data-link="${k}">🔗 Link</button><button class="nut nho chinh" data-kt="${k}">⏹ Kết thúc</button></span></div>
         <div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`; }).join('')}</section>`;
   $('#lmTai').onclick = () => veLuotMo(true);
   $$('[data-kt]', el).forEach(b => b.onclick = async () => { const { l } = dsMo[b.dataset.kt]; if (!confirm('Kết thúc lượt chơi này? Học sinh mở link sẽ không chơi được nữa.')) return; b.disabled = true; await ketThucLuot(l); veLuotMo(); });
   $$('[data-link]', el).forEach(b => b.onclick = () => { const { t, l } = dsMo[b.dataset.link]; giaoLink(t, null, null, () => veLuotMo(), l); });
+  $$('[data-kqmo]', el).forEach(b => b.onclick = () => { const { t, l } = dsMo[b.dataset.kqmo]; ketQuaLop(t.ten + ' – ' + (l.nd.boTen || '') + ' (' + gio(l.nd.mo) + ')', dongCuaLuot(l, (diem || []).filter(r => r[3] === t.ten))); });
   $('#lmTatHet').onclick = async () => {
     if (!confirm('Kết thúc tất cả ' + dsMo.length + ' lượt chơi đang mở? Học sinh mở các link này sẽ không chơi được nữa.')) return;
     $('#lmTatHet').disabled = true; let loi = 0;
     for (const { l } of dsMo) { if (!(await ketThucLuot(l, true))) loi++; }
     bao(loi ? 'Còn ' + loi + ' lượt chưa kết thúc được, cô kiểm tra mạng rồi thử lại.' : 'Đã kết thúc tất cả ' + dsMo.length + ' lượt chơi.', loi ? 'loi' : '');
     veLuotMo();
+  };
+}
+/** Ghép các câu em làm sai vào cột chi tiết: " • Sai: câu 1; câu 2" (đọc lại ở Kết quả lớp) */
+const ganSai = sai => sai && sai.length ? ' • Sai: ' + sai.slice(0, 12).map(t => String(t).replace(/<[^>]+>/g, '').replace(/[;•]/g, ',').replace(/\s+/g, ' ').trim().slice(0, 60)).join('; ') : '';
+const docSai = ct => { const m = String(ct || '').match(/• Sai: (.*)$/); return m ? m[1].split('; ').filter(Boolean) : []; };
+const boSai = ct => String(ct || '').replace(/ • Sai: .*$/, '');
+const soDiem = v => { const d = Number(String(v).replace(',', '.')); return isNaN(d) ? null : d; };
+/** Hộp Kết quả lớp: ai làm tốt, câu nào cả lớp hay sai, xuất Excel. dong = các dòng điểm trang tính TroChoi */
+function ketQuaLop(tieuDe, dong) {
+  const lops = [...new Set(dong.map(r => r[2] || '?'))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+  let lop = '';
+  const tinh = () => {
+    const ds = dong.filter(r => !lop || (r[2] || '?') === lop), hs = new Map(), cau = new Map();
+    ds.forEach(r => {
+      const ten = r[8] || r[1] || '?', k = ten.toLowerCase() + '|' + r[2], d = soDiem(r[5]);
+      if (!hs.has(k)) hs.set(k, { ten, lop: r[2] || '', lan: 0, cao: null, cuoi: null, luc: '', ct: '' });
+      const h = hs.get(k); h.lan++; if (d != null && (h.cao == null || d > h.cao)) h.cao = d;
+      if (!h.luc || new Date(r[0]) >= new Date(h.luc)) { h.luc = r[0]; h.cuoi = d; h.ct = boSai(r[6]); }
+      docSai(r[6]).forEach(c => cau.set(c, (cau.get(c) || 0) + 1));
+    });
+    const dsHS = [...hs.values()].sort((a, b) => (b.cao ?? -1) - (a.cao ?? -1) || a.ten.localeCompare(b.ten, 'vi'));
+    const dsCau = [...cau.entries()].sort((a, b) => b[1] - a[1]);
+    const diem = dsHS.map(h => h.cao).filter(v => v != null);
+    return { ds, dsHS, dsCau, tb: diem.length ? diem.reduce((a, b) => a + b, 0) / diem.length : null, cao: diem.length ? Math.max(...diem) : null };
+  };
+  const h = hop(`<h2>📊 Kết quả: ${esc(tieuDe)}</h2><div class="nhom-chip" id="kqLop"></div><div id="kqND"></div>
+    <div class="hang" style="margin-top:12px"><button class="nut chinh" id="kqXuat">⬇ Xuất Excel</button><button class="nut mo" id="kqDong">Đóng</button></div>`, { rong: 820 });
+  $('#kqDong', h.el).onclick = h.tat;
+  const ve = () => {
+    $('#kqLop', h.el).innerHTML = lops.length > 1 ? [['', 'Tất cả lớp'], ...lops.map(l => [l, l])].map(([k, t]) => `<button class="chip nho" data-l="${esc(k)}" aria-pressed="${lop === k}">${esc(t)}</button>`).join('') : '';
+    $$('#kqLop .chip', h.el).forEach(b => b.onclick = () => { lop = b.dataset.l; ve(); });
+    const r = tinh(), n = r.ds.length;
+    $('#kqND', h.el).innerHTML = !n ? '<p class="ghi">Chưa có học sinh nào chơi.</p>' : `
+      <div class="kq-tong"><span><b>${r.dsHS.length}</b> em</span><span><b>${n}</b> lượt chơi</span>${r.tb != null ? `<span>TB (điểm cao nhất mỗi em) <b>${soVN(Math.round(r.tb * 10) / 10)}</b></span>` : ''}${r.cao != null ? `<span>Cao nhất <b>${soVN(r.cao)}</b></span>` : ''}</div>
+      <div class="kq-2cot"><div><h4>🏅 Học sinh</h4><div class="kq-bang"><table><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Cao nhất</th><th>Lần chơi</th></tr>
+        ${r.dsHS.map((x, i) => `<tr><td>${i + 1}</td><td title="${esc(x.ct)}">${esc(x.ten)}</td><td>${esc(x.lop)}</td><td><b>${x.cao == null ? '' : soVN(x.cao)}</b></td><td>${x.lan}</td></tr>`).join('')}</table></div></div>
+      <div><h4>❗ Câu / từ hay sai</h4>${r.dsCau.length ? `<div class="kq-bang"><table><tr><th>Câu / từ</th><th>Số lần sai</th></tr>${r.dsCau.map(([c, k]) => `<tr><td>${esc(c)}</td><td><span class="kq-thanh" style="--w:${Math.round(100 * k / r.dsCau[0][1])}%"></span>${k}</td></tr>`).join('')}</table></div>`
+        : '<p class="ghi">Chưa có dữ liệu câu sai (chỉ có ở các lượt chơi từ hôm nay trở đi, với các trò Nghiêng đầu, Tìm từ, Ô chữ, Mật thư, Đuổi hình).</p>'}</div></div>`;
+  };
+  ve();
+  $('#kqXuat', h.el).onclick = () => {
+    const r = tinh();
+    const blob = taoXlsx([
+      { ten: 'Học sinh', rong: [5, 28, 8, 10, 10, 10, 20, 40], hang: [['STT', 'Họ và tên', 'Lớp', 'Điểm cao nhất', 'Điểm lần cuối', 'Số lần chơi', 'Lần cuối lúc', 'Chi tiết lần cuối'],
+        ...r.dsHS.map((x, i) => [i + 1, x.ten, x.lop, x.cao ?? '', x.cuoi ?? '', x.lan, gio(x.luc), x.ct])] },
+      { ten: 'Câu hay sai', rong: [60, 12], hang: [['Câu / từ', 'Số lần sai'], ...r.dsCau] },
+      { ten: 'Các lượt chơi', rong: [18, 26, 8, 20, 30, 8, 40, 10], hang: [['Thời gian', 'Họ tên', 'Lớp', 'Trò chơi', 'Bộ câu', 'Điểm', 'Chi tiết', 'Chơi ở'],
+        ...r.ds.map(x => [gio(x[0]), x[8] || x[1], x[2], x[3], x[4], soDiem(x[5]) ?? '', x[6], x[7]])] }]);
+    taiXuong(blob, ('Ket qua ' + tieuDe + (lop ? ' ' + lop : '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w\- ]+/g, ' ').replace(/\s+/g, '_').slice(0, 80) + '.xlsx');
   };
 }
 async function veLichSu(tro, moi) {
@@ -495,20 +596,22 @@ async function veLichSu(tro, moi) {
     return `<div class="ls-luot${l.nd.dong ? ' xong' : ''}"><div class="ls-dau"><span class="ls-tt">${l.nd.dong ? '⏹ Đã kết thúc' : '🟢 Đang mở'}</span>
       <b>${esc(l.nd.boTen || tro.ten)}</b>${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' cặp' : ''}
       <span class="ghi">🕒 ${gio(l.nd.mo)}${l.nd.dong ? ' → ' + gio(l.nd.dong) : ''} • ${ds.length} lượt chơi</span>
-      <span class="ls-nut">${l.nd.dong ? '' : `<button class="nut nho" data-link="${esc(l.id)}">🔗 Link</button><button class="nut nho chinh" data-kt="${esc(l.id)}">⏹ Kết thúc lượt chơi</button>`}</span></div>
+      <span class="ls-nut"><button class="nut nho" data-kqluot="${esc(l.id)}">📊 Kết quả</button>${l.nd.dong ? '' : `<button class="nut nho" data-link="${esc(l.id)}">🔗 Link</button><button class="nut nho chinh" data-kt="${esc(l.id)}">⏹ Kết thúc lượt chơi</button>`}</span></div>
       <div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`;
   }).join('');
   // chơi trên máy cô: gom theo ngày
   const mayCo = cuaTro.filter(r => r[7] !== 'Link'), ngay = new Map();
   mayCo.forEach(r => { const k = ngayKhoa(r[0]); if (!ngay.has(k)) ngay.set(k, []); ngay.get(k).push(r); });
   if (ngay.size) h += '<h4>🖥️ Chơi trên máy cô</h4>' + [...ngay.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([k, ds]) =>
-    `<div class="ls-luot"><div class="ls-dau"><b>📅 ${k.split('-').reverse().join('/')}</b><span class="ghi">${ds.length} lượt chơi</span></div><div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`).join('');
+    `<div class="ls-luot"><div class="ls-dau"><b>📅 ${k.split('-').reverse().join('/')}</b><span class="ghi">${ds.length} lượt chơi</span><span class="ls-nut"><button class="nut nho" data-kqngay="${k}">📊 Kết quả</button></span></div><div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`).join('');
   const conLai = cuaTro.filter((r, i) => r[7] === 'Link' && !dungLuot.has(i));
   if (conLai.length) h += '<h4>🔗 Link giao trước đây (chưa có lượt)</h4>' + `<div class="ls-luot"><div class="ls-dau"><span class="ghi">${conLai.length} lượt chơi • ${gio(conLai[0][0])} → ${gio(conLai[conLai.length - 1][0])}</span></div><div class="ls-lops">${chipLop(theoLop(conLai))}</div></div>`;
   el.innerHTML = h || 'Trò này chưa có ai chơi. Cô bấm <b>Giao link</b> hoặc <b>Bắt đầu</b> để mở lượt đầu tiên nhé.';
   if (diem === null) el.insertAdjacentHTML('beforeend', '<p class="loi">Chưa đọc được điểm từ Google Sheet nên chưa hiện được các lớp đã chơi.</p>');
   $$('[data-kt]', el).forEach(b => b.onclick = async () => { if (!confirm('Kết thúc lượt chơi này? Học sinh mở link sẽ không chơi được nữa.')) return; b.disabled = true; await ketThucLuot(luot.find(l => l.id === b.dataset.kt)); veLichSu(tro); });
   $$('[data-link]', el).forEach(b => b.onclick = () => giaoLink(tro, null, null, () => veLichSu(tro), luot.find(l => l.id === b.dataset.link)));
+  $$('[data-kqluot]', el).forEach(b => b.onclick = () => { const l = luot.find(x => x.id === b.dataset.kqluot); ketQuaLop(tro.ten + ' – ' + (l.nd.boTen || '') + ' (' + gio(l.nd.mo) + ')', dongCuaLuot(l, cuaTro)); });
+  $$('[data-kqngay]', el).forEach(b => b.onclick = () => ketQuaLop(tro.ten + ' – máy cô ' + b.dataset.kqngay.split('-').reverse().join('/'), ngay.get(b.dataset.kqngay)));
 }
 
 /** Lưu bộ mới: lên Google Sheet nếu cô đã đăng nhập (giao link được), không thì giữ trên máy này. Trả id. */
@@ -615,7 +718,7 @@ function sao(d) { const n = d >= 9 ? 3 : d >= 6.5 ? 2 : d >= 4 ? 1 : 0; return '
 function ketQua(tro, opt, kq, san, tt, choiLai, thoat) {
   if (dangChoi) { dangChoi.daXong = true; try { dangChoi.don && dangChoi.don(); } catch (e) {} dangChoi.don = null; }
   tt.innerHTML = '';
-  const ds = kq.nguoi || [{ diem: kq.diem, chitiet: kq.chitiet }];
+  const ds = kq.nguoi || [{ diem: kq.diem, chitiet: kq.chitiet, sai: kq.sai }];
   const cao = Math.max(...ds.map(x => x.diem || 0));
   if (cao >= 6.5 || tro.caLop) { am('thang'); phaoGiay(); } else am('het');
   let h = '';
@@ -633,7 +736,7 @@ function ketQua(tro, opt, kq, san, tt, choiLai, thoat) {
     const g = $('#guiTT', san);
     g.innerHTML = '<span class="gui cho">⏳ Đang gửi điểm cho cô…</span>';
     let con = opt.nguoi.length, loi = false;
-    opt.nguoi.forEach((n, i) => guiDiem({ ten: n.ten, lop: n.lop, tro: tro.ten, bo: opt.bo ? opt.bo.ten : (MUC.find(m => m[0] === opt.md) || [, ''])[1], diem: String(ds[i].diem).replace('.', ','), chitiet: ds[i].chitiet || '', o: opt.o },
+    opt.nguoi.forEach((n, i) => guiDiem({ ten: n.ten, lop: n.lop, tro: tro.ten, bo: opt.bo ? opt.bo.ten : (MUC.find(m => m[0] === opt.md) || [, ''])[1], diem: String(ds[i].diem).replace('.', ','), chitiet: (ds[i].chitiet || '') + ganSai(ds[i].sai), o: opt.o },
       s => { if (s !== 'ok') loi = true; if (--con === 0) g.innerHTML = loi ? '<span class="gui cho">📶 Mạng yếu, máy sẽ tự gửi lại điểm khi có mạng.</span>' : '<span class="gui">✓ Đã gửi điểm cho cô.</span>'; }));
   }
 }

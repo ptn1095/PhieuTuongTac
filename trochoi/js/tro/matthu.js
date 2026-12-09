@@ -21,12 +21,12 @@ export default {
   },
   choi(san, ctx) {
     const ds = tron(ctx.nd.tu).slice(0, { de: 4, vua: 5, kho: 6 }[ctx.md]), M = MA[ctx.md], giay = { de: 120, vua: 120, kho: 150 }[ctx.md];
-    let luot = 0, diem = 0, dungN = 0, dh, xong_ = false;
+    let luot = 0, diem = 0, dungN = 0, dh, xong_ = false; const sai = [];
     ctx.tt.innerHTML = '<span class="dem" id="dh"></span><span class="diem-tam" id="dt"></span>';
     const bang = `<div class="mt-bang">${ABC.map(c => `<div><b>${c}</b><span>${M.ma(c)}</span></div>`).join('')}</div>`;
     const tiep = () => {
       if (xong_) return;
-      if (luot >= ds.length) { dh && dh.dung(); return ctx.xong({ diem: Math.round(10 * diem / ds.length * 10) / 10, chitiet: `Giải được ${dungN}/${ds.length} mật thư` }); }
+      if (luot >= ds.length) { dh && dh.dung(); return ctx.xong({ diem: Math.round(10 * diem / ds.length * 10) / 10, chitiet: `Giải được ${dungN}/${ds.length} mật thư`, sai }); }
       const w = ds[luot++], tu = boDau(w.tu).toUpperCase().replace(/[^A-Z ]/g, '').trim().split(/\s+/);
       let goiY = false;
       $('#dt').textContent = `Mật thư ${luot}/${ds.length}`;
@@ -38,7 +38,7 @@ export default {
       $('#tl', san).focus();
       dh && dh.dung(); dh = new DongHo($('#dh'), giay, () => ket(false));
       const ket = async ok => {
-        dh.dung(); if (ok) { dungN++; diem += goiY ? .5 : 1; am('dung'); } else am('sai');
+        dh.dung(); if (ok) { dungN++; diem += goiY ? .5 : 1; am('dung'); } else { am('sai'); sai.push(w.tu); }
         $('#f', san).remove(); $('#gy', san).parentElement.remove();
         $('#kq', san).innerHTML = (ok ? '✅ Giải đúng! ' : '🔓 Từ bí mật là: ') + `<b style="font-size:1.4em">${esc(w.tu)}</b> <button class="nut chinh" id="tiep">Tiếp ▶</button>`;
         $$('.mt-o', san).forEach((o, k) => { o.dataset.chu = tu.join('')[k]; o.classList.add('mo'); });

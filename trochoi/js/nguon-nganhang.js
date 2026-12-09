@@ -19,7 +19,7 @@ function dapNgan(ds, max = 14) {
   return r.filter(x => { const k = chuHoa(x.dap); if (/[^\p{Script=Latin}\s-]/u.test(x.dap) || /^(DUNG|SAI|CO|KHONG)$/.test(k)) return false; if (thay.has(k)) return false; thay.add(k); return true; });
 }
 /** Ô chữ tự xếp: chọn một từ khoá, mỗi chữ cái tìm một câu có đáp án chứa chữ đó */
-function xepOChuTuDong(ung) {
+export function xepOChuTuDong(ung) {
   const tron_ = tron(ung);
   // từ khoá: chỉ gồm chữ cái, ưu tiên từ dài (6–9 chữ cái) cho ô chữ đẹp
   const khoaUng = tron_.filter(x => { const k = chuHoa(x.dap); return x.dap.split(/\s+/).length <= 2 && k.length >= 4 && k.length <= 9 && /^[A-Z]+$/.test(k); })

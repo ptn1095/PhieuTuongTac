@@ -164,14 +164,14 @@ export default {
       $(c.dap === 'trai' ? '#lcT' : '#lcP', san).classList.add('dung');
       $(c.dap === 'trai' ? '#lcP' : '#lcT', san).classList.add('mo');
       let coDung = false;
-      P.forEach((p, i) => { const ok = p.chon === c.dap; if (ok) { p.dung++; coDung = true; } $('#d' + i, san).textContent = p.dung;
+      P.forEach((p, i) => { const ok = p.chon === c.dap; if (ok) { p.dung++; coDung = true; } else (p.sai = p.sai || []).push(c.hoi); $('#d' + i, san).textContent = p.dung;
         $('#ng' + i, san).className = 'ng-nguoi ' + (ok ? 'dung' : 'sai'); datTT(i, ok ? '✅ Đúng rồi!' : p.chon ? '❌ Chưa đúng' : '⏰ Chưa chọn'); });
       am(coDung ? 'dung' : 'sai');
       await cho(2300); hoiTiep();
     };
     const ketThuc = () => {
       xong_ = true; cancelAnimationFrame(raf); tatCam();
-      const nguoi = P.map(p => ({ diem: diem10(p.dung, ds.length), chitiet: `Đúng ${p.dung}/${ds.length} câu` }));
+      const nguoi = P.map(p => ({ diem: diem10(p.dung, ds.length), chitiet: `Đúng ${p.dung}/${ds.length} câu`, sai: p.sai || [] }));
       let thang;
       if (SO === 2) thang = P[0].dung === P[1].dung ? '🤝 Hoà nhau!' : '🏆 ' + esc(P[0].dung > P[1].dung ? P[0].ten : P[1].ten) + ' thắng!';
       ctx.xong(SO === 2 ? { nguoi, thang } : nguoi[0]);

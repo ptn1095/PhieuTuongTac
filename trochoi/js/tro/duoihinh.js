@@ -38,11 +38,11 @@ export default {
   soan: { huongDan: 'Mỗi câu: thêm 1–3 hình (tải ảnh từ máy hoặc dán emoji), gõ đáp án và gợi ý. Ảnh được thu nhỏ tự động.', giaoDien },
   choi(san, ctx) {
     const ds = tron(ctx.nd.cau).slice(0, { de: 6, vua: 8, kho: 10 }[ctx.md]), giay = { de: 60, vua: 45, kho: 30 }[ctx.md];
-    let luot = 0, diem = 0, dungN = 0, dh, xong_ = false;
+    let luot = 0, diem = 0, dungN = 0, dh, xong_ = false; const sai = [];
     ctx.tt.innerHTML = '<span class="dem" id="dh"></span><span class="diem-tam" id="dt"></span>';
     const tiep = () => {
       if (xong_) return;
-      if (luot >= ds.length) { dh && dh.dung(); return ctx.xong({ diem: lamTron(10 * diem / ds.length), chitiet: `Đoán đúng ${dungN}/${ds.length} câu` }); }
+      if (luot >= ds.length) { dh && dh.dung(); return ctx.xong({ diem: lamTron(10 * diem / ds.length), chitiet: `Đoán đúng ${dungN}/${ds.length} câu`, sai }); }
       const c = ds[luot++], tu = boDau(c.dap).toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim().split(/\s+/);
       let mo = new Set(), goiY = 0;
       const tong = tu.join('').length;
@@ -56,7 +56,7 @@ export default {
       dh && dh.dung(); dh = new DongHo($('#dh'), giay, () => ket(false));
       const ket = ok => {
         dh.dung();
-        if (ok) { dungN++; diem += Math.max(.25, 1 - mo.size * .25 - (goiY ? .1 : 0)); am('dung'); } else am('sai');
+        if (ok) { dungN++; diem += Math.max(.25, 1 - mo.size * .25 - (goiY ? .1 : 0)); am('dung'); } else { am('sai'); sai.push(c.dap); }
         veChu(true); $('#f', san).remove(); $('#nut', san).remove();
         $('#kq', san).innerHTML = `${ok ? '✅ Chính xác!' : '😮 Đáp án là:'} <b style="font-size:1.3em">${esc(c.dap)}</b><br><button class="nut to chinh" id="tiep" style="margin-top:12px">Tiếp ▶</button>`;
         $('#tiep', san).onclick = tiep; $('#tiep', san).focus();

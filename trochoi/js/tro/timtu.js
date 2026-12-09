@@ -53,7 +53,7 @@ export default {
       <div class="tt-ds" id="ds">${B.dat.map((w, i) => `<div class="tt-tu" data-i="${i}">${esc(w.goc)}</div>`).join('')}</div></div>`;
     ctx.tt.innerHTML = '<span class="dem" id="dh"></span><span class="diem-tam" id="dt">0/' + N + '</span>';
     const ket = () => { if (xong_) return; xong_ = true; dh.dung(); B.dat.forEach((w, i) => { if (!tim.has(i)) w.o.forEach(([r, c]) => o(r, c).classList.add('lo')); });
-      setTimeout(() => ctx.xong({ diem: diem10(tim.size, N), chitiet: `Tìm được ${tim.size}/${N} từ` }), tim.size === N ? 600 : 2200); };
+      setTimeout(() => ctx.xong({ diem: diem10(tim.size, N), chitiet: `Tìm được ${tim.size}/${N} từ`, sai: B.dat.filter((w, i) => !tim.has(i)).map(w => w.goc) }), tim.size === N ? 600 : 2200); };
     dh = new DongHo($('#dh'), giay, ket);
     const bang = $('#bang', san), o = (r, c) => bang.children[r * B.co + c];
     const duong = () => { if (!dau || !cuoi) return [];

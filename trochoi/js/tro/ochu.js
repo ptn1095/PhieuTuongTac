@@ -53,7 +53,7 @@ export default {
       X.hang.forEach((h, i) => { if (!tt[i].xong) moHang(i, false); });
       let d = soDung(); if (khoaDung) d += tt.filter(x => !x.xong).length;   // đoán được từ khoá sớm: các hàng chưa mở vẫn được tính
       const diem = lamTron(10 * (d + (khoaDung ? 3 : 0)) / (N + 3));
-      setTimeout(() => ctx.xong({ diem, chitiet: `Đúng ${soDung()}/${N} hàng ngang • Từ khoá: ${khoaDung ? 'đúng' : 'chưa đúng'} (${X.K})` }), 1800); };
+      setTimeout(() => ctx.xong({ diem, chitiet: `Đúng ${soDung()}/${N} hàng ngang • Từ khoá: ${khoaDung ? 'đúng' : 'chưa đúng'} (${X.K})`, sai: X.hang.filter((h, i) => !tt[i].dung).map(h => h.dap || h.chu) }), 1800); };
     dh = new DongHo($('#dh'), giay, ket);
     const kiemHet = () => { if (khoaXong || tt.every(x => x.xong) && khoaLan >= 2) ket(); else if (tt.every(x => x.xong) && !khoaXong) $('#kk', san).textContent = 'Đã mở hết hàng ngang, đoán từ khoá thôi!'; };
     const chonHang = i => {
