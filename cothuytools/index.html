@@ -192,7 +192,23 @@ a.dc:focus-visible .ten-dc{outline:3px solid var(--tim);outline-offset:2px}
 /* Xúc xắc + mật khẩu */
 .hop-con{background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .hop-con .nhan{font-size:12px;font-weight:800;color:var(--troi-d);text-transform:uppercase;letter-spacing:.05em}
-#xx{width:84px;height:84px;margin:2px auto;border-radius:24px;border:4px solid #fff;background:linear-gradient(135deg,#fff,var(--troi-n));box-shadow:0 8px 16px rgba(61,49,74,.15);display:grid;place-items:center;font-size:42px}
+.xx-san{--c:clamp(130px,30vw,180px);position:relative;width:calc(var(--c)*1.7);height:calc(var(--c)*1.45);margin:4px auto 0;perspective:1100px;display:grid;place-items:center}
+.xx-nhay{width:var(--c);height:var(--c);position:relative}
+.xx-nhay.nhay{animation:xxNhay 1.15s cubic-bezier(.3,.7,.4,1)}
+@keyframes xxNhay{0%{transform:translateY(0)}22%{transform:translateY(-38%)}48%{transform:translateY(0)}62%{transform:translateY(-12%)}78%{transform:translateY(0)}88%{transform:translateY(-3%)}100%{transform:translateY(0)}}
+.xx-bong{position:absolute;left:50%;bottom:2%;width:calc(var(--c)*1.05);height:calc(var(--c)*.2);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(61,49,74,.32),rgba(61,49,74,0));pointer-events:none}
+.xx-bong.nhay{animation:xxBong 1.15s cubic-bezier(.3,.7,.4,1)}
+@keyframes xxBong{0%,48%,78%,100%{transform:translateX(-50%) scale(1);opacity:1}22%{transform:translateX(-50%) scale(.6);opacity:.45}62%{transform:translateX(-50%) scale(.85);opacity:.8}}
+#xx{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg);transition:transform 1.15s cubic-bezier(.2,.75,.25,1)}
+#xx .mat,#xx .loi{position:absolute;inset:0;border-radius:20%;backface-visibility:hidden}
+#xx .loi{background:#DCEFFA;border-radius:8%;backface-visibility:visible}
+#xx .mat{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15%;gap:4%;
+  background:radial-gradient(circle at 30% 25%,#fff 0%,#F7FCFF 45%,#E1F3FD 100%);
+  box-shadow:inset 0 0 0 calc(var(--c)*.025) rgba(255,255,255,.95),inset 0 calc(var(--c)*-.06) calc(var(--c)*.1) rgba(71,178,224,.28),inset 0 calc(var(--c)*.04) calc(var(--c)*.06) #fff}
+#xx .cham{width:100%;aspect-ratio:1;align-self:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--m) 55%,#fff) 0%,var(--m) 45%,color-mix(in srgb,var(--m) 70%,#000) 100%);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+#xx .m1 .cham{transform:scale(1.35)}
+.ti.lon .xx-san{--c:min(230px,30vh)}
+.ti.lon #xxChu{font-size:22px}
 @keyframes lac{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-18deg) scale(1.15)}50%{transform:rotate(22deg) scale(.95)}75%{transform:rotate(-12deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
 .lac{animation:lac .45s cubic-bezier(.34,1.56,.64,1)}
 #xxChu{text-align:center;font-size:13px;font-weight:700;color:var(--mo);min-height:2.6em;margin:0}
@@ -223,7 +239,7 @@ body.khoa{overflow:hidden}
 .ti.lon .chon-mau{padding:18px}.ti.lon #mauHex{font-size:28px}
 .ti.lon .l5{flex:1}.ti.lon .l5 .nut{height:100%;min-height:150px}.ti.lon .l5 .nut span{font-size:16px}
 .ti.lon .l2{flex:1}.ti.lon .hop-con{justify-content:center}
-.ti.lon #xx{width:190px;height:190px;font-size:120px;border-radius:40px}.ti.lon #xxChu{font-size:21px}
+
 .ti.lon #mkMoi{font-size:26px}
 
 /* ===== Thông báo + pháo giấy ===== */
@@ -372,7 +388,7 @@ body.khoa{overflow:hidden}
           <div class="dau-ti"><div><div class="bieu" style="background:var(--troi)"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="10" fill="#FFF9F2"/><circle cx="24" cy="24" r="3.5" fill="#FF7EB6"/><circle cx="40" cy="24" r="3.5" fill="#B388FF"/><circle cx="32" cy="32" r="3.5" fill="#FFD166"/><circle cx="24" cy="40" r="3.5" fill="#5CE1E6"/><circle cx="40" cy="40" r="3.5" fill="#8CE99A"/></svg></div>
             <div><h3>Hộp may mắn &amp; bảo mật</h3><p class="phu" style="color:var(--troi-d)">Tung xúc xắc, tạo mật khẩu mạnh</p></div></div><button type="button" class="nut nho2 nut-to" data-to style="--bs:#E2D5C8">⤢ Phóng to</button></div>
           <div class="l2">
-            <div class="hop-con" style="text-align:center"><span class="nhan">Xúc xắc</span><div id="xx" aria-live="polite">🎲</div><p id="xxChu">Bấm nút để tung nhé!</p>
+            <div class="hop-con" style="text-align:center"><span class="nhan">Xúc xắc</span><div class="xx-san"><div class="xx-bong" id="xxBong"></div><div class="xx-nhay" id="xxNhay"><div id="xx" role="img" aria-label="Xúc xắc"></div></div></div><p id="xxChu">Bấm nút để tung nhé!</p>
               <button type="button" class="nut to" id="xxTung" style="background:var(--troi);color:#fff;--bs:#47B2E0">Tung xúc xắc</button></div>
             <div class="hop-con"><div style="display:flex;justify-content:space-between;align-items:center"><span class="nhan">Mật khẩu ngẫu nhiên</span><span class="huy" id="mkDai" style="background:var(--troi-n);color:var(--troi-d)">12 ký tự</span></div>
               <div class="hoc mk-o"><code id="mkMoi"></code><button type="button" id="mkChep">Chép</button></div>
@@ -579,10 +595,24 @@ $('bmChon').oninput=e=>bmChon(e.target.value);
 $('bmChep').onclick=()=>chep($('mauHex').textContent);
 
 /* ================= 6. XÚC XẮC + MẬT KHẨU ================= */
-const MAT=['⚀','⚁','⚂','⚃','⚄','⚅'];
 const LOI=['Số 1: Làm ngay bây giờ!','Số 2: Uống ngụm nước đã nhé!','Số 3: Triển khai ý tưởng này thôi!','Số 4: Nghỉ 5 phút thư giãn!','Số 5: Hôm nay siêu may mắn!','Số 6: Chốt luôn, không cần nghĩ!'];
-$('xxTung').onclick=()=>{const b=$('xx');b.classList.remove('lac');void b.offsetWidth;b.classList.add('lac');const i=Math.floor(Math.random()*6);
-  setTimeout(()=>{b.textContent=MAT[i];$('xxChu').textContent=LOI[i];amChuong();},220);};
+/* Mặt xúc xắc: số chấm, vị trí ô (1..9), màu chấm, cách xoay mặt vào trong khối, góc xoay để mặt đó quay ra trước */
+const XX=[{o:[5],m:'#FF5C8A',d:'',x:0,y:0},{o:[1,9],m:'#B388FF',d:'rotateX(90deg)',x:-90,y:0},{o:[1,5,9],m:'#FFB627',d:'rotateY(90deg)',x:0,y:-90},
+  {o:[1,3,7,9],m:'#2EC4D6',d:'rotateY(-90deg)',x:0,y:90},{o:[1,3,5,7,9],m:'#4CC771',d:'rotateX(-90deg)',x:90,y:0},{o:[1,3,4,6,7,9],m:'#FF8A5B',d:'rotateY(180deg)',x:0,y:180}];
+(()=>{const b=$('xx');b.innerHTML='<div class="loi"></div><div class="loi" style="transform:rotateY(90deg)"></div><div class="loi" style="transform:rotateX(90deg)"></div>'+
+  XX.map((f,i)=>'<div class="mat m'+(i+1)+'" style="--m:'+f.m+';transform:'+f.d+' translateZ(calc(var(--c)/2))">'+
+    [1,2,3,4,5,6,7,8,9].map(k=>f.o.includes(k)?'<i class="cham" style="grid-area:'+(Math.ceil(k/3))+'/'+((k-1)%3+1)+'"></i>':'').join('')+'</div>').join('');})();
+let xxX=0,xxY=0,xxDang=false;
+function xxDat(i,quay){const f=XX[i];
+  const vong=quay?2+Math.floor(Math.random()*2):0;
+  xxX=Math.ceil((xxX+360*vong-f.x)/360)*360+f.x+(quay?360:0);xxY=Math.ceil((xxY+360*vong-f.y)/360)*360+f.y+(quay?360:0);
+  $('xx').style.transform='rotateX(-22deg) rotateY(-32deg) rotateX('+xxX+'deg) rotateY('+xxY+'deg)';
+  $('xx').setAttribute('aria-label','Xúc xắc ra số '+(i+1));}
+xxDat(4,false);
+$('xxTung').onclick=()=>{if(xxDang)return;xxDang=true;const i=Math.floor(Math.random()*6);
+  ['xxNhay','xxBong'].forEach(id=>{const e=$(id);e.classList.remove('nhay');void e.offsetWidth;e.classList.add('nhay');});
+  $('xxChu').textContent='Đang lăn…';xxDat(i,true);[0,260,560,800].forEach((t,k)=>setTimeout(()=>amBup(380+k*60),t));
+  setTimeout(()=>{$('xxChu').textContent=LOI[i];amChuong();xxDang=false;},1150);};
 function ngauNhien(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
 function mkTao(){const d=+$('mkDo').value,dau=['BanhKem','MeoMuop','TraDao','MayHong','KeoNgot','GauBong','SaoBang'],
   kt='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';let r=dau[ngauNhien(dau.length)];
