@@ -372,3 +372,5 @@ img.dh-nho{width:100%;height:100%;object-fit:cover}
 .the-tc.co-sao .sao-tro{color:#F5B301}
 .the-tc.co-sao{outline:3px solid #FFE08A}
 .xep-kho{background:var(--kem);border-radius:14px;padding:10px 12px}
+.chip.kho-co{background:#FFF3D6;border-color:#FFE08A}
+.chip.kho-co[aria-pressed=true]{background:#F5B301;color:#fff;box-shadow:0 3px 0 #C98F00}

@@ -89,7 +89,12 @@ async function napClassLive(b) {
 /* Thư viện mẫu theo khối lớp (trochoi/kho/*.json, dựng bằng tools/build_trochoi.mjs) */
 const NHOM_TEN = { cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5', tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5',
   tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', scratch: 'Scratch', minecraft: 'MakeCode Minecraft' };
-const CAP_HOC = [['🌱 Tiểu học', ['cn3', 'cn4', 'cn5', 'tin3', 'tin4', 'tin5']], ['🎓 THCS', ['tin6', 'tin7', 'tin8', 'tin9']], ['🧩 Chuyên đề', ['scratch', 'minecraft']]];
+const CAP_HOC = [['👩‍🏫 Kho cô Thùy Tin', ['co', 'sao']], ['🌱 Tiểu học', ['cn3', 'cn4', 'cn5', 'tin3', 'tin4', 'tin5']], ['🎓 THCS', ['tin6', 'tin7', 'tin8', 'tin9']], ['🧩 Chuyên đề', ['scratch', 'minecraft']]];
+/* Kho cô Thùy Tin: các bộ cô tự soạn (co) và các bộ cô đánh dấu sao (sao) */
+const KHO_CO = { co: 'Bộ cô soạn', sao: '⭐ Bộ hay dùng' };
+const tenMuc = n => NHOM_TEN[n] || KHO_CO[n] || n;
+const demKhoCo = (tro, n) => n === 'co' ? BO_CO.filter(b => b.tro === tro.id).length + boRieng().filter(b => b.tro === tro.id && !BO_CO.some(c => c.id === b.id)).length
+  : (SAO[tro.id] || []).length;
 const moiKhoi = t => !t.coBo || t.id === 'cobao';   // trò không cần nội dung theo bài → dùng được cho mọi khối
 const TV = {}; let MUC_TV = null;
 async function taiTV(id) {
@@ -270,16 +275,24 @@ async function veXem() {
     location.hash = '#/tro/' + b.dataset.id;
   });
   if (XEM.kieu !== 'nd') { el.innerHTML = `<div class="luoi">${xepTro(TRO).map(t => theTro(t)).join('')}</div>`; return ganThe(); }
-  el.innerHTML = `<div class="khoi clay chon-nd">${CAP_HOC.map(([ten, ds]) => `<div class="cap-hoc"><b>${ten}</b><div class="nhom-chip">${ds.map(n => `<button class="chip" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(NHOM_TEN[n])}</button>`).join('')}</div></div>`).join('')}</div>
+  el.innerHTML = `<div class="khoi clay chon-nd">${CAP_HOC.map(([ten, ds]) => `<div class="cap-hoc"><b>${ten}</b><div class="nhom-chip">${ds.map(n => `<button class="chip${KHO_CO[n] ? ' kho-co' : ''}" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(tenMuc(n))}</button>`).join('')}</div></div>`).join('')}</div>
     <div id="ndTro"><div class="ghi" style="text-align:center;margin:18px">Cô chọn môn – khối lớp hoặc chuyên đề ở trên, máy sẽ hiện các trò chơi có sẵn nội dung phù hợp.</div></div>`;
   $$('.chon-nd .chip', el).forEach(b => b.onclick = () => { am('bam'); XEM.nhom = b.dataset.nhom; ghiLS(KEY_XEM, XEM); $$('.chon-nd .chip', el).forEach(x => x.setAttribute('aria-pressed', x === b)); veNd(); });
   const veNd = async () => {
-    const n = XEM.nhom; if (!n || !NHOM_TEN[n]) return;
+    const n = XEM.nhom; if (!n || !tenMuc(n) || n === tenMuc(n)) return;
     $('#ndTro').innerHTML = '<div class="ghi" style="text-align:center;margin:18px">Đang tải thư viện…</div>';
     await taiMuc();
+    if (KHO_CO[n] && !daTaiBo) await taiBoCo();
     if (XEM.nhom !== n || !$('#ndTro')) return;
+    if (KHO_CO[n]) {
+      const co = xepTro(TRO.filter(t => t.coBo && demKhoCo(t, n) > 0));
+      $('#ndTro').innerHTML = `<h3 class="tieu-nd">👩‍🏫 Kho cô Thùy Tin – <b>${esc(KHO_CO[n])}</b></h3>
+        ${co.length ? `<div class="luoi">${co.map(t => theTro(t, demKhoCo(t, n) + ' bộ')).join('')}</div>`
+          : `<div class="ghi" style="margin:6px">${n === 'co' ? 'Cô chưa soạn bộ nào. Cô vào một trò, bấm <b>✏️ Soạn bộ mới</b> hoặc <b>📚 Lấy từ Ngân hàng câu hỏi</b>.' : 'Cô chưa đánh dấu sao bộ nào. Trong danh sách bộ của mỗi trò, cô bấm ☆ bên trái tên bộ.'}</div>`}`;
+      return ganThe();
+    }
     const co = xepTro(TRO.filter(t => !moiKhoi(t) && demBo(t, n) > 0)), chung = xepTro(TRO.filter(moiKhoi));
-    $('#ndTro').innerHTML = `<h3 class="tieu-nd">🎯 Trò chơi có sẵn nội dung <b>${esc(NHOM_TEN[n])}</b></h3>
+    $('#ndTro').innerHTML = `<h3 class="tieu-nd">🎯 Trò chơi có sẵn nội dung <b>${esc(tenMuc(n))}</b></h3>
       ${co.length ? `<div class="luoi">${co.map(t => theTro(t, demBo(t, n) + ' bộ')).join('')}</div>` : '<div class="ghi">Chưa có bộ nào cho mục này.</div>'}
       <h3 class="tieu-nd">🌈 Trò dùng được cho mọi khối</h3><div class="luoi">${chung.map(t => theTro(t)).join('')}</div>`;
     ganThe();
