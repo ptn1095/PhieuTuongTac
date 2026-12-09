@@ -1,0 +1,610 @@
+{
+ "title": "Scratch – Ôn tập các khối lệnh",
+ "items": [
+  {
+   "type": "text",
+   "title": "Ôn tập các khối lệnh Scratch",
+   "body": "Motion • Looks • Sound • Events • Control • Sensing • Operators • Variables\n40 câu trắc nghiệm"
+  },
+  {
+   "type": "text",
+   "title": "Phần 1: Các nhóm lệnh trong Scratch",
+   "body": "5 câu – nhận biết nhóm lệnh và màu khối lệnh"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Trong Scratch, các khối lệnh được xếp vào các nhóm lệnh ở đâu trên màn hình?",
+   "o": [
+    "Khu vực sân khấu",
+    "Thanh tiêu đề",
+    "Khu vực nhân vật",
+    "Bảng khối lệnh (bên trái màn hình)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Bảng khối lệnh (bên trái màn hình)\nCác nhóm lệnh (Motion, Looks, Sound…) nằm ở bảng khối lệnh bên trái.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Nhóm lệnh Motion (Chuyển động) có màu gì?",
+   "o": [
+    "Xanh dương",
+    "Vàng",
+    "Tím",
+    "Xanh lá cây"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Xanh dương\nKhối lệnh Motion có màu xanh dương.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Nhóm lệnh Looks (Hiển thị) có màu gì?",
+   "o": [
+    "Xanh lá cây",
+    "Cam",
+    "Tím",
+    "Hồng"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tím\nKhối lệnh Looks có màu tím.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Nhóm lệnh Operators (Các phép toán) có màu gì?",
+   "o": [
+    "Vàng",
+    "Xanh lá cây",
+    "Tím",
+    "Xanh dương"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Xanh lá cây\nKhối lệnh Operators có màu xanh lá cây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Muốn ghép các khối lệnh thành chương trình cho nhân vật, em kéo khối lệnh thả vào đâu?",
+   "o": [
+    "Sân khấu",
+    "Bảng khối lệnh",
+    "Vùng lập trình (Code)",
+    "Khu vực chọn hình nền"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Vùng lập trình (Code)\nKéo khối lệnh thả vào vùng lập trình ở giữa màn hình rồi ghép chúng lại.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Phần 2: Motion (Chuyển động)",
+   "body": "6 câu – di chuyển, xoay, toạ độ"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối lệnh «move (10) steps» dùng để làm gì?",
+   "o": [
+    "Di chuyển nhân vật 10 bước",
+    "Nhân vật nói 10 giây",
+    "Xoay nhân vật 10 độ",
+    "Đợi 10 giây"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Di chuyển nhân vật 10 bước\nmove (10) steps: di chuyển nhân vật 10 bước theo hướng đang quay.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối lệnh «turn ↻ (15) degrees» làm nhân vật:",
+   "o": [
+    "Đi 15 bước",
+    "Xoay trái 15 độ",
+    "Xoay phải 15 độ",
+    "Phóng to 15%"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Xoay phải 15 độ\nMũi tên ↻ là xoay theo chiều kim đồng hồ, tức xoay phải.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Điểm chính giữa sân khấu có toạ độ là:",
+   "o": [
+    "(x: 240, y: 180)",
+    "(x: 0, y: 0)",
+    "(x: 100, y: 100)",
+    "(x: -240, y: -180)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. (x: 0, y: 0)\nTâm sân khấu là x = 0, y = 0.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Nhân vật đang ở x = 0. Chạy khối «change x by (10)» ba lần thì x bằng bao nhiêu?",
+   "o": [
+    "10",
+    "3",
+    "13",
+    "30"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 30\nMỗi lần x tăng 10: 0 → 10 → 20 → 30.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối lệnh nào làm nhân vật quay mặt sang phải?",
+   "o": [
+    "point in direction (90)",
+    "point in direction (0)",
+    "point in direction (-90)",
+    "point in direction (180)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. point in direction (90)\nHướng 90 là sang phải, 0 là lên trên, -90 là sang trái, 180 là xuống dưới.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối lệnh nào giúp nhân vật chạm mép sân khấu thì bật lại?",
+   "o": [
+    "go to random position",
+    "glide 1 secs to random position",
+    "if on edge, bounce",
+    "set x to 0"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. if on edge, bounce\nif on edge, bounce: nếu chạm mép thì bật lại.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "text",
+   "title": "Phần 3: Looks (Hiển thị)",
+   "body": "6 câu – lời nói, trang phục, hình nền, kích thước"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Khối lệnh «say (Hello!) for (2) seconds» làm nhân vật:",
+   "o": [
+    "Nghĩ “Hello!” mãi mãi",
+    "Nói “Hello!” trong 2 giây",
+    "Phát âm thanh Hello trong 2 giây",
+    "Di chuyển 2 bước"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nói “Hello!” trong 2 giây\nsay … for … seconds hiện bóng nói trong số giây đã ghi.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Muốn nhân vật hiện bóng suy nghĩ “Hmm...”, em dùng khối lệnh nào?",
+   "o": [
+    "say (Hmm...)",
+    "play sound (Hmm...)",
+    "ask (Hmm...) and wait",
+    "think (Hmm...)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. think (Hmm...)\nthink hiện bóng suy nghĩ (hình đám mây).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khối lệnh «next costume» dùng để:",
+   "o": [
+    "Chuyển nhân vật sang trang phục tiếp theo",
+    "Đổi sang hình nền tiếp theo",
+    "Thêm nhân vật mới",
+    "Xoá trang phục"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chuyển nhân vật sang trang phục tiếp theo\nnext costume chuyển sang trang phục tiếp theo, tạo cảm giác nhân vật chuyển động.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Khối lệnh «switch backdrop to (Blue Sky)» dùng để:",
+   "o": [
+    "Đổi trang phục nhân vật",
+    "Tô màu xanh cho nhân vật",
+    "Đổi hình nền sân khấu sang Blue Sky",
+    "Ẩn nhân vật"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Đổi hình nền sân khấu sang Blue Sky\nswitch backdrop to … đổi hình nền sân khấu.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Nhân vật có kích thước 100%. Chạy khối «change size by (10)» hai lần thì kích thước là:",
+   "o": [
+    "110%",
+    "120%",
+    "102%",
+    "90%"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 120%\nMỗi lần tăng 10: 100 → 110 → 120.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Muốn nhân vật biến mất khỏi sân khấu (nhưng không bị xoá), em dùng khối lệnh nào?",
+   "o": [
+    "show",
+    "delete this clone",
+    "stop all",
+    "hide"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. hide\nhide làm nhân vật ẩn đi; dùng show để hiện lại.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Phần 4: Sound (Âm thanh)",
+   "body": "3 câu – phát âm thanh"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Nhóm lệnh Sound dùng để làm gì?",
+   "o": [
+    "Phát và điều chỉnh âm thanh",
+    "Điều khiển nhân vật di chuyển",
+    "Tính toán",
+    "Đổi hình nền"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Phát và điều chỉnh âm thanh\nSound chứa các khối phát âm thanh, đổi âm lượng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Điểm khác nhau giữa «play sound (Meow) until done» và «start sound (Meow)» là:",
+   "o": [
+    "Không có gì khác nhau",
+    "start sound phát hết âm thanh rồi mới chạy lệnh tiếp theo",
+    "play sound … until done phát hết âm thanh rồi mới chạy lệnh tiếp theo",
+    "start sound không phát ra tiếng"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. play sound … until done phát hết âm thanh rồi mới chạy lệnh tiếp theo\nplay sound … until done chờ phát xong; start sound phát và chạy ngay lệnh tiếp theo.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Khối lệnh nào làm tất cả âm thanh đang phát dừng lại?",
+   "o": [
+    "stop all sounds",
+    "set volume to (0) %",
+    "clear sound effects",
+    "wait (1) seconds"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. stop all sounds\nstop all sounds dừng mọi âm thanh đang phát.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "text",
+   "title": "Phần 5: Events (Sự kiện)",
+   "body": "5 câu – bắt đầu chương trình, gửi tin nhắn"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 21: Khối lệnh «when ⚑ clicked» thuộc nhóm lệnh nào?",
+   "o": [
+    "Control (Điều khiển)",
+    "Motion (Chuyển động)",
+    "Sensing (Cảm biến)",
+    "Events (Sự kiện)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Events (Sự kiện)\nwhen ⚑ clicked là khối sự kiện, màu vàng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 22: Khối lệnh «when ⚑ clicked» có nghĩa là:",
+   "o": [
+    "Khi bấm vào lá cờ xanh",
+    "Khi bấm vào nhân vật",
+    "Khi bấm nút dừng đỏ",
+    "Khi nhấn phím cách"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Khi bấm vào lá cờ xanh\nChương trình bên dưới chạy khi bấm lá cờ xanh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 23: Muốn nhân vật làm việc gì đó khi em bấm chuột vào nhân vật, em dùng khối lệnh nào?",
+   "o": [
+    "when ⚑ clicked",
+    "when backdrop switches to",
+    "when this sprite clicked",
+    "when I receive message1"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. when this sprite clicked\nwhen this sprite clicked: khi nhân vật này được bấm vào.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 24: Muốn điều khiển nhân vật bằng phím mũi tên phải, em dùng khối sự kiện nào?",
+   "o": [
+    "when this sprite clicked",
+    "when (right arrow) key pressed",
+    "when ⚑ clicked",
+    "broadcast (right arrow)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. when (right arrow) key pressed\nwhen (right arrow) key pressed chạy lệnh khi nhấn phím mũi tên phải.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 25: Nhân vật A dùng khối «broadcast (message1)». Nhân vật B cần khối nào để nhận tin nhắn đó?",
+   "o": [
+    "when ⚑ clicked",
+    "when this sprite clicked",
+    "when I receive (message1)",
+    "say (message1)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. when I receive (message1)\nbroadcast gửi tin nhắn; when I receive nhận tin nhắn và chạy lệnh.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Phần 6: Control (Điều khiển)",
+   "body": "7 câu – chờ, lặp, điều kiện"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 26: Khối lệnh «wait (1) seconds» dùng để:",
+   "o": [
+    "Đợi 1 giây rồi chạy lệnh tiếp theo",
+    "Lặp lại 1 lần",
+    "Dừng chương trình",
+    "Di chuyển 1 bước"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đợi 1 giây rồi chạy lệnh tiếp theo\nwait (1) seconds tạm dừng 1 giây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 27: Khối lệnh nào lặp lại các lệnh bên trong mãi mãi?",
+   "o": [
+    "repeat (10)",
+    "wait (10) seconds",
+    "forever",
+    "if … then"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. forever\nforever lặp lại mãi mãi cho đến khi bấm nút dừng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 28: Chương trình «repeat (4) [ move (10) steps ]». Nhân vật đi được tất cả bao nhiêu bước?",
+   "o": [
+    "10 bước",
+    "40 bước",
+    "14 bước",
+    "4 bước"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 40 bước\nLặp 4 lần, mỗi lần 10 bước: 4 × 10 = 40 bước.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 29: Chương trình (có bút vẽ): repeat (4) [ move (100) steps, turn ↻ (90) degrees ] sẽ vẽ ra hình gì?",
+   "o": [
+    "Hình tam giác",
+    "Hình tròn",
+    "Đoạn thẳng",
+    "Hình vuông"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Hình vuông\n4 cạnh bằng nhau, mỗi lần xoay 90 độ → hình vuông.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 30: Khối lệnh «if <…> then» dùng để:",
+   "o": [
+    "Lặp lại mãi mãi",
+    "Chỉ chạy các lệnh bên trong khi điều kiện đúng",
+    "Đợi một số giây",
+    "Gửi tin nhắn"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chỉ chạy các lệnh bên trong khi điều kiện đúng\nif … then: nếu điều kiện đúng thì thực hiện lệnh bên trong.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 31: Với khối «if <…> then … else …», khi điều kiện SAI thì:",
+   "o": [
+    "Không lệnh nào được chạy",
+    "Chạy các lệnh ở phần then",
+    "Chạy các lệnh ở phần else",
+    "Chương trình dừng lại"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Chạy các lệnh ở phần else\nĐiều kiện đúng chạy phần then, sai chạy phần else.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 32: Khối lệnh nào làm dừng toàn bộ chương trình?",
+   "o": [
+    "wait (1) seconds",
+    "stop (all)",
+    "hide",
+    "forever"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. stop (all)\nstop (all) dừng tất cả chương trình, giống bấm nút dừng đỏ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "text",
+   "title": "Phần 7: Sensing (Cảm biến)",
+   "body": "4 câu – chạm, phím, hỏi đáp"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 33: Khối lệnh «<touching (mouse-pointer)?>» kiểm tra điều gì?",
+   "o": [
+    "Có nhấn phím không",
+    "Chuột có được bấm không",
+    "Nhân vật có chạm mép không",
+    "Nhân vật có chạm con trỏ chuột không"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nhân vật có chạm con trỏ chuột không\ntouching (mouse-pointer)? cho biết nhân vật có chạm con trỏ chuột không.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 34: Khối lệnh «<touching color ( )?>» thuộc nhóm lệnh nào?",
+   "o": [
+    "Sensing (Cảm biến)",
+    "Looks (Hiển thị)",
+    "Operators (Các phép toán)",
+    "Events (Sự kiện)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Sensing (Cảm biến)\nCác khối kiểm tra chạm thuộc nhóm Sensing, màu xanh da trời.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 35: Khối «ask (Bạn tên gì?) and wait» hỏi người dùng. Câu trả lời được lưu trong khối nào?",
+   "o": [
+    "answer",
+    "username",
+    "timer",
+    "loudness"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. answer\nCâu trả lời người dùng gõ vào được lưu trong khối answer.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 36: Khối «<key (space) pressed?>» thường được đặt trong khối nào để kiểm tra việc nhấn phím?",
+   "o": [
+    "say ( )",
+    "if <…> then",
+    "move ( ) steps",
+    "switch costume to ( )"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. if <…> then\nKhối hình lục giác (đúng/sai) được đặt vào ô điều kiện của if … then.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "text",
+   "title": "Phần 8: Operators và Variables (Phép toán và Biến)",
+   "body": "4 câu – tính toán, số ngẫu nhiên, biến"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 37: Khối «pick random (1) to (6)» cho kết quả là:",
+   "o": [
+    "Luôn là 1",
+    "Luôn là 6",
+    "Số 7",
+    "Một số bất kì từ 1 đến 6"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Một số bất kì từ 1 đến 6\npick random chọn ngẫu nhiên một số trong khoảng đã ghi, giống tung xúc xắc.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 38: Khối «join (Xin ) (chào)» cho kết quả là:",
+   "o": [
+    "Xin chào",
+    "chào",
+    "Xin",
+    "XinchàoXin"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Xin chào\njoin nối hai đoạn chữ lại thành một: “Xin chào”.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 39: Biến điểm (score) đang bằng 0. Chạy «repeat (5) [ change (score) by (2) ]» thì score bằng:",
+   "o": [
+    "2",
+    "5",
+    "10",
+    "7"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 10\nMỗi lần tăng 2, lặp 5 lần: 5 × 2 = 10.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 40: Muốn đặt biến điểm về 0 khi bắt đầu trò chơi, em dùng khối lệnh nào?",
+   "o": [
+    "change (score) by (0)",
+    "set (score) to (0)",
+    "show variable (score)",
+    "hide variable (score)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. set (score) to (0)\nset … to … gán giá trị cho biến; change … by … là tăng/giảm.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}
