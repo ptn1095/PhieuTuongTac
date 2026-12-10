@@ -76,3 +76,103 @@
 .tha{display:block;border:3px dashed #E5D5C5;border-radius:20px;padding:26px 16px;text-align:center;font-weight:800;cursor:pointer;background:#fff}
 .tha.keo,.tha:hover{border-color:var(--tim);background:var(--tim-n)}
 .tha small{font-weight:600;color:var(--mo)}
+
+/* ======================================================================
+   GIAO DIỆN THẦN THOẠI HY LẠP – đỉnh Olympus, đền đá cẩm thạch, viền vàng hoa văn chữ Hồi
+   ====================================================================== */
+:root{
+  --vang:#C99A3B;--vang-s:#F3DA8A;--vang-d:#8E6A1F;--da:#FBF8F1;--da2:#EFE8DA;--muc:#2E3550;--mo:#6B6A7E;--xanh-ai:#24427A;
+  --chu-than:'Cormorant Garamond','Cormorant',Georgia,serif;
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 13h22V1H6v8h10V5h-5' fill='none' stroke='%23C99A3B' stroke-width='2'/%3E%3C/svg%3E");
+  --cam-thach:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.9),transparent 55%),
+    linear-gradient(115deg,transparent 40%,rgba(160,150,140,.10) 42%,transparent 45%,transparent 70%,rgba(160,150,140,.08) 72%,transparent 75%),
+    linear-gradient(160deg,#FFFFFF,#F4EFE5 60%,#ECE4D4);
+}
+body{font-family:Nunito,Arial,sans-serif;color:var(--muc);
+  background:url(hinh/olympus.svg) center bottom/100% auto no-repeat fixed,linear-gradient(180deg,#BFD8F2 0%,#DCEAF6 35%,#F6EFE0 100%) fixed;
+  background-color:#DCEAF6}
+h1,h2,h3{font-family:var(--chu-than);font-weight:700;letter-spacing:.01em}
+::selection{background:var(--vang);color:#fff}
+
+/* Đá cẩm thạch, viền vàng cho mọi khối */
+.clay{background:var(--cam-thach);border:2px solid #E3D2A6;border-radius:10px;
+  box-shadow:0 18px 30px -12px rgba(36,66,122,.25),0 4px 0 0 #D9C48F,inset 0 1px 0 #fff}
+.thanh{background:var(--cam-thach);border-radius:10px;position:relative;overflow:hidden;padding-bottom:20px}
+.thanh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--meander) repeat-x;opacity:.85}
+.logo .bieu{background:linear-gradient(180deg,var(--vang-s),var(--vang));border-radius:10px;border:2px solid #fff;box-shadow:0 4px 10px rgba(142,106,31,.35)}
+.logo h1{font-size:32px;color:var(--xanh-ai)}
+.logo h1 span{color:var(--vang-d)}
+.logo p{font-style:italic}
+
+/* Nút: vàng, đá, lam Aegean */
+.nut{border-radius:8px;border:1.5px solid rgba(142,106,31,.35);background:linear-gradient(180deg,#fff,#F1EADB);color:var(--muc);--bs:#CDB98A}
+.nut.chinh,.nut.to.chinh{background:linear-gradient(180deg,#F6DE92,#D4A845 55%,#B9892E);color:#3B2A05;border-color:#A97E24;--bs:#8E6A1F;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.nut.to{font-family:var(--chu-than);font-weight:700;font-size:22px;border-radius:10px}
+.nut.xanh{background:linear-gradient(180deg,#5A82C2,var(--xanh-ai));color:#fff;border-color:#1B3260;--bs:#16284D}
+.nut.tim{background:linear-gradient(180deg,#F6DE92,#D4A845);color:#3B2A05;border-color:#A97E24;--bs:#8E6A1F}
+.nut.troi{background:linear-gradient(180deg,#E3EEF9,#BFD5EE);color:#1B3260;border-color:#8FAED6;--bs:#7F9CC4}
+.nut.vang{background:linear-gradient(180deg,#FFF6E0,#EBDDBA);color:#5A4300;border-color:#CDB98A;--bs:#B9A36D}
+.nut.mo{background:rgba(255,255,255,.6);border-color:rgba(142,106,31,.25)}
+.o-nhap{border-radius:8px;border:1.5px solid #DCCB9F;background:#FFFDF8}
+.o-nhap:focus{border-color:var(--vang);box-shadow:0 0 0 3px rgba(201,154,59,.2)}
+.chip{border-radius:8px;background:rgba(255,255,255,.75);border:1.5px solid #DCCB9F;font-weight:800}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#5A82C2,var(--xanh-ai));color:#fff;border-color:#1B3260;box-shadow:0 3px 0 #16284D}
+.nhan-nho{border-radius:6px;background:rgba(255,255,255,.8);border:1px solid #E6D9B8}
+.nhan-nho.l{background:#E8EEF8;color:var(--xanh-ai);border-color:#C3D2EA}
+.nhan-nho.tu{background:#FFF4D6;color:var(--vang-d);border-color:#EBD493}
+
+/* Thẻ kế hoạch = một ngôi đền nhỏ: mái tam giác + hai cột */
+.luoi-kh{gap:30px 22px;padding-top:26px}
+.the-kh{position:relative;overflow:visible;padding:20px 30px 18px;border-radius:4px;background:var(--cam-thach);border-top:none}
+.the-kh::before{content:'';position:absolute;left:-8px;right:-8px;top:-24px;height:26px;
+  background:linear-gradient(180deg,var(--vang-s),var(--vang));clip-path:polygon(0 100%,50% 0,100% 100%);filter:drop-shadow(0 -1px 0 #fff)}
+.the-kh::after{content:'';position:absolute;inset:6px 6px 6px 6px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(150,135,110,.18) 0 2px,transparent 2px 5px) left/14px 100% no-repeat,
+    repeating-linear-gradient(90deg,rgba(150,135,110,.18) 0 2px,transparent 2px 5px) right/14px 100% no-repeat}
+.the-kh h3{font-size:24px;color:var(--xanh-ai)}
+.the-kh:hover{transform:translateY(-5px)}
+.dem-muc span{border-radius:6px;background:rgba(255,255,255,.5)}
+.dem-muc span.co{background:#fff;border:1px solid #E6D9B8}
+.ghi-tat{font-style:italic}
+.trong{background:var(--cam-thach)}
+.trong h2{font-size:32px;color:var(--xanh-ai)}
+
+/* Đầu một kế hoạch = mặt tiền đền */
+.dau-kh{position:relative;margin-top:30px;background:var(--cam-thach);border-radius:4px;padding-top:22px}
+.dau-kh::before{content:'';position:absolute;left:-10px;right:-10px;top:-32px;height:34px;
+  background:linear-gradient(180deg,var(--vang-s),var(--vang));clip-path:polygon(0 100%,50% 0,100% 100%)}
+.dau-kh::after{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:var(--meander) repeat-x;opacity:.9}
+.dau-kh h2{font-size:36px;color:var(--xanh-ai)}
+
+/* Mỗi mục = một phiến đá có đầu cột vàng và hoa văn chữ Hồi */
+.muc{position:relative;border-radius:4px;border:2px solid #E3D2A6;border-top:none;padding-top:26px;
+  background:var(--cam-thach);box-shadow:0 18px 30px -12px rgba(36,66,122,.25),0 4px 0 0 #D9C48F}
+.muc::before{content:'';position:absolute;left:-6px;right:-6px;top:-6px;height:14px;border-radius:3px;
+  background:linear-gradient(180deg,var(--vang-s),var(--vang));box-shadow:0 2px 0 var(--vang-d)}
+.muc::after{content:'';position:absolute;left:10px;right:10px;top:12px;height:14px;background:var(--meander) repeat-x;opacity:.55}
+.dau-muc .ic{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--c) 22%,#F3EAD5));border:2px solid var(--vang);box-shadow:0 3px 6px rgba(142,106,31,.25)}
+.dau-muc h3{font-size:23px;color:var(--xanh-ai)}
+.dau-muc .than{display:block;font-family:var(--chu-than);font-style:italic;font-weight:700;font-size:15px;color:var(--vang-d)}
+.tl{background:rgba(255,255,255,.75);border-radius:6px;border:1.5px solid #E9DEC4;border-left:4px solid var(--c)}
+.chip-gy{border-radius:8px;border:1.5px dashed var(--vang)}
+.trong-muc{font-style:italic}
+
+/* Ghi chú = cuộn giấy da */
+.ghi-chu{border-radius:6px;background:linear-gradient(180deg,#F8EBCB,#F3E0B5 50%,#EED6A4);border:2px solid #CFAE6B;position:sticky;
+  box-shadow:0 18px 30px -12px rgba(110,80,20,.35)}
+.ghi-chu::before,.ghi-chu::after{content:'';position:absolute;left:-10px;right:-10px;height:18px;border-radius:9px;
+  background:linear-gradient(180deg,#C9A267,#8E6A1F 60%,#6E5115)}
+.ghi-chu::before{top:-10px}.ghi-chu::after{bottom:-10px}
+.ghi-chu h3{font-size:24px;color:#5B3F10}
+.ghi-chu textarea{background:rgba(255,252,240,.7);border-color:#D9BE85;font-family:var(--chu-than),Georgia,serif;font-size:18px;font-weight:600;color:#3D2C10}
+
+/* Hộp thoại */
+.hop{background:var(--cam-thach);border-radius:8px;border:2px solid #E3D2A6;position:relative;padding-top:30px}
+.hop::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:var(--meander) repeat-x;opacity:.8}
+.hop h2{color:var(--xanh-ai);font-size:28px}
+.buoc{border-radius:8px;border-color:#E9DEC4;background:rgba(255,255,255,.7)}
+.kho-dong{border-radius:6px;border-color:#E9DEC4}
+.kho-dong.da{border-color:var(--vang);background:#FFF7DE}
+.tha{border-radius:10px;border-color:#D9C48F}
+.tha.keo,.tha:hover{border-color:var(--vang);background:#FFF7DE}
+.bao{background:var(--xanh-ai);border-radius:8px}

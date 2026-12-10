@@ -42,6 +42,7 @@ trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiê
 
 ## Kế hoạch dạy học
 Trang: **https://ptn1095.github.io/PhieuTuongTac/kehoach/** (có trong CoThuyTools, mục Dạy học trên lớp).
+- Giao diện thần thoại Hy Lạp: nền trời và đỉnh Olympus (`kehoach/hinh/olympus.svg`), khối đá cẩm thạch viền vàng, mái đền, hoa văn chữ Hồi, ghi chú dạng cuộn giấy da (cuối `kehoach/kehoach.css`).
 - Mỗi bài dạy một kế hoạch: chọn môn – khối, gõ tên bài (có gợi ý tên bài), ngày dạy, lớp. Máy **tự gắn** tài liệu có sẵn hợp với bài (theo số bài và tên bài): 1–2 trò chơi, slide zoom, phiếu tương tác; bài ClassLive và bài Tạo slide khi cô đã đăng nhập tài khoản ClassLive. Cái máy gắn có nhãn *✨ Máy tự gắn*, bấm ✕ để gỡ.
 - Sáu mục: 🎮 Trò chơi • 🪄 Slide • 🔍 Slide zoom • 🎬 ClassLive (ghi *Chưa bắt đầu* hoặc số lần đã trình chiếu; nút ▶ mở thẳng hộp Bắt đầu Live) • 📝 Phiếu tương tác • 📎 Tài liệu khác. Mỗi mục có 💡 gợi ý, **🔎 Chọn từ kho**, **🔗 Dán link** (Drive, Canva, YouTube, Wordwall…), **📎 Tải tệp**.
 - Tải tệp: tệp cất trong kho tệp ClassLive (Supabase, bucket `slides`, thư mục `<mã cô>/kehoach/`), ai có link đều mở được; cần đăng nhập tài khoản ClassLive. Tệp cần giữ kín hoặc rất lớn thì dùng Drive + Dán link.

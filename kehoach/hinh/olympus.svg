@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="nui1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C7DA"/><stop offset="1" stop-color="#E7E1D3"/></linearGradient>
+    <linearGradient id="nui2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB0C8"/><stop offset="1" stop-color="#DCD3C0"/></linearGradient>
+    <linearGradient id="vang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DA8A"/><stop offset="1" stop-color="#C99A3B"/></linearGradient>
+  </defs>
+  <!-- mây -->
+  <g fill="#fff" opacity=".85">
+    <ellipse cx="180" cy="110" rx="120" ry="26"/><ellipse cx="250" cy="95" rx="70" ry="30"/><ellipse cx="130" cy="98" rx="55" ry="22"/>
+    <ellipse cx="1350" cy="80" rx="140" ry="24"/><ellipse cx="1420" cy="64" rx="70" ry="28"/><ellipse cx="1290" cy="70" rx="50" ry="20"/>
+  </g>
+  <!-- núi xa -->
+  <path fill="url(#nui1)" d="M0 330 L170 220 L300 280 L470 170 L620 260 L760 150 L800 120 L840 150 L1000 250 L1150 180 L1320 270 L1460 200 L1600 260 L1600 420 L0 420Z"/>
+  <!-- đỉnh Olympus -->
+  <path fill="url(#nui2)" d="M380 420 L640 230 L740 175 L800 120 L860 175 L960 230 L1220 420Z"/>
+  <path fill="#fff" d="M800 120 L740 175 L768 168 L785 184 L803 166 L822 182 L840 166 L860 175Z" opacity=".95"/>
+  <!-- đền trên đỉnh -->
+  <g transform="translate(752 70)">
+    <path d="M0 26 L48 6 L96 26Z" fill="url(#vang)"/>
+    <rect x="2" y="26" width="92" height="5" fill="#F7EFDC"/>
+    <g fill="#F7EFDC"><rect x="8" y="31" width="7" height="24"/><rect x="24" y="31" width="7" height="24"/><rect x="40" y="31" width="7" height="24"/><rect x="56" y="31" width="7" height="24"/><rect x="72" y="31" width="7" height="24"/><rect x="85" y="31" width="7" height="24"/></g>
+    <rect x="0" y="55" width="96" height="5" fill="#E6D9BD"/>
+  </g>
+  <!-- mây chân núi -->
+  <g fill="#fff" opacity=".9">
+    <ellipse cx="520" cy="350" rx="190" ry="34"/><ellipse cx="820" cy="372" rx="260" ry="40"/><ellipse cx="1120" cy="350" rx="200" ry="32"/>
+    <ellipse cx="80" cy="390" rx="200" ry="40"/><ellipse cx="1520" cy="392" rx="210" ry="40"/>
+  </g>
+</svg>

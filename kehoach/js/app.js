@@ -19,12 +19,12 @@ let trangThai = '', CL = null;   // CL: người dùng ClassLive
 const app = $('#app');
 
 export const MUC = [
-  { id: 'tro', ten: 'Trò chơi', icon: '🎮', mau: '#B388FF', goi: 'Khởi động / củng cố, 1–2 trò', kho: true },
-  { id: 'slide', ten: 'Slide', icon: '🪄', mau: '#8338EC', goi: 'Bài trong Tạo slide, PowerPoint, Canva, Google Trang trình bày', kho: true, canCL: true },
-  { id: 'zoom', ten: 'Slide zoom', icon: '🔍', mau: '#2FAEB4', goi: 'Bài giảng zoom trong Thư viện bài giảng', kho: true },
-  { id: 'classlive', ten: 'ClassLive', icon: '🎬', mau: '#FF3D7F', goi: 'Bài trình chiếu Live – bấm ▶ là mở phòng', kho: true, canCL: true },
-  { id: 'phieu', ten: 'Phiếu tương tác', icon: '📝', mau: '#168DCE', goi: 'Phiếu bài tập tự chấm điểm', kho: true },
-  { id: 'khac', ten: 'Tài liệu khác', icon: '📎', mau: '#E8762B', goi: 'Giáo án, video, hình ảnh, trang web…' }];
+  { id: 'tro', ten: 'Trò chơi', than: 'Đấu trường Olympia', icon: '🏆', mau: '#C99A3B', goi: 'Khởi động / củng cố, 1–2 trò', kho: true },
+  { id: 'slide', ten: 'Slide', than: 'Điện thờ các nàng thơ Muse', icon: '🎭', mau: '#B5523B', goi: 'Bài trong Tạo slide, PowerPoint, Canva, Google Trang trình bày', kho: true, canCL: true },
+  { id: 'zoom', ten: 'Slide zoom', than: 'Đôi mắt cú của Athena', icon: '🦉', mau: '#24427A', goi: 'Bài giảng zoom trong Thư viện bài giảng', kho: true },
+  { id: 'classlive', ten: 'ClassLive', than: 'Cỗ xe mặt trời Apollo', icon: '☀️', mau: '#E39B1B', goi: 'Bài trình chiếu Live – bấm ▶ là mở phòng', kho: true, canCL: true },
+  { id: 'phieu', ten: 'Phiếu tương tác', than: 'Cuộn thư của Hermes', icon: '📜', mau: '#2F7D6D', goi: 'Phiếu bài tập tự chấm điểm', kho: true },
+  { id: 'khac', ten: 'Tài liệu khác', than: 'Kho báu Athens', icon: '🏺', mau: '#8A5A3C', goi: 'Giáo án, video, hình ảnh, trang web…' }];
 const muc = id => MUC.find(m => m.id === id);
 const TAI = { tro: () => taiTroChoi(URL_GS()), zoom: taiZoom, phieu: taiPhieu, classlive: taiClassLive, slide: taiSlide, khac: async () => [] };
 const DU = {};   // dữ liệu nguồn đã tải: { tro: [...], ... } (null = cần đăng nhập ClassLive)
@@ -70,7 +70,7 @@ function veTrangThai() {
 /* ===================== Khung trang ===================== */
 function dauTrang() {
   return `<header class="dau"><div class="thanh clay">
-    <a class="logo" href="#/"><div class="bieu emo">🗓️</div><div><h1>Kế hoạch <span>dạy học</span></h1><p>Mỗi bài một kế hoạch – tài liệu gắn sẵn, lên lớp chỉ việc bấm</p></div></a>
+    <a class="logo" href="#/"><div class="bieu emo">🏛️</div><div><h1>Kế hoạch <span>dạy học</span></h1><p>Đền Olympus của cô – mỗi bài một ngôi đền, tài liệu sẵn sàng</p></div></a>
     <div class="dk">
       <span id="trangThai" class="trang-thai"></span>
       <a class="nut nho" href="../cothuytools/">🧰 CoThuyTools</a>
@@ -96,7 +96,7 @@ function trangChu() {
     </div>
     ${coNhom.length > 1 ? `<div class="nhom-chip loc-nhom"><button class="chip" data-n="" aria-pressed="${!LOC.nhom}">Tất cả</button>${NHOM.filter(n => coNhom.includes(n[0])).map(([id, t]) => `<button class="chip" data-n="${id}" aria-pressed="${LOC.nhom === id}">${esc(t)}</button>`).join('')}</div>` : ''}
     ${CO.kh.length ? (ds.length ? `<div class="luoi-kh">${ds.map(theKH).join('')}</div>` : '<div class="trong clay">Không có kế hoạch nào khớp.</div>')
-      : `<div class="trong clay"><div class="emo" style="font-size:54px">🗓️</div><h2>Chưa có kế hoạch nào</h2>
+      : `<div class="trong clay"><div class="emo" style="font-size:60px">🏛️</div><h2>Chưa có kế hoạch nào</h2>
         <p>Bấm <b>＋ Kế hoạch mới</b>, chọn môn – khối và gõ tên bài. Máy tự tìm và gắn sẵn trò chơi, slide zoom, phiếu tương tác, bài ClassLive, slide có sẵn cho bài đó.<br>
         Mục nào chưa có thì cô bấm <b>🔗 Dán link</b> hoặc <b>📎 Tải tệp</b> để gắn sau, và ghi chú cho tiết dạy.</p></div>`}
   </main>`;
@@ -179,7 +179,7 @@ function veKH(kh) {
     <div class="bo-cuc-kh">
       <div class="luoi-muc">${MUC.map(m => `<section class="muc clay" data-m="${m.id}" style="--c:${m.mau}"></section>`).join('')}</div>
       <aside class="ghi-chu clay">
-        <h3>📝 Ghi chú</h3>
+        <h3>📜 Ghi chú</h3>
         <textarea class="o-nhap" id="ghichu" placeholder="Mục tiêu, các bước lên lớp, điều cần nhớ, việc cần chuẩn bị, rút kinh nghiệm sau tiết dạy…">${esc(kh.ghichu || '')}</textarea>
         <div class="ghi" id="ghiLuu">Tự lưu khi cô gõ.</div>
       </aside>
@@ -226,7 +226,7 @@ async function veMuc(kh, m) {
   const el = $(`.muc[data-m="${m.id}"]`); if (!el) return;
   const co = kh.tl[m.id] || [];
   const ve = (goiHTML = '') => {
-    el.innerHTML = `<div class="dau-muc"><span class="ic emo">${m.icon}</span><div><h3>${m.ten}</h3><div class="ghi">${m.goi}</div></div></div>
+    el.innerHTML = `<div class="dau-muc"><span class="ic emo">${m.icon}</span><div><span class="than">${m.than}</span><h3>${m.ten}</h3><div class="ghi">${m.goi}</div></div></div>
       <div class="ds-tl">${co.length ? co.map(i => {
         const [lc, lt] = NHAN_NGUON[i.nguon] || ['', ''];
         const moChinh = m.id === 'classlive' && i.nguon === 'kho' ? '▶ Bắt đầu Live' : '▶ Mở';
