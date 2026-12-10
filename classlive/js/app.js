@@ -42,6 +42,13 @@ async function route() {
       if (!user) return login();
       if (p[1] === 'bai' && p[2]) return view = await (await import('./v-editor.js')).editorView(app, p[2]);
       if (p[1] === 'live' && p[2]) return view = await (await import('./v-live.js')).liveView(app, p[2]);
+      if (p[1] === 'batdau' && p[2]) {   // link từ Kế hoạch dạy học: mở hộp Bắt đầu Live của bài
+        history.replaceState(null, '', '#/gv/bai');
+        await dashboard('bai');
+        const l = await Store.getLecture(p[2]);
+        if (l) startLive(l); else toast('Không thấy bài ClassLive này (có thể đã bị xoá).', 4500);
+        return;
+      }
       if (p[1] === 'baocao' && p[2]) return view = await (await import('./v-report.js')).reportView(app, p[2]);
       return await dashboard(p[1] || 'bai');
     }

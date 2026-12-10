@@ -532,7 +532,8 @@
     });
   }
   $('khoXuat').onclick = async () => { await KHO.dangXuat(); nguoiDung = null; veKho(); };
-  veKho();
+  const moBaiQ = new URLSearchParams(location.search).get('bai');   // link từ Kế hoạch dạy học: ?bai=<id>
+  veKho().then(() => { const b = moBaiQ && document.querySelector('#khoNoi .bai[data-id="' + CSS.escape(moBaiQ) + '"] [data-a="mo"]'); if (b) b.click(); else if (moBaiQ && !nguoiDung) bao('Cô đăng nhập (tài khoản ClassLive) ở mục Bài đang làm để mở bài này.'); });
   // mở thẳng bài làm dở nếu có ?moLai
   if (/[?&]molai/i.test(location.search)) $('moLai').click();
   window.TS_APP = { get deck() { return deck; }, set deck(d) { deck = d; }, batDau, setTheme(id) { themeId = id; veTheme(); veDS(); }, batChieu };

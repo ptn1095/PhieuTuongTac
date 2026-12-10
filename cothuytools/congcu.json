@@ -19,6 +19,16 @@
  ],
  "congcu": [
   {
+   "ten": "Kế hoạch dạy học",
+   "mota": "Mỗi bài một kế hoạch: gắn sẵn trò chơi, slide, slide zoom, bài ClassLive, phiếu tương tác có sẵn; mục chưa có thì dán link hoặc tải tệp; có ô ghi chú.",
+   "icon": "🗓️",
+   "mau": "#FF9E7D",
+   "nhom": "day",
+   "link": "../kehoach/",
+   "dungcu": "",
+   "loi": "Soạn bài gọn gàng!"
+  },
+  {
    "ten": "Thư viện bài giảng",
    "mota": "Giá sách các bài giảng zoom, slide tương tác theo khối lớp.",
    "icon": "📚",

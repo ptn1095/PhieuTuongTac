@@ -379,6 +379,7 @@ async function manChuanBi(tro) {
     $$('#locCD .chip').forEach(b => b.onclick = () => { c.cd = b.dataset.cd; ghiLS(KEY_CHON, CHON); am('bam'); veBo(); });
     const ds = quaKhoi.filter(b => (!c.cd || chuDeBo(b).includes(c.cd)) && (!tu || boDau(b.ten.toLowerCase()).includes(tu)))
       .map((b, i) => [b, i]).sort((x, y) => coSao(tro.id, y[0].id) - coSao(tro.id, x[0].id) || x[1] - y[1]).map(x => x[0]);   // ⭐ lên đầu
+    if (c.boCho && tat.some(b => b.id === c.boCho)) { c.bo = c.boCho; delete c.boCho; ghiLS(KEY_CHON, CHON); }   // bộ chọn sẵn từ Kế hoạch dạy học (chờ thư viện tải xong)
     if (!ds.some(b => b.id === c.bo) && !(tu && tat.some(b => b.id === c.bo))) c.bo = ds[0] && ds[0].id;
     $('#dsBo').innerHTML = ds.length ? ds.map(b => {
       const tt = (b.nd ? tro.tomTat(b.nd) : (b.mota || '')) + (b.nhom && b.nhom[0] !== 'tatca' && !c.loc ? ' • ' + b.nhom.map(n => NHOM_TEN[n]).join(', ') : '');
@@ -846,8 +847,12 @@ async function trangHocSinh() {
 /* ===== Điều hướng ===== */
 function veLai() {
   if (CHE_DO_HS) return trangHocSinh();
-  const m = location.hash.match(/^#\/tro\/([a-z]+)/);
+  const m = location.hash.match(/^#\/tro\/([a-z]+)(?:\/([^?#]+))?/);
   const t = m && tim(m[1]);
+  if (t && m[2]) {   // link từ Kế hoạch dạy học: #/tro/<trò>/<bộ> → chọn sẵn bộ đó
+    const c = CHON[t.id] = CHON[t.id] || {}; c.bo = c.boCho = decodeURIComponent(m[2]); c.loc = ''; c.cd = ''; ghiLS(KEY_CHON, CHON);
+    history.replaceState(null, '', '#/tro/' + t.id);
+  }
   if (dangChoi) dungChoi();
   $$('.man').forEach(m => m.remove());   // đóng hộp thoại đang mở
   if (t) manChuanBi(t); else trangChu();

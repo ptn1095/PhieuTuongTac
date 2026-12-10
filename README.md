@@ -29,6 +29,7 @@ nganhang/             Ngân hàng câu hỏi: lọc theo môn, khối, bài, m�
   kho/                Câu có sẵn – tự sinh bởi tools/build_nganhang.mjs, không sửa tay
   soansan/            Câu soạn sẵn theo SGK (cùng cách viết với mẫu Word) – sửa / thêm ở đây
   mau/                Tệp mẫu Excel, Word cho cô (tạo lại: python3 tools/tao_mau_nganhang.py nganhang/mau)
+kehoach/              Kế hoạch dạy học: mỗi bài gắn sẵn trò chơi, slide, slide zoom, ClassLive, phiếu, link / tệp + ghi chú
 trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiêng đầu qua webcam, tìm từ khoá, ô chữ…), kho câu sẵn ở trochoi/js/kho.js
   kho/                Thư viện mẫu theo khối – tự sinh bởi tools/build_trochoi.mjs (từ ngân hàng câu hỏi + trochoi/js/thuvien-tay.js), không sửa tay
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
@@ -38,6 +39,15 @@ trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiê
 1. Tạo/sửa `phieu/<tên>/config.json`.
 2. Chạy `python3 tools/build_phieu.py` rồi `node tools/kiem_tra.js`.
 3. Commit và push lên `main`. Khoảng 1–2 phút sau trang web cập nhật; link phiếu giữ nguyên.
+
+## Kế hoạch dạy học
+Trang: **https://ptn1095.github.io/PhieuTuongTac/kehoach/** (có trong CoThuyTools, mục Dạy học trên lớp).
+- Mỗi bài dạy một kế hoạch: chọn môn – khối, gõ tên bài (có gợi ý tên bài), ngày dạy, lớp. Máy **tự gắn** tài liệu có sẵn hợp với bài (theo số bài và tên bài): 1–2 trò chơi, slide zoom, phiếu tương tác; bài ClassLive và bài Tạo slide khi cô đã đăng nhập tài khoản ClassLive. Cái máy gắn có nhãn *✨ Máy tự gắn*, bấm ✕ để gỡ.
+- Sáu mục: 🎮 Trò chơi • 🪄 Slide • 🔍 Slide zoom • 🎬 ClassLive (ghi *Chưa bắt đầu* hoặc số lần đã trình chiếu; nút ▶ mở thẳng hộp Bắt đầu Live) • 📝 Phiếu tương tác • 📎 Tài liệu khác. Mỗi mục có 💡 gợi ý, **🔎 Chọn từ kho**, **🔗 Dán link** (Drive, Canva, YouTube, Wordwall…), **📎 Tải tệp**.
+- Tải tệp: tệp cất trong kho tệp ClassLive (Supabase, bucket `slides`, thư mục `<mã cô>/kehoach/`), ai có link đều mở được; cần đăng nhập tài khoản ClassLive. Tệp cần giữ kín hoặc rất lớn thì dùng Drive + Dán link.
+- Ô **📝 Ghi chú** tự lưu. Nút Nhân bản, Sửa thông tin, ✨ Tìm tài liệu có sẵn (gắn thêm khi kho có bài mới).
+- Kế hoạch lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, dòng `kehoach-cua-co`) khi cô đăng nhập bằng mật khẩu trang Giáo viên; không cần cập nhật Apps Script. Dòng này ai có link nhận điểm cũng đọc được.
+- Link mở thẳng: trò chơi `trochoi/#/tro/<trò>/<bộ>` (chọn sẵn bộ), ClassLive `classlive/#/gv/batdau/<mã bài>`, Tạo slide `taoslide/?bai=<mã bài>`.
 
 ## Góc trò chơi
 Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
