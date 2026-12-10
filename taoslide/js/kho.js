@@ -46,6 +46,9 @@
     async congKhai(id, zoom) { await init(); ok(await sb.from('ts_decks').update({ zoom, cong_khai: true }).eq('id', id)); },
     async goKhoi(id) { await init(); ok(await sb.from('ts_decks').update({ cong_khai: false }).eq('id', id)); },
     async trangThaiZoom(id) { await init(); return ok(await sb.from('ts_decks').select('cong_khai,zoom->info').eq('id', id).maybeSingle()); },
+    // SlideBox: bài cô đã "Lưu vào SlideBox" (đánh dấu deck.slidebox = { nhom })
+    async dsSlideBox() { await init(); const { data: ss } = await sb.auth.getSession(); if (!ss.session) return []; return ok(await sb.from('ts_decks').select('id,title,theme,so_slide,updated_at,sb:deck->slidebox').eq('owner', ss.session.user.id).not('deck->slidebox', 'is', null).order('updated_at', { ascending: false }).limit(300)); },
+    async goSlideBox(id) { await init(); const r = ok(await sb.from('ts_decks').select('deck').eq('id', id).maybeSingle()); if (!r) return; delete r.deck.slidebox; ok(await sb.from('ts_decks').update({ deck: r.deck }).eq('id', id)); },
     async daTai(id) { await init(); ok(await sb.from('ts_decks').update({ downloaded_at: new Date().toISOString() }).eq('id', id)); },
   };
   window.TS_KHO = api;

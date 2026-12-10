@@ -446,6 +446,45 @@
     } catch (e) { console.error(e); if (e.code === 'chuaCaiDat') boSqlZ(); else $('zKq').innerHTML = '<div class="nho" style="color:#C0392B">Chưa đưa lên được: ' + RD.esc(e.message) + '</div>'; }
     b.disabled = false; b.textContent = '📚 Tạo slide zoom & đưa vào Thư viện';
   };
+  // ---------- Lưu vào SlideBox ----------
+  const SB_TEN = { tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5', tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5' };
+  function doanNhom(d) {
+    if (d.slidebox && SB_TEN[d.slidebox.nhom]) return d.slidebox.nhom;
+    const t = IC.boDau([d.nguon, d.title, d.md || '', ...(d.slides || []).slice(0, 3).map(s => [s.title, s.kicker, s.sub, s.lead].join(' '))].join(' ')).toLowerCase();
+    let m = t.match(/cong nghe\s*(?:lop\s*)?([345])\b/); if (m) return 'cn' + m[1];
+    m = t.match(/tin hoc\s*(?:lop\s*)?([3-9])\b/) || t.match(/\blop\s*([3-9])\b/); if (m) return (/cong nghe/.test(t) && +m[1] <= 5 ? 'cn' : 'tin') + m[1];
+    return localStorage.getItem('slidebox_nhom') || 'tin3';
+  }
+  $('nutSlideBox').onclick = () => {
+    $('sbNhom').value = doanNhom(deck); $('sbTen').value = (deck.slidebox && deck.slidebox.ten) || deck.title; $('sbKq').innerHTML = '';
+    $('sbHop').classList.remove('hidden');
+  };
+  $('sbDong').onclick = () => $('sbHop').classList.add('hidden');
+  $('sbTen').addEventListener('keydown', e => e.stopPropagation());
+  $('sbLuu').onclick = async () => {
+    const nhom = $('sbNhom').value, ten = $('sbTen').value.trim() || deck.title;
+    deck.slidebox = { nhom, ten, at: new Date().toISOString() };
+    if (deck.slides[0] && deck.slides[0].type === 'cover' && deck.title === deck.slides[0].title) deck.slides[0].title = ten;
+    deck.title = ten;
+    if (!deck.sbKhoa) deck.sbKhoa = 'may' + Date.now().toString(36);
+    const b = $('sbLuu'); b.disabled = true;
+    if (!nguoiDung) { try { nguoiDung = await KHO.user(); } catch (e) { } }
+    let len = false;
+    if (nguoiDung) { await luuMay(); len = !!deck.id && !chuaNhap; }
+    // bản trên máy (dùng khi chưa đăng nhập, hoặc lưu lên mạng chưa được)
+    let ds = []; try { ds = JSON.parse(localStorage.getItem('slidebox_cuaco') || '[]'); } catch (e) { }
+    ds = ds.filter(x => x.k !== deck.sbKhoa);
+    let mayOk = true;
+    if (!len) { ds.unshift({ k: deck.sbKhoa, nhom, title: ten, themeId, mau: +deck.mau || 0, at: deck.slidebox.at, deck }); try { localStorage.setItem('slidebox_cuaco', JSON.stringify(ds)); } catch (e) { mayOk = false; } }
+    else try { localStorage.setItem('slidebox_cuaco', JSON.stringify(ds)); } catch (e) { }
+    try { localStorage.setItem(KEY, JSON.stringify({ deck, themeId })); } catch (e) { }
+    if (!len) henLuuMay();
+    b.disabled = false;
+    $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
+    if (!len && !mayOk) { $('sbKq').innerHTML = '<div class="nho" style="color:#C0392B;font-weight:700">Bài có nhiều ảnh nên máy không giữ được. Cô đăng nhập (tài khoản ClassLive) ở mục Bài đang làm rồi lưu lại để cất lên mạng nhé.</div>'; return; }
+    const u = '../slidebox/?nhom=' + nhom + '#cuaco-' + (len ? deck.id : deck.sbKhoa);
+    $('sbKq').innerHTML = `<div class="ket"><b>✅ Đã lưu vào SlideBox – ${RD.esc(SB_TEN[nhom])}, mục “Bài cô tự tạo”.</b><span class="nho">${len ? '☁ Đã cất lên mạng: mở SlideBox ở máy nào (đã đăng nhập) cũng thấy.' : '💻 Đang lưu trên máy này. Đăng nhập tài khoản ClassLive ở mục Bài đang làm rồi lưu lại để mở được ở máy khác.'}</span><a class="nut xanh-ngoc" href="${u}" target="_blank" rel="noopener" style="align-self:flex-start">📦 Mở trong SlideBox</a></div>`;
+  };
   $('cTruoc').onclick = e => { e.stopPropagation(); chieu(showIdx - 1); };
   $('cSau').onclick = e => { e.stopPropagation(); chieu(showIdx + 1); };
   $('cThoat').onclick = e => { e.stopPropagation(); tatChieu(); };

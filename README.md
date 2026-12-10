@@ -59,6 +59,8 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTo
 - Nội dung lấy từ các bài giảng ClickLearn / Công nghệ vui của cô (tên hoạt động + phần ghi nhớ); bài chưa có bài giảng soạn tay trong `slidebox/noidung/soantay.mjs`.
 - **Ghi chú** (Notes trong PowerPoint) ghi tài nguyên **có sẵn** (slide zoom, phiếu tương tác, bộ trò chơi, số câu ngân hàng, câu hỏi nhanh kèm đáp án) và **chưa có sẵn / cô tự chuẩn bị**. Tự cập nhật mỗi lần đăng web.
 - Nút: ▶ Trình chiếu, 🪐 Prezi, ⬇ Tải PowerPoint, ✏️ Sửa thêm (mở bài trong Tạo slide). Đổi phong cách, bộ màu (nhớ theo từng lớp). Tab **🪄 Tạo slide từ giáo án** mở công cụ Tạo slide.
+- **Mỗi bài một phong cách**: các bài lần lượt đi hết 23 phong cách, hết vòng thì đổi bộ màu, không bài nào trùng kiểu. Cô đổi kiểu bài nào thì máy nhớ riêng bài đó (nút ↺ Kiểu mặc định để trả lại).
+- **Bài cô tự tạo**: ở Tạo slide từ giáo án, bấm **📦 Lưu vào SlideBox** → chọn môn – lớp. Bài hiện ở mục *Bài cô tự tạo* của lớp đó (đã đăng nhập ClassLive: lưu trên mạng, đánh dấu `deck.slidebox` trong bảng `ts_decks`; chưa đăng nhập: lưu trên máy). Có nút Gỡ khỏi SlideBox.
 - Dựng lại: `node tools/build_slidebox.mjs`.
 
 ## Góc trò chơi

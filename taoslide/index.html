@@ -97,6 +97,14 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 .khung .cc button:hover{background:#F2ECFF}
 .khung .cc .xoa:hover{background:#FFE4E4}
 .them{border:2px dashed #C9B6F0;border-radius:14px;display:grid;place-items:center;min-height:200px;cursor:pointer;color:var(--tim-dam);font-weight:700;background:transparent}
+.nut.xanh-ngoc{background:#0E7C86;box-shadow:0 3px 0 #085A61}
+#sbHop{position:fixed;inset:0;z-index:57;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#sbHop .hop-sb{background:#fff;border-radius:18px;padding:20px 22px;width:min(620px,100%);display:flex;flex-direction:column;gap:12px}
+#sbHop h2{margin:0;font-size:21px}#sbHop p{margin:0}
+#sbHop .o-sb{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px}
+#sbHop .o-sb input,#sbHop .o-sb select{flex:1;border:1.5px solid var(--vien);border-radius:10px;padding:8px 10px;font:inherit;font-weight:500}
+#sbHop .goi-nd{display:flex;gap:10px;justify-content:flex-end}
+#sbKq .ket{background:#F1FBF4;border:1.5px solid #9AD9AE;border-radius:12px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:6px}
 /* Sửa */
 #zoomHop{position:fixed;inset:0;z-index:56;background:rgba(20,12,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #zoomHop .hop-z{background:#fff;border-radius:18px;padding:20px 22px;width:min(980px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -224,6 +232,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
       <button class="nut xanh" id="nutChieu" type="button">▶ Trình chiếu</button>
       <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide, như Prezi">🪐 Prezi / Zoom</button>
       <button class="nut cam" id="nutPptx" type="button">⬇ PowerPoint</button>
+      <button class="nut xanh-ngoc" id="nutSlideBox" type="button" title="Đưa bài này vào kho SlideBox theo môn – lớp">📦 Lưu vào SlideBox</button>
       <button class="nut phu" id="nutIn" type="button">🖨 In</button>
     </div>
     <div id="hopTheme"><h2>🎨 Hộp theme <span class="nho" style="font-weight:500">– bấm để đổi phong cách cho cả bài</span></h2><div class="ds-theme" id="dsTheme"></div><div class="hang-mau"><b>🖌 Đổi màu (giữ nguyên phong cách):</b><span id="dsMau"></span></div></div>
@@ -255,6 +264,14 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
     </section>
   </div>
   <div class="nut-z" style="justify-content:flex-end"><button class="nut phu" id="zDong" type="button">Đóng</button></div>
+</div></div>
+<div id="sbHop" class="hidden" role="dialog" aria-label="Lưu vào SlideBox"><div class="hop-sb">
+  <h2>📦 Lưu vào SlideBox</h2>
+  <p class="nho">Bài sẽ nằm trong mục <b>“Bài cô tự tạo”</b> của lớp cô chọn ở SlideBox: trình chiếu, Prezi, tải PowerPoint như các bài có sẵn. Sửa bài ở đây rồi bấm lưu lại là SlideBox có bản mới.</p>
+  <label class="o-sb">Môn – lớp <select id="sbNhom"><optgroup label="Tin học"><option value="tin3">Tin học 3</option><option value="tin4">Tin học 4</option><option value="tin5">Tin học 5</option><option value="tin6">Tin học 6</option><option value="tin7">Tin học 7</option><option value="tin8">Tin học 8</option><option value="tin9">Tin học 9</option></optgroup><optgroup label="Công nghệ"><option value="cn3">Công nghệ 3</option><option value="cn4">Công nghệ 4</option><option value="cn5">Công nghệ 5</option></optgroup></select></label>
+  <label class="o-sb">Tên bài <input id="sbTen" maxlength="160"></label>
+  <div id="sbKq"></div>
+  <div class="goi-nd"><button class="nut phu" id="sbDong" type="button">Đóng</button><button class="nut" id="sbLuu" type="button">📦 Lưu vào SlideBox</button></div>
 </div></div>
 <div id="sua" class="hidden" role="dialog" aria-label="Sửa slide">
   <div class="vung" id="suaVung"></div>
