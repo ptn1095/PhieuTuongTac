@@ -51,6 +51,8 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/kehoach/** (có trong CoThuyToo
 - Tải tệp: tệp cất trong kho tệp ClassLive (Supabase, bucket `slides`, thư mục `<mã cô>/kehoach/`), ai có link đều mở được; cần đăng nhập tài khoản ClassLive. Tệp cần giữ kín hoặc rất lớn thì dùng Drive + Dán link.
 - Ô **📝 Ghi chú** tự lưu. Nút Nhân bản, Sửa thông tin, ✨ Tìm tài liệu có sẵn (gắn thêm khi kho có bài mới).
 - Kế hoạch lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, dòng `kehoach-cua-co`) khi cô đăng nhập bằng mật khẩu trang Giáo viên; không cần cập nhật Apps Script. Dòng này ai có link nhận điểm cũng đọc được.
+- **Tự thêm tài liệu mới**: mỗi lần mở trang, máy xét lại mọi kế hoạch; tài liệu mới hợp với bài (bộ SlideBox, phiếu, trò chơi, slide zoom, bài ClassLive / Tạo slide / bài cô lưu vào SlideBox) tự được gắn, có nhãn *🆕 Mới* (7 ngày). Máy nhớ những gì đã xét (`kh.daThay`), cái cô gỡ thì không gắn lại. Nút ✨ Tìm tài liệu có sẵn để cô bấm chủ động.
+- Mục 🎭 Slide lấy cả bộ slide SlideBox của bài. Trong SlideBox, nút **🗓️ Kế hoạch dạy học** mở kế hoạch của bài (`kehoach/#/moi?nhom=…&ten=…`: có rồi thì mở, chưa có thì tạo mới điền sẵn).
 - Link mở thẳng: trò chơi `trochoi/#/tro/<trò>/<bộ>` (chọn sẵn bộ), ClassLive `classlive/#/gv/batdau/<mã bài>`, Tạo slide `taoslide/?bai=<mã bài>`.
 
 ## SlideBox – Kho slide bài giảng
