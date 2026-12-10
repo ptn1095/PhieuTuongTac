@@ -78,6 +78,9 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTo
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
 |---|---|---|---|---|---|---|
+| Khối 3 | Công nghệ 3 | Kiểm tra cuối học kì I | 3A1, 3A2, 3A3, 3A4, 3A5, 3A6 | 10/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn3-kiem-tra-cuoi-hk1/) |
+| Khối 4 | Công nghệ 4 | Kiểm tra cuối học kì I | 4A1, 4A2, 4A3, 4A4, 4A5, 4A6 | 10/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn4-kiem-tra-cuoi-hk1/) |
+| Khối 5 | Công nghệ 5 | Kiểm tra cuối học kì I | 5A1, 5A2, 5A3, 5A4, 5A5, 5A6 | 10/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn5-kiem-tra-cuoi-hk1/) |
 | Khối 9 | Tin học 9 | Ôn tập cuối học kì I (Bài 5, 7, 9A, 10A) | 9A1, 9A2, 9A3, 9A4, 9A5, 9A6, 9A7, 9A8, 9A9, 9A10 | 07/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/tin9-de-cuong-on-tap-hk1-2026-2027/) |
 | Khối 3 | Tin học 3 | Phiếu đánh giá năng lực số (Miền 3) – Học kì 1 | 3A4, 3A5, 3A6 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls3-danh-gia-nang-luc-so-hk1/) |
 | Khối 5 | Tin học 5 | Phiếu đánh giá năng lực số (Miền 3) – Học kì 1 | 5A1 | 01/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/nls5-danh-gia-nang-luc-so-hk1/) |

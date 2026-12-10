@@ -1,5 +1,59 @@
 [
   {
+    "khoi": "khoi-3",
+    "mon": "Công nghệ 3",
+    "ten": "Kiểm tra cuối học kì I",
+    "lop": [
+      "3A1",
+      "3A2",
+      "3A3",
+      "3A4",
+      "3A5",
+      "3A6"
+    ],
+    "ngay": "2026-12-10",
+    "soCau": 24,
+    "phut": 15,
+    "link": "phieu/cn3-kiem-tra-cuoi-hk1/",
+    "ma": "CN3 - Kiểm tra cuối HK1"
+  },
+  {
+    "khoi": "khoi-4",
+    "mon": "Công nghệ 4",
+    "ten": "Kiểm tra cuối học kì I",
+    "lop": [
+      "4A1",
+      "4A2",
+      "4A3",
+      "4A4",
+      "4A5",
+      "4A6"
+    ],
+    "ngay": "2026-12-10",
+    "soCau": 24,
+    "phut": 15,
+    "link": "phieu/cn4-kiem-tra-cuoi-hk1/",
+    "ma": "CN4 - Kiểm tra cuối HK1"
+  },
+  {
+    "khoi": "khoi-5",
+    "mon": "Công nghệ 5",
+    "ten": "Kiểm tra cuối học kì I",
+    "lop": [
+      "5A1",
+      "5A2",
+      "5A3",
+      "5A4",
+      "5A5",
+      "5A6"
+    ],
+    "ngay": "2026-12-10",
+    "soCau": 24,
+    "phut": 15,
+    "link": "phieu/cn5-kiem-tra-cuoi-hk1/",
+    "ma": "CN5 - Kiểm tra cuối HK1"
+  },
+  {
     "khoi": "khoi-9",
     "mon": "Tin học 9",
     "ten": "Ôn tập cuối học kì I (Bài 5, 7, 9A, 10A)",

@@ -12,7 +12,7 @@ import os
 import re
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEN_KHOI = {"khoi-3": "Khối 3", "khoi-5": "Khối 5", "khoi-9": "Khối 9", "doi-tuyen": "Đội tuyển Tin học"}
+TEN_KHOI = {"khoi-3": "Khối 3", "khoi-4": "Khối 4", "khoi-5": "Khối 5", "khoi-9": "Khối 9", "doi-tuyen": "Đội tuyển Tin học"}
 
 
 def doc_json(path):

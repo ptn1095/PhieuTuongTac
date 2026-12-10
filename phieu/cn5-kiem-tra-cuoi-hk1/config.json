@@ -1,0 +1,236 @@
+{
+ "web": {
+  "khoi": "khoi-5",
+  "mon": "Công nghệ 5",
+  "ten": "Kiểm tra cuối học kì I",
+  "ngay": "2026-12-10"
+ },
+ "ma": "CN5 - Kiểm tra cuối HK1",
+ "mon": "CÔNG NGHỆ 5 – KẾT NỐI TRI THỨC",
+ "tieuDe": "Bài kiểm tra cuối học kì I – Năm học 2026-2027",
+ "lop": [
+  "5A1",
+  "5A2",
+  "5A3",
+  "5A4",
+  "5A5",
+  "5A6"
+ ],
+ "tron": true,
+ "xemDapAn": false,
+ "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec",
+ "guiA": null,
+ "bai": [
+  {
+   "loai": "abcd",
+   "yc": "Khoanh vào đáp án đúng (bấm ô A, B, C hoặc D).",
+   "cot": 2,
+   "cau": [
+    {
+     "text": "Công nghệ có vai trò gì đối với đời sống con người?",
+     "lc": [
+      "Làm cuộc sống khó khăn hơn",
+      "Giúp cuộc sống tiện nghi, an toàn và hiệu quả hơn",
+      "Chỉ dùng để giải trí",
+      "Không có vai trò gì"
+     ],
+     "da": "Giúp cuộc sống tiện nghi, an toàn và hiệu quả hơn",
+     "cot": 1
+    },
+    {
+     "text": "Việc nào sau đây là <b>tác động tiêu cực</b> khi sử dụng công nghệ không hợp lí?",
+     "lc": [
+      "Dùng điện thoại gọi cho ông bà",
+      "Dùng máy tính tra cứu bài học",
+      "Chơi trò chơi điện tử quá lâu, ảnh hưởng sức khoẻ",
+      "Dùng máy giặt giúp mẹ"
+     ],
+     "da": "Chơi trò chơi điện tử quá lâu, ảnh hưởng sức khoẻ",
+     "cot": 1
+    },
+    {
+     "text": "Ai là người sáng chế ra <b>bóng đèn sợi đốt</b> được dùng phổ biến?",
+     "lc": [
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Anh em nhà Wright",
+      "Isaac Newton"
+     ],
+     "da": "Thomas Edison",
+     "cot": 2
+    },
+    {
+     "text": "Alexander Graham Bell được biết đến là người có công phát minh ra:",
+     "lc": [
+      "Máy bay",
+      "Ô tô",
+      "Bóng đèn",
+      "Điện thoại"
+     ],
+     "da": "Điện thoại",
+     "cot": 4
+    },
+    {
+     "text": "Thiết kế là gì?",
+     "lc": [
+      "Là mua một sản phẩm có sẵn",
+      "Là quá trình hình thành ý tưởng, thể hiện ý tưởng để tạo ra sản phẩm",
+      "Là sửa chữa đồ dùng bị hỏng",
+      "Là sao chép sản phẩm của người khác"
+     ],
+     "da": "Là quá trình hình thành ý tưởng, thể hiện ý tưởng để tạo ra sản phẩm",
+     "cot": 1
+    },
+    {
+     "text": "Các bước thiết kế được sắp xếp <b>đúng</b> là:",
+     "lc": [
+      "Hình thành ý tưởng → Vẽ phác thảo → Lựa chọn vật liệu, dụng cụ → Làm sản phẩm mẫu",
+      "Làm sản phẩm mẫu → Hình thành ý tưởng → Vẽ phác thảo → Lựa chọn vật liệu",
+      "Vẽ phác thảo → Làm sản phẩm mẫu → Hình thành ý tưởng → Lựa chọn vật liệu",
+      "Lựa chọn vật liệu → Làm sản phẩm mẫu → Vẽ phác thảo → Hình thành ý tưởng"
+     ],
+     "da": "Hình thành ý tưởng → Vẽ phác thảo → Lựa chọn vật liệu, dụng cụ → Làm sản phẩm mẫu",
+     "cot": 1
+    },
+    {
+     "text": "Khi thiết kế <b>ống đựng bút</b> từ vật liệu tái chế, em nên chọn vật liệu nào?",
+     "lc": [
+      "Hộp sữa giấy, lõi giấy vệ sinh đã qua sử dụng",
+      "Kính vỡ",
+      "Lá cây tươi",
+      "Đá cuội to"
+     ],
+     "da": "Hộp sữa giấy, lõi giấy vệ sinh đã qua sử dụng",
+     "cot": 1
+    },
+    {
+     "text": "Số điện thoại khẩn cấp gọi <b>Cứu hoả</b> là:",
+     "lc": [
+      "111",
+      "113",
+      "114",
+      "115"
+     ],
+     "da": "114",
+     "cot": 4
+    },
+    {
+     "text": "Đang học trong lớp, điện thoại của em đổ chuông. Cách ứng xử phù hợp là:",
+     "lc": [
+      "Nghe máy và nói chuyện to trong lớp",
+      "Tắt chuông hoặc để chế độ im lặng, ra chơi mới gọi lại",
+      "Bật loa ngoài cho cả lớp cùng nghe",
+      "Chơi trò chơi trên điện thoại"
+     ],
+     "da": "Tắt chuông hoặc để chế độ im lặng, ra chơi mới gọi lại",
+     "cot": 1
+    },
+    {
+     "text": "Tủ lạnh có tác dụng gì?",
+     "lc": [
+      "Làm chín thức ăn",
+      "Sấy khô quần áo",
+      "Làm mát cả căn phòng",
+      "Bảo quản thực phẩm tươi lâu hơn"
+     ],
+     "da": "Bảo quản thực phẩm tươi lâu hơn",
+     "cot": 1
+    },
+    {
+     "text": "Thực phẩm nào nên đặt vào <b>khoang cấp đông</b> (ngăn đá)?",
+     "lc": [
+      "Rau xanh ăn trong ngày",
+      "Thịt, cá cần bảo quản lâu ngày",
+      "Trứng gà",
+      "Hoa quả tươi"
+     ],
+     "da": "Thịt, cá cần bảo quản lâu ngày",
+     "cot": 2
+    },
+    {
+     "text": "Việc nào giúp sử dụng tủ lạnh <b>tiết kiệm điện</b>?",
+     "lc": [
+      "Mở cửa tủ lạnh thật lâu để chọn đồ",
+      "Cho thức ăn còn nóng vào ngay",
+      "Đóng kín cửa tủ ngay sau khi lấy đồ",
+      "Để tủ lạnh sát bếp nấu"
+     ],
+     "da": "Đóng kín cửa tủ ngay sau khi lấy đồ",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Khi sử dụng điện thoại:",
+   "cau": [
+    {
+     "text": "Biểu tượng hình loa có dấu gạch chéo cho biết điện thoại đang ở chế độ tắt tiếng.",
+     "da": "Đ"
+    },
+    {
+     "text": "Có thể vừa sạc pin vừa dùng điện thoại lâu để chơi trò chơi.",
+     "da": "S"
+    },
+    {
+     "text": "Nên cho người lạ biết mật khẩu điện thoại của mình.",
+     "da": "S"
+    },
+    {
+     "text": "Chỉ gọi số khẩn cấp khi thật sự cần thiết.",
+     "da": "Đ"
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Em thiết kế một chiếc <b>giá để sách</b> từ bìa các-tông:",
+   "cau": [
+    {
+     "text": "Cần xác định kích thước giá phù hợp với số sách cần để.",
+     "da": "Đ"
+    },
+    {
+     "text": "Không cần vẽ phác thảo, cứ cắt bìa theo ý thích.",
+     "da": "S"
+    },
+    {
+     "text": "Nếu giá bị đổ, em gia cố thêm phần đế cho chắc chắn.",
+     "da": "Đ"
+    },
+    {
+     "text": "Dùng kéo sắc cẩn thận, giữ gọn gàng nơi làm việc.",
+     "da": "Đ"
+    }
+   ]
+  },
+  {
+   "loai": "noidot",
+   "yc": "Nối tên nhà sáng chế ở cột A với sáng chế tương ứng ở cột B.",
+   "lc": [
+    "Máy bay có động cơ",
+    "Ô tô chạy bằng động cơ xăng",
+    "Bóng đèn điện",
+    "Điện thoại"
+   ],
+   "cau": [
+    {
+     "text": "Thomas Edison",
+     "da": "Bóng đèn điện"
+    },
+    {
+     "text": "Alexander Graham Bell",
+     "da": "Điện thoại"
+    },
+    {
+     "text": "Anh em nhà Wright",
+     "da": "Máy bay có động cơ"
+    },
+    {
+     "text": "Karl Benz",
+     "da": "Ô tô chạy bằng động cơ xăng"
+    }
+   ]
+  }
+ ]
+}

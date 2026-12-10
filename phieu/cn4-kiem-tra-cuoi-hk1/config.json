@@ -1,0 +1,236 @@
+{
+ "web": {
+  "khoi": "khoi-4",
+  "mon": "Công nghệ 4",
+  "ten": "Kiểm tra cuối học kì I",
+  "ngay": "2026-12-10"
+ },
+ "ma": "CN4 - Kiểm tra cuối HK1",
+ "mon": "CÔNG NGHỆ 4 – KẾT NỐI TRI THỨC",
+ "tieuDe": "Bài kiểm tra cuối học kì I – Năm học 2026-2027",
+ "lop": [
+  "4A1",
+  "4A2",
+  "4A3",
+  "4A4",
+  "4A5",
+  "4A6"
+ ],
+ "tron": true,
+ "xemDapAn": false,
+ "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec",
+ "guiA": null,
+ "bai": [
+  {
+   "loai": "abcd",
+   "yc": "Khoanh vào đáp án đúng (bấm ô A, B, C hoặc D).",
+   "cot": 2,
+   "cau": [
+    {
+     "text": "Hoa, cây cảnh có lợi ích gì đối với đời sống?",
+     "lc": [
+      "Làm đẹp cảnh quan, cho không khí trong lành",
+      "Làm cho nhà cửa bừa bộn",
+      "Làm ô nhiễm môi trường",
+      "Gây tiếng ồn"
+     ],
+     "da": "Làm đẹp cảnh quan, cho không khí trong lành",
+     "cot": 1
+    },
+    {
+     "text": "Vì sao nhiều gia đình đặt chậu cây cảnh trong nhà và trên ban công?",
+     "lc": [
+      "Để che hết ánh sáng",
+      "Để trang trí và làm không gian xanh, mát",
+      "Để thu hút côn trùng",
+      "Để làm thức ăn hằng ngày"
+     ],
+     "da": "Để trang trí và làm không gian xanh, mát",
+     "cot": 1
+    },
+    {
+     "text": "Loài hoa nào thường được dùng trang trí trong dịp <b>Tết Nguyên đán</b> ở miền Bắc?",
+     "lc": [
+      "Hoa súng",
+      "Hoa sen",
+      "Hoa đào",
+      "Hoa phượng"
+     ],
+     "da": "Hoa đào",
+     "cot": 4
+    },
+    {
+     "text": "Cây cảnh nào có <b>thân mọng nước</b>, chịu hạn tốt, có nhiều gai?",
+     "lc": [
+      "Cây xương rồng",
+      "Cây hoa hồng",
+      "Cây vạn niên thanh",
+      "Cây lưỡi hổ"
+     ],
+     "da": "Cây xương rồng",
+     "cot": 2
+    },
+    {
+     "text": "Dụng cụ nào dùng để <b>xúc đất, giá thể</b> cho vào chậu?",
+     "lc": [
+      "Bình tưới",
+      "Kéo cắt cành",
+      "Bình xịt",
+      "Xẻng nhỏ"
+     ],
+     "da": "Xẻng nhỏ",
+     "cot": 4
+    },
+    {
+     "text": "Vì sao đáy chậu trồng cây cần có <b>lỗ thoát nước</b>?",
+     "lc": [
+      "Để chậu nhẹ hơn",
+      "Để nước thừa chảy ra, rễ cây không bị úng",
+      "Để côn trùng chui vào",
+      "Để đất không khô"
+     ],
+     "da": "Để nước thừa chảy ra, rễ cây không bị úng",
+     "cot": 1
+    },
+    {
+     "text": "Bước <b>đầu tiên</b> khi gieo hạt hoa trong chậu là gì?",
+     "lc": [
+      "Tưới nước",
+      "Lấp đất phủ hạt",
+      "Chuẩn bị chậu và cho giá thể vào chậu",
+      "Đặt chậu ra nơi có ánh sáng"
+     ],
+     "da": "Chuẩn bị chậu và cho giá thể vào chậu",
+     "cot": 1
+    },
+    {
+     "text": "Sau khi gieo hạt, em nên tưới nước như thế nào?",
+     "lc": [
+      "Tưới thật nhiều cho ngập chậu",
+      "Tưới nhẹ, đủ ẩm bằng bình phun sương",
+      "Không tưới nước",
+      "Đổ cả xô nước vào chậu"
+     ],
+     "da": "Tưới nhẹ, đủ ẩm bằng bình phun sương",
+     "cot": 1
+    },
+    {
+     "text": "Khi trồng cây con vào chậu, vì sao cần <b>ấn nhẹ đất quanh gốc</b>?",
+     "lc": [
+      "Để cây đứng vững",
+      "Để đất bay đi",
+      "Để cây chết nhanh",
+      "Để làm vỡ chậu"
+     ],
+     "da": "Để cây đứng vững",
+     "cot": 2
+    },
+    {
+     "text": "Cây con mới trồng bị <b>héo rũ</b> dưới nắng gắt buổi trưa. Em nên làm gì?",
+     "lc": [
+      "Nhổ cây vứt đi",
+      "Bón thật nhiều phân",
+      "Đưa chậu vào chỗ râm mát và tưới nước vừa đủ",
+      "Để nguyên ngoài nắng"
+     ],
+     "da": "Đưa chậu vào chỗ râm mát và tưới nước vừa đủ",
+     "cot": 1
+    },
+    {
+     "text": "Công việc nào <b>không</b> thuộc chăm sóc hoa, cây cảnh trong chậu?",
+     "lc": [
+      "Tưới nước",
+      "Nhổ cỏ dại",
+      "Bón phân",
+      "Bẻ cành, ngắt lá non cho vui"
+     ],
+     "da": "Bẻ cành, ngắt lá non cho vui",
+     "cot": 2
+    },
+    {
+     "text": "Đất trong chậu cây bị <b>khô và nứt nẻ</b>. Em cần làm gì?",
+     "lc": [
+      "Tưới nước cho cây",
+      "Bón thêm thật nhiều phân",
+      "Cắt hết lá cây",
+      "Không cần làm gì"
+     ],
+     "da": "Tưới nước cho cây",
+     "cot": 2
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Khi chăm sóc hoa, cây cảnh trong chậu:",
+   "cau": [
+    {
+     "text": "Tưới nước vào gốc cây lúc sáng sớm hoặc chiều mát.",
+     "da": "Đ"
+    },
+    {
+     "text": "Bón phân càng nhiều thì cây càng tốt.",
+     "da": "S"
+    },
+    {
+     "text": "Nhổ cỏ dại để cây không bị tranh chất dinh dưỡng.",
+     "da": "Đ"
+    },
+    {
+     "text": "Rửa tay sạch sẽ sau khi chăm sóc cây.",
+     "da": "Đ"
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Khi trồng cây con trong chậu:",
+   "cau": [
+    {
+     "text": "Chọn cây con khoẻ mạnh, không sâu bệnh.",
+     "da": "Đ"
+    },
+    {
+     "text": "Đặt cây vào giữa chậu, giữ cây thẳng đứng.",
+     "da": "Đ"
+    },
+    {
+     "text": "Vùi cây thật sâu, lấp kín cả lá cho chắc.",
+     "da": "S"
+    },
+    {
+     "text": "Trồng xong không cần tưới nước.",
+     "da": "S"
+    }
+   ]
+  },
+  {
+   "loai": "noidot",
+   "yc": "Nối dụng cụ, vật liệu ở cột A với công dụng ở cột B.",
+   "lc": [
+    "Bảo vệ tay khi làm việc",
+    "Đựng giá thể và giữ cây",
+    "Cung cấp chất dinh dưỡng, giữ cho cây đứng vững",
+    "Tưới nước cho cây"
+   ],
+   "cau": [
+    {
+     "text": "Chậu trồng cây",
+     "da": "Đựng giá thể và giữ cây"
+    },
+    {
+     "text": "Bình tưới",
+     "da": "Tưới nước cho cây"
+    },
+    {
+     "text": "Găng tay",
+     "da": "Bảo vệ tay khi làm việc"
+    },
+    {
+     "text": "Giá thể (đất trồng)",
+     "da": "Cung cấp chất dinh dưỡng, giữ cho cây đứng vững"
+    }
+   ]
+  }
+ ]
+}

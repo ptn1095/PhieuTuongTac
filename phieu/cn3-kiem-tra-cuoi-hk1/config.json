@@ -1,0 +1,236 @@
+{
+ "web": {
+  "khoi": "khoi-3",
+  "mon": "Công nghệ 3",
+  "ten": "Kiểm tra cuối học kì I",
+  "ngay": "2026-12-10"
+ },
+ "ma": "CN3 - Kiểm tra cuối HK1",
+ "mon": "CÔNG NGHỆ 3 – KẾT NỐI TRI THỨC",
+ "tieuDe": "Bài kiểm tra cuối học kì I – Năm học 2026-2027",
+ "lop": [
+  "3A1",
+  "3A2",
+  "3A3",
+  "3A4",
+  "3A5",
+  "3A6"
+ ],
+ "tron": true,
+ "xemDapAn": false,
+ "guiB": "https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec",
+ "guiA": null,
+ "bai": [
+  {
+   "loai": "abcd",
+   "yc": "Khoanh vào đáp án đúng (bấm ô A, B, C hoặc D).",
+   "cot": 2,
+   "cau": [
+    {
+     "text": "Đối tượng nào sau đây là <b>đối tượng tự nhiên</b>?",
+     "lc": [
+      "Quạt điện",
+      "Cây xanh",
+      "Xe đạp",
+      "Ti vi"
+     ],
+     "da": "Cây xanh",
+     "cot": 4
+    },
+    {
+     "text": "Sản phẩm công nghệ nào giúp gia đình em <b>nấu chín cơm</b>?",
+     "lc": [
+      "Tủ lạnh",
+      "Máy giặt",
+      "Quạt điện",
+      "Nồi cơm điện"
+     ],
+     "da": "Nồi cơm điện",
+     "cot": 4
+    },
+    {
+     "text": "Đèn học có tác dụng gì?",
+     "lc": [
+      "Làm mát phòng học",
+      "Cung cấp ánh sáng khi học tập",
+      "Phát ra âm thanh",
+      "Sưởi ấm cho em"
+     ],
+     "da": "Cung cấp ánh sáng khi học tập",
+     "cot": 2
+    },
+    {
+     "text": "Khi dùng đèn học, em nên điều chỉnh <b>chụp đèn</b> như thế nào?",
+     "lc": [
+      "Chiếu ánh sáng vào mắt em",
+      "Chiếu ánh sáng lên trần nhà",
+      "Chiếu ánh sáng vào chỗ em đang học",
+      "Chiếu ánh sáng ra cửa sổ"
+     ],
+     "da": "Chiếu ánh sáng vào chỗ em đang học",
+     "cot": 1
+    },
+    {
+     "text": "Bộ phận nào của quạt điện <b>quay để tạo ra gió</b>?",
+     "lc": [
+      "Cánh quạt",
+      "Đế quạt",
+      "Dây nguồn",
+      "Lồng quạt"
+     ],
+     "da": "Cánh quạt",
+     "cot": 4
+    },
+    {
+     "text": "Buổi tối trời mát, em đắp chăn đi ngủ. Em nên chọn tốc độ quạt thế nào?",
+     "lc": [
+      "Tốc độ mạnh nhất",
+      "Tốc độ nhẹ hoặc tắt quạt",
+      "Bật quạt và hướng thẳng vào người",
+      "Bật quạt suốt đêm ở số lớn"
+     ],
+     "da": "Tốc độ nhẹ hoặc tắt quạt",
+     "cot": 1
+    },
+    {
+     "text": "Máy thu thanh (radio) dùng để làm gì?",
+     "lc": [
+      "Xem phim hoạt hình",
+      "Chụp ảnh",
+      "Nghe các chương trình phát thanh",
+      "Gọi điện thoại"
+     ],
+     "da": "Nghe các chương trình phát thanh",
+     "cot": 1
+    },
+    {
+     "text": "Máy thu thanh nhận được chương trình phát thanh từ đâu?",
+     "lc": [
+      "Từ đài phát thanh",
+      "Từ đài truyền hình",
+      "Từ máy giặt",
+      "Từ đèn học"
+     ],
+     "da": "Từ đài phát thanh",
+     "cot": 2
+    },
+    {
+     "text": "Muốn đổi sang kênh khác trên ti vi, em bấm nút nào trên bộ điều khiển?",
+     "lc": [
+      "Nút tăng, giảm âm lượng",
+      "Nút chọn kênh",
+      "Nút tắt tiếng",
+      "Nút nguồn"
+     ],
+     "da": "Nút chọn kênh",
+     "cot": 2
+    },
+    {
+     "text": "Em thấy mắt mỏi sau khi xem ti vi. Em nên làm gì?",
+     "lc": [
+      "Ngồi sát màn hình hơn",
+      "Xem tiếp thêm vài giờ",
+      "Tăng âm lượng thật to",
+      "Tắt ti vi, cho mắt nghỉ ngơi"
+     ],
+     "da": "Tắt ti vi, cho mắt nghỉ ngơi",
+     "cot": 2
+    },
+    {
+     "text": "Vì sao em <b>không được</b> cắm vật kim loại vào ổ điện?",
+     "lc": [
+      "Vì dễ bị điện giật",
+      "Vì làm ổ điện bẩn",
+      "Vì làm mất điện cả khu phố",
+      "Vì ổ điện sẽ phát ra tiếng kêu"
+     ],
+     "da": "Vì dễ bị điện giật",
+     "cot": 2
+    },
+    {
+     "text": "Thấy bạn bị điện giật, việc <b>đầu tiên</b> em cần làm là gì?",
+     "lc": [
+      "Chạy đến kéo tay bạn ra",
+      "Ngắt nguồn điện hoặc gọi ngay người lớn",
+      "Dùng tay ướt đẩy bạn ra",
+      "Đứng xem rồi bỏ đi"
+     ],
+     "da": "Ngắt nguồn điện hoặc gọi ngay người lớn",
+     "cot": 1
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Khi sử dụng quạt điện:",
+   "cau": [
+    {
+     "text": "Không cho ngón tay hoặc đồ vật vào lồng quạt khi quạt đang quay.",
+     "da": "Đ"
+    },
+    {
+     "text": "Nên đặt quạt sát rèm cửa để gió mạnh hơn.",
+     "da": "S"
+    },
+    {
+     "text": "Tắt quạt khi không sử dụng.",
+     "da": "Đ"
+    },
+    {
+     "text": "Có thể dùng tay ướt để bật, tắt quạt.",
+     "da": "S"
+    }
+   ]
+  },
+  {
+   "loai": "ds",
+   "yc": "Chọn Đúng hoặc Sai. Khi sử dụng đèn học:",
+   "cau": [
+    {
+     "text": "Đặt đèn học ở nơi bằng phẳng, chắc chắn.",
+     "da": "Đ"
+    },
+    {
+     "text": "Chạm tay vào bóng đèn đang sáng để kiểm tra.",
+     "da": "S"
+    },
+    {
+     "text": "Để đèn sáng cả đêm khi không học cho đỡ phải bật lại.",
+     "da": "S"
+    },
+    {
+     "text": "Không nhìn thẳng vào bóng đèn khi đèn đang sáng.",
+     "da": "Đ"
+    }
+   ]
+  },
+  {
+   "loai": "noidot",
+   "yc": "Nối vật dụng ở cột A với mối nguy hiểm có thể xảy ra ở cột B.",
+   "lc": [
+    "Có thể bị bỏng khi chạm vào",
+    "Có thể bị điện giật",
+    "Có thể gây cháy nổ",
+    "Có thể bị đứt tay"
+   ],
+   "cau": [
+    {
+     "text": "Ổ cắm điện, dây điện bị hở",
+     "da": "Có thể bị điện giật"
+    },
+    {
+     "text": "Bàn là đang nóng",
+     "da": "Có thể bị bỏng khi chạm vào"
+    },
+    {
+     "text": "Dao, kéo sắc",
+     "da": "Có thể bị đứt tay"
+    },
+    {
+     "text": "Bếp ga đang cháy",
+     "da": "Có thể gây cháy nổ"
+    }
+   ]
+  }
+ ]
+}

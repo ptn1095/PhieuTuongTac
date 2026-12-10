@@ -131,12 +131,12 @@ const server = http.createServer((req, res) => {
     const LOPJ = JSON.parse(fs.readFileSync(path.join(GOC, 'lop.json'), 'utf8'));
     await page.evaluate(() => sessionStorage.removeItem('coThuyTin_chon'));
     await page.goto(base); await page.waitForTimeout(500);
-    bao(await page.locator('#khuPhieu').isHidden() && await page.locator('#chonLop').isHidden() && await page.locator('#chonLai').isHidden() && await page.locator('.tab').count() === 4,
-      'mở trang lần đầu → chỉ có nền, lời chào và 4 nút khối');
+    bao(await page.locator('#khuPhieu').isHidden() && await page.locator('#chonLop').isHidden() && await page.locator('#chonLai').isHidden() && await page.locator('.tab').count() === 5,
+      'mở trang lần đầu → chỉ có nền, lời chào và 5 nút khối');
     bao(await page.locator('.tab .dem').count() === 0, 'màn hình đầu không hiện số lượng phiếu');
     await page.screenshot({ path: path.join(OUT, '_man_hinh_dau.png') });
     const tenTab = await page.locator('.tab .ten').allTextContents();
-    bao(tenTab.join('|') === 'Khối 3|Khối 5|Khối 9|Đội tuyển Tin học', 'nút khối: ' + tenTab.join(', '));
+    bao(tenTab.join('|') === 'Khối 3|Khối 4|Khối 5|Khối 9|Đội tuyển Tin học', 'nút khối: ' + tenTab.join(', '));
     await page.click('.tab[data-id="khoi-5"]'); await page.waitForTimeout(300);
     const nutLop = await page.locator('#chonLop .nut-lop:not(.tat-ca)').allTextContents();
     bao(nutLop.join(',') === LOPJ['khoi-5'].join(','), 'bấm Khối 5 → xổ xuống lớp: ' + nutLop.join(', '));
@@ -159,7 +159,7 @@ const server = http.createServer((req, res) => {
       'máy cô: thấy các lớp (5A2 tô đậm) và nút Mã QR');
     await page.evaluate(() => localStorage.removeItem('coThuyTin_gv')); await page.reload(); await page.waitForTimeout(400);
     await page.click('#chonLai'); await page.waitForTimeout(300);
-    bao(await page.locator('button.tab').count() === 4 && await page.locator('#khuPhieu').isHidden(), 'bấm "Chọn nhầm khối?" → về lại màn hình chọn khối');
+    bao(await page.locator('button.tab').count() === 5 && await page.locator('#khuPhieu').isHidden(), 'bấm "Chọn nhầm khối?" → về lại màn hình chọn khối');
     await page.click('.tab[data-id="doi-tuyen"]'); await page.waitForTimeout(300);
     const nutDT = await page.locator('#chonLop .nut-lop:not(.tat-ca)').allTextContents();
     bao(nutDT.join(',') === 'ĐT Tin - K2,ĐT Tin - K3', 'bấm Đội tuyển Tin học → xổ xuống: ' + nutDT.join(', '));
@@ -167,7 +167,7 @@ const server = http.createServer((req, res) => {
     await page.goto(base); await page.waitForTimeout(500);
     bao(page.url().endsWith('#khoi-5:5A2') && await page.locator('.card').count() === the5, 'về trang chủ trong cùng phiên → vẫn đúng Khối 5, lớp 5A2');
     { const tabMoi = await ctx.newPage(); await tabMoi.goto(base); await tabMoi.waitForTimeout(500);
-      bao(await tabMoi.locator('button.tab').count() === 4, 'mở trang ở tab/phiên mới → bắt đầu lại từ màn hình chọn khối'); await tabMoi.close(); }
+      bao(await tabMoi.locator('button.tab').count() === 5, 'mở trang ở tab/phiên mới → bắt đầu lại từ màn hình chọn khối'); await tabMoi.close(); }
     await page.click('#doiLop'); await page.waitForTimeout(200);
     bao(await page.locator('#chonLop .nut-lop').count() === LOPJ['khoi-5'].length + 1, 'bấm "Đổi lớp" → xổ lại danh sách lớp');
     await page.screenshot({ path: path.join(OUT, '_trang_chu_lop.png'), fullPage: true });

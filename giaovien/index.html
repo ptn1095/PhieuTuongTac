@@ -471,7 +471,7 @@ const motPhieu=()=>{const gop=new Map(),G=GIAO();
   DS_PHIEU.filter(p=>p.ma).forEach(p=>{const c=gop.get(p.link);if(c){if(!c.khoi.includes(p.khoi))c.khoi.push(p.khoi);}else gop.set(p.link,{...p,khoi:[p.khoi]});});
   return [...gop.values()].map(p=>{const q=window.GiaoPhieu?GiaoPhieu.apDung(p,G[slugCua(p)],LOP_CHUAN):p;if(Array.isArray(q.khoi)&&q.khoi.length===1)q.khoi=q.khoi[0];return q;});};
 const PHIEU_GIAO=()=>motPhieu().filter(p=>!p.chuaGiao&&moCua(p)<=new Date()&&ngayTrongTG(isoNgay(moCua(p))));
-const TEN_KHOI={'khoi-3':'Khối 3','khoi-5':'Khối 5','khoi-9':'Khối 9','doi-tuyen':'Đội tuyển Tin học'};
+const TEN_KHOI={'khoi-3':'Khối 3','khoi-4':'Khối 4','khoi-5':'Khối 5','khoi-9':'Khối 9','doi-tuyen':'Đội tuyển Tin học'};
 const tenKhoi=k=>(Array.isArray(k)?k:[k]).map(x=>TEN_KHOI[x]||x).join(', ');
 let CO_CSV=true;fetch('../cauhinh.json?v='+Date.now()).then(r=>r.json()).then(c=>{CO_CSV=!!(c&&c.giaoCsv);if(XEM==='lich')veLich();}).catch(()=>{});
 // ===== Giao phiếu =====
