@@ -21,7 +21,7 @@ const app = $('#app');
 export const MUC = [
   { id: 'tro', ten: 'Trò chơi', than: 'Đấu trường Olympia', icon: '🏆', mau: '#C99A3B', goi: 'Khởi động / củng cố, 1–2 trò', kho: true },
   { id: 'slide', ten: 'Slide', than: 'Điện thờ các nàng thơ Muse', icon: '🎭', mau: '#B5523B', goi: 'Bộ slide SlideBox, bài trong Tạo slide, PowerPoint, Canva, Google Trang trình bày', kho: true, canCL: true },
-  { id: 'zoom', ten: 'Slide zoom', than: 'Đôi mắt cú của Athena', icon: '🦉', mau: '#24427A', goi: 'Bài giảng zoom trong Thư viện bài giảng', kho: true },
+  { id: 'zoom', ten: 'Slide zoom', than: 'Đôi mắt cú của Athena', icon: '🦉', mau: '#24427A', goi: 'Bài giảng zoom trong Chứng nhận ClickLearn', kho: true },
   { id: 'classlive', ten: 'ClassLive', than: 'Cỗ xe mặt trời Apollo', icon: '☀️', mau: '#E39B1B', goi: 'Bài trình chiếu Live – bấm ▶ là mở phòng', kho: true, canCL: true },
   { id: 'phieu', ten: 'Phiếu tương tác', than: 'Cuộn thư của Hermes', icon: '📜', mau: '#2F7D6D', goi: 'Phiếu bài tập tự chấm điểm', kho: true },
   { id: 'khac', ten: 'Tài liệu khác', than: 'Kho báu Athens', icon: '🏺', mau: '#8A5A3C', goi: 'Giáo án, video, hình ảnh, trang web…' }];

@@ -29,14 +29,14 @@
    "loi": "Soạn bài gọn gàng!"
   },
   {
-   "ten": "Thư viện bài giảng",
-   "mota": "Giá sách các bài giảng zoom, slide tương tác theo khối lớp.",
-   "icon": "📚",
+   "ten": "Chứng nhận ClickLearn",
+   "mota": "Bài học zoom cho học sinh tự học: câu đố, chấm sao, giấy chứng nhận (ClickLearn, Công nghệ vui…) theo khối lớp.",
+   "icon": "🏅",
    "mau": "#B9832C",
    "nhom": "day",
    "link": "../thuvien/",
    "dungcu": "bua",
-   "loi": "Xây bài giảng hay!"
+   "loi": "Học xong nhận chứng nhận!"
   },
   {
    "ten": "ClassLive",

@@ -23,7 +23,7 @@ tools/kiem_tra.js     Tự làm thử mọi phiếu trong trình duyệt ẩn
 tools/NhanDiem.gs     Apps Script nhận điểm + số liệu cho trang tổng hợp (dán vào Google Sheet)
 tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
-thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
+thuvien/              Chứng nhận ClickLearn (trước gọi là Thư viện bài giảng; giá sách bài zoom có giấy chứng nhận) – tự đọc baigiang/ds.json
 slidebox/             SlideBox: kho slide có sẵn mỗi bài Tin 3–9, Công nghệ 3–5 (dùng chung bộ vẽ của taoslide)
   kho/                Tự sinh bởi tools/build_slidebox.mjs, không sửa tay
   noidung/soantay.mjs Nội dung các bài chưa có bài giảng ClickLearn / Công nghệ vui – sửa / thêm ở đây

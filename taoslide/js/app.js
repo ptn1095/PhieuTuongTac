@@ -406,11 +406,11 @@
   function zCfg() { return { ten: $('zTen').value.trim() || deck.title, mon: $('zMon').value.trim(), cert: document.querySelector('[name=zCert]:checked').value === '1', pass: +$('zPass').value }; }
   function veZKq(id, cu) {
     const u = linkZoom(id);
-    $('zKq').innerHTML = `<div class="ket"><b>${cu ? '📚 Bài này đang có trong Thư viện bài giảng.' : '✅ Đã đưa vào Thư viện bài giảng!'}</b><a class="lk" href="${u}" target="_blank" rel="noopener">${u}</a><div class="nut-z"><a class="nut xanh" href="${u}" target="_blank" rel="noopener">▶ Mở</a><button class="nut phu" type="button" data-z="chep">🔗 Chép link</button><button class="nut phu" type="button" data-z="go">Gỡ khỏi thư viện</button></div><span class="nho">Sửa slide xong muốn học sinh thấy bản mới thì bấm lại nút "Tạo slide zoom" (link giữ nguyên).</span></div>`;
+    $('zKq').innerHTML = `<div class="ket"><b>${cu ? '🏅 Bài này đang có trong Chứng nhận ClickLearn.' : '✅ Đã đưa vào Chứng nhận ClickLearn!'}</b><a class="lk" href="${u}" target="_blank" rel="noopener">${u}</a><div class="nut-z"><a class="nut xanh" href="${u}" target="_blank" rel="noopener">▶ Mở</a><button class="nut phu" type="button" data-z="chep">🔗 Chép link</button><button class="nut phu" type="button" data-z="go">Gỡ khỏi Chứng nhận ClickLearn</button></div><span class="nho">Sửa slide xong muốn học sinh thấy bản mới thì bấm lại nút "Tạo slide zoom" (link giữ nguyên).</span></div>`;
     $('zKq').onclick = async e => {
       const a = e.target.dataset.z; if (!a) return;
       if (a === 'chep') { try { await navigator.clipboard.writeText(u); e.target.textContent = '✓ Đã chép'; } catch (er) { prompt('Chép link:', u); } }
-      if (a === 'go') { if (!confirm('Gỡ bài này khỏi Thư viện? Học sinh sẽ không mở được link nữa.')) return; try { await KHO.goKhoi(id); $('zKq').innerHTML = '<div class="nho">Đã gỡ khỏi thư viện.</div>'; } catch (er) { bao('Chưa gỡ được: ' + er.message); } }
+      if (a === 'go') { if (!confirm('Gỡ bài này khỏi Chứng nhận ClickLearn? Học sinh sẽ không mở được link nữa.')) return; try { await KHO.goKhoi(id); $('zKq').innerHTML = '<div class="nho">Đã gỡ khỏi Chứng nhận ClickLearn.</div>'; } catch (er) { bao('Chưa gỡ được: ' + er.message); } }
     };
   }
   function boSqlZ() {
@@ -444,7 +444,7 @@
       await KHO.congKhai(deck.id, { info: { ten: c.ten, mon: c.mon, cert: c.cert, pass: c.pass, mau: th.c.a[0], so: deck.slides.length, cau: qs.length, at: new Date().toISOString() }, deck: ban, theme: themeId, mau: deck.mau || 0 });
       veZKq(deck.id, false);
     } catch (e) { console.error(e); if (e.code === 'chuaCaiDat') boSqlZ(); else $('zKq').innerHTML = '<div class="nho" style="color:#C0392B">Chưa đưa lên được: ' + RD.esc(e.message) + '</div>'; }
-    b.disabled = false; b.textContent = '📚 Tạo slide zoom & đưa vào Thư viện';
+    b.disabled = false; b.textContent = '📚 Tạo slide zoom & đưa vào Chứng nhận ClickLearn';
   };
   // ---------- Lưu vào SlideBox ----------
   const SB_TEN = { tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5', tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5' };
