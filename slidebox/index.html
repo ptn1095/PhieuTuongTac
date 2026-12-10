@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E7C86">
+<title>SlideBox – Kho slide bài giảng – Cô Thùy Tin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
+<link rel="stylesheet" href="../taoslide/slides.css">
+<link rel="stylesheet" href="../taoslide/prezi.css">
+<link rel="stylesheet" href="slidebox.css">
+</head>
+<body>
+<header class="dau"><div class="trong">
+  <h1>📦 SlideBox<small>Kho slide bài giảng Tin học 3–9, Công nghệ 3–5 (SGK Kết nối tri thức) – trình chiếu, Prezi, tải PowerPoint</small></h1>
+  <nav class="the-tab">
+    <button type="button" class="tab chon" data-tab="kho">📦 Kho slide</button>
+    <button type="button" class="tab" data-tab="giaoan">🪄 Tạo slide từ giáo án</button>
+  </nav>
+  <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
+</div></header>
+
+<main>
+  <section id="trangKho">
+    <div class="loc">
+      <div class="nhom-mon" id="dsNhom"></div>
+      <input id="tim" type="search" placeholder="🔎 Tìm tên bài…" autocomplete="off">
+    </div>
+    <p class="nho" id="ghiNhom"></p>
+    <div class="ds-bai" id="dsBai"></div>
+  </section>
+
+  <section id="trangGiaoAn" class="hidden">
+    <div class="o giaoan">
+      <div class="bieu">🪄</div>
+      <div>
+        <h2>Tạo slide từ giáo án của cô</h2>
+        <p>Đưa file Word, PDF, PowerPoint hoặc link trang web → máy tự chia slide, vẽ biểu đồ, sơ đồ; chọn 1 trong 23 phong cách; trình chiếu, chiếu Prezi, tạo slide zoom cho học sinh và tải PowerPoint.</p>
+        <p class="nho">Bài nào trong Kho slide cũng mở sang đây được: bấm <b>✏️ Sửa thêm</b> khi đang xem bài để thêm hình, đổi kiểu trình bày, lưu nháp lên mạng.</p>
+        <div class="hang"><a class="nut" href="../taoslide/">🪄 Mở Tạo slide từ giáo án</a><a class="nut phu" href="../taoslide/?molai=1">↺ Mở bài đang làm dở</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trangXem" class="hidden">
+    <div class="thanh">
+      <button class="nut phu" id="quayLai" type="button">‹ Kho slide</button>
+      <div class="ten" id="tenBai"></div>
+      <button class="nut xanh" id="nutChieu" type="button">▶ Trình chiếu</button>
+      <button class="nut" id="nutPrezi" type="button" title="Bay và phóng to giữa các slide">🪐 Prezi</button>
+      <button class="nut cam" id="nutPptx" type="button">⬇ Tải PowerPoint</button>
+      <button class="nut phu" id="nutSua" type="button" title="Mở bài trong Tạo slide để sửa thêm">✏️ Sửa thêm</button>
+    </div>
+    <div class="hang-theme">
+      <label>🎨 Phong cách <select id="chonTheme"></select></label>
+      <span class="mau-o">🖌 Màu <span id="dsMau"></span></span>
+      <label class="nho"><input type="checkbox" id="hienGhi" checked> Hiện ghi chú (tài nguyên gợi ý)</label>
+    </div>
+    <div class="tai-nguyen" id="taiNguyen"></div>
+    <div class="ds-slide" id="dsSlide"></div>
+  </section>
+</main>
+
+<div id="chieu" class="hidden"><div class="vung" id="chieuVung"></div><div class="tien" id="tien"></div><div class="dk"><button id="cTruoc" type="button">‹</button><button id="cThoat" type="button">Thoát (Esc)</button><button id="cSau" type="button">›</button></div></div>
+<div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
+<div id="bao" class="hidden" role="status"></div>
+
+<script src="../taoslide/js/themes.js"></script>
+<script src="../taoslide/js/icons.js"></script>
+<script src="../taoslide/js/render.js"></script>
+<script src="../taoslide/js/pptx.js"></script>
+<script src="../taoslide/js/prezi.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -18,3 +18,5 @@ Sửa skill thì cũng cập nhật lại bản trong tài khoản claude.ai c�
 Ngân hàng câu hỏi (`nganhang/`): câu soạn sẵn thêm vào `nganhang/soansan/*.txt`, rồi `node tools/build_nganhang.mjs` và `node tools/kiem_tra_nganhang.js`. Không sửa tay `nganhang/kho/`.
 
 Góc trò chơi (`trochoi/`): thư viện mẫu `trochoi/kho/` tự sinh bằng `node tools/build_trochoi.mjs` (chạy lại sau khi đổi ngân hàng câu hỏi hoặc `trochoi/js/thuvien-tay.js`); không sửa tay `trochoi/kho/`.
+
+SlideBox (`slidebox/`): kho slide tự sinh bằng `node tools/build_slidebox.mjs` (từ `baigiang/*/_nguon` + `slidebox/noidung/soantay.mjs`); không sửa tay `slidebox/kho/`.

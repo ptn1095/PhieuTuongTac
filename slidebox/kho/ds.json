@@ -1,0 +1,2020 @@
+{
+ "_ghi": "Tự sinh bởi tools/build_slidebox.mjs – không sửa tay",
+ "phienBan": "929d821425",
+ "nhom": [
+  {
+   "id": "tin3",
+   "ten": "Tin học 3",
+   "mon": "Tin học",
+   "khoi": 3,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "tin3-1",
+     "title": "Bài 1. Thông tin và quyết định",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai1/",
+      "phieu": 0,
+      "tro": 5,
+      "cau": 13
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-2",
+     "title": "Bài 2. Xử lí thông tin",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 12
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-3",
+     "title": "Bài 3. Máy tính và em",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai3/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 13
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-4",
+     "title": "Bài 4. Làm việc với máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai4/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-5",
+     "title": "Bài 5. Sử dụng bàn phím",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai5/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 12
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-6",
+     "title": "Bài 6. Khám phá thông tin trên Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai6/",
+      "phieu": 2,
+      "tro": 2,
+      "cau": 28
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-7",
+     "title": "Bài 7. Sắp xếp để dễ tìm",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai7/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 20
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-8",
+     "title": "Bài 8. Sơ đồ hình cây. Tổ chức thông tin trong máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai8/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 24
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-9",
+     "title": "Bài 9. Thực hành với tệp và thư mục trong máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai9/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-10",
+     "title": "Bài 10. Bảo vệ thông tin khi dùng máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai10/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 20
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-11",
+     "title": "Bài 11. Bài trình chiếu của em",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai11/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-12",
+     "title": "Bài 12. Tìm hiểu về thế giới tự nhiên",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai12/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-13",
+     "title": "Bài 13. Luyện tập sử dụng chuột",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai13/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-14",
+     "title": "Bài 14. Em thực hiện công việc như thế nào?",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai14/",
+      "phieu": 1,
+      "tro": 2,
+      "cau": 14
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-15",
+     "title": "Bài 15. Công việc được thực hiện theo điều kiện",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai15/",
+      "phieu": 1,
+      "tro": 2,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin3-16",
+     "title": "Bài 16. Công việc của em và sự trợ giúp của máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai16/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 14
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin4",
+   "ten": "Tin học 4",
+   "mon": "Tin học",
+   "khoi": 4,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "tin4-1",
+     "title": "Bài 1. Phần cứng và phần mềm máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai1/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-2",
+     "title": "Bài 2. Gõ bàn phím đúng cách",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-3",
+     "title": "Bài 3. Thông tin trên trang web",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai3/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-4",
+     "title": "Bài 4. Tìm kiếm thông tin trên Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai4/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-5",
+     "title": "Bài 5. Thao tác với tệp và thư mục",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai5/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-6",
+     "title": "Bài 6. Sử dụng phần mềm khi được phép",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai6/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-7",
+     "title": "Bài 7. Tạo bài trình chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai7/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-8",
+     "title": "Bài 8. Định dạng văn bản trên trang chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai8/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-9",
+     "title": "Bài 9. Hiệu ứng chuyển trang",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai9/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-10",
+     "title": "Bài 10. Phần mềm soạn thảo văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai10/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-11",
+     "title": "Bài 11. Chỉnh sửa văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai11/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-12a",
+     "title": "Bài 12A. Thực hành sử dụng công cụ đa phương tiện",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai12a/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-12b",
+     "title": "Bài 12B. Phần mềm luyện gõ bàn phím",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai12b/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-13",
+     "title": "Bài 13. Chơi với máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai13/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-14",
+     "title": "Bài 14. Khám phá môi trường lập trình trực quan",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai14/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-15",
+     "title": "Bài 15. Tạo chương trình máy tính để diễn tả ý tưởng",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai15/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin4-16",
+     "title": "Bài 16. Chương trình của em",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai16/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin5",
+   "ten": "Tin học 5",
+   "mon": "Tin học",
+   "khoi": 5,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "tin5-1",
+     "title": "Bài 1. Em có thể làm gì với máy tính?",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai1/",
+      "phieu": 0,
+      "tro": 5,
+      "cau": 21
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-2",
+     "title": "Bài 2. Tìm kiếm thông tin trên website",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-3",
+     "title": "Bài 3. Tìm kiếm thông tin trong giải quyết vấn đề",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai3/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 20
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-4",
+     "title": "Bài 4. Cây thư mục",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai4/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 31
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-5",
+     "title": "Bài 5. Bản quyền nội dung thông tin",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai5/",
+      "phieu": 1,
+      "tro": 4,
+      "cau": 32
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-6",
+     "title": "Bài 6. Định dạng kí tự và bố trí hình ảnh trong văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai6/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 25
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-7",
+     "title": "Bài 7. Thực hành soạn thảo văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai7/",
+      "phieu": 1,
+      "tro": 4,
+      "cau": 18
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-8a",
+     "title": "Bài 8A. Làm quen với phần mềm đồ hoạ",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai8a/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-8b",
+     "title": "Bài 8B. Làm sản phẩm thủ công theo video hướng dẫn",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai8b/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-9a",
+     "title": "Bài 9A. Sử dụng phần mềm đồ hoạ tạo sản phẩm số",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai9a/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-9b",
+     "title": "Bài 9B. Thực hành tạo đồ dùng gia đình theo video hướng dẫn",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai9b/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-10",
+     "title": "Bài 10. Cấu trúc tuần tự",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai10/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 13
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-11",
+     "title": "Bài 11. Cấu trúc lặp",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai11/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 17
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-12",
+     "title": "Bài 12. Thực hành sử dụng lệnh lặp",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai12/",
+      "phieu": 1,
+      "tro": 2,
+      "cau": 16
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-13",
+     "title": "Bài 13. Cấu trúc rẽ nhánh",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai13/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 17
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-14",
+     "title": "Bài 14. Sử dụng biến trong chương trình",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai14/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 16
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-15",
+     "title": "Bài 15. Sử dụng biểu thức trong chương trình",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai15/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 16
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin5-16",
+     "title": "Bài 16. Từ kịch bản đến chương trình",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai16/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 18
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin6",
+   "ten": "Tin học 6",
+   "mon": "Tin học",
+   "khoi": 6,
+   "cap": "thcs",
+   "bai": [
+    {
+     "id": "tin6-1",
+     "title": "Bài 1. Thông tin và dữ liệu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai1/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-2",
+     "title": "Bài 2. Xử lí thông tin",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-3",
+     "title": "Bài 3. Thông tin trong máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai3/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-4",
+     "title": "Bài 4. Mạng máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai4/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-5",
+     "title": "Bài 5. Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai5/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-6",
+     "title": "Bài 6. Mạng thông tin toàn cầu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai6/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-7",
+     "title": "Bài 7. Tìm kiếm thông tin trên Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai7/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-8",
+     "title": "Bài 8. Thư điện tử",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai8/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-9",
+     "title": "Bài 9. An toàn thông tin trên Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai9/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-10",
+     "title": "Bài 10. Sơ đồ tư duy",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai10/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-11",
+     "title": "Bài 11. Định dạng văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai11/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-12",
+     "title": "Bài 12. Trình bày thông tin ở dạng bảng",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai12/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-13",
+     "title": "Bài 13. Thực hành: Tìm kiếm và thay thế",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai13/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-14",
+     "title": "Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai14/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-15",
+     "title": "Bài 15. Thuật toán",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai15/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-16",
+     "title": "Bài 16. Các cấu trúc điều khiển",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai16/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin6-17",
+     "title": "Bài 17. Chương trình máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai17/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin7",
+   "ten": "Tin học 7",
+   "mon": "Tin học",
+   "khoi": 7,
+   "cap": "thcs",
+   "bai": [
+    {
+     "id": "tin7-1",
+     "title": "Bài 1. Thiết bị vào – ra",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai1/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-2",
+     "title": "Bài 2. Phần mềm máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai2/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-3",
+     "title": "Bài 3. Quản lí dữ liệu trong máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai3/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-4",
+     "title": "Bài 4. Mạng xã hội và một số kênh trao đổi thông tin trên Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai4/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-5",
+     "title": "Bài 5. Ứng xử trên mạng",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai5/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-6",
+     "title": "Bài 6. Làm quen với phần mềm bảng tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai6/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-7",
+     "title": "Bài 7. Tính toán tự động trên bảng tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai7/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-8",
+     "title": "Bài 8. Công cụ hỗ trợ tính toán",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai8/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-9",
+     "title": "Bài 9. Trình bày bảng tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai9/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-10",
+     "title": "Bài 10. Hoàn thiện bảng tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai10/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-11",
+     "title": "Bài 11. Tạo bài trình chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai11/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-12",
+     "title": "Bài 12. Định dạng đối tượng trên trang chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai12/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-13",
+     "title": "Bài 13. Thực hành tổng hợp: Hoàn thiện bài trình chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai13/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-14",
+     "title": "Bài 14. Thuật toán tìm kiếm tuần tự",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai14/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-15",
+     "title": "Bài 15. Thuật toán tìm kiếm nhị phân",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai15/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin7-16",
+     "title": "Bài 16. Thuật toán sắp xếp",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai16/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin8",
+   "ten": "Tin học 8",
+   "mon": "Tin học",
+   "khoi": 8,
+   "cap": "thcs",
+   "bai": [
+    {
+     "id": "tin8-1",
+     "title": "Bài 1. Lược sử công cụ tính toán",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai1/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-2",
+     "title": "Bài 2. Thông tin trong môi trường số",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-3",
+     "title": "Bài 3. Thực hành: Khai thác thông tin số",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai3/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-4",
+     "title": "Bài 4. Đạo đức và văn hoá trong sử dụng công nghệ kĩ thuật số",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai4/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-5",
+     "title": "Bài 5. Sử dụng địa chỉ tương đối, tuyệt đối trong công thức",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai5/",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-6",
+     "title": "Bài 6. Sắp xếp và lọc dữ liệu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai6/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-7",
+     "title": "Bài 7. Trình bày dữ liệu bằng biểu đồ",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai7/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-8a",
+     "title": "Bài 8a. Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai8a/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-9a",
+     "title": "Bài 9a. Tạo đầu trang, chân trang cho văn bản",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai9a/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-10a",
+     "title": "Bài 10a. Định dạng nâng cao cho trang chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai10a/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-11a",
+     "title": "Bài 11a. Sử dụng bản mẫu tạo bài trình chiếu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai11a/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-12",
+     "title": "Bài 12. Thuật toán, chương trình máy tính",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai12/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-13",
+     "title": "Bài 13. Biểu diễn dữ liệu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai13/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-14",
+     "title": "Bài 14. Cấu trúc điều khiển",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai14/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-15",
+     "title": "Bài 15. Gỡ lỗi",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai15/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin8-16",
+     "title": "Bài 16. Tin học và nghề nghiệp",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai16/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "tin9",
+   "ten": "Tin học 9",
+   "mon": "Tin học",
+   "khoi": 9,
+   "cap": "thcs",
+   "bai": [
+    {
+     "id": "tin9-1",
+     "title": "Bài 1. Thế giới kĩ thuật số",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin9/bai1/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin9-2",
+     "title": "Bài 2. Thông tin trong giải quyết vấn đề",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin9/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin9-3",
+     "title": "Bài 3. Thực hành: Đánh giá chất lượng thông tin",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-4",
+     "title": "Bài 4. Một số vấn đề pháp lí về sử dụng dịch vụ Internet",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin9/bai4/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin9-5",
+     "title": "Bài 5. Tìm hiểu phần mềm mô phỏng",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin9/bai5/",
+      "phieu": 1,
+      "tro": 5,
+      "cau": 71
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin9-6",
+     "title": "Bài 6. Thực hành: Khai thác phần mềm mô phỏng",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-7",
+     "title": "Bài 7. Trình bày thông tin trong trao đổi và hợp tác",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin9/bai7/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "tin9-8",
+     "title": "Bài 8. Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-9a",
+     "title": "Bài 9a. Sử dụng công cụ xác thực dữ liệu",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 3,
+      "cau": 36
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-10a",
+     "title": "Bài 10a. Sử dụng hàm COUNTIF",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 34
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-11a",
+     "title": "Bài 11a. Sử dụng hàm SUMIF",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 27
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-12a",
+     "title": "Bài 12a. Sử dụng hàm IF",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 31
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-13a",
+     "title": "Bài 13a. Hoàn thiện bảng tính quản lí tài chính gia đình",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-14",
+     "title": "Bài 14. Giải quyết vấn đề",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 1
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-15",
+     "title": "Bài 15. Bài toán tin học",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 1
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-16",
+     "title": "Bài 16. Thực hành: Lập chương trình máy tính",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 1
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "tin9-17",
+     "title": "Bài 17. Tin học và thế giới nghề nghiệp",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 1
+     },
+     "nguon": "tay"
+    }
+   ]
+  },
+  {
+   "id": "cn3",
+   "ten": "Công nghệ 3",
+   "mon": "Công nghệ",
+   "khoi": 3,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "cn3-1",
+     "title": "Bài 1. Tự nhiên và công nghệ",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai1/",
+      "phieu": 0,
+      "tro": 5,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-2",
+     "title": "Bài 2. Sử dụng đèn học",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-3",
+     "title": "Bài 3. Sử dụng quạt điện",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai3/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 12
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-4",
+     "title": "Bài 4. Sử dụng máy thu thanh",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai4/",
+      "phieu": 1,
+      "tro": 2,
+      "cau": 16
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-5",
+     "title": "Bài 5. Sử dụng máy thu hình",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai5/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-6",
+     "title": "Bài 6. An toàn với môi trường công nghệ trong gia đình",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai6/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 11
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn3-7",
+     "title": "Bài 7. Dụng cụ và vật liệu làm thủ công",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn3-8",
+     "title": "Bài 8. Làm đồ dùng học tập",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn3-9",
+     "title": "Bài 9. Làm biển báo giao thông",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn3-10",
+     "title": "Bài 10. Làm đồ chơi",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    }
+   ]
+  },
+  {
+   "id": "cn4",
+   "ten": "Công nghệ 4",
+   "mon": "Công nghệ",
+   "khoi": 4,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "cn4-1",
+     "title": "Bài 1. Lợi ích của hoa, cây cảnh",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai1/",
+      "phieu": 0,
+      "tro": 4,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-2",
+     "title": "Bài 2. Một số loại hoa, cây cảnh phổ biến",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-3",
+     "title": "Bài 3. Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai3/",
+      "phieu": 0,
+      "tro": 2,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-4",
+     "title": "Bài 4. Gieo hạt hoa, cây cảnh trong chậu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai4/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-5",
+     "title": "Bài 5. Trồng hoa, cây cảnh trong chậu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai5/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-6",
+     "title": "Bài 6. Chăm sóc hoa, cây cảnh trong chậu",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui4/bai6/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 10
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn4-7",
+     "title": "Bài 7. Giới thiệu bộ lắp ghép mô hình kĩ thuật",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn4-8",
+     "title": "Bài 8. Lắp ghép mô hình bập bênh",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn4-9",
+     "title": "Bài 9. Lắp ghép mô hình robot",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn4-10",
+     "title": "Bài 10. Đồ chơi dân gian",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn4-11",
+     "title": "Bài 11. Làm đèn lồng",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn4-12",
+     "title": "Bài 12. Làm chuồn chuồn thăng bằng",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    }
+   ]
+  },
+  {
+   "id": "cn5",
+   "ten": "Công nghệ 5",
+   "mon": "Công nghệ",
+   "khoi": 5,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "cn5-1",
+     "title": "Bài 1. Vai trò của công nghệ",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai1/",
+      "phieu": 1,
+      "tro": 5,
+      "cau": 22
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-2",
+     "title": "Bài 2. Nhà sáng chế",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai2/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 23
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-3",
+     "title": "Bài 3. Tìm hiểu thiết kế",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai3/",
+      "phieu": 1,
+      "tro": 3,
+      "cau": 24
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-4",
+     "title": "Bài 4. Thiết kế sản phẩm",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai4/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 20
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-5",
+     "title": "Bài 5. Sử dụng điện thoại",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai5/",
+      "phieu": 1,
+      "tro": 1,
+      "cau": 24
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-6",
+     "title": "Bài 6. Sử dụng tủ lạnh",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai6/",
+      "phieu": 1,
+      "tro": 2,
+      "cau": 24
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "cn5-7",
+     "title": "Bài 7. Lắp ráp mô hình xe điện chạy bằng pin",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 1
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn5-8",
+     "title": "Bài 8. Mô hình máy phát điện gió",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 1
+     },
+     "nguon": "tay"
+    },
+    {
+     "id": "cn5-9",
+     "title": "Bài 9. Mô hình điện mặt trời",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "tay"
+    }
+   ]
+  }
+ ]
+}

@@ -180,7 +180,7 @@
   const LAYOUT = {
     cover(s, th, ctx) {
       const ic = pickIcon(s, ctx, 0);
-      return `<div class="cv-wrap"><div class="cv-txt"><div class="kicker" data-x="text">${esc(ctx.kicker || 'Bài giảng')}</div><h1 class="cv-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div>${masc(s, th, 0, 'cv-ill') || `<div class="ill cv-ill" data-x="img" data-icon="${ic}">${illus(ic, th, 0)}</div>`}</div>`;
+      return `<div class="cv-wrap"><div class="cv-txt">${s.ngay ? `<div class="cv-ngay" data-x="text"${ed(0, 'ngay')}>${esc(s.ngay)}</div>` : ''}<div class="kicker" data-x="text"${s.kicker ? ed(0, 'kicker') : ''}>${esc(s.kicker || ctx.kicker || 'Bài giảng')}</div><h1 class="cv-title" data-x="text" data-fit="1"${ed(0, 'title')}>${esc(s.title)}</h1>${s.sub ? `<p class="cv-sub" data-x="text"${ed(0, 'sub')}>${esc(s.sub)}</p>` : ''}</div>${masc(s, th, 0, 'cv-ill') || `<div class="ill cv-ill" data-x="img" data-icon="${ic}">${illus(ic, th, 0)}</div>`}</div>`;
     },
     section(s, th, ctx, i) {
       const ic = pickIcon(s, ctx, i);

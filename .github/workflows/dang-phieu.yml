@@ -43,12 +43,15 @@ jobs:
       - name: Dựng thư viện mẫu Góc trò chơi (từ ngân hàng câu hỏi)
         run: node --experimental-detect-module tools/build_trochoi.mjs
 
+      - name: Dựng SlideBox (ghi chú tài nguyên có sẵn cho từng bài)
+        run: node tools/build_slidebox.mjs
+
       - name: Lưu các file vừa dựng vào kho
         run: |
-          if [ -n "$(git status --porcelain phieu phieu.json README.md nganhang/kho trochoi/kho)" ]; then
+          if [ -n "$(git status --porcelain phieu phieu.json README.md nganhang/kho trochoi/kho slidebox/kho)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add phieu phieu.json README.md nganhang/kho trochoi/kho
+            git add phieu phieu.json README.md nganhang/kho trochoi/kho slidebox/kho
             git commit -m "Tự dựng phiếu sau khi cập nhật"
             git push
           else

@@ -2,12 +2,13 @@
 // Nền trang trí và hình minh hoạ chuyển thành ảnh.
 (function () {
   'use strict';
+  const GOC = (document.currentScript && document.currentScript.src) ? new URL('../', document.currentScript.src).href : '';
   const PX = 1 / 96; // 1px = 1/96 inch (slide 1280×720 px = 13,333×7,5 inch)
   let loaded = null;
   function loadLib() {
     if (window.PptxGenJS) return Promise.resolve();
     if (loaded) return loaded;
-    loaded = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/pptxgen.bundle.js'; s.onload = ok; s.onerror = () => no(new Error('không tải được thư viện PowerPoint')); document.head.appendChild(s); });
+    loaded = new Promise((ok, no) => { const s = document.createElement('script'); s.src = GOC + 'vendor/pptxgen.bundle.js'; s.onload = ok; s.onerror = () => no(new Error('không tải được thư viện PowerPoint')); document.head.appendChild(s); });
     return loaded;
   }
   function parseColor(c) {
@@ -141,7 +142,7 @@
       S.addText(textRuns, o);
     }
     const nt = [model.note, model.type === 'quiz' && model.quiz && model.quiz.ans >= 0 ? 'Đáp án: ' + 'ABCD'[model.quiz.ans] : ''].filter(Boolean).join('\n');
-    if (nt) S.addNotes(nt.split(/\n+/).filter(Boolean).join('  •  '));
+    if (nt) S.addNotes(model.ghiChuDong ? nt : nt.split(/\n+/).filter(Boolean).join('  •  '));
   }
   async function toData(im) {
     try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL('image/png'); } catch (e) { return im.src; }

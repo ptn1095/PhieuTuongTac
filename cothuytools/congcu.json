@@ -49,6 +49,16 @@
    "loi": "Lên lớp Live nào!"
   },
   {
+   "ten": "SlideBox – Kho slide bài giảng",
+   "mota": "148 bộ slide Tin học 3–9, Công nghệ 3–5 (Kết nối tri thức): bìa có dòng Thứ… ngày… để điền, nội dung chính, ghi nhớ từng mục, slide kết thúc giờ. Ghi chú gợi ý tài nguyên có sẵn. Trình chiếu, Prezi, tải PowerPoint.",
+   "icon": "📦",
+   "mau": "#0E7C86",
+   "nhom": "day",
+   "link": "../slidebox/",
+   "dungcu": "",
+   "loi": "Slide có sẵn rồi!"
+  },
+  {
    "ten": "Tạo slide từ giáo án",
    "mota": "Đưa file Word lên, chọn 1 trong 23 phong cách, tự vẽ biểu đồ, sơ đồ, hình minh hoạ. Tải PowerPoint.",
    "icon": "🪄",

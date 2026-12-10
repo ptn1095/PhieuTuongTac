@@ -41,6 +41,7 @@
 /* Bìa */
 .cv-wrap{flex:1;display:flex;align-items:center;gap:40px}
 .cv-txt{flex:1;min-width:0}
+.cv-ngay{font:italic 600 26px var(--fb);color:var(--mu);margin:0 0 16px;letter-spacing:.01em}
 .kicker{display:inline-block;font:700 21px var(--ft);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--a1);padding:6px 16px;border-radius:999px;margin-bottom:18px}
 .toi .kicker{color:#0B1020}
 .cv-title{margin:0;padding:.12em 0 .1em;font:800 74px/1.22 var(--ft);color:var(--ti);max-height:430px;overflow:hidden}

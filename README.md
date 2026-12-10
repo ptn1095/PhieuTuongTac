@@ -24,6 +24,9 @@ tools/NhanDiem.gs     Apps Script nhận điểm + số liệu cho trang tổng 
 tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Thư viện bài giảng (giá sách) – tự đọc baigiang/ds.json
+slidebox/             SlideBox: kho slide có sẵn mỗi bài Tin 3–9, Công nghệ 3–5 (dùng chung bộ vẽ của taoslide)
+  kho/                Tự sinh bởi tools/build_slidebox.mjs, không sửa tay
+  noidung/soantay.mjs Nội dung các bài chưa có bài giảng ClickLearn / Công nghệ vui – sửa / thêm ở đây
 taoslide/             Tạo slide từ giáo án Word/PDF/link web: 23 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
 nganhang/             Ngân hàng câu hỏi: lọc theo môn, khối, bài, mức độ; nhập Excel/Word/PDF; tạo đề nhiều mã; đưa câu sang ClassLive, Góc trò chơi, phiếu
   kho/                Câu có sẵn – tự sinh bởi tools/build_nganhang.mjs, không sửa tay
@@ -49,6 +52,14 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/kehoach/** (có trong CoThuyToo
 - Ô **📝 Ghi chú** tự lưu. Nút Nhân bản, Sửa thông tin, ✨ Tìm tài liệu có sẵn (gắn thêm khi kho có bài mới).
 - Kế hoạch lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, dòng `kehoach-cua-co`) khi cô đăng nhập bằng mật khẩu trang Giáo viên; không cần cập nhật Apps Script. Dòng này ai có link nhận điểm cũng đọc được.
 - Link mở thẳng: trò chơi `trochoi/#/tro/<trò>/<bộ>` (chọn sẵn bộ), ClassLive `classlive/#/gv/batdau/<mã bài>`, Tạo slide `taoslide/?bai=<mã bài>`.
+
+## SlideBox – Kho slide bài giảng
+Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTools).
+- Chọn môn – lớp (Tin học 3–9, Công nghệ 3–5) → chọn bài. Mỗi bài: **bìa** (dòng *Thứ … ngày … tháng … năm …* để cô điền, tên môn, tên bài chữ to), **Nội dung chính**, mỗi mục một slide (số thứ tự, tên mục, ghi nhớ chính), slide cuối: tiểu học *Tắt máy – Đẩy ghế – Xếp hàng – Chào cô*; THCS *Tắt máy – Cất máy đúng nơi quy định – Đọc lại bài cũ*.
+- Nội dung lấy từ các bài giảng ClickLearn / Công nghệ vui của cô (tên hoạt động + phần ghi nhớ); bài chưa có bài giảng soạn tay trong `slidebox/noidung/soantay.mjs`.
+- **Ghi chú** (Notes trong PowerPoint) ghi tài nguyên **có sẵn** (slide zoom, phiếu tương tác, bộ trò chơi, số câu ngân hàng, câu hỏi nhanh kèm đáp án) và **chưa có sẵn / cô tự chuẩn bị**. Tự cập nhật mỗi lần đăng web.
+- Nút: ▶ Trình chiếu, 🪐 Prezi, ⬇ Tải PowerPoint, ✏️ Sửa thêm (mở bài trong Tạo slide). Đổi phong cách, bộ màu (nhớ theo từng lớp). Tab **🪄 Tạo slide từ giáo án** mở công cụ Tạo slide.
+- Dựng lại: `node tools/build_slidebox.mjs`.
 
 ## Góc trò chơi
 Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
