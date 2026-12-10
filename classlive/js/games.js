@@ -1,13 +1,19 @@
 // Trò chơi nhỏ trong lúc chờ cô bắt đầu (bạn đồng hành của em là nhân vật chính)
 //  - fly:    "Bay qua rừng" – chạm / bấm chuột / phím cách để bay lên, tránh các cột gỗ thuỷ tinh
 //  - paddle: "Đỡ bạn"       – bạn ấy bay nảy trong khung, di chuột / ngón tay kéo thanh đỡ để bạn ấy không rơi
+//  - caro:   "Cờ ca-rô"     – bạn đồng hành của em đấu cờ ca-rô với một bạn đồng hành khác (js/caro.js)
 import { petImg, pet } from './pets.js';
 import { esc } from './ui.js';
+import { CaroGame } from './caro.js';
 
 export const GAMES = [
   { id: 'fly', n: 'Bay qua rừng', i: '🌲', how: 'Chạm, bấm chuột hoặc phím cách để bay lên. Tránh các cột gỗ!' },
-  { id: 'paddle', n: 'Đỡ bạn', i: '🏓', how: 'Di chuột hoặc kéo ngón tay để đẩy thanh đỡ, đừng để bạn ấy rơi!' }
+  { id: 'paddle', n: 'Đỡ bạn', i: '🏓', how: 'Di chuột hoặc kéo ngón tay để đẩy thanh đỡ, đừng để bạn ấy rơi!' },
+  { id: 'caro', n: 'Cờ ca-rô', i: '⭕', how: 'Đặt quân xen kẽ, đủ hàng thẳng (ngang, dọc, chéo) trước là thắng!' }
 ];
+export const openGame = (host, petId, kind, onClose) => kind === 'caro' ? new CaroGame(host, petId, onClose) : new MiniGame(host, petId, kind, onClose);
+// nút chọn trò chơi (bấm → data-game)
+export const gameButtons = () => GAMES.map(g => `<button class="btn sm" data-game="${g.id}">${g.i} ${g.n}</button>`).join('');
 const BEST = 'classlive:game:';
 
 export class MiniGame {

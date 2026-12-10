@@ -8,7 +8,7 @@ import { permFor } from './shuffle.js';
 
 const PK = 'classlive:selfpend';
 
-export function selfPlay(qp, root, me, setNet, scene) {
+export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
   let shuf = false, cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null;
   const petId = me.pet, petName = (pet(petId) || {}).name || 'Bạn đồng hành';
   // bạn đồng hành đi lại trên bãi cỏ phía dưới + thẻ cấp tiến hoá
@@ -85,7 +85,10 @@ export function selfPlay(qp, root, me, setNet, scene) {
       qp.innerHTML = `<div class="glass qpanel selfwait pop">${evoHTML(petId, k, 150)}
         <h2>🎉 Em đã làm xong ${total} câu!</h2>
         <div style="font-size:18px">Đúng <b class="c-ok">${nc}</b>/${total} câu • ${esc(petName)}: <b>${esc(EVO[k].n)}</b></div>
-        <div class="muted">Chờ cô kết thúc phiên để xem điểm${nc / Math.max(1, total) >= .8 - 1e-9 ? ' và nhận giấy chứng nhận 🎓' : ''}.</div></div>`;
+        <div class="muted">Chờ cô kết thúc phiên để xem điểm${nc / Math.max(1, total) >= .8 - 1e-9 ? ' và nhận giấy chứng nhận 🎓' : ''}.</div>
+        ${gameButtons ? `<div class="gmrow" style="justify-content:center">🎮 Chơi trong lúc chờ:${gameButtons()}</div>` : ''}
+        <button class="btn sea" data-again>↻ Chơi lại từ đầu</button>
+        <small class="muted">Kết quả lần này vẫn được lưu; lần chơi mới mang tên “${esc((me.base || me.name) + ' ' + ((me.lan || 1) + 1))}”.</small></div>`;
       return;
     }
     const q = cur && cur.question; if (!q) return;

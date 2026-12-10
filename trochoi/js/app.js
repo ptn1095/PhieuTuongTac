@@ -20,6 +20,10 @@ import cobao from './tro/cobao.js';
 
 const TRO = [nghieng, timtu, ochu, duoihinh, latthe, sapxep, matthu, bienmat, mauchu, tinhnham, cobao];
 const tim = id => TRO.find(t => t.id === id);
+// Cô chọn số lượng mỗi phiên: số cặp thẻ (Lật thẻ) hoặc số câu hỏi (Nghiêng đầu). Giá trị đi theo opt.soCap / lượt nd.cap / link ?cap=
+const SO_LUONG = tro => tro.soCap ? { ds: tro.soCap, don: 'cặp', tieuDe: '🃏 Số cặp thẻ', mac: 'Dễ 6 cặp • Vừa 8 cặp • Khó 10 cặp.', dem: nd => nd && nd.cap ? nd.cap.length : 0, thua: 'cặp thẻ' }
+  : tro.soCau ? { ds: tro.soCau, don: 'câu', tieuDe: '🔢 Số câu hỏi mỗi phiên', mac: 'Dễ 8 câu • Vừa 10 câu • Khó 12 câu. Bấm Chơi lại thì đổi sang câu khác, giữ nguyên số câu.', dem: nd => nd && nd.cau ? nd.cau.length : 0, thua: 'câu' } : null;
+const donSL = tro => (SO_LUONG(tro) || { don: 'cặp' }).don;
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
 const KEY_GV = 'coThuyTin_gv', KEY_HS = 'gtc_hs', KEY_RIENG = 'gtc_bo_rieng', KEY_CHON = 'gtc_chon';
 const MUC = [['de', 'Dễ'], ['vua', 'Vừa'], ['kho', 'Khó']];
@@ -318,7 +322,7 @@ async function manChuanBi(tro) {
       </section>
       <section class="khoi clay cot">
         ${tro.khongMucDo ? '' : `<h3>🎚️ Mức độ</h3><div class="nhom-chip" id="mucDo">${MUC.map(([k, n]) => `<button class="chip" data-md="${k}" aria-pressed="${c.md === k}">${n}</button>`).join('')}</div>`}
-        ${tro.soCap ? `<h3>🃏 Số cặp thẻ</h3><div class="nhom-chip" id="soCap"><button class="chip" data-c="" aria-pressed="${!c.soCap}">Theo mức độ</button>${tro.soCap.map(n => `<button class="chip" data-c="${n}" aria-pressed="${+c.soCap === n}">${n} cặp</button>`).join('')}</div><div class="ghi" id="soCapGhi"></div>` : ''}
+        ${SO_LUONG(tro) ? `<h3>${SO_LUONG(tro).tieuDe}</h3><div class="nhom-chip" id="soCap"><button class="chip" data-c="" aria-pressed="${!c.soCap}">Theo mức độ</button>${SO_LUONG(tro).ds.map(n => `<button class="chip" data-c="${n}" aria-pressed="${+c.soCap === n}">${n} ${SO_LUONG(tro).don}</button>`).join('')}</div><div class="ghi" id="soCapGhi"></div>` : ''}
         ${tro.haiNguoi ? `<h3>👥 Số bạn chơi cùng lúc</h3><div class="nhom-chip" id="soNguoi"><button class="chip" data-n="1" aria-pressed="${c.soNguoi === 1}">1 bạn</button><button class="chip" data-n="2" aria-pressed="${c.soNguoi === 2}">2 bạn thi đấu</button></div>` : ''}
         <h3>🙋 Ai chơi?</h3>
         ${tro.caLop ? '<div class="ghi">Trò này cả lớp cùng chơi, không tính điểm.</div>' : `
@@ -335,8 +339,8 @@ async function manChuanBi(tro) {
       <button class="nut nho" id="lsTai">↻ Tải lại</button></div><div id="lsND" class="ghi">Đang tải…</div></section>`}</main>`;
   ganDau();
   $$('#mucDo .chip').forEach(b => b.onclick = () => { c.md = b.dataset.md; $$('#mucDo .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); am('bam'); });
-  const ghiCap = () => { const g = $('#soCapGhi'); if (!g) return; const b = cacBo(tro).find(x => x.id === c.bo), co = b && b.nd && b.nd.cap ? b.nd.cap.length : 0;
-    g.textContent = !c.soCap ? 'Dễ 6 cặp • Vừa 8 cặp • Khó 10 cặp.' : co && co < +c.soCap ? `Bộ đang chọn chỉ có ${co} cặp nên sẽ hiện ${co} cặp.` : ''; };
+  const ghiCap = () => { const g = $('#soCapGhi'), sl = SO_LUONG(tro); if (!g || !sl) return; const b = cacBo(tro).find(x => x.id === c.bo), co = b ? sl.dem(b.nd) : 0;
+    g.textContent = !c.soCap ? sl.mac : co && co < +c.soCap ? `Bộ đang chọn chỉ có ${co} ${sl.thua} nên sẽ hiện ${co} ${sl.thua}.` : (tro.soCau ? 'Bấm Chơi lại thì đổi sang câu khác, giữ nguyên số câu.' : ''); };
   $$('#soCap .chip').forEach(b => b.onclick = () => { c.soCap = b.dataset.c; $$('#soCap .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); am('bam'); ghiLS(KEY_CHON, CHON); ghiCap(); });
   $$('#soNguoi .chip').forEach(b => b.onclick = () => { c.soNguoi = +b.dataset.n; $$('#soNguoi .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); veNguoi(); });
   const dn = $('#dnNhanh'); if (dn) dn.onclick = e => { e.preventDefault(); dangNhap(); };
@@ -450,9 +454,9 @@ async function manChuanBi(tro) {
     let bo = null;
     if (tro.coBo) { bo = await timBo(tro, c.bo); if (!bo) { $('#cbLoi').textContent = 'Cô chọn một bộ câu hỏi nhé.'; return; } }
     ghiLS(KEY_CHON, CHON);
-    choi(tro, { bo, md: c.md, soCap: tro.soCap ? c.soCap || '' : '', soNguoi: tro.haiNguoi ? c.soNguoi : 1, nguoi: ng.nguoi, luu: ng.luu, o: 'may-co' }, () => manChuanBi(tro));
+    choi(tro, { bo, md: c.md, soCap: SO_LUONG(tro) ? c.soCap || '' : '', soNguoi: tro.haiNguoi ? c.soNguoi : 1, nguoi: ng.nguoi, luu: ng.luu, o: 'may-co' }, () => manChuanBi(tro));
   };
-  const gl = $('#giaoLink'); if (gl) gl.onclick = () => giaoLink(tro, tro.coBo ? cacBo(tro).find(b => b.id === c.bo) : null, c.md, () => veLichSu(tro), null, tro.soCap ? c.soCap || '' : '');
+  const gl = $('#giaoLink'); if (gl) gl.onclick = () => giaoLink(tro, tro.coBo ? cacBo(tro).find(b => b.id === c.bo) : null, c.md, () => veLichSu(tro), null, SO_LUONG(tro) ? c.soCap || '' : '');
   if ($('#lichSu')) { $('#lsTai').onclick = () => veLichSu(tro, true); veLichSu(tro); }
 }
 
@@ -496,7 +500,7 @@ async function giaoLink(tro, bo, md, sau, luotCo, soCap = '') {
   if (luotCo && !bo) { bo = cacBo(tro).find(b => b.id === luotCo.nd.bo) || null; md = luotCo.nd.md; }
   const canhBao = bo && bo.loai === 'may' ? '<p class="loi">⚠️ Bộ này mới chỉ lưu trên máy cô, học sinh mở link sẽ không thấy. Cô mở bộ, bấm Lưu lại khi có mạng.</p>' : '';
   const h = hop(`<h2>🔗 Giao link: ${esc(tro.ten)}</h2>
-    <div class="ghi">${bo ? 'Bộ: <b>' + esc(bo.ten) + '</b> • ' : ''}${tro.khongMucDo ? '' : 'Mức độ: <b>' + MUC.find(m => m[0] === md)[1] + '</b>'}${soCap ? ' • <b>' + soCap + ' cặp thẻ</b>' : ''}</div>${canhBao}
+    <div class="ghi">${bo ? 'Bộ: <b>' + esc(bo.ten) + '</b> • ' : ''}${tro.khongMucDo ? '' : 'Mức độ: <b>' + MUC.find(m => m[0] === md)[1] + '</b>'}${soCap ? ' • <b>' + soCap + ' ' + SO_LUONG(tro).thua + '</b>' : ''}</div>${canhBao}
     <div class="qr" id="qr"></div>
     <div class="link-o"><input class="o-nhap" readonly value="${esc(link)}" id="lk"><button class="nut tim" id="chep">Chép link</button></div>
     <p class="ghi">Học sinh quét mã hoặc mở link, nhập họ tên và chọn lớp rồi chơi. Chơi xong, điểm tự gửi về Google Sheet của cô (trang tính <b>TroChoi</b>). Em chơi lại bao nhiêu lần cũng được, lần nào cũng được ghi.</p>
@@ -551,7 +555,7 @@ async function veLuotMo(moi) {
   el.innerHTML = `<section class="khoi clay luot-mo"><div class="hang" style="justify-content:space-between"><h3 style="margin:0">📜 Lượt chơi đang mở <span class="so-mo">${dsMo.length}</span></h3>
       <div class="hang"><button class="nut nho" id="lmTai">↻ Tải lại</button><button class="nut nho chinh" id="lmTatHet">⏹ Kết thúc tất cả</button></div></div>
     ${dsMo.map(({ t, l }, k) => { const ds = dongCuaLuot(l, (diem || []).filter(r => r[3] === t.ten));
-      return `<div class="ls-luot"><div class="ls-dau"><span class="emo lm-icon">${t.icon}</span><b>${esc(t.ten)}</b><span>${esc(l.nd.boTen || '')}${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' cặp' : ''}</span>
+      return `<div class="ls-luot"><div class="ls-dau"><span class="emo lm-icon">${t.icon}</span><b>${esc(t.ten)}</b><span>${esc(l.nd.boTen || '')}${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' ' + donSL(t) : ''}</span>
         <span class="ghi">🕒 mở ${gio(l.nd.mo)} • ${ds.length} lượt chơi</span>
         <span class="ls-nut"><button class="nut nho" data-kqmo="${k}">📊 Kết quả</button><button class="nut nho" data-link="${k}">🔗 Link</button><button class="nut nho chinh" data-kt="${k}">⏹ Kết thúc</button></span></div>
         <div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`; }).join('')}</section>`;
@@ -629,7 +633,7 @@ async function veLichSu(tro, moi) {
   if (luot.length) h += '<h4>🔗 Các lượt giao link</h4>' + luot.map(l => {
     const ds = dongCuaLuot(l, cuaTro, dungLuot);
     return `<div class="ls-luot${l.nd.dong ? ' xong' : ''}"><div class="ls-dau"><span class="ls-tt">${l.nd.dong ? '⏹ Đã kết thúc' : '🟢 Đang mở'}</span>
-      <b>${esc(l.nd.boTen || tro.ten)}</b>${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' cặp' : ''}
+      <b>${esc(l.nd.boTen || tro.ten)}</b>${l.nd.md ? ' • ' + (MUC.find(m => m[0] === l.nd.md) || [, ''])[1] : ''}${l.nd.cap ? ' • ' + l.nd.cap + ' ' + donSL(tro) : ''}
       <span class="ghi">🕒 ${gio(l.nd.mo)}${l.nd.dong ? ' → ' + gio(l.nd.dong) : ''} • ${ds.length} lượt chơi</span>
       <span class="ls-nut"><button class="nut nho" data-kqluot="${esc(l.id)}">📊 Kết quả</button>${l.nd.dong ? '' : `<button class="nut nho" data-link="${esc(l.id)}">🔗 Link</button><button class="nut nho chinh" data-kt="${esc(l.id)}">⏹ Kết thúc lượt chơi</button>`}</span></div>
       <div class="ls-lops">${chipLop(theoLop(ds))}</div></div>`;

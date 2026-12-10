@@ -10,7 +10,7 @@ import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from 
 import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
 import { LEVELS, faceSVG } from './faces.js';
-import { MiniGame, GAMES } from './games.js';
+import { openGame, gameButtons } from './games.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
 const PKEY = 'classlive:pending';
@@ -37,13 +37,48 @@ export async function studentView(app) {
   const garden = new Garden(wait);
   const scene = new Scene($('#hs'));   // phong cảnh + bạn đồng hành đi lại dưới câu hỏi
   garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
-  // trò chơi nhỏ trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng)
+  // trò chơi nhỏ: trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng), và sau khi em làm xong / có kết quả (mở thành khung nổi)
   let game = null, lbHtml = '';
+  const myPet = () => (st && st.me && st.me.pet) || me.pet;
+  const closeGame = () => { if (game) { game.destroy(); if (game.wrap) game.wrap.remove(); game = null; } };
   wait.addEventListener('click', e => {
     const b = e.target.closest('[data-game]'); if (!b) return;
-    if (game) game.destroy();
-    game = new MiniGame(wait, (st && st.me && st.me.pet) || me.pet, b.dataset.game, () => { game = null; });
+    closeGame();
+    game = openGame(wait, myPet(), b.dataset.game, () => { game = null; });
+    game.lobby = true;
   });
+  $('#qp').addEventListener('click', e => {
+    const b = e.target.closest('[data-game]'); if (b) {
+      closeGame();
+      const wrap = h('<div class="mgfix"></div>'); document.body.append(wrap);
+      game = openGame(wrap, myPet(), b.dataset.game, () => { wrap.remove(); game = null; });
+      game.wrap = wrap; return;
+    }
+    if (e.target.closest('[data-again]')) replay();
+  });
+  // Chơi lại từ đầu (chế độ tự chơi): kết quả lần trước vẫn giữ cho cô; em vào lại phòng với tên thêm số 2, 3…
+  let replaying = false;
+  async function replay() {
+    if (replaying || !st || st.status === 'ended') return;
+    const base = (me.base || me.name).slice(0, 56);
+    let n = (me.lan || 1) + 1;
+    if (!confirm(`Chơi lại từ đầu?\nKết quả lần này vẫn được lưu cho cô. Lần chơi mới mang tên “${base} ${n}”.`)) return;
+    replaying = true;
+    try {
+      for (let tries = 0; tries < 15; tries++, n++) {
+        let r;
+        try { r = await Store.join(me.code, base + ' ' + n, me.lop, null, myPet()); }
+        catch (e) { if (/đang có trong phòng/i.test(errMsg(e))) continue; throw e; }
+        const s = await Store.selfState(r.token).catch(() => null);
+        if (s && (s.na > 0 || s.idx > 0)) continue;   // tên này đã chơi rồi → thử số tiếp theo
+        KV.removeItem('classlive:selfpend');
+        KV.setItem('classlive:me', JSON.stringify({ ...me, token: r.token, sid: r.session_id, pid: r.participant_id, code: r.code, name: r.name, lop: r.lop || me.lop, pet: r.pet || myPet(), base, lan: n }));
+        location.reload(); return;
+      }
+      toast('Chưa chơi lại được, em thử lại nhé', 4000);
+    } catch (e) { toast(errMsg(e), 4000); }
+    replaying = false;
+  }
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
   function apply(s, fromServer) {
@@ -102,12 +137,12 @@ export async function studentView(app) {
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
     garden.active(st.status === 'lobby');
-    if (game && st.status !== 'lobby') { game.destroy(); game = null; }
+    if (game && game.lobby && st.status !== 'lobby') closeGame();
     if (st.status === 'lobby') {
       const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
       const lh = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
         <div style="text-align:left"><h2 style="font-size:21px">Em đã vào lớp!</h2><div class="muted" style="font-size:15px">Chờ cô bắt đầu trình chiếu nhé… • ${ppl.length} bạn trong vườn</div><div class="ghint">👆 Di chuột hoặc chạm để dắt bạn của em, bấm để nhảy!</div>
-        <div class="gmrow">🎮 Chơi trong lúc chờ:${GAMES.map(g => `<button class="btn sm" data-game="${g.id}">${g.i} ${g.n}</button>`).join('')}</div></div>`;
+        <div class="gmrow">🎮 Chơi trong lúc chờ:${gameButtons()}</div></div>`;
       if (lh !== lbHtml) { lbHtml = lh; $('.lbov', wait).innerHTML = lh; }
       garden.update(ppl.map(x => ({ key: x.n, name: x.n, pet: x.p, me: x.m })));
     }
@@ -115,7 +150,7 @@ export async function studentView(app) {
       paused.classList.add('hide');
       if (st.status === 'lobby') { $('#hs').classList.remove('hasq', 'qonly'); $('#qp').innerHTML = ''; scene.show(false); return; }
       if (stage.cur) stage.clear();
-      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet, scene);
+      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet, scene, gameButtons);
       sp.update(st); return;
     }
     if (sp) { sp.destroy(); sp = null; }
@@ -212,6 +247,7 @@ export async function studentView(app) {
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
       <a class="btn pri lg resbk" href="#/" id="bk">🏠 Về trang chủ</a>
+      <div class="gmrow resgm">🎮 Chơi trò chơi:${gameButtons()}</div>
       ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center;padding:34px 0 26px">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>
@@ -240,5 +276,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { if (game) game.destroy(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { closeGame(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
 }

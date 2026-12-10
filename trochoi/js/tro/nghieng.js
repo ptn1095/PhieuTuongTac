@@ -27,11 +27,22 @@ export function gocNghieng(lm, w, h) {
   return Math.atan2((b.y - a.y) * h, (b.x - a.x) * w) * 180 / Math.PI;
 }
 
+// Chơi lại cùng bộ: ưu tiên câu chưa hỏi ở các phiên trước, hỏi hết rồi mới quay vòng (số câu giữ nguyên)
+const DA_HOI = new WeakMap();
+function layCau(cau, N) {
+  let da = DA_HOI.get(cau) || new Set();
+  let moi = tron(cau.filter(c => !da.has(c)));
+  if (moi.length < N) { const them = tron(cau.filter(c => da.has(c))).slice(0, N - moi.length); da = new Set(); moi = moi.concat(them); }
+  const chon = moi.slice(0, N);
+  chon.forEach(c => da.add(c)); DA_HOI.set(cau, da);
+  return chon;
+}
+
 export default {
   id: 'nghieng', ten: 'Nghiêng đầu chọn đáp án', icon: '🙆', mau: '#FF7EB6', mauNhat: '#FFE4F0', nhan: 'Webcam',
   mota: 'Đứng trước webcam, nghiêng đầu sang trái hoặc phải để chọn đáp án. Chơi 1 bạn hoặc 2 bạn thi đấu!',
   cach: 'Mỗi câu hỏi có 2 đáp án: một <b>bên trái</b>, một <b>bên phải</b>. Em đứng trước webcam, <b>nghiêng đầu</b> về phía đáp án em chọn và giữ một chút đến khi vòng tròn đầy. Mỗi câu chỉ chọn một lần, nhớ <b>đưa đầu về thẳng</b> trước câu sau.<br>2 bạn: bạn đứng <b>bên trái</b> màn hình là người chơi 1. Không có webcam thì bấm phím <b>A / D</b> (bạn trái) và <b>← / →</b> (bạn phải).',
-  coBo: true, haiNguoi: true,
+  coBo: true, haiNguoi: true, soCau: [5, 10, 15, 20, 30],   // cô chọn số câu mỗi phiên (bỏ trống = theo mức độ)
   tomTat: nd => (nd.cau || []).length + ' câu' + (nd.giuViTri ? ' • Đúng / Sai' : ''),
   soan: {
     huongDan: 'Mỗi dòng một câu: <b>Câu hỏi | Đáp án đúng | Đáp án sai</b> (hoặc dán 3 cột từ Excel). Máy tự xếp đáp án đúng ngẫu nhiên sang trái hoặc phải.<br>Câu Đúng/Sai: chỉ cần <b>Câu hỏi | Đúng</b> hoặc <b>Câu hỏi | Sai</b>, khi đó “Đúng” luôn ở bên trái.',
@@ -52,8 +63,8 @@ export default {
   choi(san, ctx) {
     const SO = ctx.soNguoi === 2 ? 2 : 1;
     const ten = i => (ctx.nguoi[i] && ctx.nguoi[i].ten) || (SO === 2 ? (i ? 'Bạn bên phải' : 'Bạn bên trái') : 'Người chơi');
-    const N = Math.min(ctx.nd.cau.length, { de: 8, vua: 10, kho: 12 }[ctx.md]), giay = { de: 15, vua: 10, kho: 7 }[ctx.md];
-    const ds = tron(ctx.nd.cau).slice(0, N).map(c => {
+    const N = Math.min(ctx.nd.cau.length, +ctx.soCap || { de: 8, vua: 10, kho: 12 }[ctx.md]), giay = { de: 15, vua: 10, kho: 7 }[ctx.md];
+    const ds = layCau(ctx.nd.cau, N).map(c => {
       const dsCo = ctx.nd.giuViTri || (c.dung === 'Đúng' && c.sai === 'Sai') || (c.dung === 'Sai' && c.sai === 'Đúng');
       const trai = dsCo ? 'Đúng' : (Math.random() < .5 ? c.dung : c.sai);
       return { hoi: c.hoi, trai, phai: trai === c.dung ? c.sai : c.dung, dap: trai === c.dung ? 'trai' : 'phai' };

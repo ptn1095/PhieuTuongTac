@@ -521,7 +521,37 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .mghd .mgsc { flex: 1; text-align: right; font-weight: 600; color: var(--mute); font-size: 14px; }
 .mghd .mgsc b { color: var(--ink); font-size: 16px; }
 .mgcv { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; touch-action: none; cursor: pointer; border: 1.5px solid rgba(255,255,255,.8); }
-.stagebox .mgcv canvas { position: absolute; inset: 0; box-shadow: none; border-radius: 0; background: transparent; }
+.stagebox .mgcv canvas, .mgfix .mgcv canvas { position: absolute; inset: 0; box-shadow: none; border-radius: 0; background: transparent; }
+/* trò chơi mở thành khung nổi (sau khi làm xong / trang kết quả) */
+.mgfix { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; padding-top: 12px; background: rgba(60,40,120,.28); backdrop-filter: blur(3px); }
+.mgfix .mg { padding: 0 10px 12px; }
+.res .resgm { justify-content: center; margin: 8px 0 4px; }
+/* cờ ca-rô */
+.crbox { width: min(600px, 100%); max-height: 760px; }
+.crbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.crvs { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+.crvs > b { color: #E0407F; font-size: 13px; }
+.crvs span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: rgba(255,255,255,.85); }
+.crvs .crme { box-shadow: 0 0 0 2px #FF8FC4 inset; } .crvs .crfo { box-shadow: 0 0 0 2px #7FB8FF inset; }
+.crvs img { width: 26px; height: 26px; object-fit: contain; }
+.crvs small { color: var(--mute); font-weight: 700; }
+.crmode { display: flex; flex-wrap: wrap; gap: 5px; }
+.crmode .btn { font-size: 13px; padding: 5px 10px; }
+.crmsg { text-align: center; font-weight: 800; font-size: 15px; min-height: 22px; }
+.crmsg .crwin { color: #1F9D55; font-size: 18px; } .crmsg .crlose { color: #C0264B; }
+.crwrap { flex: 1; min-height: 160px; display: grid; place-items: center; }
+.crb { display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); gap: 6px; padding: 6px; border-radius: 16px; background: linear-gradient(135deg, rgba(196,232,255,.95), rgba(214,255,220,.95)); border: 1.5px solid rgba(255,255,255,.9); box-shadow: 0 10px 26px rgba(90,70,180,.18); }
+.crb.big { gap: 2px; padding: 4px; border-radius: 12px; }
+.crc { all: unset; box-sizing: border-box; display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 12px; background: rgba(255,255,255,.75); cursor: pointer; transition: background .15s, transform .15s; }
+.crb.big .crc { border-radius: 5px; }
+.crc:not(:disabled):hover { background: #fff; transform: scale(1.04); }
+.crc img { width: 82%; height: 82%; object-fit: contain; pointer-events: none; }
+.crc.p1 { background: rgba(255,214,234,.9); } .crc.p2 { background: rgba(212,230,255,.9); }
+.crc.last { box-shadow: 0 0 0 2px #FFC23D inset; }
+.crc.pop img { animation: celpop .35s cubic-bezier(.2,1.6,.4,1); }
+.crc.win { background: #FFE98A; box-shadow: 0 0 0 3px #FFB000 inset, 0 0 14px rgba(255,190,0,.8); animation: crwin 1s ease-in-out infinite alternate; }
+@keyframes crwin { to { transform: scale(1.08); } }
+.crbot { display: flex; justify-content: center; }
 .mgov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; background: rgba(255,255,255,.35); }
 .mgov.hide { display: none; }
 .mgov small { max-width: 300px; font-weight: 700; color: #4A3F8C; background: rgba(255,255,255,.8); padding: 6px 12px; border-radius: 12px; line-height: 1.45; }

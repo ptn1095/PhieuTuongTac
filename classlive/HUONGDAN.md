@@ -47,7 +47,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 6. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp. Khi có câu hỏi, máy học sinh chỉ hiện câu hỏi (ẩn slide). Trong bài zoom, khung đố vui không tự báo đúng / sai mà chờ cô đóng câu hỏi mới hiện đáp án, pháo hoa và số bạn trả lời đúng (mở bài zoom riêng ngoài ClassLive thì vẫn báo ngay như cũ).
    Trong giờ không xếp hạng học sinh; bảng xếp hạng chỉ có khi kết thúc phiên.
 7. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
-8. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình.
+8. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình. Trang kết quả của học sinh cũng có nút trò chơi (Bay qua rừng, Đỡ bạn, Cờ ca-rô).
 
 ### Chế độ học sinh tự chơi (bài chỉ có câu hỏi, VD bài ôn tập)
 - **Bắt đầu Live** → chọn thẻ **🏃 Học sinh tự chơi** (chỉ hiện khi bài gồm câu hỏi và trang chữ, không có PDF / bài zoom). Máy nhớ lựa chọn cho lần sau.
@@ -56,6 +56,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Bạn đồng hành tiến hoá**: mỗi chặng = **20% số câu trả lời đúng** thì lên một cấp: **Sơ sinh → Tiến hoá cấp 1** (thêm lấp lánh) → **cấp 2** (thêm đôi cánh) → **cấp 3** (thêm vòng nền xanh) → **cấp 4** (cánh + vòng nền cầu vồng) → **cấp 5** (cánh + vòng cầu vồng + vương miện, đúng hết). Máy học sinh hiện màn **Chúc mừng** có pháo giấy, tiếng chuông và ghi rõ bạn ấy tiến hoá thế nào. Mỗi phiên mới các em bắt đầu lại từ Sơ sinh. Cấp 4 = đúng 80% = đủ điều kiện giấy chứng nhận.
 - Dưới câu hỏi có **dải phong cảnh** (bãi cỏ, cây thuỷ tinh); bạn đồng hành (đã tiến hoá) thỉnh thoảng đi qua đi lại, nhún nhảy; góc phải có thẻ cấp tiến hoá, số sao và *còn mấy câu đúng nữa để tiến hoá*.
 - Màn hình cô: **Đường đua tiến hoá** – mỗi em một làn, bạn đồng hành chạy theo số câu đúng, phần xanh nhạt là số câu đã làm; xếp hạng tự đổi chỗ; góc phải báo *“An tiến hoá lên Cấp 3”*. Dưới cùng: số em đã làm xong, tỉ lệ đúng, số em đạt chứng nhận. **Tạm dừng** thì các em chờ, bấm **Tiếp tục** câu đang làm được tính lại giờ.
+- **Em làm xong sớm**: màn *Em đã làm xong* có nút trò chơi (Bay qua rừng, Đỡ bạn, Cờ ca-rô) để chơi trong lúc chờ, và nút **↻ Chơi lại từ đầu**: kết quả lần vừa làm vẫn được giữ cho cô; em vào lại phòng với tên thêm số (VD *Nguyễn Minh An 2*, lần sau *… 3*) và làm lại từ câu 1. Trên đường đua và trong báo cáo, mỗi lần chơi là một dòng riêng.
 - **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
 - Khi có bản mới cần cập nhật máy chủ, trang sẽ báo cô chạy lại tệp `supabase.sql` (xem mục 2, bước 3).
 
@@ -76,7 +77,7 @@ Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo c�
   - Cần dán mã `tools/BaiGiang.gs` bản mới vào Apps Script của bảng Bài giảng zoom slide, chạy `caiDat` một lần, triển khai **Phiên bản mới**. Mã cũ thì trang báo cáo nhắc cô cập nhật.
 - Nếu cô đã chạy `supabase.sql` từ bản trước: chạy lại toàn bộ tệp một lần nữa (tệp tự thêm cột Lớp, Bạn đồng hành, tiến độ tự chơi, khảo sát; dữ liệu cũ giữ nguyên). Máy chủ chưa cập nhật thì nút Bắt đầu Live sẽ nhắc cô..
 - **Bạn đồng hành & khu vườn chờ**: khi vào lớp, mỗi em chọn lớp → ghi tên → chọn một trái cây hoặc con vật thuỷ tinh (vào rồi không đổi được). Trong lúc chờ cô bấm *Bắt đầu*, màn hình cô và màn hình các em hiện khu vườn: con vật trên cạn đi trên bờ, con vật dưới nước bơi dưới hồ, trái cây đi cả hai nơi; trên đầu mỗi bạn có tên em. Màn hình cô ghi số học sinh đã vào.
-- **Trò chơi lúc chờ**: trong khu vườn chờ, học sinh bấm *🌲 Bay qua rừng* (chạm / bấm chuột / phím cách để bạn đồng hành bay lên, tránh các cột gỗ thuỷ tinh) hoặc *🏓 Đỡ bạn* (bạn đồng hành bay nảy trong khung, di chuột / kéo ngón tay đẩy thanh đỡ cho bạn ấy không rơi). Máy nhớ kỉ lục của em. Bạn đồng hành vẫn đi dạo trong vườn phía sau. Cô bấm **Bắt đầu** (cô điều khiển hay học sinh tự chơi đều vậy) là trò chơi tự đóng để vào học.
+- **Trò chơi lúc chờ**: trong khu vườn chờ, học sinh bấm *🌲 Bay qua rừng* (chạm / bấm chuột / phím cách để bạn đồng hành bay lên, tránh các cột gỗ thuỷ tinh) hoặc *🏓 Đỡ bạn* (bạn đồng hành bay nảy trong khung, di chuột / kéo ngón tay đẩy thanh đỡ cho bạn ấy không rơi), hoặc *⭕ Cờ ca-rô* (bạn đồng hành của em đấu với một bạn đồng hành khác do máy chơi; bàn 3×3 – 3 quân thẳng hàng, hoặc bàn 10×10 – 5 quân thẳng hàng; nút *Đổi bạn* để đấu với bạn khác, máy đếm số ván thắng / thua / hoà). Máy nhớ kỉ lục của em. Bạn đồng hành vẫn đi dạo trong vườn phía sau. Cô bấm **Bắt đầu** (cô điều khiển hay học sinh tự chơi đều vậy) là trò chơi tự đóng để vào học.
 
 ## 6. Tính điểm
 - Đúng: được điểm của câu; sai hoặc không trả lời: 0 điểm. Mỗi em chỉ gửi **một lần** cho mỗi câu.
