@@ -107,6 +107,15 @@ function boTro(id, b, nguon) {
   return { loai: 'tro', ref: id + '/' + b.id, tro: id, ten: b.ten, tenHien: t.ten + ': ' + b.ten, nhom: [].concat(b.nhom || []), nhan: t.ten + ' • ' + nguon, url: '../trochoi/#/tro/' + id + '/' + encodeURIComponent(b.id), ic: t.icon };
 }
 
+/** SlideBox: bộ slide có sẵn mỗi bài + bài cô tự lưu vào SlideBox trên máy này (bài lưu trên mạng đọc ở taiSlide) */
+export const taiSlideBox = () => mot('slidebox', async () => {
+  const ds = await fetch('../slidebox/kho/ds.json', { cache: 'no-cache' }).then(r => r.json());
+  const out = [];
+  ds.nhom.forEach(n => n.bai.forEach(b => out.push({ loai: 'slidebox', ref: 'sb:' + b.id, ten: b.title, nhom: [n.id], nhan: 'SlideBox • ' + n.ten + ' • ' + b.so + ' slide', url: '../slidebox/#' + b.id, ic: '📦' })));
+  try { JSON.parse(localStorage.getItem('slidebox_cuaco') || '[]').forEach(x => out.push({ loai: 'slidebox', ref: 'sbm:' + x.k, ten: x.title, nhom: [x.nhom], nhan: 'SlideBox • Bài cô tự tạo (trên máy này)', url: '../slidebox/?nhom=' + x.nhom + '#cuaco-' + x.k, ic: '🪄' })); } catch (e) { }
+  return out;
+});
+
 /* ===================== Supabase (ClassLive, Tạo slide) ===================== */
 let sbP = null;
 export function supabase() {
@@ -150,9 +159,13 @@ export const taiClassLive = () => mot('cl', async () => {
 export const taiSlide = () => mot('slide', async () => {
   const u = await nguoiDungCL(); if (!u) return null;
   const sb = await supabase();
-  const { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).order('updated_at', { ascending: false }).limit(300);
+  let { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at,sb:deck->slidebox').eq('owner', u.id).order('updated_at', { ascending: false }).limit(300);
+  if (error) ({ data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).order('updated_at', { ascending: false }).limit(300));
   if (error) return [];
-  return (data || []).map(d => ({ loai: 'slide', ref: d.id, ten: d.title, nhom: [], url: '../taoslide/?bai=' + d.id, nhan: d.so_slide + ' slide • Tạo slide' }));
+  // bài đã "Lưu vào SlideBox": mở trong SlideBox, xếp đúng môn – lớp
+  return (data || []).map(d => d.sb && d.sb.nhom
+    ? { loai: 'slidebox', ref: d.id, ten: d.sb.ten || d.title, nhom: [d.sb.nhom], url: '../slidebox/?nhom=' + d.sb.nhom + '#cuaco-' + d.id, url2: '../taoslide/?bai=' + d.id, nhan: 'SlideBox • Bài cô tự tạo • ' + d.so_slide + ' slide', ic: '🪄' }
+    : { loai: 'slide', ref: d.id, ten: d.title, nhom: [], url: '../taoslide/?bai=' + d.id, nhan: d.so_slide + ' slide • Tạo slide' });
 });
 
 /** Tải tệp của cô lên kho tệp ClassLive (thư mục riêng của cô), trả về link mở được */

@@ -118,7 +118,8 @@
     $('trangKho').classList.add('hidden'); $('trangXem').classList.remove('hidden');
     $('tenBai').textContent = nhom.ten + ' · ' + deck.title;
     $('taiNguyen').innerHTML = deck.cuaco ? `📂 Bài cô tự tạo ở “Tạo slide từ giáo án”, ${deck.cuaco.may ? 'đang lưu trên máy này' : 'đã lưu trên mạng'}. Muốn sửa: bấm ✏️ Sửa thêm, sửa xong bấm lại 📦 Lưu vào SlideBox.` : lk(deck.slides[0].note || '');
-    $('nutGo').classList.toggle('hidden', !deck.cuaco); $('kieuGoc').classList.toggle('hidden', !!deck.cuaco);
+    $('nutGo').classList.toggle('hidden', !deck.cuaco);
+    $('nutKH').href = '../kehoach/#/moi?' + new URLSearchParams({ nhom: deck.cuaco ? deck.cuaco.nhom : nhom.id, ten: deck.title }).toString(); $('kieuGoc').classList.toggle('hidden', !!deck.cuaco);
     veTheme(); veDS(); scrollTo(0, 0);
   }
   function veKho(khongDayLichSu) {

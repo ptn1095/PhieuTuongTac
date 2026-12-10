@@ -3,7 +3,7 @@
 // Lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã "kehoach-cua-co") khi cô đăng nhập mật khẩu trang Giáo viên.
 // Tệp cô tải lên nằm trong kho tệp ClassLive (Supabase, thư mục riêng của cô) – cần đăng nhập tài khoản ClassLive.
 import { $, $$, esc, hop, bao, boDau } from '../../trochoi/js/chung.js';
-import { NHOM, tenNhom, nhomCua, soBai, goiY, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
+import { NHOM, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
 const KEY_GV = 'coThuyTin_gv', KEY_CO = 'kh_cua_co', KEY_LOC = 'kh_loc', ID_SHEET = 'kehoach-cua-co';
@@ -20,13 +20,16 @@ const app = $('#app');
 
 export const MUC = [
   { id: 'tro', ten: 'Trò chơi', than: 'Đấu trường Olympia', icon: '🏆', mau: '#C99A3B', goi: 'Khởi động / củng cố, 1–2 trò', kho: true },
-  { id: 'slide', ten: 'Slide', than: 'Điện thờ các nàng thơ Muse', icon: '🎭', mau: '#B5523B', goi: 'Bài trong Tạo slide, PowerPoint, Canva, Google Trang trình bày', kho: true, canCL: true },
+  { id: 'slide', ten: 'Slide', than: 'Điện thờ các nàng thơ Muse', icon: '🎭', mau: '#B5523B', goi: 'Bộ slide SlideBox, bài trong Tạo slide, PowerPoint, Canva, Google Trang trình bày', kho: true, canCL: true },
   { id: 'zoom', ten: 'Slide zoom', than: 'Đôi mắt cú của Athena', icon: '🦉', mau: '#24427A', goi: 'Bài giảng zoom trong Thư viện bài giảng', kho: true },
   { id: 'classlive', ten: 'ClassLive', than: 'Cỗ xe mặt trời Apollo', icon: '☀️', mau: '#E39B1B', goi: 'Bài trình chiếu Live – bấm ▶ là mở phòng', kho: true, canCL: true },
   { id: 'phieu', ten: 'Phiếu tương tác', than: 'Cuộn thư của Hermes', icon: '📜', mau: '#2F7D6D', goi: 'Phiếu bài tập tự chấm điểm', kho: true },
   { id: 'khac', ten: 'Tài liệu khác', than: 'Kho báu Athens', icon: '🏺', mau: '#8A5A3C', goi: 'Giáo án, video, hình ảnh, trang web…' }];
 const muc = id => MUC.find(m => m.id === id);
-const TAI = { tro: () => taiTroChoi(URL_GS()), zoom: taiZoom, phieu: taiPhieu, classlive: taiClassLive, slide: taiSlide, khac: async () => [] };
+const TAI = { tro: () => taiTroChoi(URL_GS()), zoom: taiZoom, phieu: taiPhieu, classlive: taiClassLive, slide: async () => {
+  const [a, b] = await Promise.all([taiSlideBox().catch(() => []), taiSlide().catch(() => null)]);
+  const r = a.concat(b || []); if (b === null) r.canDN = true; return r;
+}, khac: async () => [] };
 const DU = {};   // dữ liệu nguồn đã tải: { tro: [...], ... } (null = cần đăng nhập ClassLive)
 async function napNguon(id) {
   if (id in DU && DU[id] !== undefined) return DU[id];
@@ -117,8 +120,8 @@ function theKH(k) {
 }
 
 /* ===================== Tạo / sửa thông tin kế hoạch ===================== */
-async function hopKH(kh) {
-  const sua = !!kh, k = kh || { nhom: LOC.nhom || (CO.kh[0] && CO.kh[0].nhom) || 'tin3', ten: '', ngay: '', lop: '' };
+async function hopKH(kh, san) {
+  const sua = !!kh, k = kh || Object.assign({ nhom: LOC.nhom || (CO.kh[0] && CO.kh[0].nhom) || 'tin3', ten: '', ngay: '', lop: '' }, san || {});
   const h = hop(`<h2>${sua ? '✏️ Sửa thông tin bài' : '🗓️ Kế hoạch mới'}</h2>
     <form id="fKH" class="cot">
       <label class="nhan">Môn – khối<select class="o-nhap" id="kNhom">${NHOM.map(([id, t]) => `<option value="${id}" ${id === k.nhom ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
@@ -159,8 +162,41 @@ async function tuGan(kh) {
     const chon = goiY(kh, ds, m.id === 'tro' ? 2 : 1, m.id === 'classlive' || m.id === 'slide' ? 8 : 6);
     chon.forEach(x => { (kh.tl[m.id] = kh.tl[m.id] || []).push(tuNguon(x, true)); n++; });
   }
+  await danhDauDaThay(kh);
   if (n) { luu(); bao('Đã tự gắn ' + n + ' tài liệu có sẵn. Cô xem lại, gỡ cái không hợp nhé.'); }
   if (location.hash === '#/kh/' + kh.id) veKH(kh);
+}
+/* ===== Tự thêm tài liệu MỚI: mỗi kế hoạch nhớ các tài liệu máy đã xét (kh.daThay).
+   Tài liệu hợp với bài mà xuất hiện sau lần xét trước → tự gắn (nhãn 🆕 Mới). Cái cô đã gỡ thì không gắn lại. ===== */
+const NGUONG = id => id === 'classlive' || id === 'slide' ? 8 : 6;
+async function danhDauDaThay(kh) {
+  const s = new Set(kh.daThay || []);
+  for (const m of MUC.filter(m => m.kho)) { const ds = await napNguon(m.id); (ds || []).forEach(x => { if (diemHop(kh, x) >= NGUONG(m.id)) s.add(m.id + '|' + x.ref); }); }
+  kh.daThay = [...s];
+}
+/** Gắn các tài liệu mới hợp với bài, trả về số đã gắn. Lần đầu (kế hoạch cũ chưa có daThay): chỉ gắn bộ SlideBox, còn lại coi như đã xét. */
+async function themMoi(kh) {
+  const lanDau = !kh.daThay, da = new Set(kh.daThay || []);
+  let n = 0;
+  for (const m of MUC.filter(m => m.kho)) {
+    const ds = await napNguon(m.id); if (!ds || !ds.length) continue;
+    const co = kh.tl[m.id] = kh.tl[m.id] || [];
+    const moi = goiY(kh, ds.filter(x => !da.has(m.id + '|' + x.ref) && !co.some(i => i.ref === x.ref) && (!lanDau || x.loai === 'slidebox')), 3, NGUONG(m.id));
+    moi.forEach(x => { co.push(Object.assign(tuNguon(x, true), { moi: Date.now() })); n++; });
+  }
+  return n;
+}
+/** Chạy cho mọi kế hoạch khi mở trang: tài liệu mới (bộ SlideBox, phiếu, trò chơi, slide zoom, bài ClassLive / Tạo slide…) tự vào đúng kế hoạch */
+async function tuDongCapNhat() {
+  let n = 0, doi = false;
+  for (const kh of CO.kh) {
+    const truoc = JSON.stringify([kh.daThay, kh.tl]);
+    const k = await themMoi(kh); await danhDauDaThay(kh);
+    if (k) { n += k; kh.sua = Date.now(); }
+    if (JSON.stringify([kh.daThay, kh.tl]) !== truoc) doi = true;
+  }
+  if (doi) { luu(); veLai(); }
+  if (n) bao('🆕 Đã tự thêm ' + n + ' tài liệu mới vào các kế hoạch (nhãn “Mới”).');
 }
 const tuNguon = (x, tu) => ({ id: maMoi(), nguon: 'kho', loai: x.loai, ref: x.ref, ten: x.tenHien || x.ten, nhan: x.nhan || '', url: x.url, url2: x.url2 || '', ic: x.ic || '', tu: !!tu });
 
@@ -211,7 +247,9 @@ async function tuGanThem(kh) {
     goiY(kh, ds.filter(x => !co.some(i => i.ref === x.ref)), toiDa - co.length, m.id === 'classlive' || m.id === 'slide' ? 8 : 6)
       .forEach(x => { (kh.tl[m.id] = kh.tl[m.id] || []).push(tuNguon(x, true)); n++; });
   }
-  if (n) { kh.sua = Date.now(); luu(); }
+  const moi = await themMoi(kh);
+  n += moi; await danhDauDaThay(kh);
+  kh.sua = Date.now(); luu();
   bao(n ? 'Đã gắn thêm ' + n + ' tài liệu có sẵn.' : 'Không tìm thêm được tài liệu có sẵn nào hợp với bài này.');
   veKH(kh);
 }
@@ -233,14 +271,14 @@ async function veMuc(kh, m) {
         return `<div class="tl" data-i="${i.id}">
           <span class="ic emo">${esc(i.ic || m.icon)}</span>
           <div class="nd"><a href="${esc(i.url)}" target="_blank" rel="noopener" class="ten">${esc(i.ten)}</a>
-            <div class="the"><span class="nhan-nho ${lc}">${lt}</span>${i.tu ? '<span class="nhan-nho tu">✨ Máy tự gắn</span>' : ''}${i.nhan ? `<span class="nhan-nho">${esc(i.nhan)}</span>` : ''}${m.id === 'classlive' ? trangThaiCL(i) : ''}</div></div>
+            <div class="the"><span class="nhan-nho ${lc}">${lt}</span>${i.moi && Date.now() - i.moi < 7 * 864e5 ? '<span class="nhan-nho tu">🆕 Mới</span>' : ''}${i.tu ? '<span class="nhan-nho tu">✨ Máy tự gắn</span>' : ''}${i.nhan ? `<span class="nhan-nho">${esc(i.nhan)}</span>` : ''}${m.id === 'classlive' ? trangThaiCL(i) : ''}</div></div>
           <div class="nut-tl"><a class="nut nho xanh" href="${esc(i.url)}" target="_blank" rel="noopener">${moChinh}</a>${i.url2 ? `<a class="nut nho" href="${esc(i.url2)}" target="_blank" rel="noopener">✏️ Sửa</a>` : ''}
             <button class="nut nho mo" data-go="${i.id}" title="Gỡ khỏi kế hoạch">✕</button></div></div>`;
       }).join('') : '<div class="trong-muc">Chưa gắn.</div>'}</div>
       ${goiHTML}
       <div class="hang nut-muc">${m.kho ? '<button class="nut nho tim" data-a="kho">🔎 Chọn từ kho</button>' : ''}<button class="nut nho troi" data-a="link">🔗 Dán link</button><button class="nut nho vang" data-a="tep">📎 Tải tệp</button>
         ${m.id === 'classlive' ? '<a class="nut nho mo" href="../classlive/#/gv" target="_blank" rel="noopener">＋ Soạn bài ClassLive</a>' : ''}${m.id === 'slide' ? '<a class="nut nho mo" href="../taoslide/" target="_blank" rel="noopener">＋ Tạo slide từ giáo án</a>' : ''}</div>`;
-    $$('[data-go]', el).forEach(b => b.onclick = () => { kh.tl[m.id] = co.filter(i => i.id !== b.dataset.go); kh.sua = Date.now(); luu(); veMuc(kh, m); });
+    $$('[data-go]', el).forEach(b => b.onclick = () => { const g = co.find(i => i.id === b.dataset.go); if (g && g.ref) kh.daThay = [...new Set([...(kh.daThay || []), m.id + '|' + g.ref])]; kh.tl[m.id] = co.filter(i => i.id !== b.dataset.go); kh.sua = Date.now(); luu(); veMuc(kh, m); });
     $$('[data-gy]', el).forEach(b => b.onclick = () => { const x = (DU[m.id] || []).find(x => x.ref === b.dataset.gy); if (!x) return; (kh.tl[m.id] = kh.tl[m.id] || []).push(tuNguon(x)); kh.sua = Date.now(); luu(); veMuc(kh, m); });
     $$('[data-dn]', el).forEach(b => b.onclick = hopDangNhap);
     $('[data-a="link"]', el).onclick = () => hopLink(kh, m);
@@ -252,6 +290,7 @@ async function veMuc(kh, m) {
   const ds = await napNguon(m.id);
   if (ds === null) { ve('<div class="goi-y ghi">🎬 <a href="#" data-dn>Đăng nhập tài khoản ClassLive</a> để thấy các bài ' + (m.id === 'slide' ? 'trong Tạo slide' : 'ClassLive') + ' của cô.</div>'); return; }
   const gy = goiY(kh, ds.filter(x => !co.some(i => i.ref === x.ref)), m.id === 'tro' ? 4 : 3, 5);
+  if (ds.canDN && !gy.length) { ve('<div class="goi-y ghi">🎬 <a href="#" data-dn>Đăng nhập tài khoản ClassLive</a> để thấy cả các bài trong Tạo slide của cô.</div>'); return; }
   ve(gy.length ? `<div class="goi-y"><span class="ghi">💡 Gợi ý:</span>${gy.map(x => `<button class="chip-gy" data-gy="${esc(x.ref)}" title="${esc(x.nhan || '')}">＋ <span class="emo">${esc(x.ic || m.icon)}</span> ${esc(x.ten)}${x.loai === 'tro' ? ` <small>${esc(x.nhan.split(' • ')[0])}</small>` : ''}</button>`).join('')}</div>` : '');
 }
 
@@ -398,6 +437,13 @@ async function hopDangNhap() {
 /* ===================== Điều hướng ===================== */
 function veLai() {
   $$('.man').forEach(m => m.remove());
+  const mm = location.hash.match(/^#\/moi\?(.*)$/);
+  if (mm) {
+    const q = new URLSearchParams(mm[1]), nhom = q.get('nhom') || '', ten = q.get('ten') || '';
+    const so = soBai(ten)[0], co = CO.kh.find(k => k.nhom === nhom && (so ? soBai(k.ten)[0] === so : k.ten === ten));
+    if (co) { location.replace('#/kh/' + co.id); return; }
+    history.replaceState(null, '', '#/'); trangChu(); hopKH(null, { nhom, ten }); return;
+  }
   const m = location.hash.match(/^#\/kh\/([\w-]+)/);
   const kh = m && CO.kh.find(k => k.id === m[1]);
   if (kh) veKH(kh); else trangChu();
@@ -408,5 +454,6 @@ window.addEventListener('hashchange', veLai);
   await taiCuaCo();
   CL = await nguoiDungCL();
   veLai();
+  tuDongCapNhat().catch(e => console.warn('Tự cập nhật tài liệu mới chưa được', e));
 })();
 export { nhomCua };
