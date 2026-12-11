@@ -1,6 +1,8 @@
 // Ngân hàng câu hỏi – tạo đề, xuất Word / Excel, đưa câu sang ClassLive, Góc trò chơi, phiếu bài tập
 import { $, esc, hop, bao, tron, chuHoa } from '../../trochoi/js/chung.js';
 import { MUC, MUC_TH, LOAI, LET, bo, boDau, sach, napXLSX } from './doc.js';
+import { ANH, anhWord, anhCuaCau } from './anh.js';
+import { taoDocx } from './docx.js';
 
 const ABC = 'abcdefgh';
 const homNay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -25,12 +27,16 @@ function boWord(than) {
 <style>${CSS_WORD}</style></head><body><div class="WordSection1">${than}</div></body></html>`;
 }
 const NGAT_TRANG = '<br clear=all style="mso-special-character:line-break;page-break-before:always">';
-const taiWord = (ten, than) => taiVe(tenTep(ten) + '.doc', '﻿' + boWord(than), 'application/msword');
+// Tải về tệp Word thật (.docx) – có cả ảnh, mở được bằng Word, WPS, Google Tài liệu
+function taiWord(ten, than) { taiVe(tenTep(ten) + '.docx', taoDocx(than)); }
+// chữ câu hỏi kèm ảnh (nếu có) cho Word / bản in
+const qW = c => esc(c.q) + (c.hinh && ANH[c.hinh] ? '<br>' + anhWord(c.hinh) : '');
 
 // lựa chọn trắc nghiệm: 4 cột nếu ngắn, 2 cột nếu vừa, 1 cột nếu dài
-function lcHTML(o, dung) {
-  const dai = Math.max(...o.map(x => x.length)), cot = dai <= 16 && o.length === 4 ? 4 : dai <= 38 ? 2 : 1;
-  const o2 = o.map((x, i) => `<td style="width:${100 / cot}%"><span class="${i === dung ? 'dung' : ''}"><b>${LET[i]}.</b> ${esc(x)}</span></td>`);
+function lcHTML(o, dung, oh = []) {
+  const coAnh = oh.some(Boolean);
+  const dai = Math.max(...o.map(x => x.length)), cot = coAnh ? (o.length === 4 || o.length === 2 ? 2 : 1) : dai <= 16 && o.length === 4 ? 4 : dai <= 38 ? 2 : 1;
+  const o2 = o.map((x, i) => `<td style="width:${100 / cot}%"><span class="${i === dung ? 'dung' : ''}"><b>${LET[i]}.</b> ${esc(x)}</span>${oh[i] ? '<br>' + anhWord(oh[i], 220, 140) : ''}</td>`);
   let h = '<table style="width:100%;margin-left:14pt">';
   for (let i = 0; i < o2.length; i += cot) h += '<tr>' + o2.slice(i, i + cot).join('') + '</tr>';
   return h + '</table>';
@@ -93,12 +99,12 @@ export function taoDe(nguon, D, sao) {
       h += `<p class="phan">PHẦN ${LAMA[phan++]}. ${ten} (${+diemPhan(l).toFixed(2)} điểm)</p><p><i>${hd(th)}</i></p>`;
       for (const x of p) {
         const c = x.c; so++;
-        if (l === 'tn') h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)}</p>${lcHTML(x.hv.map(i => c.o[i]))}`;
+        if (l === 'tn') h += `<p class="cau"><b>Câu ${so}.</b> ${qW(c)}</p>${lcHTML(x.hv.map(i => c.o[i]), -1, x.hv.map(i => (c.oh || [])[i]))}`;
         else if (l === 'ds') {
-          if (c.y.length === 1 && !c.y[0].t) h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)} <span style="border:1px solid #000">&nbsp;&nbsp;&nbsp;&nbsp;</span></p>`;
-          else h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)}</p><table class="vien" style="width:96%;margin-left:14pt"><tr><th>Ý</th><th>Nội dung</th><th style="width:44pt">Đ / S</th></tr>${c.y.map((y, i) => `<tr><td class="giua">${ABC[i]})</td><td>${esc(y.t)}</td><td></td></tr>`).join('')}</table>`;
-        } else if (l === 'dien') h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)}</p>${/_{3,}|…{2,}|\.{4,}/.test(c.q) ? '' : '<p style="margin-left:14pt">Trả lời: ……………………………………………………………</p>'}`;
-        else h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)}</p><table class="vien" style="width:96%;margin-left:14pt"><tr><th style="width:50%">Cột A</th><th>Cột B</th></tr>${c.cap.map((_, i) => `<tr><td>${i + 1}. ${esc(c.cap[i][0])}</td><td>${ABC[i]}. ${esc(c.cap[x.phai[i]][1])}</td></tr>`).join('')}</table><p style="margin-left:14pt">Trả lời: ${c.cap.map((_, i) => `${i + 1} – ……`).join(';  ')}</p>`;
+          if (c.y.length === 1 && !c.y[0].t) h += `<p class="cau"><b>Câu ${so}.</b> ${qW(c)} <span style="border:1px solid #000">&nbsp;&nbsp;&nbsp;&nbsp;</span></p>`;
+          else h += `<p class="cau"><b>Câu ${so}.</b> ${qW(c)}</p><table class="vien" style="width:96%;margin-left:14pt"><tr><th>Ý</th><th>Nội dung</th><th style="width:44pt">Đ / S</th></tr>${c.y.map((y, i) => `<tr><td class="giua">${ABC[i]})</td><td>${esc(y.t)}</td><td></td></tr>`).join('')}</table>`;
+        } else if (l === 'dien') h += `<p class="cau"><b>Câu ${so}.</b> ${qW(c)}</p>${/_{3,}|…{2,}|\.{4,}/.test(c.q) ? '' : '<p style="margin-left:14pt">Trả lời: ……………………………………………………………</p>'}`;
+        else h += `<p class="cau"><b>Câu ${so}.</b> ${qW(c)}</p><table class="vien" style="width:96%;margin-left:14pt"><tr><th style="width:50%">Cột A</th><th>Cột B</th></tr>${c.cap.map((_, i) => `<tr><td>${i + 1}. ${esc(c.cap[i][0])}</td><td>${ABC[i]}. ${esc(c.cap[x.phai[i]][1])}</td></tr>`).join('')}</table><p style="margin-left:14pt">Trả lời: ${c.cap.map((_, i) => `${i + 1} – ……`).join(';  ')}</p>`;
       }
     }
     return h + '<p class="giua" style="margin-top:12pt"><b>------ HẾT ------</b></p>';
@@ -139,8 +145,8 @@ export function xuatWord(ds, { ten = 'Bộ câu hỏi' } = {}) {
     for (const c of cs) {
       so++;
       const muc = `<i>[${(tieuHoc(c.khoi) ? MUC_TH[c.muc] + ' – ' : '') + MUC[c.muc]} • ${LOAI[c.loai]}]</i>`;
-      h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)} ${muc}</p>`;
-      if (c.loai === 'tn') h += lcHTML(c.o, c.a);
+      h += `<p class="cau"><b>Câu ${so}.</b> ${esc(c.q)} ${muc}${c.hinh && ANH[c.hinh] ? '<br>' + anhWord(c.hinh) : ''}</p>`;
+      if (c.loai === 'tn') h += lcHTML(c.o, c.a, c.oh || []);
       else if (c.loai === 'ds') h += c.y.length === 1 && !c.y[0].t ? `<p style="margin-left:14pt">Đáp án: <b>${c.y[0].d ? 'Đúng' : 'Sai'}</b></p>` : c.y.map((y, i) => `<p style="margin-left:14pt">${ABC[i]}) ${esc(y.t)} – <b>${y.d ? 'Đ' : 'S'}</b></p>`).join('');
       else if (c.loai === 'dien') h += `<p style="margin-left:14pt">Đáp án: <b>${esc(c.da.map(d => d.join(' / ')).join('; '))}</b></p>`;
       else h += c.cap.map(([a, b]) => `<p style="margin-left:14pt">${esc(a)} → <b>${esc(b)}</b></p>`).join('');
@@ -152,7 +158,7 @@ export function xuatWord(ds, { ten = 'Bộ câu hỏi' } = {}) {
 // cùng dạng cột với tệp mẫu Excel → sửa xong tải lên lại được
 export async function xuatExcel(ds) {
   const X = await napXLSX();
-  const rows = [['Môn', 'Khối', 'Bài', 'Mức độ', 'Dạng', 'Câu hỏi', 'A', 'B', 'C', 'D', 'E', 'F', 'Đáp án', 'Giải thích']];
+  const rows = [['Môn', 'Khối', 'Bài', 'Mức độ', 'Dạng', 'Câu hỏi', 'A', 'B', 'C', 'D', 'E', 'F', 'Đáp án', 'Giải thích', 'Ảnh']];
   ds.forEach(c => {
     let o = [], da = '';
     if (c.loai === 'tn') { o = c.o; da = LET[c.a]; }
@@ -160,10 +166,10 @@ export async function xuatExcel(ds) {
     else if (c.loai === 'dien') da = c.da.map(d => d.join(' | ')).join('; ');
     else o = c.cap.map(([a, b]) => a + ' = ' + b);
     o = o.concat(Array(6).fill('')).slice(0, 6);
-    rows.push([c.mon, c.khoi === 'cd' ? 'Chuyên đề' : c.khoi, c.bai, MUC[c.muc], LOAI[c.loai], c.q, ...o, da, c.why || '']);
+    rows.push([c.mon, c.khoi === 'cd' ? 'Chuyên đề' : c.khoi, c.bai, MUC[c.muc], LOAI[c.loai], c.q, ...o, da, c.why || '', anhCuaCau(c).length ? 'Có ảnh – xem trên trang hoặc tải Word' : '']);
   });
   const ws = X.utils.aoa_to_sheet(rows);
-  ws['!cols'] = [10, 8, 34, 10, 12, 60, 24, 24, 24, 24, 16, 16, 14, 40].map(w => ({ wch: w }));
+  ws['!cols'] = [10, 8, 34, 10, 12, 60, 24, 24, 24, 24, 16, 16, 14, 40, 22].map(w => ({ wch: w }));
   const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Cau hoi');
   X.writeFile(wb, 'ngan-hang-cau-hoi-' + homNay() + '.xlsx');
 }
@@ -171,8 +177,9 @@ export async function xuatExcel(ds) {
 /* ===================== Sang ClassLive ===================== */
 export function sangClassLive(ds) {
   const items = [];
-  let bo = 0;
+  let bo = 0, coAnh = 0;
   ds.forEach(c => {
+    if (anhCuaCau(c).length) { coAnh++; return; }
     if (c.loai === 'tn' && c.o.length >= 2) items.push({ type: 'quiz', q: c.q, o: c.o.slice(0, 4), a: c.a < 4 ? c.a : null, why: c.why || '', points: 10, time: 30 });
     else if (c.loai === 'ds') {
       if (c.y.length === 1 && !c.y[0].t) items.push({ type: 'quiz', q: c.q, o: ['Đúng', 'Sai'], a: c.y[0].d ? 0 : 1, why: c.why || '', points: 10, time: 20 });
@@ -180,10 +187,10 @@ export function sangClassLive(ds) {
     } else bo++;
   });
   const ok = items.filter(i => i.a != null);
-  if (!ok.length) return bao('ClassLive chỉ nhận câu trắc nghiệm và Đúng / Sai. Cô chọn thêm các câu dạng đó nhé.', 'loi');
+  if (!ok.length) return bao(coAnh ? 'ClassLive chưa hiện được ảnh, nên câu có ảnh chưa đưa sang được. Cô chọn thêm câu không có ảnh nhé.' : 'ClassLive chỉ nhận câu trắc nghiệm và Đúng / Sai. Cô chọn thêm các câu dạng đó nhé.', 'loi');
   const goiY = ds[0].bai && ds.every(c => c.bai === ds[0].bai) ? ds[0].bai : `${tenMon(ds[0].mon, ds[0].khoi)} – Ôn tập`;
   const h = hop(`<h2>🎬 Đưa sang ClassLive</h2>
-    <p class="ghi">${ok.length} câu hỏi sẽ thành một bài giảng mới trong ClassLive (trang tiêu đề + câu hỏi).${bo ? ` ${bo} câu điền từ / ghép cặp được bỏ qua vì ClassLive chưa có dạng này.` : ''}</p>
+    <p class="ghi">${ok.length} câu hỏi sẽ thành một bài giảng mới trong ClassLive (trang tiêu đề + câu hỏi).${bo ? ` ${bo} câu điền từ / ghép cặp được bỏ qua vì ClassLive chưa có dạng này.` : ''}${coAnh ? ` ${coAnh} câu có ảnh được bỏ qua vì ClassLive chưa hiện được ảnh.` : ''}</p>
     <label class="nhan">Tên bài<input class="o-nhap" id="tenBai" value="${esc(goiY)}"></label>
     <div class="hang" style="margin-top:12px"><button class="nut chinh" id="mo">Mở ClassLive và tạo bài</button><button class="nut mo" id="huy">Huỷ</button></div>`, { rong: 520 });
   $('#huy', h.el).onclick = h.tat;
@@ -196,9 +203,11 @@ export function sangClassLive(ds) {
 
 /* ===================== Sang Góc trò chơi ===================== */
 export function sangTroChoi(ds, { GV, URL_GS }) {
-  const nghieng = [], cap = [], tu = [];
+  const nghieng = [], cap = [], tu = [], hinh = [];
   const ngan = s => sach(s).length <= 60;
   ds.forEach(c => {
+    // câu có ảnh: chỉ "Đuổi hình bắt chữ" hiện được ảnh (câu điền từ có ảnh, 1 đáp án ngắn)
+    if (anhCuaCau(c).length) { if (c.loai === 'dien' && c.hinh && ANH[c.hinh] && c.da.length === 1 && chuHoa(c.da[0][0]).length <= 20) hinh.push({ hinh: [ANH[c.hinh]], dap: c.da[0][0], goiy: c.q }); return; }
     if (c.loai === 'tn') {
       const sai = c.o.filter((x, i) => i !== c.a && !/^(cả|tất cả|không có)/i.test(sach(x)));
       if (c.o[c.a] && sai.length) nghieng.push({ hoi: c.q, dung: c.o[c.a], sai: sai[Math.floor(Math.random() * sai.length)] });
@@ -210,10 +219,11 @@ export function sangTroChoi(ds, { GV, URL_GS }) {
   const TRO = [
     ['nghieng', '🙆 Nghiêng đầu chọn đáp án', 'từ câu trắc nghiệm, Đúng / Sai', nghieng.length, 3, { cau: nghieng }],
     ['latthe', '🃏 Lật thẻ tìm cặp', 'từ câu ghép cặp', cap.length, 3, { cap }],
-    ['matthu', '🔐 Giải mật thư', 'từ câu điền từ (đáp án ngắn)', tu.length, 2, { tu }]
+    ['matthu', '🔐 Giải mật thư', 'từ câu điền từ (đáp án ngắn)', tu.length, 2, { tu }],
+    ['duoihinh', '🖼️ Đuổi hình bắt chữ', 'từ câu điền từ có ảnh', hinh.length, 2, { cau: hinh }]
   ];
   const coThe = TRO.filter(t => t[3] >= t[4]);
-  if (!coThe.length) return bao('Các câu đã chọn chưa đủ để làm trò chơi (cần ít nhất 3 câu trắc nghiệm / Đúng–Sai, hoặc 3 cặp ghép, hoặc 2 câu điền từ ngắn).', 'loi');
+  if (!coThe.length) return bao('Các câu đã chọn chưa đủ để làm trò chơi (cần ít nhất 3 câu trắc nghiệm / Đúng–Sai, hoặc 3 cặp ghép, hoặc 2 câu điền từ ngắn, hoặc 2 câu điền từ có ảnh). Câu trắc nghiệm có ảnh chưa dùng được trong trò chơi.', 'loi');
   const h = hop(`<h2>🎮 Đưa sang Góc trò chơi</h2>
     <div class="cot">${coThe.map((t, i) => `<label class="hang" style="cursor:pointer;font-weight:800"><input type="radio" name="tro" value="${i}" ${i ? '' : 'checked'}> ${t[1]} <span class="ghi">– ${t[3]} câu ${t[2]}</span></label>`).join('')}
     <label class="nhan">Tên bộ câu hỏi<input class="o-nhap" id="tenBo" value="${esc(ds[0].bai && ds.every(c => c.bai === ds[0].bai) ? ds[0].bai : tenMon(ds[0].mon, ds[0].khoi) + ' – Ôn tập')}"></label>
@@ -271,19 +281,22 @@ export async function sangPhieu(ds) {
   }
   capNhat();
 }
+const imgPhieu = (id, cao = 220) => ANH[id] ? `<img src="${ANH[id]}" alt="" style="max-width:100%;max-height:${cao}px;border-radius:8px;display:block;margin:6px 0">` : '';
+const qP = c => esc(c.q) + (c.hinh ? imgPhieu(c.hinh) : '');
 function taoConfig(ds, { ten, lop, kKhoi }) {
   const mon = ds[0].mon, khoi = ds[0].khoi, bai = [];
   const tn = ds.filter(c => c.loai === 'tn'), dsy = ds.filter(c => c.loai === 'ds'), di = ds.filter(c => c.loai === 'dien'), gh = ds.filter(c => c.loai === 'ghep');
-  if (tn.length) bai.push({ loai: 'abcd', yc: 'Chọn đáp án đúng.', cot: 2, cau: tn.map(c => { const dai = Math.max(...c.o.map(x => x.length)); return { text: esc(c.q), cot: dai <= 14 ? 4 : dai <= 30 ? 2 : 1, lc: c.o, da: c.o[c.a], ...(giuThuTu(c.o) ? { giuThuTu: true } : {}) }; }) });
-  if (dsy.length) bai.push({ loai: 'ds', yc: 'Bấm <b>Đúng</b> hoặc <b>Sai</b> cho mỗi ý.', cau: dsy.flatMap(c => c.y.length === 1 && !c.y[0].t ? [{ text: esc(c.q), da: c.y[0].d ? 'Đ' : 'S' }] : c.y.map(y => ({ text: `${esc(c.q)} – ${esc(y.t)}`, da: y.d ? 'Đ' : 'S' }))) });
+  if (tn.length) bai.push({ loai: 'abcd', yc: 'Chọn đáp án đúng.', cot: 2, cau: tn.map(c => { const dai = Math.max(...c.o.map(x => x.length)), oh = c.oh || [], lc = c.o.map((o, i) => oh[i] ? esc(o) + imgPhieu(oh[i], 130) : o); return { text: qP(c), cot: oh.some(Boolean) ? 2 : dai <= 14 ? 4 : dai <= 30 ? 2 : 1, lc, da: lc[c.a], ...(giuThuTu(c.o) ? { giuThuTu: true } : {}) }; }) });
+  if (dsy.length) bai.push({ loai: 'ds', yc: 'Bấm <b>Đúng</b> hoặc <b>Sai</b> cho mỗi ý.', cau: dsy.flatMap(c => c.y.length === 1 && !c.y[0].t ? [{ text: qP(c), da: c.y[0].d ? 'Đ' : 'S' }] : c.y.map((y, i) => ({ text: `${i ? esc(c.q) : qP(c)} – ${esc(y.t)}`, da: y.d ? 'Đ' : 'S' }))) });
   if (di.length) bai.push({ loai: 'go', yc: 'Gõ đáp án vào ô trống.', boDau: true, cau: di.map(c => {
     let n = 0, text = esc(c.q).replace(/_{3,}|…{2,}|\.{4,}|…\.{2,}/g, () => (n++, '{}'));
     if (!n) { text += ' {}'; n = 1; }
+    if (c.hinh) text = imgPhieu(c.hinh) + text;
     const da = c.da.slice(0, n).map(d => d.length > 1 ? d : d[0]);
     while (da.length < n) da.push(da[da.length - 1]);
     return { text, da: n === 1 ? da[0] : da };
   }) });
-  gh.forEach(c => bai.push({ loai: 'noidot', yc: esc(c.q), lc: tron(c.cap.map(x => x[1])), cau: c.cap.map(([a, b]) => ({ text: esc(a), da: b })) }));
+  gh.forEach(c => bai.push({ loai: 'noidot', yc: qP(c), lc: tron(c.cap.map(x => x[1])), cau: c.cap.map(([a, b]) => ({ text: esc(a), da: b })) }));
   const monSo = tenMon(mon, khoi);
   return {
     web: { khoi: kKhoi, mon: monSo, ten, ngay: homNay(), chuaGiao: true },

@@ -240,6 +240,7 @@ function docND_(p) {
   const bo = [];
   sh.getRange(2, 1, n, m).getValues().forEach(r => {
     if (!r[0] || (p.id && String(r[0]) !== String(p.id))) return;
+    if (!p.id && /^nganhang/.test(String(r[1]))) return;   // dữ liệu Ngân hàng câu hỏi (kèm ảnh): chỉ đọc khi hỏi đúng mã, trò chơi không cần
     try { bo.push({ id: String(r[0]), tro: String(r[1]), ten: String(r[2]), capnhat: String(r[3]), nd: JSON.parse(r.slice(4).join('')) }); } catch (e) {}
   });
   return json_({ ok: true, bo });

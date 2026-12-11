@@ -3,6 +3,7 @@
 // Câu cô thêm / sửa / ẩn / đánh dấu ⭐ lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã "nganhang-cua-co").
 import { $, $$, esc, hop, bao, the } from '../../trochoi/js/chung.js';
 import { MUC, MUC_TH, LOAI, MON, KHOI, LET, bo, sach, maCau, loiCau, docTep, tuChu } from './doc.js';
+import { ANH, taiAnhMay, themAnh, doiAnhCau, anhHTML, anhCuaCau, dayAnh, taiGoi } from './anh.js';
 import { taoDe, xuatWord, xuatExcel, sangClassLive, sangTroChoi, sangPhieu } from './xuat.js';
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
@@ -55,6 +56,15 @@ function luu() {
   trangThai = 'dang'; veTrangThai();
   henLuu = setTimeout(async () => {
     try {
+      // ảnh mới → gói ảnh riêng trên Sheet (dòng chính chỉ giữ mã ảnh)
+      const daCo = new Set((CO.goi || []).flatMap(g => g.anh));
+      const can = CO.cau.concat(Object.values(CO.sua || {})).flatMap(anhCuaCau);
+      const moi = await dayAnh(can, daCo, async g => {
+        const d = await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndluu', mk: GV.mk, id: 'nganhang-anh-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tro: 'nganhang-anh', ten: 'Ảnh câu hỏi (máy tự ghi)', nd: JSON.stringify(g) }) }).then(r => r.json());
+        if (!d.ok) throw new Error(d.loi || 'Chưa lưu được ảnh');
+        return d.id;
+      });
+      if (moi.length) { CO.goi = (CO.goi || []).concat(moi); ghiLS(KEY_CO, CO); }
       const d = await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndluu', mk: GV.mk, id: ID_SHEET, tro: 'nganhang', ten: 'Ngân hàng câu hỏi của cô', nd: JSON.stringify(CO) }) }).then(r => r.json());
       trangThai = d.ok ? 'ok' : 'cho';
       if (!d.ok) bao(d.loi || 'Chưa lưu được lên Google Sheet.', 'loi');
@@ -146,12 +156,12 @@ export function cauHTML(c, { sao = false, nut = true } = {}) {
     <span class="nhan-nho m${c.muc}">${esc(tenMuc(c.muc, k))}</span><span class="nhan-nho l">${LOAI[c.loai]}</span>
     ${c.cuaCo ? '<span class="nhan-nho co">Cô thêm</span>' : c.daSua ? '<span class="nhan-nho sua">Cô đã sửa</span>' : `<span class="nhan-nho">${esc(c.ng || '')}</span>`}${c.an ? '<span class="nhan-nho">🙈 Đã ẩn</span>' : ''}</div>`;
   let than = '';
-  if (c.loai === 'tn') than = `<div class="lc">${c.o.map((o, i) => `<span class="${i === c.a ? 'dung' : ''}">${LET[i]}. ${esc(o)}</span>`).join('')}</div>`;
+  if (c.loai === 'tn') than = `<div class="lc">${c.o.map((o, i) => `<span class="${i === c.a ? 'dung' : ''}">${LET[i]}. ${esc(o)}${c.oh && c.oh[i] ? anhHTML(c.oh[i], 'lc') : ''}</span>`).join('')}</div>`;
   else if (c.loai === 'ds') than = c.y.length === 1 && !c.y[0].t ? `<div class="dap">→ ${c.y[0].d ? 'Đúng' : 'Sai'}</div>`
     : `<ul class="y">${c.y.map((x, i) => `<li><span class="dsn ${x.d ? 'd' : 's'}">${x.d ? 'Đ' : 'S'}</span>${'abcdefgh'[i]}) ${esc(x.t)}</li>`).join('')}</ul>`;
   else if (c.loai === 'dien') than = `<div class="dap">Đáp án: ${c.da.map((x, i) => (c.da.length > 1 ? `(${i + 1}) ` : '') + esc(x.join(' / '))).join('; ')}</div>`;
   else if (c.loai === 'ghep') than = `<table class="ghep">${c.cap.map(([a, b]) => `<tr><td>${esc(a)}</td><td>→ ${esc(b)}</td></tr>`).join('')}</table>`;
-  return `${the}<div class="hoi">${esc(c.q)}</div>${than}${c.why ? `<div class="gt">💡 ${esc(c.why)}</div>` : ''}`;
+  return `${the}<div class="hoi">${esc(c.q)}</div>${c.hinh ? `<div>${anhHTML(c.hinh)}</div>` : ''}${than}${c.why ? `<div class="gt">💡 ${esc(c.why)}</div>` : ''}`;
 }
 function veDS() {
   const ds = locCau(), sao = saoSet();
@@ -259,19 +269,19 @@ function hopNhap() {
   const capBai = () => { $('#dsBai', h.el).innerHTML = cacBai($('#mMon', h.el).value, $('#mKhoi', h.el).value).map(([b]) => `<option value="${esc(b)}">`).join(''); };
   capBai(); $('#mMon', h.el).onchange = capBai; $('#mKhoi', h.el).onchange = capBai;
   $('#hd', h.el).onclick = e => { e.preventDefault(); hopHuongDan(); };
-  let ds = [], nguon = null;
+  let ds = [], nguon = null, anhHong = 0;
   const xem = () => {
     const ok = ds.filter(c => !loiCau(c).length), hong = ds.length - ok.length;
     $('#xt', h.el).innerHTML = !ds.length ? '' : `<div class="buoc"><b>④ Kiểm tra trước khi thêm</b>
-      <div class="ghi">Đọc được <b>${ds.length}</b> câu${hong ? ` – <b style="color:#B4492A">${hong} câu cần sửa</b> (bị bỏ qua nếu cô vẫn thêm)` : ' – tất cả đều ổn ✓'}</div>
+      <div class="ghi">Đọc được <b>${ds.length}</b> câu${ds.some(c => anhCuaCau(c).length) ? `, <b>${ds.reduce((n, c) => n + anhCuaCau(c).length, 0)}</b> ảnh` : ''}${anhHong ? ` <b style="color:#B4492A">(${anhHong} ảnh không đọc được – cô chèn lại ảnh PNG/JPG)</b>` : ''}${hong ? ` – <b style="color:#B4492A">${hong} câu cần sửa</b> (bị bỏ qua nếu cô vẫn thêm)` : ' – tất cả đều ổn ✓'}</div>
       <div class="xt">${ds.map((c, i) => { const p = loiCau(c); return `<div class="mot ${p.length ? 'loi' : ''}"><div>${i + 1}. ${cauHTML(c)}</div>${p.length ? `<div class="c">⚠️ ${esc(c.dong || '')}: ${p.join(', ')}</div>` : ''}</div>`; }).join('')}</div>
       <button class="nut to chinh" id="themVao" ${ok.length ? '' : 'disabled'}>➕ Thêm ${ok.length} câu vào ngân hàng</button></div>`;
     const t = $('#themVao', h.el);
     if (t) t.onclick = () => {
-      const daCo = new Set(TAT.map(c => bo(c.mon + c.khoi + c.q)));
+      const khoa = c => bo(c.mon + c.khoi + c.q) + anhCuaCau(c).join(), daCo = new Set(TAT.map(khoa));
       let them = 0, trung = 0;
       ok.forEach(c => {
-        const { dong, ...x } = c, k = bo(x.mon + x.khoi + x.q);
+        const { dong, ...x } = c, k = khoa(x);
         if (daCo.has(k)) { trung++; return; }
         daCo.add(k); x.id = 'co' + maCau(x.mon, x.khoi, x.q, Date.now(), Math.random()); x.ng = 'Cô thêm'; CO.cau.push(x); them++;
       });
@@ -282,7 +292,7 @@ function hopNhap() {
   const doc = async () => {
     if (!nguon) return;
     $('#xt', h.el).innerHTML = '<div class="buoc">⏳ Đang đọc…</div>';
-    try { ds = nguon instanceof File ? await docTep(nguon, md()) : tuChu(nguon, md()); if (!ds.length) throw new Error('Không thấy câu hỏi nào. Cô xem lại tệp có viết giống tệp mẫu không nhé (mỗi câu bắt đầu bằng “Câu 1.”).'); xem(); }
+    try { ds = nguon instanceof File ? await docTep(nguon, md()) : tuChu(nguon, md()); anhHong = await doiAnhCau(ds); if (!ds.length) throw new Error('Không thấy câu hỏi nào. Cô xem lại tệp có viết giống tệp mẫu không nhé (mỗi câu bắt đầu bằng “Câu 1.”).'); xem(); }
     catch (e) { ds = []; $('#xt', h.el).innerHTML = `<div class="buoc"><span class="loi">${esc(e.message)}</span></div>`; }
   };
   ['#mMon', '#mKhoi', '#mMuc', '#mBai'].forEach(s => $(s, h.el).addEventListener('change', doc));
@@ -319,20 +329,44 @@ function hopSua(c0) {
         <label class="nhan">Dạng câu<select class="o-nhap" id="sLoai">${Object.entries(LOAI).map(([k, t]) => `<option value="${k}" ${k === c.loai ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <label class="nhan">Bài<input class="o-nhap" id="sBai" list="sdsBai" value="${esc(c.bai)}"><datalist id="sdsBai">${cacBai(c.mon, c.khoi).map(([b]) => `<option value="${esc(b)}">`).join('')}</datalist></label>
       <label class="nhan">Câu hỏi<textarea class="o-nhap" id="sQ" style="min-height:70px;font-family:inherit">${esc(c.q)}</textarea></label>
+      <div class="hang" id="sAnh"></div>
+      <input type="file" accept="image/*" id="sTep" hidden>
       <div id="sThan" class="cot"></div>
       <label class="nhan">Giải thích (không bắt buộc)<input class="o-nhap" id="sWhy" value="${esc(c.why || '')}"></label>
       <div class="loi" id="sLoi"></div>
       <div class="hang"><button class="nut chinh" id="sLuu">💾 Lưu</button>${!moi && c0.daSua ? '<button class="nut" id="sGoc">↺ Trả về bản gốc</button>' : ''}<button class="nut mo" id="sHuy">Huỷ</button></div>
     </div>`, { rong: 720 });
   const than = $('#sThan', h.el);
+  // ảnh: nút chọn tệp, hoặc dán ảnh (Ctrl+V) – đang ở ô lựa chọn nào thì ảnh vào lựa chọn đó
+  let choAnh = null;   // null = ảnh câu hỏi, số = ảnh lựa chọn
+  const datAnh = async (f, vi) => {
+    try { const id = await themAnh(f); if (vi == null) c.hinh = id; else { c.oh = c.oh || []; c.oh[vi] = id; } veAnh(); veThan(); }
+    catch (e) { $('#sLoi', h.el).textContent = e.message; }
+  };
+  const veAnh = () => {
+    $('#sAnh', h.el).innerHTML = c.hinh ? `${anhHTML(c.hinh)}<button class="nut nho mo" id="boAnh">✖ Bỏ ảnh</button>` : '<button class="nut nho" id="chonAnh">🖼️ Thêm ảnh cho câu hỏi</button><span class="ghi">hoặc chép ảnh rồi bấm Ctrl+V</span>';
+    const b = $('#boAnh', h.el); if (b) b.onclick = () => { delete c.hinh; veAnh(); };
+    const ch = $('#chonAnh', h.el); if (ch) ch.onclick = () => { choAnh = null; $('#sTep', h.el).click(); };
+  };
+  veAnh();
+  $('#sTep', h.el).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) datAnh(f, choAnh); };
+  h.el.addEventListener('paste', e => {
+    const f = [...(e.clipboardData || {}).items || []].find(i => i.type.startsWith('image/'));
+    if (!f) return;
+    e.preventDefault();
+    const o = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.o : undefined;
+    datAnh(f.getAsFile(), c.loai === 'tn' && o != null ? +o : null);
+  });
   const veThan = () => {
     if (c.loai === 'tn') {
       c.o = c.o && c.o.length ? c.o : ['', '', '', ''];
-      than.innerHTML = `<div class="ghi">Bấm chữ cái để chọn đáp án đúng.</div>${c.o.map((o, i) => `<div class="dong-sua"><span class="L ${c.a === i ? 'on' : ''}" data-a="${i}">${LET[i]}</span><input class="o-nhap" data-o="${i}" value="${esc(o)}"><button class="xoa" data-x="${i}" title="Bỏ lựa chọn">✖</button></div>`).join('')}
+      than.innerHTML = `<div class="ghi">Bấm chữ cái để chọn đáp án đúng.</div>${c.o.map((o, i) => `<div class="dong-sua"><span class="L ${c.a === i ? 'on' : ''}" data-a="${i}">${LET[i]}</span><div class="o-anh"><input class="o-nhap" data-o="${i}" value="${esc(o)}" placeholder="Chữ, hoặc dán ảnh vào đây">${c.oh && c.oh[i] ? anhHTML(c.oh[i], 'lc') + `<button class="xoa" data-bo="${i}" title="Bỏ ảnh">✖ ảnh</button>` : `<button class="xoa" data-anh="${i}" title="Thêm ảnh cho lựa chọn ${LET[i]}">🖼️</button>`}</div><button class="xoa" data-x="${i}" title="Bỏ lựa chọn">✖</button></div>`).join('')}
         ${c.o.length < 6 ? '<button class="nut nho mo" id="themDong">+ Thêm lựa chọn</button>' : ''}`;
       $$('[data-a]', than).forEach(b => b.onclick = () => { c.a = +b.dataset.a; veThan(); });
       $$('[data-o]', than).forEach(i => i.oninput = () => c.o[+i.dataset.o] = i.value);
-      $$('[data-x]', than).forEach(b => b.onclick = () => { const i = +b.dataset.x; c.o.splice(i, 1); if (c.a === i) c.a = null; else if (c.a > i) c.a--; veThan(); });
+      $$('[data-x]', than).forEach(b => b.onclick = () => { const i = +b.dataset.x; c.o.splice(i, 1); if (c.oh) c.oh.splice(i, 1); if (c.a === i) c.a = null; else if (c.a > i) c.a--; veThan(); });
+      $$('[data-anh]', than).forEach(b => b.onclick = () => { choAnh = +b.dataset.anh; $('#sTep', h.el).click(); });
+      $$('[data-bo]', than).forEach(b => b.onclick = () => { c.oh[+b.dataset.bo] = ''; veThan(); });
     } else if (c.loai === 'ds') {
       c.y = c.y && c.y.length ? c.y : [{ t: '', d: true }];
       than.innerHTML = `<div class="ghi">Chỉ một nhận định: để trống ô ý, câu hỏi chính là nhận định. Nhiều ý (a, b, c, d): điền từng ý.</div>${c.y.map((x, i) => `<div class="dong-sua"><span class="L">${'abcdefgh'[i]}</span><input class="o-nhap" data-t="${i}" value="${esc(x.t)}" placeholder="${c.y.length === 1 ? '(để trống nếu chỉ có 1 nhận định)' : 'Nội dung ý'}"><select class="o-nhap" data-d="${i}" style="width:auto"><option value="1" ${x.d ? 'selected' : ''}>Đúng</option><option value="0" ${x.d === false ? 'selected' : ''}>Sai</option></select></div>`).join('')}
@@ -362,7 +396,12 @@ function hopSua(c0) {
   const goc = $('#sGoc', h.el); if (goc) goc.onclick = () => { delete CO.sua[c0.id]; luu(); h.tat(); veLoc(); veDS(); bao('Đã trả về bản gốc.'); };
   $('#sLuu', h.el).onclick = () => {
     const x = { mon: $('#sMon', h.el).value, khoi: $('#sKhoi', h.el).value, bai: sach($('#sBai', h.el).value), muc: $('#sMuc', h.el).value, loai: c.loai, q: sach($('#sQ', h.el).value), why: sach($('#sWhy', h.el).value) };
-    if (c.loai === 'tn') { const giu = c.o.map((o, i) => [sach(o), i]).filter(([o]) => o); x.o = giu.map(([o]) => o); x.a = giu.findIndex(([, i]) => i === c.a); if (x.a < 0) x.a = null; }
+    if (c.hinh) x.hinh = c.hinh;
+    if (c.loai === 'tn') {
+      const giu = c.o.map((o, i) => [sach(o), i, (c.oh || [])[i] || '']).filter(([o, , a]) => o || a);
+      x.o = giu.map(([o]) => o); x.a = giu.findIndex(([, i]) => i === c.a); if (x.a < 0) x.a = null;
+      if (giu.some(g => g[2])) x.oh = giu.map(g => g[2]);
+    }
     if (c.loai === 'ds') x.y = c.y.map(y => ({ t: sach(y.t), d: y.d !== false })).filter((y, i, a) => y.t || a.length === 1);
     if (c.loai === 'dien') x.da = c.da.filter(d => d.length && d[0]);
     if (c.loai === 'ghep') x.cap = c.cap.map(([a, b]) => [sach(a), sach(b)]).filter(([a, b]) => a || b);
@@ -445,7 +484,10 @@ function hopTaoDe(chiCacCau) {
 
 /* ===================== Khởi động ===================== */
 (async () => {
-  try { await Promise.all([taiKho(), taiCuaCo()]); }
+  try { await Promise.all([taiKho(), taiCuaCo(), taiAnhMay()]); }
   catch (e) { app.innerHTML = dauTrang() + '<main><div class="trong clay">Không tải được ngân hàng câu hỏi. Cô kiểm tra mạng rồi tải lại trang nhé.</div></main>'; return; }
   gop(); ve();
+  // ảnh lưu trên Sheet mà máy này chưa có (cô mở ở máy khác)
+  if ((CO.goi || []).length) taiGoi(CO.goi, async id => { const d = await fetch(URL_GS() + '?action=nddoc&id=' + encodeURIComponent(id), { cache: 'no-store' }).then(r => r.json()); return d.ok && d.bo && d.bo[0] && d.bo[0].nd; })
+    .then(n => { if (n) veDS(); });
 })();

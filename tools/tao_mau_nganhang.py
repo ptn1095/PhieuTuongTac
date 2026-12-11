@@ -82,5 +82,28 @@ p('(Mỗi chỗ trống cách nhau dấu ; – nhiều cách viết được ch�
 p('Câu 6 [Vận dụng]. Em thấy dây điện của máy tính bị hở. Em nên làm gì?')
 p('A. Tự lấy băng dính quấn lại   B. Vẫn bật máy dùng bình thường   *C. Không chạm vào, báo ngay người lớn   D. Rút dây bằng tay ướt')
 p('(Mức độ riêng cho một câu: ghi [Biết], [Hiểu], [Vận dụng] – tiểu học có thể ghi [Mức 1], [Mức 2], [Mức 3])', i=True, mau='808080')
+# ----- câu có ảnh -----
+import io
+from PIL import Image, ImageDraw
+def hinh(ve, w=240, h=170):
+    im = Image.new('RGB', (w, h), 'white'); g = ImageDraw.Draw(im); ve(g, w, h)
+    b = io.BytesIO(); im.save(b, 'PNG'); b.seek(0); return b
+def chuot(g, w, h): g.rounded_rectangle([w*.36, h*.12, w*.64, h*.88], 40, fill='#8EC5FF', outline='#1D4E89', width=5); g.line([w*.5, h*.12, w*.5, h*.42], fill='#1D4E89', width=4); g.line([w*.36, h*.42, w*.64, h*.42], fill='#1D4E89', width=4)
+def banphim(g, w, h):
+    g.rounded_rectangle([12, h*.25, w-12, h*.8], 12, fill='#E8E8E8', outline='#444', width=4)
+    for r in range(3):
+        for c in range(8): x = 24 + c*26; y = h*.3 + r*26; g.rectangle([x, y, x+20, y+20], fill='white', outline='#666', width=2)
+def manhinh(g, w, h): g.rectangle([30, 15, w-30, h-45], fill='#7FD4F7', outline='#333', width=6); g.rectangle([w*.44, h-45, w*.56, h-20], fill='#555'); g.rectangle([w*.3, h-20, w*.7, h-10], fill='#555')
+def loa(g, w, h): g.rounded_rectangle([w*.32, 12, w*.68, h-12], 16, fill='#555', outline='#222', width=4); g.ellipse([w*.4, h*.45, w*.6, h*.75], fill='#999'); g.ellipse([w*.45, h*.15, w*.55, h*.3], fill='#999')
+p('(Câu có ảnh: chèn ảnh ngay dưới câu hỏi là ảnh của câu hỏi; chèn ảnh ngay sau chữ A. B. C. D. là ảnh của lựa chọn. Ảnh PNG, JPG đều được.)', i=True, mau='808080')
+p('Câu 7 [Biết]. Thiết bị trong hình dưới đây là gì?')
+d.add_picture(hinh(chuot), width=Cm(4))
+p('A. Bàn phím'); p('*B. Chuột'); p('C. Loa'); p('D. Máy in')
+p('Câu 8 [Biết]. Hình nào là bàn phím?')
+for L, ve in [('A', manhinh), ('*B', banphim), ('C', loa), ('D', chuot)]:
+    para = d.add_paragraph(); para.add_run(L + '. ').bold = False; para.add_run().add_picture(hinh(ve), width=Cm(2.6)); para.paragraph_format.space_after = Pt(2)
+p('Câu 9 (Điền từ) [Hiểu]. Thiết bị trong hình dùng để hiển thị chữ và hình ảnh. Đó là ……')
+d.add_picture(hinh(manhinh), width=Cm(4))
+p('Đáp án: màn hình | man hinh')
 d.save(f'{out}/mau-ngan-hang-cau-hoi.docx')
 print('ok')
