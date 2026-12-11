@@ -27,7 +27,7 @@ function doKich(id) {
 }
 
 /* ----- Thu nhỏ ảnh: cạnh dài ≤ cd px; ảnh ít màu (sơ đồ, chụp màn hình) giữ PNG nếu nhẹ hơn ----- */
-export function nenAnh(src, cd = 640) {
+export function nenAnh(src, cd = 960) {
   return new Promise((ok, loi) => {
     const doc = s => { const i = new Image(); i.onload = () => {
       const k = Math.min(1, cd / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');

@@ -278,7 +278,7 @@ function hopNhap() {
       <button class="nut to chinh" id="themVao" ${ok.length ? '' : 'disabled'}>➕ Thêm ${ok.length} câu vào ngân hàng</button></div>`;
     const t = $('#themVao', h.el);
     if (t) t.onclick = () => {
-      const khoa = c => bo(c.mon + c.khoi + c.q) + anhCuaCau(c).join(), daCo = new Set(TAT.map(khoa));
+      const khoa = c => bo(c.mon + c.khoi + (c.bai || "") + c.q) + anhCuaCau(c).join(), daCo = new Set(TAT.map(khoa));
       let them = 0, trung = 0;
       ok.forEach(c => {
         const { dong, ...x } = c, k = khoa(x);
