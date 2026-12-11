@@ -59,6 +59,8 @@ h1{margin:4px 0 6px;font-size:32px;line-height:1.15;color:var(--bien)}
 .qr{font:inherit;font-size:13px;font-weight:bold;color:var(--dam);background:#fff;border:1.5px solid #9DB7CC;border-radius:999px;padding:5px 12px;cursor:pointer}
 .qr:hover{border-color:var(--dam)} .qr:focus-visible{outline:3px solid #BFE3F7}
 .hep .hanhdong{width:100%;flex-direction:row}.hep .hanhdong .go{flex:1}
+.tao-moi{display:table;margin:-10px 0 10px auto;font-size:15px;font-weight:bold;color:#fff;background:var(--la);text-decoration:none;padding:9px 16px;border-radius:999px;box-shadow:0 4px 0 #4C9A2E}
+.tao-moi:hover{transform:translateY(-2px)} .tao-moi:focus-visible{outline:4px solid #BFE3F7}
 /* Chọn lớp (xổ xuống dưới nút khối) */
 .chonlop{--c:var(--bien);border:3px solid var(--c);border-radius:18px;background:#fff;padding:14px 16px;margin-top:-8px;animation:xo .22s ease-out}
 @keyframes xo{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -102,6 +104,7 @@ h1{margin:4px 0 6px;font-size:32px;line-height:1.15;color:var(--bien)}
   <header>
     <div class="kicker">KHO PHIẾU BÀI TẬP TƯƠNG TÁC</div>
     <h1>Chào các em! Cùng làm bài nhé ✏️</h1>
+    <a class="tao-moi hidden" id="taoMoi" href="taophieu/">＋ Tạo phiếu mới</a>
     <p class="lead">Em bấm chọn <b>khối</b>, rồi chọn <b>lớp</b> của mình, bấm <b>Làm bài</b>, làm xong bấm <b>Tính điểm</b> – điểm sẽ tự gửi về cho cô.</p>
   </header>
   <div class="wave" aria-hidden="true"></div>
@@ -121,6 +124,7 @@ h1{margin:4px 0 6px;font-size:32px;line-height:1.15;color:var(--bien)}
   <div class="nut"><button type="button" class="chinh" id="qrChep">Chép link</button><button type="button" id="qrDong">Đóng</button></div>
 </div></div>
 <script src="assets/js/qrcode.js"></script>
+<script src="assets/js/phieucuaco.js"></script>
 <script src="assets/js/giao.js"></script>
 <script>
 const KHOI=[
@@ -144,6 +148,7 @@ function ngayGio(v,cuoi){if(!v)return null;const m=String(v).match(/^(\d{4})-(\d
 const dm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
 // Máy của cô (đã đăng nhập trang tổng hợp) thấy cả phiếu chưa mở để xem trước
 const LA_CO=(()=>{try{return !!localStorage.getItem('coThuyTin_gv');}catch(e){return false;}})();
+if(LA_CO)$('taoMoi').classList.remove('hidden');
 // Phiếu chưa tới ngày mở: ẩn với học sinh (trừ khi phiếu đặt "hienTruoc")
 const hien=p=>trangThai(p).t!=='chua'||(p.hienTruoc&&!p.chuaGiao)||LA_CO;
 const ngayMo=p=>p.mo?String(p.mo).slice(0,10):p.ngay;
@@ -194,7 +199,7 @@ function veList(){
     .sort((a,b)=>((trangThai(a).t==='dong')-(trangThai(b).t==='dong'))||((trangThai(a).t==='chua')-(trangThai(b).t==='chua'))||String(ngayMo(b)).localeCompare(String(ngayMo(a))));
   if(!ds.length){$('list').innerHTML='<div class="trong"><b>'+(q?'Không tìm thấy phiếu phù hợp':'Chưa có phiếu nào')+'</b>'+(q?'Em thử gõ từ khác nhé.':LOP!=='*'?'Lớp '+esc(LOP)+' chưa có phiếu nào. Cô sẽ sớm đưa phiếu lên!':'Cô sẽ sớm đưa phiếu bài tập lên đây!')+'</div>';fit();return;}
   $('list').innerHTML=ds.map(p=>{const nm=ngayMo(p),d=nm?nm.split('-').reverse().join('/'):'';
-    const moi=nm&&(Date.now()-new Date(nm+'T00:00:00'))<7*864e5,tt=trangThai(p),slug=p.link.split('/').filter(Boolean).pop(),dl=DA_LAM[slug];
+    const moi=nm&&(Date.now()-new Date(nm+'T00:00:00'))<7*864e5,tt=trangThai(p),slug=p.slug||p.link.split('/').filter(Boolean).pop(),dl=DA_LAM[slug];
     const nut=tt.t==='chua'?(LA_CO?'<a class="go" href="'+esc(p.link)+'">Cô xem trước ➜</a>':'<span class="go tat">'+(tt.chuaGiao?'Chưa giao':'Mở ngày '+dm(tt.mo))+'</span>'):tt.t==='dong'?'<span class="go tat">Đã hết hạn</span>':'<a class="go" href="'+esc(p.link)+'">Làm bài ➜</a>';
     return '<article class="card'+(tt.t==='dong'?' dong':'')+'" style="--c:'+k.c+'"><div class="ic" aria-hidden="true">'+k.ic+'</div><div class="bd"><div class="mon">'+esc(p.mon||'')+'</div><div class="tp">'+esc(p.ten)+
       (tt.t==='dong'?'<span class="nhan">ĐÃ ĐÓNG</span>':tt.t==='chua'?'<span class="nhan">'+(tt.chuaGiao?'CHƯA GIAO':'SẮP MỞ '+dm(tt.mo))+(LA_CO&&!p.hienTruoc?' · chỉ cô thấy':'')+'</span>':moi?'<span class="moi">MỚI</span>':'')+'</div>'+
@@ -236,11 +241,12 @@ window.addEventListener('pageshow',e=>{if(e.persisted){DA_LAM=doc('coThuyTin_daL
 // Lịch giao do cô bấm trên trang tổng hợp (ưu tiên hơn config.json): giao cả khối, ngày mở, hạn nộp, thu hồi
 async function apLichGiao(d){const G=window.GiaoPhieu?await GiaoPhieu.tai(''):null;if(!G)return d;
   const da=new Set(),ra=[];
-  d.forEach(p=>{const slug=p.link.split('/').filter(Boolean).pop(),g=G[slug];
+  d.forEach(p=>{const slug=p.slug||p.link.split('/').filter(Boolean).pop(),g=G[slug];
     if(!g){ra.push(p);return;}if(da.has(p.link))return;da.add(p.link);
     const q=GiaoPhieu.apDung(p,g,LOP_KHOI);(Array.isArray(q.khoi)?q.khoi:[q.khoi]).forEach(k=>ra.push({...q,khoi:k}));});
   return ra;}
-Promise.all([fetch('phieu.json?v='+Date.now()).then(r=>r.json()),fetch('lop.json?v='+Date.now()).then(r=>r.json()).catch(()=>({}))]).then(async([d,l])=>{LOP_KHOI=l;DS=await apLichGiao(d);
+// + phiếu cô tạo trên web (lưu ở Google Sheet)
+Promise.all([fetch('phieu.json?v='+Date.now()).then(r=>r.json()),fetch('lop.json?v='+Date.now()).then(r=>r.json()).catch(()=>({})),window.PhieuCuaCo?PhieuCuaCo.taiDS():[]]).then(async([d,l,c])=>{LOP_KHOI=l;DS=await apLichGiao(d.concat(c));
   if(!location.hash){// lần trước em đã chọn khối + lớp → mở lại đúng chỗ
     let c=null;try{c=JSON.parse(sessionStorage.getItem('coThuyTin_chon')||'null');}catch(e){}
     if(c&&KHOI.some(k=>k.id===c.khoi)&&(!c.lop||c.lop==='*'||lopCua(c.khoi).includes(c.lop))){cur=c.khoi;LOP=c.lop||'';datHash();}}

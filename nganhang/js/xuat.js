@@ -258,8 +258,10 @@ export async function sangPhieu(ds) {
     <label class="nhan">Lớp làm phiếu<input class="o-nhap" id="lop" value="${esc(lop.join(', '))}"></label>
     <label class="nhan">Tên thư mục phiếu (không dấu)<input class="o-nhap" id="slug"></label>
     <div class="ghi">Phiếu tự chấm điểm, gửi điểm về Google Sheet như các phiếu khác. Câu trắc nghiệm → bấm ô A/B/C/D; Đúng/Sai → 2 nút; Điền từ → ô gõ; Ghép cặp → nối chấm.</div>
-    <div class="buoc"><b>Cách đăng phiếu (2 bước)</b><div class="ghi">① Bấm <b>Mở GitHub</b> (đăng nhập tài khoản GitHub của cô) – nội dung phiếu đã điền sẵn. ② Bấm nút xanh <b>Commit changes</b>. Khoảng 2 phút sau phiếu hiện trên trang chủ ở mục “Chưa giao”.</div></div>
-    <div class="hang"><a class="nut chinh" id="gh" target="_blank" rel="noopener">🚀 Mở GitHub tạo phiếu</a><button class="nut" id="tai">⬇ Tải config.json</button><button class="nut mo" id="huy">Đóng</button></div>
+    <div class="buoc"><b>Cách nhanh nhất</b><div class="ghi">Bấm <b>⚡ Tạo phiếu ngay</b>: phiếu lưu trên Google Sheet của cô, hiện ngay trong kho phiếu ở mục “Chưa giao” (đổi mẫu viền ở trang <a href="../taophieu/" target="_blank">Tạo phiếu mới</a>).</div>
+      <div class="hang"><button class="nut chinh" id="ngay">⚡ Tạo phiếu ngay</button></div><div class="ghi" id="ttNgay"></div></div>
+    <div class="buoc"><b>Hoặc đăng vào kho GitHub (2 bước)</b><div class="ghi">① Bấm <b>Mở GitHub</b> (đăng nhập tài khoản GitHub của cô) – nội dung phiếu đã điền sẵn. ② Bấm nút xanh <b>Commit changes</b>. Khoảng 2 phút sau phiếu hiện trên trang chủ ở mục “Chưa giao”.</div></div>
+    <div class="hang"><a class="nut" id="gh" target="_blank" rel="noopener">🚀 Mở GitHub tạo phiếu</a><button class="nut" id="tai">⬇ Tải config.json</button><button class="nut mo" id="huy">Đóng</button></div>
     <div class="ghi" id="tt"></div></div>`, { rong: 620 });
   const ma = { 'Tin học': 'tin', 'Công nghệ': 'cn' }[mon] + (khoi === 'cd' ? '' : khoi);
   const slugTu = t => ma + '-' + boDau(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
@@ -280,10 +282,20 @@ export async function sangPhieu(ds) {
     $('#tai', h.el).onclick = () => taiVe('config.json', json, 'application/json');
   }
   capNhat();
+  $('#ngay', h.el).onclick = async () => {
+    const P = window.PhieuCuaCo; if (!P) return;
+    $('#ngay', h.el).disabled = true; $('#ttNgay', h.el).textContent = '⏳ Đang tạo phiếu…';
+    try {
+      const daCo = new Set((await P.danhSach()).map(p => p.slug));
+      try { (await fetch('../phieu.json').then(r => r.json())).forEach(p => daCo.add(p.link.split('/').filter(Boolean).pop())); } catch (e) {}
+      const link = await P.luu(P.taoSlug($('#slug', h.el).value || cfg.web.ten, daCo), cfg), url = new URL('../' + link, location.href).href;
+      $('#ttNgay', h.el).innerHTML = `✅ Đã tạo phiếu: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a> – cô xem trước rồi vào Tổng hợp điểm → Giao phiếu để giao.`;
+    } catch (e) { $('#ttNgay', h.el).textContent = '⚠ ' + e.message; $('#ngay', h.el).disabled = false; }
+  };
 }
 const imgPhieu = (id, cao = 220) => ANH[id] ? `<img src="${ANH[id]}" alt="" style="max-width:100%;max-height:${cao}px;border-radius:8px;display:block;margin:6px 0">` : '';
 const qP = c => esc(c.q) + (c.hinh ? imgPhieu(c.hinh) : '');
-function taoConfig(ds, { ten, lop, kKhoi }) {
+export function taoConfig(ds, { ten, lop, kKhoi }) {
   const mon = ds[0].mon, khoi = ds[0].khoi, bai = [];
   const tn = ds.filter(c => c.loai === 'tn'), dsy = ds.filter(c => c.loai === 'ds'), di = ds.filter(c => c.loai === 'dien'), gh = ds.filter(c => c.loai === 'ghep');
   if (tn.length) bai.push({ loai: 'abcd', yc: 'Chọn đáp án đúng.', cot: 2, cau: tn.map(c => { const dai = Math.max(...c.o.map(x => x.length)), oh = c.oh || [], lc = c.o.map((o, i) => oh[i] ? esc(o) + imgPhieu(oh[i], 130) : o); return { text: qP(c), cot: oh.some(Boolean) ? 2 : dai <= 14 ? 4 : dai <= 30 ? 2 : 1, lc, da: lc[c.a], ...(giuThuTu(c.o) ? { giuThuTu: true } : {}) }; }) });

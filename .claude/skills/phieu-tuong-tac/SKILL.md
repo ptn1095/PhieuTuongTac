@@ -71,6 +71,11 @@ Trao đổi với cô bằng tiếng Việt, ngắn gọn, không dùng thuật 
 9. **Báo cô**: link phiếu, khối, số bài và số câu, câu nào tự giải. Nhắc cô làm thử một lần với tên "Thử" và xem điểm đã về Sheet chưa, rồi mới giao cho học sinh.
 10. **Sửa phiếu**: sửa `config.json`, chạy lại bước 6–8. Link giữ nguyên.
 
+## 2a. Phiếu cô tự tạo trên web (nút "＋ Tạo phiếu mới")
+- Trang `taophieu/` (nút ở kho phiếu khi máy cô đã đăng nhập, và ở trang Tổng hợp điểm): cô tải Word/PDF/Excel/.txt soạn theo **mẫu của Ngân hàng câu hỏi** (`nganhang/mau/`, `taophieu/mau-phieu.txt`), chọn môn, khối, lớp, mẫu viền → bấm Tạo phiếu. Đọc tệp dùng chung `nganhang/js/doc.js`, đổi sang config dùng `taoConfig` trong `nganhang/js/xuat.js` (trắc nghiệm → `abcd`, Đúng/Sai → `ds`, Điền từ → `go`, Ghép cặp → `noidot`). Có thể thêm luôn câu vào Ngân hàng câu hỏi.
+- Phiếu **không nằm trong kho GitHub**: lưu trên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã `nganhang-phieu-ds` = danh sách, `nganhang-phieu-<slug>` = nội dung) qua `assets/js/phieucuaco.js`. Mở bằng `phieu/cuaco/?p=<slug>` (trang này do `build_phieu.py` dựng từ `engine.html`). Trang chủ, trang tổng hợp (điểm, giao phiếu, chiếu đáp án) tự gộp các phiếu này; giao phiếu theo slug như phiếu thường. Mới tạo luôn ở trạng thái Chưa giao.
+- Ở Ngân hàng câu hỏi, nút "Thành phiếu bài tập" cũng có **⚡ Tạo phiếu ngay** (lưu kiểu này, không cần GitHub).
+
 ## 2b. Tạo nhiều phiếu một lúc, giao dần theo lịch
 Khi cô gửi nhiều file và muốn giao dần (ví dụ "mỗi thứ Hai mở 1 phiếu, hạn hết Chủ nhật", "phiếu 1 mở 18/11, phiếu 2 mở 25/11…"):
 1. Hỏi gộp MỘT lần những gì còn thiếu: thứ tự các phiếu, ngày mở phiếu đầu, nhịp (mỗi tuần / mỗi 2 tuần / ngày cụ thể), hạn nộp (bao nhiêu ngày sau khi mở, hoặc không hạn), giờ mở nếu cần (mặc định 00:00 – học sinh thấy từ đầu ngày), lớp.
@@ -101,6 +106,7 @@ Máy cô (đã đăng nhập trang tổng hợp) thấy cả phiếu sắp mở 
  "bai": [ ... ]
 }
 ```
+- **Mẫu viền** (tùy chọn): `"vien": "may-tinh"` | `"dan-gian"` | `"dong-vat"` | `"vu-tru"` | `"dai-duong"` (không ghi = viền Cô Thùy Tin). Ảnh viền nằm ở `assets/vien/<mã>/` (top/mid/bot/bg .svg), vẽ bằng `python3 tools/tao_vien.py` (thêm mẫu: viết hàm vẽ + thêm vào `MAU`, chạy lại; danh sách ở `assets/vien/vien.json`). Khung giấy trắng luôn cùng chỗ với viền gốc nên lề nội dung không đổi.
 - `web` là phần hiện trên trang chủ: khối, dòng môn, tên ngắn, ngày (ngày tạo phiếu).
 - **Hạn làm bài** (tùy chọn, chỉ thêm khi cô nói): `"web": {..., "mo": "YYYY-MM-DD", "dong": "YYYY-MM-DD"}` (có thể thêm giờ: `"2026-11-20 17:00"`).
   Trước ngày mở: trang chủ hiện "SẮP MỞ", phiếu bị khóa. Sau ngày đóng (hết 23:59 nếu không ghi giờ): "ĐÃ ĐÓNG", không nộp được. Còn hạn: hiện "⏳ Hạn nộp".

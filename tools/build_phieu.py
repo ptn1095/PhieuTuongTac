@@ -104,6 +104,23 @@ def main():
         so_cau = sum(len(b.get("cau") or b.get("nhiemVu") or []) for b in P["bai"])
         print(f"OK  phieu/{slug}/  ({len(P['bai'])} bài, {so_cau} mục)")
 
+    # Trang mở phiếu cô tạo trên web (nội dung đọc từ Google Sheet): phieu/cuaco/?p=<slug>
+    nap = (
+        "window.taiPhieuCuaCo=async function(){const $=id=>document.getElementById(id);"
+        "const slug=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-z0-9-]/g,'');"
+        "$('noidung').innerHTML='<p class=\\'center note\\' style=\\'font-size:18px;padding:40px 0\\'>⏳ Đang mở phiếu…</p>';"
+        "const P=slug&&window.PhieuCuaCo?await PhieuCuaCo.taiMot(slug).catch(()=>null):null;"
+        "if(!P||!P.bai){$('tieuDe').textContent='Không mở được phiếu';"
+        "$('noidung').innerHTML='<p class=\\'center note\\' style=\\'font-size:17px;padding:30px 0\\'>Không tìm thấy phiếu này (cô đã xoá, hoặc mạng đang yếu).<br>Em tải lại trang, hoặc <a class=\\'home\\' href=\\'../../\\'>về kho phiếu</a>.</p>';"
+        "document.querySelectorAll('#check,#huongDan,.info').forEach(e=>e.style.display='none');return null;}"
+        "return Object.assign({},P,{slug});};"
+    )
+    cuaco = (engine.replace('<script src="../../assets/js/giao.js"></script>',
+                            '<script src="../../assets/js/phieucuaco.js"></script>\n<script src="../../assets/js/giao.js"></script>')
+             .replace("/*__PHIEU__*/", nap))
+    os.makedirs(os.path.join(GOC, "phieu", "cuaco"), exist_ok=True)
+    ghi(os.path.join(GOC, "phieu", "cuaco", "index.html"), cuaco)
+
     # Giữ lại các phiếu cũ trỏ ra ngoài (không có thư mục trong phieu/)
     cu = doc_json(os.path.join(GOC, "phieu.json")) if os.path.exists(os.path.join(GOC, "phieu.json")) else []
     ds += [p for p in cu if not str(p.get("link", "")).startswith("phieu/")]

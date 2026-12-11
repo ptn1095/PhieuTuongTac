@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const GOC = path.resolve(__dirname, '..');
 const OUT = process.argv[2] || path.join(require('os').tmpdir(), 'kiem_tra_phieu');
 fs.mkdirSync(OUT, { recursive: true });
-const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.css': 'text/css' };
 
 // Phiếu mẫu chỉ dùng khi thử (không đăng): có Đúng/Sai, A/B/C/D, điền; 3 trạng thái hạn làm bài
 const ENGINE = fs.readFileSync(path.join(GOC, 'tools', 'engine.html'), 'utf8');

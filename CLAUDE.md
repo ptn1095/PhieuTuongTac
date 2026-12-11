@@ -20,3 +20,5 @@ Ngân hàng câu hỏi (`nganhang/`): câu soạn sẵn thêm vào `nganhang/soa
 Góc trò chơi (`trochoi/`): thư viện mẫu `trochoi/kho/` tự sinh bằng `node tools/build_trochoi.mjs` (chạy lại sau khi đổi ngân hàng câu hỏi hoặc `trochoi/js/thuvien-tay.js`); không sửa tay `trochoi/kho/`.
 
 SlideBox (`slidebox/`): kho slide tự sinh bằng `node tools/build_slidebox.mjs` (từ `baigiang/*/_nguon` + `slidebox/noidung/soantay.mjs`); không sửa tay `slidebox/kho/`.
+
+Tạo phiếu trên web (`taophieu/`, nút "＋ Tạo phiếu mới"): phiếu lưu trên Google Sheet, mở bằng `phieu/cuaco/?p=<slug>` (xem skill mục 2a). Mẫu viền: `assets/vien/` tự sinh bằng `python3 tools/tao_vien.py`; không sửa tay.

@@ -134,6 +134,7 @@ td.chua{white-space:normal;min-width:180px;font-size:13px;color:var(--do)}
 <header class="dau"><div class="trong">
   <h1><small>DÀNH CHO CÔ</small>📊 Tổng hợp điểm phiếu bài tập</h1>
   <a href="../cothuytools/">🧰 CoThuyTools</a>
+  <a href="../taophieu/">＋ Tạo phiếu mới</a>
   <a href="../">← Kho phiếu</a>
   <button type="button" id="dangXuat" class="hidden">Đăng xuất</button>
 </div></header>
@@ -253,6 +254,7 @@ td.chua{white-space:normal;min-width:180px;font-size:13px;color:var(--do)}
     <div class="nhom-nut" style="justify-content:flex-end"><button type="button" class="nut phu" id="hgHuy">Hủy</button><button type="submit" class="nut" id="hgOK">Xác nhận giao</button></div>
   </form></div>
 </main>
+<script src="../assets/js/phieucuaco.js"></script>
 <script src="../assets/js/giao.js"></script>
 <script src="../assets/js/khopten.js"></script>
 <script>
@@ -273,7 +275,7 @@ async function tai(){
     const d=await r.json();
     if(!d.ok)throw new Error(d.loi||'Không đọc được điểm.');
     DL=d;KHOP={};if(!DL.ghep)DL.ghep=[];try{localStorage.setItem(KEY,JSON.stringify(GV));}catch(e){}
-    if(!DS_PHIEU.length)DS_PHIEU=await fetch('../phieu.json?v='+Date.now()).then(x=>x.json()).catch(()=>[]);
+    if(!DS_PHIEU.length){const [a,b]=await Promise.all([fetch('../phieu.json?v='+Date.now()).then(x=>x.json()).catch(()=>[]),window.PhieuCuaCo?PhieuCuaCo.taiDS(9000):[]]);DS_PHIEU=a.concat(b);}   // + phiếu cô tạo trên web
     $('dangNhap').classList.add('hidden');$('noiDung').classList.remove('hidden');$('dangXuat').classList.remove('hidden');
     $('capNhat').textContent='Cập nhật lúc '+new Date(d.luc||Date.now()).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' · '+d.phieu.length+' phiếu có người nộp';
     veChonPhieu();
@@ -301,7 +303,7 @@ function veChonPhieu(){
 function doiPhieu(){
   const ph=DL.phieu.find(p=>p.ten===$('chonPhieu').value),k=ph&&timPhieu(ph.ten);
   datLop();
-  if(k&&XEM==='phieu'){$('chieuDA').href='../'+k.link+'?dapan=1';$('chieuDA').classList.remove('hidden');}else $('chieuDA').classList.add('hidden');
+  if(k&&XEM==='phieu'){$('chieuDA').href='../'+k.link+(k.link.includes('?')?'&':'?')+'dapan=1';$('chieuDA').classList.remove('hidden');}else $('chieuDA').classList.add('hidden');
   MO_TA={};if(k)docMoTa(k.link);
   ve();
 }
@@ -312,7 +314,7 @@ function docMoTa(link){const f=$('khung');
   f.onload=()=>{let lan=0;const doc=()=>{let T=null;try{T=f.contentWindow.__PHIEU_TEST__;}catch(e){return;}
     if(!T){if(++lan<40)setTimeout(doc,150);return;}   // phiếu còn đang đọc lịch giao
     MO_TA={};Object.keys(T.LAB).forEach(k=>{MO_TA[T.LAB[k]]=T.moTa?T.moTa(k):'';});veSai();};doc();};
-  f.src='../'+link+'?xem=1';}
+  f.src='../'+link+(link.includes('?')?'&':'?')+'xem=1';}
 
 function hangDangXem(){const ph=DL.phieu.find(p=>p.ten===$('chonPhieu').value);if(!ph)return [];const l=$('chonLop').value;
   return ph.hang.map(docHang).filter(h=>!h.bo&&(!l||h.lop===l)&&trongTG(h.luc));}
@@ -464,7 +466,7 @@ const dongCua=p=>p.dong?ngayGioP(p.dong,true):null;
 function ngayGioP(v,cuoi){const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?$/);if(!m)return null;
   return m[4]!=null?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):new Date(+m[1],m[2]-1,+m[3],cuoi?23:0,cuoi?59:0,cuoi?59:0);}
 // Lịch giao do cô bấm (trang tính GiaoPhieu, đọc trực tiếp qua Apps Script) áp lên danh sách phiếu
-const slugCua=p=>p.link.split('/').filter(Boolean).pop();
+const slugCua=p=>p.slug||(String(p.link).match(/[?&]p=([a-z0-9-]+)/)||[])[1]||p.link.split('/').filter(Boolean).pop();
 const GIAO=()=>window.GiaoPhieu&&DL&&DL.giao?GiaoPhieu.tuHang([['slug','khoi','mo','dong','thuhoi','capnhat'],...DL.giao]):{};
 // phieu.json có thể có 1 phiếu ở nhiều khối (mỗi khối 1 dòng) → gộp thành 1 phiếu, khoi là danh sách
 const motPhieu=()=>{const gop=new Map(),G=GIAO();

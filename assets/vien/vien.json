@@ -1,0 +1,31 @@
+[
+ {
+  "ma": "mac-dinh",
+  "ten": "Cô Thùy Tin (mặc định)"
+ },
+ {
+  "ma": "may-tinh",
+  "ten": "Máy tính – linh kiện",
+  "nen": "#E6F0FB"
+ },
+ {
+  "ma": "dan-gian",
+  "ten": "Dân gian Việt Nam",
+  "nen": "#FBF0D6"
+ },
+ {
+  "ma": "dong-vat",
+  "ten": "Động vật đáng yêu",
+  "nen": "#FFEFF5"
+ },
+ {
+  "ma": "vu-tru",
+  "ten": "Vũ trụ",
+  "nen": "#1F2456"
+ },
+ {
+  "ma": "dai-duong",
+  "ten": "Đại dương",
+  "nen": "#D8F3FC"
+ }
+]

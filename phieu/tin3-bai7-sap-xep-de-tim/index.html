@@ -214,7 +214,12 @@ async function apGiaoPhieu(P){
   if(q.mo)w.mo=q.mo;else delete w.mo;if(q.dong)w.dong=q.dong;else delete w.dong;
 }
 (async function(){
-const P=PHIEU, $=id=>document.getElementById(id);
+// Phiếu cô tạo trên web (phieu/cuaco/?p=…): đọc nội dung từ Google Sheet
+const P=typeof PHIEU!=='undefined'?PHIEU:(window.taiPhieuCuaCo?await taiPhieuCuaCo():null), $=id=>document.getElementById(id);
+if(!P)return;
+// Mẫu viền (P.vien): máy tính, dân gian, động vật, vũ trụ, đại dương… (assets/vien/<mã>/); không ghi = viền Cô Thùy Tin
+const VIEN=/^[a-z0-9-]+$/.test(P.vien||'')&&P.vien!=='mac-dinh'?'../../assets/vien/'+P.vien+'/':'';
+if(VIEN)$('paper').style.background='url('+VIEN+'top.svg) center top/794px auto no-repeat,url('+VIEN+'bot.svg) center bottom/794px auto no-repeat,url('+VIEN+'mid.svg) 0 0/794px auto repeat-y';
 await apGiaoPhieu(P);
 const MAU=['#168DCE','#F28C28','#65B843'];
 const ANS={}, LAB={};
@@ -290,7 +295,7 @@ $('noidung').innerHTML=html;
 if(window.BangTinh)BangTinh.khoiDong(P,KT);
 const sels=[...document.querySelectorAll('[data-k]')];
 const dung=s=>{const k=s.dataset.k;return KT[k]?KT[k](s.value):s.value===ANS[k];};
-const BG=new Image();BG.src='../../assets/bg.jpg';
+const BG=new Image();BG.src=VIEN?VIEN+'bg.svg':'../../assets/bg.jpg';
 const XEM_DA=P.xemDapAn!==false;
 const chon=(s,v)=>{s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));};
 // Trắc nghiệm A/B/C/D: bấm ô phương án -> ghi vào ô chọn ẩn
