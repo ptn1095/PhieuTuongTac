@@ -149,6 +149,16 @@
    "loi": "Cắt phiếu ra PDF!"
   },
   {
+   "ten": "Vườn lớp học – Quản lí HS & GV",
+   "mota": "Mở file Excel danh sách ngay trên máy (không gửi đi, không lưu): tra cứu học sinh, danh sách lớp, danh bạ giáo viên, sinh nhật, gọi tên, chia nhóm, điểm danh, so sánh file mới.",
+   "icon": "🌷",
+   "mau": "#FF8FB8",
+   "nhom": "quanly",
+   "link": "../quanlylop/",
+   "dungcu": "",
+   "loi": "Vườn lớp nở hoa!"
+  },
+  {
    "ten": "Quản lý phòng máy",
    "mota": "Lịch và đăng ký mượn Phòng máy 1 (117T), Phòng máy 2 (119T).",
    "icon": "🖥️",

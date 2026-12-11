@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF8FB8">
+<title>Vườn lớp học – Quản lí học sinh &amp; giáo viên</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="vuon" aria-hidden="true"></canvas>
+<div id="manmo" aria-hidden="true"></div>
+<div id="canhhoa" aria-hidden="true"></div>
+
+<header class="dau">
+  <a class="ve" href="../cothuytools/">← Hộp đồ nghề</a>
+  <div class="tieude">
+    <div class="logo3d">🌷</div>
+    <div>
+      <h1>Vườn lớp học</h1>
+      <p>Quản lí học sinh &amp; giáo viên</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="the bimat">
+    <span class="khoa">🔒</span>
+    <div><b>Dữ liệu chỉ nằm trên máy cô.</b> File Excel được đọc ngay trong trình duyệt này, không gửi lên mạng, không lưu lại. Đóng trang là dữ liệu biến mất. Trang chỉ đọc các cột: mã HS, họ tên, ngày sinh, giới tính, khối, lớp và bảng phân công GV; các cột khác bị bỏ qua.</div>
+  </section>
+
+  <section id="nap" class="the nap">
+    <label class="vungtha" id="vungtha">
+      <input type="file" id="chonfile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+      <div class="chauhoa">💐</div>
+      <div class="loinap"><b>Chọn file Excel danh sách</b><br><span>hoặc kéo thả file vào đây</span></div>
+      <span class="nut nut-hong">📂 Chọn file trên máy</span>
+    </label>
+    <p class="goiy">File cần có trang danh sách học sinh (Mã HS, Họ và tên, Ngày sinh, Giới tính, Khối, Lớp) và trang phân công (Lớp, Phòng, GVCN, GVBT…).</p>
+  </section>
+
+  <section id="tongquan" class="the tongquan" hidden>
+    <div class="sohoa" id="sohoa"></div>
+    <div class="nuttq">
+      <button class="nut nut-xanh" id="mokhac">📂 Mở file khác</button>
+      <button class="nut nut-trang" id="xoadl">🧹 Xoá khỏi trang</button>
+    </div>
+  </section>
+
+  <nav id="thanh" class="thanh" hidden>
+    <button data-tab="tracuu" class="canh on"><i>🔎</i>Tra cứu</button>
+    <button data-tab="lop" class="canh"><i>📋</i>Danh sách lớp</button>
+    <button data-tab="gv" class="canh"><i>👩‍🏫</i>Danh bạ GV</button>
+    <button data-tab="sn" class="canh"><i>🎂</i>Sinh nhật</button>
+    <button data-tab="cc" class="canh"><i>🎲</i>Công cụ lớp</button>
+    <button data-tab="ss" class="canh"><i>🔄</i>So sánh file mới</button>
+  </nav>
+
+  <!-- TRA CỨU -->
+  <section id="tab-tracuu" class="the tab" hidden>
+    <div class="otim">
+      <span>🔎</span>
+      <input id="otim" type="search" placeholder="Gõ tên hoặc mã học sinh, tên giáo viên…" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="kqtim" class="kqtim"></div>
+  </section>
+
+  <!-- DANH SÁCH LỚP -->
+  <section id="tab-lop" class="the tab" hidden>
+    <div class="chonkhoi" id="khoiLop"></div>
+    <div class="luoilop" id="luoiLop"></div>
+    <div id="inLop" class="inlop"></div>
+  </section>
+
+  <!-- DANH BẠ GV -->
+  <section id="tab-gv" class="the tab" hidden>
+    <div class="hang">
+      <div class="otim nho"><span>🔎</span><input id="timgv" type="search" placeholder="Tìm tên, lớp, phòng…" autocomplete="off"></div>
+      <div class="chonkhoi" id="khoiGV"></div>
+    </div>
+    <div id="dsgv" class="dsgv"></div>
+  </section>
+
+  <!-- SINH NHẬT -->
+  <section id="tab-sn" class="the tab" hidden>
+    <div class="hang">
+      <div class="nhomnut" id="snKhi">
+        <button data-k="homnay">Hôm nay</button>
+        <button data-k="tuan" class="on">Tuần này</button>
+        <button data-k="thang">Tháng này</button>
+        <button data-k="chon">Chọn tháng</button>
+      </div>
+      <select id="snThang" hidden></select>
+      <select id="snPham"></select>
+    </div>
+    <div id="dssn" class="dssn"></div>
+  </section>
+
+  <!-- CÔNG CỤ LỚP -->
+  <section id="tab-cc" class="the tab" hidden>
+    <div class="hang">
+      <label class="nhan">Lớp: <select id="ccLop"></select></label>
+      <div class="nhomnut" id="ccLoai">
+        <button data-k="goi" class="on">🎯 Gọi tên</button>
+        <button data-k="nhom">🧺 Chia nhóm</button>
+        <button data-k="diem">✅ Điểm danh</button>
+      </div>
+    </div>
+    <div id="ccNoi"></div>
+  </section>
+
+  <!-- SO SÁNH -->
+  <section id="tab-ss" class="the tab" hidden>
+    <p class="goiy">Dữ liệu đang mở được coi là <b>bản mới</b>. Chọn <b>bản cũ</b> để xem học sinh mới vào, chuyển lớp, không còn trong danh sách và thay đổi phân công giáo viên. Bản cũ cũng chỉ đọc trên máy, không lưu.</p>
+    <label class="nut nut-tim"><input type="file" id="chonCu" accept=".xlsx,.xls,.xlsm,.csv" hidden>📂 Chọn file bản cũ</label>
+    <div id="kqss"></div>
+  </section>
+
+  <p class="chan">🌼 Vườn lớp học · Cô Thùy Tin</p>
+</main>
+
+<div id="bao" class="bao" role="status"></div>
+
+<script src="../classlive/vendor/xlsx.mini.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
