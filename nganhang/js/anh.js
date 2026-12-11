@@ -14,10 +14,12 @@ const db = () => dbP = dbP || new Promise((ok, loi) => {
   r.onsuccess = () => ok(r.result); r.onerror = () => loi(r.error);
 });
 async function ghiMay(id, v) { try { const d = await db(); await new Promise((ok, loi) => { const t = d.transaction('anh', 'readwrite'); t.objectStore('anh').put(v, id); t.oncomplete = ok; t.onerror = () => loi(t.error); }); } catch (e) {} }
+/** Cất tạm một ảnh để trang ClassLive (cùng trang web) lấy sang; ClassLive lấy xong thì xoá. */
+export async function catTamChoClassLive(dataURL) { const k = 'cl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); await ghiMay(k, dataURL); return k; }
 export async function taiAnhMay() {
   try {
     const d = await db();
-    await new Promise(ok => { const t = d.transaction('anh').objectStore('anh').openCursor(); t.onsuccess = () => { const c = t.result; if (!c) return ok(); ANH[c.key] = c.value; c.continue(); }; t.onerror = () => ok(); });
+    await new Promise(ok => { const t = d.transaction('anh').objectStore('anh').openCursor(); t.onsuccess = () => { const c = t.result; if (!c) return ok(); if (!String(c.key).startsWith('cl_')) ANH[c.key] = c.value; c.continue(); }; t.onerror = () => ok(); });
   } catch (e) {}
   await Promise.all(Object.keys(ANH).map(doKich));
 }

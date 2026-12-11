@@ -7,6 +7,7 @@ import { petPicker, petTag, pet, Garden, shortName } from './pets.js';
 import { fixedOrder } from './shuffle.js';
 import { pageCount } from './pdf.js';
 import { pickSlideBox, pickNganHang } from './chonnguon.js';
+import { anhTuNganHang } from './anh.js';
 
 const app = $('#app');
 let view = null;
@@ -293,6 +294,8 @@ async function dashboard(tab) {
         }
         else its.push({ ...i, id: rid() });
       }
+      const loiAnh = its.some(i => typeof i.img === 'string' && i.img.startsWith('nganhang-anh:')) ? (toast('⏳ Đang cất ảnh câu hỏi…', 2500), await anhTuNganHang(its)) : 0;
+      if (loiAnh) toast(`${loiAnh} câu chưa mang được ảnh sang`, 4000);
       if (gui.sb && its[0]) its[0].sb = gui.sb;   // nhớ bài SlideBox gốc (Kế hoạch dạy học dùng để tự gắn đúng bài)
       const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: its });
       toast(`Đã tạo bài từ ${gui.nguon || 'Ngân hàng câu hỏi'} (${gui.items.filter(i => i.type === 'quiz').length} câu)`);

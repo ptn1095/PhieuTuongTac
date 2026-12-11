@@ -1,7 +1,7 @@
 // Ngân hàng câu hỏi – tạo đề, xuất Word / Excel, đưa câu sang ClassLive, Góc trò chơi, phiếu bài tập
 import { $, esc, hop, bao, tron, chuHoa } from '../../trochoi/js/chung.js';
 import { MUC, MUC_TH, LOAI, LET, bo, boDau, sach, napXLSX } from './doc.js';
-import { ANH, anhWord, anhCuaCau } from './anh.js';
+import { ANH, anhWord, anhCuaCau, catTamChoClassLive } from './anh.js';
 import { taoDocx } from './docx.js';
 
 const ABC = 'abcdefgh';
@@ -175,22 +175,66 @@ export async function xuatExcel(ds) {
 }
 
 /* ===================== Sang ClassLive ===================== */
-export function sangClassLive(ds) {
-  const items = [];
-  let bo = 0, coAnh = 0;
-  ds.forEach(c => {
-    if (anhCuaCau(c).length) { coAnh++; return; }
-    if (c.loai === 'tn' && c.o.length >= 2) items.push({ type: 'quiz', q: c.q, o: c.o.slice(0, 4), a: c.a < 4 ? c.a : null, why: c.why || '', points: 10, time: 30 });
-    else if (c.loai === 'ds') {
-      if (c.y.length === 1 && !c.y[0].t) items.push({ type: 'quiz', q: c.q, o: ['Đúng', 'Sai'], a: c.y[0].d ? 0 : 1, why: c.why || '', points: 10, time: 20 });
-      else c.y.forEach(y => items.push({ type: 'quiz', q: `${c.q} – ${y.t}`, o: ['Đúng', 'Sai'], a: y.d ? 0 : 1, why: '', points: 10, time: 20 }));
-    } else bo++;
+// Ghép ảnh câu hỏi + ảnh các lựa chọn (đánh số Hình 1, 2, …) thành một ảnh cho ClassLive (ClassLive mỗi câu một ảnh)
+function taiHinh(src) { return new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = loi; i.src = src; }); }
+async function ghepAnh(hinh, dsLc) {
+  const R = 1000, PAD = 16, cot = dsLc.length > 1 ? 2 : 1, oR = cot === 2 ? (R - PAD * 3) / 2 : R - PAD * 2;
+  const tren = hinh ? await taiHinh(hinh) : null;
+  const lc = await Promise.all(dsLc.map(async x => ({ ...x, im: await taiHinh(x.src) })));
+  const kTren = tren ? Math.min(1, R / tren.naturalWidth) : 0, hTren = tren ? tren.naturalHeight * kTren : 0;
+  const o = lc.map(x => { const k = Math.min(1, oR / x.im.naturalWidth, 360 / x.im.naturalHeight); return { ...x, w: x.im.naturalWidth * k, h: x.im.naturalHeight * k }; });
+  const NHAN = 34, hang = []; for (let i = 0; i < o.length; i += cot) hang.push(o.slice(i, i + cot));
+  const hLc = hang.reduce((t, r) => t + NHAN + Math.max(...r.map(x => x.h)) + PAD, 0);
+  const W = tren && !o.length ? Math.round(tren.naturalWidth * kTren) : R, H = Math.round(hTren + (o.length ? PAD + hLc : 0));
+  const c = document.createElement('canvas'); c.width = W; c.height = Math.max(1, H);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height);
+  if (tren) g.drawImage(tren, (W - tren.naturalWidth * kTren) / 2, 0, tren.naturalWidth * kTren, hTren);
+  let y = hTren + (tren ? PAD : 0);
+  hang.forEach(r => {
+    const mh = Math.max(...r.map(x => x.h));
+    r.forEach((x, j) => {
+      const x0 = PAD + j * (oR + PAD);
+      g.fillStyle = '#7c3aed'; g.beginPath(); (g.roundRect ? g.roundRect(x0, y, 110, 28, 14) : g.rect(x0, y, 110, 28)); g.fill();
+      g.fillStyle = '#fff'; g.font = 'bold 18px sans-serif'; g.textBaseline = 'middle'; g.fillText(x.nhan, x0 + 14, y + 15);
+      g.drawImage(x.im, x0, y + NHAN, x.w, x.h);
+      g.strokeStyle = '#d6d3e0'; g.lineWidth = 2; g.strokeRect(x0 - 1, y + NHAN - 1, x.w + 2, x.h + 2);
+    });
+    y += NHAN + mh + PAD;
   });
-  const ok = items.filter(i => i.a != null);
-  if (!ok.length) return bao(coAnh ? 'ClassLive chưa hiện được ảnh, nên câu có ảnh chưa đưa sang được. Cô chọn thêm câu không có ảnh nhé.' : 'ClassLive chỉ nhận câu trắc nghiệm và Đúng / Sai. Cô chọn thêm các câu dạng đó nhé.', 'loi');
+  return c.toDataURL('image/png');
+}
+// Trắc nghiệm nhiều hơn 4 lựa chọn: ClassLive chỉ có A–D → bỏ bớt lựa chọn sai ở cuối
+function bonLuaChon(o, a) {
+  const giu = o.map((_, i) => i);
+  while (giu.length > 4) { const k = [...giu].reverse().find(i => i !== a && i < o.length - 1) ?? [...giu].reverse().find(i => i !== a); giu.splice(giu.indexOf(k), 1); }
+  return giu;
+}
+export async function sangClassLive(ds) {
+  const items = [];
+  let bo = 0, thieuAnh = 0, coAnh = 0;
+  for (const c of ds) {
+    let img = null, oChu = null, a = null;
+    if (c.loai === 'tn' && c.o.length >= 2 && c.a != null) {
+      const giu = bonLuaChon(c.o, c.a), oh = c.oh || [];
+      const lc = giu.map((i, k) => ({ i, k, src: oh[i] && ANH[oh[i]], nhan: 'Hình ' + (k + 1) }));
+      oChu = lc.map(x => x.src ? (sach(c.o[x.i]) ? `${c.o[x.i]} (${x.nhan})` : x.nhan) : (sach(c.o[x.i]) || x.nhan));
+      a = giu.indexOf(c.a);
+      const hinh = c.hinh && ANH[c.hinh], anhLc = lc.filter(x => x.src);
+      if (anhCuaCau(c).some(id => !ANH[id])) thieuAnh++;
+      if (hinh || anhLc.length) { coAnh++; img = 'nganhang-anh:' + await catTamChoClassLive(anhLc.length ? await ghepAnh(hinh, anhLc) : hinh); }
+      items.push({ type: 'quiz', q: c.q, o: oChu, a, why: c.why || '', points: 10, time: img ? 45 : 30, ...(img ? { img } : {}) });
+    } else if (c.loai === 'ds') {
+      if (c.hinh && ANH[c.hinh]) { coAnh++; img = 'nganhang-anh:' + await catTamChoClassLive(ANH[c.hinh]); }
+      const them = img ? { img } : {};
+      if (c.y.length === 1 && !c.y[0].t) items.push({ type: 'quiz', q: c.q, o: ['Đúng', 'Sai'], a: c.y[0].d ? 0 : 1, why: c.why || '', points: 10, time: 20, ...them });
+      else c.y.forEach(y => items.push({ type: 'quiz', q: `${c.q} – ${y.t}`, o: ['Đúng', 'Sai'], a: y.d ? 0 : 1, why: '', points: 10, time: 20, ...them }));
+    } else bo++;
+  }
+  const ok = items.filter(i => i.a != null && i.a >= 0);
+  if (!ok.length) return bao('ClassLive chỉ nhận câu trắc nghiệm và Đúng / Sai (có đáp án). Cô chọn thêm các câu dạng đó nhé.', 'loi');
   const goiY = ds[0].bai && ds.every(c => c.bai === ds[0].bai) ? ds[0].bai : `${tenMon(ds[0].mon, ds[0].khoi)} – Ôn tập`;
   const h = hop(`<h2>🎬 Đưa sang ClassLive</h2>
-    <p class="ghi">${ok.length} câu hỏi sẽ thành một bài giảng mới trong ClassLive (trang tiêu đề + câu hỏi).${bo ? ` ${bo} câu điền từ / ghép cặp được bỏ qua vì ClassLive chưa có dạng này.` : ''}${coAnh ? ` ${coAnh} câu có ảnh được bỏ qua vì ClassLive chưa hiện được ảnh.` : ''}</p>
+    <p class="ghi">${ok.length} câu hỏi sẽ thành một bài giảng mới trong ClassLive (trang tiêu đề + câu hỏi).${coAnh ? ` ${coAnh} câu có ảnh: ảnh được mang sang cùng câu hỏi; lựa chọn là ảnh được ghép vào ảnh câu hỏi, ghi “Hình 1, Hình 2…”.` : ''}${ds.some(c => c.loai === 'tn' && c.o.length > 4) ? ' ClassLive có 4 lựa chọn A–D nên câu có 5 lựa chọn sẽ bớt một lựa chọn sai.' : ''}${bo ? ` ${bo} câu điền từ / ghép cặp được bỏ qua vì ClassLive chưa có dạng này.` : ''}${thieuAnh ? ` ${thieuAnh} câu có ảnh chưa tải xong về máy này nên có thể thiếu ảnh.` : ''}</p>
     <label class="nhan">Tên bài<input class="o-nhap" id="tenBai" value="${esc(goiY)}"></label>
     <div class="hang" style="margin-top:12px"><button class="nut chinh" id="mo">Mở ClassLive và tạo bài</button><button class="nut mo" id="huy">Huỷ</button></div>`, { rong: 520 });
   $('#huy', h.el).onclick = h.tat;
