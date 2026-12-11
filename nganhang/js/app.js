@@ -195,6 +195,18 @@ function veDS() {
 }
 function luuChon() { sessionStorage.setItem('nh_chon', JSON.stringify([...CHON])); }
 const cauDaChon = () => TAT.filter(c => CHON.has(c.id));
+// Xoá các câu đã tích: câu cô thêm thì xoá hẳn; câu có sẵn trong kho thì ẩn đi (xem lại ở “🙈 Câu đã ẩn”)
+function xoaDaChon() {
+  const ds = cauDaChon(), cua = ds.filter(c => c.cuaCo), kho = ds.filter(c => !c.cuaCo && !c.an);
+  if (!cua.length && !kho.length) { CHON.clear(); luuChon(); veDS(); return; }
+  const loi = [cua.length ? `xoá hẳn ${cua.length} câu cô thêm` : '', kho.length ? `ẩn ${kho.length} câu có sẵn trong kho (xem lại ở “🙈 Câu đã ẩn”)` : ''].filter(Boolean).join(' và ');
+  if (!confirm(`Cô chắc chắn muốn ${loi}?`)) return;
+  const bo = new Set(cua.map(c => c.id));
+  CO.cau = CO.cau.filter(x => !bo.has(x.id)); CO.sao = (CO.sao || []).filter(x => !bo.has(x));
+  CO.an = [...new Set(CO.an.concat(kho.map(c => c.id)))];
+  CHON.clear(); luuChon(); luu(); veLoc(); veDS();
+  bao(`Đã ${loi.replace(' (xem lại ở “🙈 Câu đã ẩn”)', '')}.`);
+}
 function veChon() {
   document.body.classList.toggle('co-chon', CHON.size > 0);
   const el = $('#chon'); if (!el) return;
@@ -206,8 +218,10 @@ function veChon() {
     <button class="nut nho troi" id="cDe">📋 Tạo đề từ các câu này</button>
     <button class="nut nho" id="cWord">📄 Tải Word</button>
     <button class="nut nho" id="cExcel">📊 Tải Excel</button>
+    <button class="nut nho xoa-chon" id="cXoa">🗑️ Xoá các câu đã chọn</button>
     <button class="nut nho mo" id="cBo">✖ Bỏ chọn</button></div>`;
   $('#cBo').onclick = () => { CHON.clear(); luuChon(); veDS(); };
+  $('#cXoa').onclick = xoaDaChon;
   $('#cWord').onclick = () => xuatWord(cauDaChon(), { ten: 'Bộ câu hỏi', coDapAn: true });
   $('#cExcel').onclick = () => xuatExcel(cauDaChon()).catch(e => bao(e.message, 'loi'));
   $('#cClassLive').onclick = () => sangClassLive(cauDaChon());

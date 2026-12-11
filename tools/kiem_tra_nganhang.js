@@ -198,6 +198,18 @@ Câu 2 (Đúng/Sai). Không nên mở cửa tủ lạnh quá lâu.
   bao(/#\/gv\/bai\//.test(hashCL) && !(await tabCL.evaluate(() => localStorage.getItem('nganhang_classlive'))), 'ClassLive: tạo bài giảng từ câu đã chọn (' + hashCL + ')');
   await tabCL.screenshot({ path: path.join(OUT, '7-classlive.png') }); await tabCL.close();
 
+  console.log('Xoá nhiều câu đã tích');
+  await page.click('#cBo').catch(() => {}); await page.selectOption('#chonBai', '').catch(() => {});
+  await page.selectOption('#chonNguon', 'co'); await page.waitForTimeout(300);
+  const demSo = async () => +((await page.textContent('#dem')).replace(/\./g, '').match(/Có (\d+)/) || [])[1];
+  const truoc = await demSo();
+  const hop = await page.$$('.cau .o-chon'); await hop[0].check(); await hop[1].check();
+  page.once('dialog', d => d.accept());
+  await page.click('#cXoa'); await page.waitForTimeout(400);
+  const sau = await demSo();
+  bao(sau === truoc - 2 && !(await page.isVisible('.thanh-chon')), `Tích 2 câu rồi bấm Xoá: ${truoc} → ${sau} câu`);
+  await page.selectOption('#chonNguon', '');
+
   console.log('Điện thoại');
   const dt = await ctx.newPage(); await dt.setViewportSize({ width: 390, height: 844 });
   await dt.goto(base + 'nganhang/'); await dt.waitForSelector('.cau', { timeout: 15000 });
