@@ -275,6 +275,7 @@
         d = await window.TS_DOCPPTX.fromPptx(await f.arrayBuffer(), { mode: '', fileName: f.name.replace(/\.[^.]+$/, '') }, (i, k) => dangLam(`Đang đọc PowerPoint… slide ${i}/${k}`));
         if (ten) { if (d.slides[0] && d.slides[0].type === 'cover' && d.slides[0].title === d.title) d.slides[0].title = ten; d.title = ten; }
         d.nguon = f.name;
+        ghi += await catAnh(d);
         dangLam('Đang cất file gốc lên mạng…');
         try { d.gocFile = { url: await KHO.taiTep(f, 'slidebox'), ten: f.name }; } catch (e) { console.warn(e); ghi = ' (Chưa cất được file gốc: ' + e.message + ' – bài vẫn dùng được.)'; }
       }
@@ -290,6 +291,22 @@
     } catch (e) { console.error(e); dangLam(''); kq('Chưa lưu được: ' + (e.message || e) + (/scan|chữ/.test(e.message || '') ? '' : ''), 1); }
     b.disabled = false;
   };
+
+  // ảnh trong bài: cất từng ảnh vào kho tệp, trong kho dữ liệu chỉ giữ đường link (đỡ tốn chỗ)
+  async function catAnh(d) {
+    const gap = new Map(), viec = [];
+    (function duyet(o) { if (!o || typeof o !== 'object') return; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === 'string' && /^data:image\/[\w+.-]+;base64,/.test(v) && v.length > 3000) { if (!gap.has(v)) gap.set(v, null); viec.push([o, k, v]); } else if (v && typeof v === 'object') duyet(v); } })(d.slides);
+    let i = 0, loi = 0;
+    for (const v of gap.keys()) {
+      i++; dangLam(`Đang cất ảnh lên mạng… ${i}/${gap.size}`);
+      try {
+        const b = await (await fetch(v)).blob(), duoi = (b.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+        gap.set(v, await KHO.taiTep(new File([b], `anh-${i}.${duoi}`, { type: b.type }), 'slidebox/anh'));
+      } catch (e) { console.warn('Chưa cất được ảnh', e); loi++; }
+    }
+    viec.forEach(([o, k, v]) => { if (gap.get(v)) o[k] = gap.get(v); });
+    return loi ? ` (${loi} ảnh chưa cất được lên kho tệp nên vẫn để trong bài.)` : '';
+  }
 
   // ---------- Sang ClassLive: mỗi mục một trang chữ, câu hỏi của mục ngay sau ----------
   const chu = x => (x == null ? '' : typeof x === 'string' ? x : x.t || x.text || '').replace(/\*\*/g, '').trim();

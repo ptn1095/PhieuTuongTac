@@ -145,7 +145,12 @@
     if (nt) S.addNotes(model.ghiChuDong ? nt : nt.split(/\n+/).filter(Boolean).join('  •  '));
   }
   async function toData(im) {
-    try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL('image/png'); } catch (e) { return im.src; }
+    try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL('image/png'); }
+    catch (e) {
+      // ảnh để trên kho tệp (link http): tải về rồi đổi thành dữ liệu để nhét vào file PowerPoint
+      try { const b = await (await fetch(im.src, { mode: 'cors' })).blob(); return await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); }); }
+      catch (e2) { return im.src; }
+    }
   }
   function addChart(pptx, S, ch, p, el) {
     const th = el.style, col = v => th.getPropertyValue(v).trim().replace('#', '');
