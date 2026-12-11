@@ -35,18 +35,20 @@
     <label class="vungtha" id="vungtha">
       <input type="file" id="chonfile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
       <div class="chauhoa">💐</div>
-      <div class="loinap"><b>Chọn file Excel danh sách</b><br><span>hoặc kéo thả file vào đây</span></div>
+      <div class="loinap"><b>Chọn file Excel danh sách</b><br><span>hoặc kéo thả file vào đây. Chỉ cần mở một lần, danh sách được lưu trên máy này.</span></div>
       <span class="nut nut-hong">📂 Chọn file trên máy</span>
     </label>
     <p class="goiy">File cần có trang danh sách học sinh (Mã HS, Họ và tên, Ngày sinh, Giới tính, Khối, Lớp) và trang phân công (Lớp, Phòng, GVCN, GVBT…).</p>
   </section>
 
+  <div class="hangtq"><button class="nut nut-trang nho" id="nutTQ" hidden>📊 Thông tin toàn trường</button></div>
   <section id="tongquan" class="the tongquan" hidden>
     <div class="sohoa" id="sohoa"></div>
     <div class="nuttq">
-      <button class="nut nut-xanh" id="mokhac">📂 Mở file khác</button>
-      <button class="nut nut-trang" id="xoadl">🧹 Xoá khỏi trang</button>
+      <button class="nut nut-xanh" id="mokhac">📂 Cập nhật từ file Excel</button>
+      <button class="nut nut-trang" id="xoadl">🧹 Xoá dữ liệu trên máy này</button>
     </div>
+    <p class="goiy" id="capnhat" style="flex-basis:100%;margin:0"></p>
   </section>
 
   <nav id="thanh" class="thanh" hidden>
@@ -54,7 +56,6 @@
     <button data-tab="lop" class="canh"><i>📋</i>Danh sách lớp</button>
     <button data-tab="gv" class="canh"><i>👩‍🏫</i>Danh bạ GV</button>
     <button data-tab="sn" class="canh"><i>🎂</i>Sinh nhật</button>
-    <button data-tab="cc" class="canh"><i>🎲</i>Công cụ lớp</button>
     <button data-tab="ss" class="canh"><i>🔄</i>So sánh file mới</button>
   </nav>
 
@@ -98,23 +99,10 @@
     <div id="dssn" class="dssn"></div>
   </section>
 
-  <!-- CÔNG CỤ LỚP -->
-  <section id="tab-cc" class="the tab" hidden>
-    <div class="hang">
-      <label class="nhan">Lớp: <select id="ccLop"></select></label>
-      <div class="nhomnut" id="ccLoai">
-        <button data-k="goi" class="on">🎯 Gọi tên</button>
-        <button data-k="nhom">🧺 Chia nhóm</button>
-        <button data-k="diem">✅ Điểm danh</button>
-      </div>
-    </div>
-    <div id="ccNoi"></div>
-  </section>
-
   <!-- SO SÁNH -->
   <section id="tab-ss" class="the tab" hidden>
-    <p class="goiy">Dữ liệu đang mở được coi là <b>bản mới</b>. Chọn <b>bản cũ</b> để xem học sinh mới vào, chuyển lớp, không còn trong danh sách và thay đổi phân công giáo viên. Bản cũ cũng chỉ đọc trên máy, không lưu.</p>
-    <label class="nut nut-tim"><input type="file" id="chonCu" accept=".xlsx,.xls,.xlsm,.csv" hidden>📂 Chọn file bản cũ</label>
+    <p class="goiy">Chọn <b>file Excel mới</b> để so với danh sách đang lưu: xem học sinh mới vào, chuyển lớp, không còn trong danh sách và thay đổi phân công giáo viên. Xem xong cô có thể bấm dùng bản mới.</p>
+    <label class="nut nut-tim"><input type="file" id="chonCu" accept=".xlsx,.xls,.xlsm,.csv" hidden>📂 Chọn file mới</label>
     <div id="kqss"></div>
   </section>
 
@@ -124,6 +112,7 @@
 <div id="bao" class="bao" role="status"></div>
 
 <script src="../classlive/vendor/xlsx.mini.min.js"></script>
+<script src="../assets/js/dslop.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

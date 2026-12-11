@@ -227,10 +227,99 @@ table.bang{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:1
 /* ===== In danh sách lớp ===== */
 @media print{
   body{background:#fff}
-  #vuon,#manmo,#canhhoa,.dau,.bimat,#nap,#tongquan,#thanh,.chan,.bao,.tab:not(#tab-lop),.chonkhoi,.luoilop,.cacnut{display:none!important}
+  #vuon,#manmo,#canhhoa,.dau,.bimat,#nap,#tongquan,#thanh,.chan,.bao,.tab:not(#tab-lop),.chonkhoi,.luoilop,.cacnut,.themhs,.xoahs,.hangtq,#doiTen,#xoaNhom{display:none!important}
   #tab-lop{box-shadow:none;border:none;background:#fff;backdrop-filter:none;padding:0}
   .dauLop{box-shadow:none;background:#fff;border-bottom:2px solid #333;border-radius:0}
   .bang{border-collapse:collapse}
   .bang td,.bang th{border:1px solid #999;padding:5px 8px;border-radius:0!important}
   .bang tbody tr{box-shadow:none}
 }
+
+/* ===== Nút thông tin toàn trường ===== */
+.hangtq{display:flex;justify-content:flex-end;margin-top:6px}
+#nutTQ.on{background:linear-gradient(180deg,#FFB0CD,#FF86B3);color:#fff;box-shadow:0 5px 0 var(--hong-d)}
+.tongquan{flex-wrap:wrap}
+
+/* ===== Nhóm tự tạo (Đội tuyển) ===== */
+.olop b.nho{font-size:17px;line-height:1.15;padding:0 6px}
+.olop.them{border:3px dashed #D9C6D2;background:rgba(255,255,255,.7);box-shadow:none}
+.olop.them b{color:var(--mo)}
+.themhs{margin-top:14px}
+.goiythem{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.goiythem button{font:700 14px Nunito;border:none;cursor:pointer;background:#fff;border-radius:999px;padding:7px 14px;color:var(--muc);box-shadow:0 3px 0 #D9EEDD}
+.goiythem button:hover{background:var(--la-n)}
+.goiythem small{color:var(--mo)}
+.xoahs{border:none;background:#FFE1E1;color:#C23B3B;font-weight:900;border-radius:50%;width:28px;height:28px;cursor:pointer}
+a.nut{color:#fff}
+
+/* ===== Thẻ sinh nhật bấm được ===== */
+button.thesn{border:none;font-family:Nunito;color:var(--muc);text-align:left;cursor:pointer;width:100%;transition:transform .12s}
+button.thesn:hover{transform:translateY(-3px) rotate(-.5deg)}
+.thesn>div:nth-child(2){flex:1}
+.banhnho{font-size:26px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.15));transition:transform .2s}
+button.thesn:hover .banhnho{transform:scale(1.25) rotate(-10deg)}
+
+/* ===== Màn chúc mừng sinh nhật ===== */
+.tiec{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(ellipse at 50% 110%,#F7A8C9 0%,#9B5FB5 38%,#3A2468 75%,#24164A 100%);animation:hienTiec .4s ease-out}
+@keyframes hienTiec{from{opacity:0;transform:scale(1.04)}}
+.phao{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dongtiec{position:absolute;top:18px;right:18px;z-index:3;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
+  font:900 26px Nunito;color:#E0628F;background:radial-gradient(circle at 35% 30%,#fff,#FFE3EE);box-shadow:0 5px 0 #E0628F,0 12px 20px rgba(0,0,0,.3)}
+.dongtiec:hover{transform:scale(1.08)}
+.dongtiec:active{transform:translateY(4px);box-shadow:0 1px 0 #E0628F}
+.loichuc{position:relative;z-index:2;text-align:center;padding:0 16px}
+.hb{font-family:var(--hien);font-weight:800;font-size:clamp(44px,9vw,110px);line-height:1;white-space:nowrap}
+.hb span{display:inline-block;color:#fff;animation:nhay 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * .08s);
+  text-shadow:0 3px 0 var(--b,#E0628F),0 6px 0 var(--b2,#B8467A),0 12px 22px rgba(0,0,0,.35)}
+.hb span:nth-child(5n+1){--b:#FF8FB8;--b2:#D65C8C}
+.hb span:nth-child(5n+2){--b:#FFC93E;--b2:#D99A12}
+.hb span:nth-child(5n+3){--b:#7FD3FF;--b2:#3E9CCF}
+.hb span:nth-child(5n+4){--b:#B796FF;--b2:#8160D6}
+.hb span:nth-child(5n){--b:#6FCF7F;--b2:#3E9E50}
+@keyframes nhay{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(2px) rotate(2deg)}}
+.tenchuc{font-family:var(--hien);font-weight:800;font-size:clamp(30px,5.5vw,62px);color:#FFF3C4;margin-top:10px;line-height:1.1;
+  text-shadow:0 3px 0 #D99A12,0 8px 18px rgba(0,0,0,.4);animation:phong 2.2s ease-in-out infinite}
+@keyframes phong{50%{transform:scale(1.05)}}
+.phuchuc{font-weight:800;font-size:clamp(16px,2.4vw,22px);color:#fff;opacity:.92;margin-top:4px}
+
+/* Bánh kem 3D pastel */
+.banh3d{position:relative;z-index:2;width:340px;height:330px;flex:none;animation:lacBanh 3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes lacBanh{50%{transform:translateY(-6px)}}
+@media (max-height:760px){.banh3d{transform:scale(.78);margin:-36px 0}}
+@media (max-height:600px){.banh3d{transform:scale(.6);margin:-66px 0}}
+.dia{position:absolute;left:50%;bottom:8px;width:330px;height:60px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0%,#EAF6FF 55%,#B9D9F2 100%);box-shadow:0 14px 26px rgba(0,0,0,.35),inset 0 -6px 0 #A9CBE6}
+.tang{position:absolute;left:50%;transform:translateX(-50%);border-radius:0 0 50% 50%/0 0 28px 28px;
+  box-shadow:inset 0 -10px 16px rgba(0,0,0,.08),0 10px 18px rgba(80,20,80,.18)}
+.tang::before{content:"";position:absolute;left:0;top:-26px;width:100%;height:52px;border-radius:50%;background:var(--mat)}
+.kem{position:absolute;left:0;top:0;width:100%;height:30px;z-index:1;border-radius:0 0 12px 12px;
+  background:radial-gradient(circle at 50% 0,var(--kem) 13px,transparent 14px) 0 0/26px 30px repeat-x}
+.t1{bottom:30px;width:280px;height:92px;--mat:radial-gradient(ellipse at 45% 40%,#FFF0F6,#FFD0E2);--kem:#FFF7FB;
+  background:linear-gradient(90deg,#F2A7C3 0%,#FFD6E5 30%,#FFE6EF 45%,#FFC6DA 75%,#EE9DBC 100%)}
+.t2{bottom:118px;width:214px;height:80px;--mat:radial-gradient(ellipse at 45% 40%,#F0FFF6,#C9F2DB);--kem:#FAFFFC;
+  background:linear-gradient(90deg,#97DDB5 0%,#C9F2DB 30%,#E0FAEB 45%,#B8EBCF 75%,#8DD4AC 100%)}
+.t3{bottom:192px;width:150px;height:66px;--mat:radial-gradient(ellipse at 45% 40%,#F8F2FF,#DED0FF);--kem:#FDFBFF;
+  background:linear-gradient(90deg,#BBA4F2 0%,#DED0FF 30%,#EEE6FF 45%,#D2C0FC 75%,#B099EE 100%)}
+.dautay{position:absolute;z-index:2;width:22px;height:24px;border-radius:50% 50% 45% 45%;top:-10px;
+  background:radial-gradient(circle at 35% 30%,#FFC1CF,#FF5C7F 60%,#D93A62);box-shadow:0 3px 4px rgba(0,0,0,.2)}
+.dautay::after{content:"";position:absolute;top:-5px;left:6px;width:10px;height:7px;border-radius:50%;background:#6FCF7F}
+.dautay1{left:22%}.dautay2{left:46%;top:-14px}.dautay3{left:70%}
+.cacnen{position:absolute;left:50%;bottom:252px;width:0;height:0;z-index:3}
+.nen{position:absolute;left:var(--x);bottom:0;width:12px;height:48px;margin-left:-6px;border-radius:5px;
+  background:repeating-linear-gradient(-45deg,#fff 0 6px,#FFB3CF 6px 12px);box-shadow:inset -3px 0 4px rgba(0,0,0,.12)}
+.nen:nth-child(2n){background:repeating-linear-gradient(-45deg,#fff 0 6px,#9FDDF7 6px 12px);height:42px}
+.nen:nth-child(3){height:54px;background:repeating-linear-gradient(-45deg,#fff 0 6px,#FFD45E 6px 12px)}
+.nen i{position:absolute;left:50%;top:-24px;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 70%,#fff 0%,#FFF3A0 35%,#FFB13B 70%,rgba(255,120,40,0) 100%);
+  box-shadow:0 0 18px 8px rgba(255,200,80,.45);animation:lua .18s ease-in-out infinite alternate;animation-delay:var(--tre)}
+@keyframes lua{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+.so{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);z-index:3;min-width:60px;height:46px;padding:0 10px;border-radius:16px;
+  font:800 32px/46px var(--hien);text-align:center;color:#fff;background:linear-gradient(180deg,#FFD45E,#FFB21F);box-shadow:0 4px 0 #D9900F,0 8px 14px rgba(0,0,0,.2)}
+/* Bóng bay */
+.bong-bay span{position:absolute;bottom:-140px;left:var(--l);width:62px;height:76px;border-radius:50% 50% 48% 48%;z-index:1;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),var(--c) 45%,var(--c) 80%);box-shadow:inset -6px -8px 12px rgba(0,0,0,.12);
+  animation:bay 9s linear infinite;animation-delay:var(--t)}
+.bong-bay span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(255,255,255,.55)}
+@keyframes bay{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(24px,-60vh) rotate(4deg)}100%{transform:translate(-10px,-125vh) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.hb span,.tenchuc,.banh3d,.bong-bay span{animation:none}}

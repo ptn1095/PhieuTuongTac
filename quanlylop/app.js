@@ -1,6 +1,6 @@
 /* Vườn lớp học – Quản lí học sinh & giáo viên.
-   BÍ MẬT: dữ liệu chỉ nằm trong bộ nhớ của trang. Không gửi đi đâu, không lưu vào máy
-   (không localStorage / cookie / IndexedDB). Đóng hoặc tải lại trang là hết.
+   BÍ MẬT: danh sách chỉ lưu trong bộ nhớ trình duyệt của máy cô (xem assets/js/dslop.js),
+   không gửi lên mạng, không nằm trong kho GitHub. Nút "Xoá dữ liệu trên máy này" xoá sạch.
    Chỉ đọc các cột cần thiết; các trang tính và cột khác bị bỏ qua. */
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
 
   /* ---------------- Dữ liệu (chỉ trong bộ nhớ) ---------------- */
   let D = null;        // { hs:[], gv:[], lop:Map, khoi:[] }
-  let lopCuaToi = new Set(); // chỉ trong phiên này, không lưu
+  let lopCuaToi = new Set(); // tên lớp cô đánh dấu (lưu trên máy)
   let tabHien = 'tracuu';
 
   /* ---------------- Đọc Excel ---------------- */
@@ -179,32 +179,58 @@
     try {
       const kq = await docFile(file);
       if (!kq || (!kq.hs.length && !kq.gv.length)) { bao('Không tìm thấy trang danh sách học sinh hay phân công giáo viên trong file này.'); return; }
-      D = kq; lopCuaToi = new Set();
-      hienTongQuan(); moTab(tabHien);
-      bao(`Đã đọc ${kq.hs.length} học sinh, ${kq.lop.size} lớp`);
+      D = kq;
+      const daLuu = window.DSLop && DSLop.luu(kq);
+      batDau();
+      bao(`Đã đọc ${kq.hs.length} học sinh, ${kq.lop.size} lớp` + (daLuu ? ' và lưu trên máy này' : ''));
     } catch (e) { console.error(e); bao('Không đọc được file. Cô thử lưu lại dạng .xlsx rồi mở lại nhé.'); }
   }
+  function tuMayNay() {
+    const d = window.DSLop && DSLop.tai();
+    if (!d || !d.hs) return false;
+    D = dungDL(d.hs.map((h, i) => ({ ...h, tim: bo(h.ten + ' ' + h.ma), stt: i })), d.gv || []);
+    D.capNhat = d.capNhat || '';
+    return true;
+  }
 
-  /* ---------------- Tổng quan ---------------- */
-  function hienTongQuan() {
-    $('#nap').hidden = true; $('#tongquan').hidden = false; $('#thanh').hidden = false;
+  /* ---------------- Lớp của tôi, nhóm tự tạo (chỉ lưu tên lớp / mã HS trên máy) ---------------- */
+  const KHOA_CUATOI = 'vuonlop_cuatoi';
+  function docCuaToi() { try { return new Set(JSON.parse(localStorage.getItem(KHOA_CUATOI) || '[]')); } catch (e) { return new Set(); } }
+  function luuCuaToi() { try { localStorage.setItem(KHOA_CUATOI, JSON.stringify(Array.from(lopCuaToi))); } catch (e) {} }
+  lopCuaToi = docCuaToi();
+  let NHOM = window.DSLop ? DSLop.nhom() : [];
+  const luuNhom = () => window.DSLop && DSLop.luuNhom(NHOM);
+  const theoMa = () => { const m = new Map(); D.hs.forEach((h) => h.ma && m.set(h.ma, h)); return m; };
+  const hsNhom = (n) => { const m = theoMa(); return n.ma.map((x) => m.get(x)).filter(Boolean); };
+  const ngauNhien = (ten, kieu) => `/NgauNhienCoThuyTin/?lop=${encodeURIComponent(ten)}${kieu === 'nhom' ? '#nhom' : '#chon'}`;
+
+  /* ---------------- Tổng quan (ẩn, bấm nút mới hiện) ---------------- */
+  function batDau() {
+    $('#nap').hidden = true; $('#thanh').hidden = false; $('#nutTQ').hidden = false;
     const nam = D.hs.filter((h) => h.gt === 'Nam').length, nu = D.hs.filter((h) => h.gt === 'Nữ').length;
     const so = [
       ['Học sinh', D.hs.length, MAU[0]], ['Lớp', D.lop.size, MAU[1]], ['Giáo viên', D.dsGV.length, MAU[3]],
       ['Nam', nam, MAU[4]], ['Nữ', nu, MAU[7]]
     ];
     $('#sohoa').innerHTML = so.map(([t, s, m]) => `<div class="bong" style="background:linear-gradient(180deg,${m.c}cc,${m.c});--d:${m.d}"><b>${s.toLocaleString('vi-VN')}</b><span>${t}</span></div>`).join('');
-    khoiDangChon = D.khoi[0] || ''; lopDangChon = '';
+    $('#capnhat').textContent = D.capNhat ? `Danh sách lưu trên máy này từ ${D.capNhat}.` : 'Danh sách đã lưu trên máy này.';
+    if (!khoiDangChon) khoiDangChon = lopCuaToi.size ? '*' : (D.khoi[0] || '');
+    moTab(tabHien);
   }
-  function xoaDL() {
-    D = null; lopCuaToi = new Set();
+  function quenMay() {
+    if (!confirmXoa) { confirmXoa = Date.now(); $('#xoadl').textContent = '❓ Bấm lần nữa để xoá'; setTimeout(() => { confirmXoa = 0; const b = $('#xoadl'); if (b) b.textContent = '🧹 Xoá dữ liệu trên máy này'; }, 3000); return; }
+    confirmXoa = 0;
+    if (window.DSLop) DSLop.quenMay();
+    try { localStorage.removeItem(KHOA_CUATOI); } catch (e) {}
+    D = null; lopCuaToi = new Set(); NHOM = window.DSLop ? DSLop.nhom() : [];
     $$('.tab').forEach((t) => (t.hidden = true));
-    ['#kqtim', '#luoiLop', '#inLop', '#dsgv', '#dssn', '#ccNoi', '#kqss', '#khoiLop', '#khoiGV', '#sohoa'].forEach((s) => ($(s).innerHTML = ''));
+    ['#kqtim', '#luoiLop', '#inLop', '#dsgv', '#dssn', '#kqss', '#khoiLop', '#khoiGV', '#sohoa'].forEach((s) => ($(s).innerHTML = ''));
     $('#otim').value = ''; $('#timgv').value = '';
-    $('#nap').hidden = false; $('#tongquan').hidden = true; $('#thanh').hidden = true;
+    $('#nap').hidden = false; $('#tongquan').hidden = true; $('#thanh').hidden = true; $('#nutTQ').hidden = true;
     $('#chonfile').value = '';
-    bao('Đã xoá dữ liệu khỏi trang');
+    bao('Đã xoá dữ liệu học sinh khỏi máy này');
   }
+  let confirmXoa = 0;
 
   /* ---------------- Tab ---------------- */
   function moTab(t) {
@@ -212,7 +238,7 @@
     $$('.canh').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
     $$('.tab').forEach((s) => (s.hidden = s.id !== 'tab-' + t));
     if (!D) return;
-    ({ tracuu: veTraCuu, lop: veLop, gv: veGV, sn: veSN, cc: veCC, ss: () => {} })[t]();
+    ({ tracuu: veTraCuu, lop: veLop, gv: veGV, sn: veSN, ss: () => {} })[t]();
   }
 
   /* ---------------- 1. Tra cứu ---------------- */
@@ -223,11 +249,13 @@
 
   function theHS(h) {
     const l = D.lop.get(h.lop); const p = l && l.pc; const m = mauKhoi(h.khoi);
+    const nh = NHOM.filter((n) => n.ma.includes(h.ma)).map((n) => n.ten);
     return `<div class="thehs" style="--vien:${m.c}">
       <h3>${esc(h.ten)}</h3>
       ${h.ma ? `<span class="ma" data-chep="${esc(h.ma)}" title="Bấm để sao chép">${esc(h.ma)} ⧉</span>` : ''}
       <dl>
         <dt>Lớp</dt><dd><button class="nhanlop" data-lop="${esc(h.lop)}">${esc(h.lop)}</button>${p && p.phong ? ` · phòng ${esc(p.phong)}` : ''}</dd>
+        ${nh.length ? `<dt>Nhóm</dt><dd>🏆 ${esc(nh.join(', '))}</dd>` : ''}
         ${h.ns ? `<dt>Ngày sinh</dt><dd>${nsStr(h.ns)} (${tuoi(h.ns)} tuổi)</dd>` : ''}
         ${h.gt ? `<dt>Giới tính</dt><dd>${esc(h.gt)}</dd>` : ''}
         ${p && p.gvcn ? `<dt>GVCN</dt><dd>${esc(p.gvcn)}<br>${goiDT(p.sdtcn)}</dd>` : ''}
@@ -253,54 +281,113 @@
     kq.innerHTML = hs.map(theHS).join('') + gv.map(theGV).join('');
   }
 
-  /* ---------------- 2. Danh sách lớp ---------------- */
+  /* ---------------- 2. Danh sách lớp + nhóm (Đội tuyển) ---------------- */
   let khoiDangChon = '', lopDangChon = '', xepTheoTen = false;
   function nutKhoi(hop, dangChon, coTatCa) {
+    const laLopTab = hop.id === 'khoiLop';
     hop.innerHTML = (coTatCa ? `<button data-k="" class="${dangChon === '' ? 'on' : ''}">Tất cả</button>` : '') +
-      (lopCuaToi.size && hop.id === 'khoiLop' ? `<button data-k="*" class="${dangChon === '*' ? 'on' : ''}">⭐ Lớp của tôi</button>` : '') +
+      (laLopTab && lopCuaToi.size ? `<button data-k="*" class="${dangChon === '*' ? 'on' : ''}">⭐ Lớp của tôi</button>` : '') +
+      (laLopTab ? `<button data-k="DT" class="${dangChon === 'DT' ? 'on' : ''}">🏆 Đội tuyển</button>` : '') +
       D.khoi.map((k) => `<button data-k="${esc(k)}" class="${dangChon === k ? 'on' : ''}">Khối ${esc(k)}</button>`).join('');
   }
+  function oNhom(n, i) {
+    const m = MAU[(i + 3) % MAU.length]; const id = 'nhom:' + i;
+    return `<button class="olop ${id === lopDangChon ? 'on' : ''}" data-lop="${esc(id)}" style="--c:${m.c};--d:${m.d};--n:${m.n}"><span class="sao">🏆</span><b class="nho">${esc(n.ten)}</b><span>${n.ma.length} HS</span></button>`;
+  }
   function veLop() {
+    if (khoiDangChon === '*' && !lopCuaToi.size) khoiDangChon = D.khoi[0] || '';
     nutKhoi($('#khoiLop'), khoiDangChon, false);
-    const ds = dsLop().filter((l) => (khoiDangChon === '*' ? lopCuaToi.has(l.ten) : l.khoi === khoiDangChon));
-    $('#luoiLop').innerHTML = ds.map((l) => {
-      const m = mauKhoi(l.khoi);
-      return `<button class="olop ${l.ten === lopDangChon ? 'on' : ''}" data-lop="${esc(l.ten)}" style="--c:${m.c};--d:${m.d};--n:${m.n}">
-        ${lopCuaToi.has(l.ten) ? '<span class="sao">⭐</span>' : ''}<b>${esc(l.ten)}</b><span>${l.hs.length} HS${l.pc && l.pc.phong ? ' · ' + esc(l.pc.phong) : ''}</span></button>`;
-    }).join('') || '<div class="trong">Chưa có lớp nào.</div>';
+    let html;
+    if (khoiDangChon === 'DT') {
+      html = NHOM.map(oNhom).join('') + '<button class="olop them" id="taoNhom" style="--c:#ddd;--d:#c9c9c9;--n:#fff"><b>＋</b><span>Tạo nhóm mới</span></button>';
+    } else {
+      const ds = dsLop().filter((l) => (khoiDangChon === '*' ? lopCuaToi.has(l.ten) : l.khoi === khoiDangChon));
+      html = (khoiDangChon === '*' ? NHOM.map((n, i) => (lopCuaToi.has('nhom:' + n.ten) ? oNhom(n, i) : '')).join('') : '') + ds.map((l) => {
+        const m = mauKhoi(l.khoi);
+        return `<button class="olop ${l.ten === lopDangChon ? 'on' : ''}" data-lop="${esc(l.ten)}" style="--c:${m.c};--d:${m.d};--n:${m.n}">
+          ${lopCuaToi.has(l.ten) ? '<span class="sao">⭐</span>' : ''}<b>${esc(l.ten)}</b><span>${l.hs.length} HS${l.pc && l.pc.phong ? ' · ' + esc(l.pc.phong) : ''}</span></button>`;
+      }).join('');
+    }
+    $('#luoiLop').innerHTML = html || '<div class="trong">Chưa có lớp nào.</div>';
+    const t = $('#taoNhom'); if (t) t.onclick = () => {
+      const ten = (prompt('Tên nhóm mới (ví dụ: Đội tuyển Tin K4-5):') || '').trim(); if (!ten) return;
+      NHOM.push({ ten, ma: [] }); luuNhom(); lopDangChon = 'nhom:' + (NHOM.length - 1); veLop();
+    };
     veMotLop();
   }
-  function hsCuaLop(l) { const a = l.hs.slice(); return xepTheoTen ? a.sort(xepTen) : a.sort((x, y) => x.stt - y.stt); }
+  const sapXep = (a) => (xepTheoTen ? a.slice().sort(xepTen) : a);
+  function nutChung(ten, hs, laNhom) {
+    const sao = laNhom ? 'nhom:' + ten : ten;
+    return `<div class="cacnut">
+        <a class="nut nut-hong nho" href="${ngauNhien(ten, 'goi')}" target="_blank" rel="noopener">🎯 Gọi ngẫu nhiên</a>
+        <a class="nut nut-xanh nho" href="${ngauNhien(ten, 'nhom')}" target="_blank" rel="noopener">🧺 Chia nhóm</a>
+        <button class="nut nut-vang nho" id="nutSao" data-sao="${esc(sao)}">${lopCuaToi.has(sao) ? '⭐ Bỏ khỏi lớp của tôi' : '☆ Lớp của tôi'}</button>
+        <button class="nut nut-trang nho" id="nutXep">${xepTheoTen ? '🔢 Theo thứ tự' : '🔤 Xếp theo tên'}</button>
+        <button class="nut nut-trang nho" id="nutChep">📋 Sao chép tên</button>
+        <button class="nut nut-tim nho" id="nutTai">⬇️ Tải Excel</button>
+        <button class="nut nut-trang nho" id="nutIn">🖨️ In</button>
+      </div>`;
+  }
+  function ganNutChung(ten, hs) {
+    $('#nutSao').onclick = (e) => { const s = e.currentTarget.dataset.sao; lopCuaToi.has(s) ? lopCuaToi.delete(s) : lopCuaToi.add(s); luuCuaToi(); veLop(); };
+    $('#nutXep').onclick = () => { xepTheoTen = !xepTheoTen; veMotLop(); };
+    $('#nutChep').onclick = () => chep(hs.map((h) => h.ten).join('\n'), `Đã sao chép ${hs.length} tên`);
+    $('#nutIn').onclick = () => window.print();
+    $('#nutTai').onclick = () => {
+      const bang = [['STT', 'Mã HS', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Lớp']].concat(hs.map((h, i) => [i + 1, h.ma, h.ten, nsStr(h.ns), h.gt, h.lop]));
+      const ws = XLSX.utils.aoa_to_sheet(bang); ws['!cols'] = [{ wch: 5 }, { wch: 12 }, { wch: 28 }, { wch: 12 }, { wch: 9 }, { wch: 8 }];
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, ten.replace(/[\\/?*[\]:]/g, '').slice(0, 30) || 'Danh sach');
+      XLSX.writeFile(wb, `Danh sach ${ten}.xlsx`);
+    };
+  }
+  const dongHS = (h, i, xoa) => `<tr><td>${i + 1}</td><td class="ten">${esc(h.ten)}</td><td class="an-dt">${esc(h.ma)}</td><td>${xoa ? esc(h.lop) : nsStr(h.ns)}</td><td>${h.gt ? `<span class="gt ${h.gt === 'Nam' ? 'nam' : 'nu'}">${esc(h.gt)}</span>` : ''}</td>${xoa ? `<td class="cacnut-in"><button class="xoahs" data-ma="${esc(h.ma)}" title="Bỏ khỏi nhóm">✕</button></td>` : ''}</tr>`;
   function veMotLop() {
-    const hop = $('#inLop'); const l = D.lop.get(lopDangChon);
+    const hop = $('#inLop');
+    if (lopDangChon.startsWith('nhom:')) return veMotNhom(+lopDangChon.slice(5));
+    const l = D.lop.get(lopDangChon);
     if (!l) { hop.innerHTML = '<div class="trong"><span class="to">🌷</span>Chọn một lớp ở trên để xem danh sách.</div>'; return; }
-    const p = l.pc || {}; const hs = hsCuaLop(l);
+    const p = l.pc || {}; const hs = sapXep(l.hs.slice().sort((x, y) => x.stt - y.stt));
     const nam = hs.filter((h) => h.gt === 'Nam').length, nu = hs.filter((h) => h.gt === 'Nữ').length;
     hop.innerHTML = `<div class="dauLop"><div>
         <h2>Lớp ${esc(l.ten)}</h2>
         <div class="gvl">${p.phong ? `🚪 Phòng <b>${esc(p.phong)}</b><br>` : ''}${p.gvcn ? `🌸 GVCN: <b>${esc(p.gvcn)}</b> ${goiDT(p.sdtcn)}<br>` : ''}${p.gvbt ? `🌼 GVBT: <b>${esc(p.gvbt)}</b> ${goiDT(p.sdtbt)}` : ''}</div>
         <div class="sl"><span>👧👦 Sĩ số: ${hs.length}</span><span>Nam: ${nam}</span><span>Nữ: ${nu}</span></div>
-      </div>
-      <div class="cacnut">
-        <button class="nut nut-vang nho" id="nutSao">${lopCuaToi.has(l.ten) ? '⭐ Bỏ khỏi lớp của tôi' : '☆ Lớp của tôi'}</button>
-        <button class="nut nut-trang nho" id="nutXep">${xepTheoTen ? '🔢 Theo thứ tự file' : '🔤 Xếp theo tên'}</button>
-        <button class="nut nut-xanh nho" id="nutChep">📋 Sao chép tên</button>
-        <button class="nut nut-tim nho" id="nutTai">⬇️ Tải Excel lớp</button>
-        <button class="nut nut-hong nho" id="nutIn">🖨️ In</button>
-      </div></div>
+      </div>${nutChung(l.ten, hs, false)}</div>
       <table class="bang"><thead><tr><th>STT</th><th>Họ và tên</th><th class="an-dt">Mã HS</th><th>Ngày sinh</th><th>Giới tính</th></tr></thead><tbody>
-      ${hs.map((h, i) => `<tr><td>${i + 1}</td><td class="ten">${esc(h.ten)}</td><td class="an-dt">${esc(h.ma)}</td><td>${nsStr(h.ns)}</td><td>${h.gt ? `<span class="gt ${h.gt === 'Nam' ? 'nam' : 'nu'}">${esc(h.gt)}</span>` : ''}</td></tr>`).join('')}
-      </tbody></table>`;
-    $('#nutSao').onclick = () => { lopCuaToi.has(l.ten) ? lopCuaToi.delete(l.ten) : lopCuaToi.add(l.ten); veLop(); };
-    $('#nutXep').onclick = () => { xepTheoTen = !xepTheoTen; veMotLop(); };
-    $('#nutChep').onclick = () => chep(hs.map((h) => h.ten).join('\n'), `Đã sao chép ${hs.length} tên lớp ${l.ten}`);
-    $('#nutIn').onclick = () => window.print();
-    $('#nutTai').onclick = () => {
-      const bang = [['STT', 'Mã HS', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Lớp']].concat(hs.map((h, i) => [i + 1, h.ma, h.ten, nsStr(h.ns), h.gt, h.lop]));
-      const ws = XLSX.utils.aoa_to_sheet(bang); ws['!cols'] = [{ wch: 5 }, { wch: 12 }, { wch: 28 }, { wch: 12 }, { wch: 9 }, { wch: 8 }];
-      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Lop ' + l.ten.replace(/[\\/?*[\]:]/g, ''));
-      XLSX.writeFile(wb, `Danh sach lop ${l.ten}.xlsx`);
+      ${hs.map((h, i) => dongHS(h, i, false)).join('')}</tbody></table>`;
+    ganNutChung(l.ten, hs);
+  }
+  function veMotNhom(i) {
+    const n = NHOM[i]; const hop = $('#inLop');
+    if (!n) { lopDangChon = ''; hop.innerHTML = ''; return; }
+    const hs = sapXep(hsNhom(n));
+    hop.innerHTML = `<div class="dauLop"><div>
+        <h2>🏆 ${esc(n.ten)}</h2>
+        <div class="gvl">Học sinh chọn từ toàn trường. Danh sách nhóm chỉ lưu mã học sinh trên máy này.</div>
+        <div class="sl"><span>👧👦 Sĩ số: ${hs.length}</span><span>Nam: ${hs.filter((h) => h.gt === 'Nam').length}</span><span>Nữ: ${hs.filter((h) => h.gt === 'Nữ').length}</span>
+          <button class="nut nut-trang nho" id="doiTen">✏️ Đổi tên</button><button class="nut nut-trang nho" id="xoaNhom">🗑️ Xoá nhóm</button></div>
+      </div>${nutChung(n.ten, hs, true)}</div>
+      <div class="themhs">
+        <div class="otim nho"><span>➕</span><input id="timThem" type="search" placeholder="Thêm học sinh: gõ tên hoặc mã, có thể kèm lớp (vd: minh 3a2)" autocomplete="off"></div>
+        <div id="goiYThem" class="goiythem"></div>
+      </div>
+      <table class="bang"><thead><tr><th>STT</th><th>Họ và tên</th><th class="an-dt">Mã HS</th><th>Lớp</th><th>Giới tính</th><th></th></tr></thead><tbody>
+      ${hs.map((h, j) => dongHS(h, j, true)).join('') || '<tr><td colspan="6" class="trong">Chưa có học sinh. Gõ tên vào ô ở trên để thêm.</td></tr>'}</tbody></table>`;
+    ganNutChung(n.ten, hs);
+    $('#doiTen').onclick = () => { const t = (prompt('Tên mới của nhóm:', n.ten) || '').trim(); if (!t) return; if (lopCuaToi.delete('nhom:' + n.ten)) { lopCuaToi.add('nhom:' + t); luuCuaToi(); } n.ten = t; luuNhom(); veLop(); };
+    $('#xoaNhom').onclick = (e) => {
+      const b = e.currentTarget; if (!b.dataset.chac) { b.dataset.chac = 1; b.textContent = '❓ Bấm lần nữa để xoá'; return; }
+      NHOM.splice(i, 1); luuNhom(); lopDangChon = ''; veLop();
     };
+    $$('.xoahs', hop).forEach((b) => (b.onclick = () => { n.ma = n.ma.filter((m) => m !== b.dataset.ma); luuNhom(); veLop(); }));
+    const o = $('#timThem'), gy = $('#goiYThem');
+    o.oninput = () => {
+      const tu = bo(o.value).split(' ').filter(Boolean); if (!tu.length) { gy.innerHTML = ''; return; }
+      const co = new Set(n.ma);
+      const kq = D.hs.filter((h) => !co.has(h.ma) && tu.every((t) => h.tim.includes(t) || bo(h.lop) === t)).slice(0, 12);
+      gy.innerHTML = kq.map((h) => `<button data-ma="${esc(h.ma)}">＋ <b>${esc(h.ten)}</b> <small>${esc(h.lop)}${h.ns ? ' · ' + nsStr(h.ns) : ''}</small></button>`).join('') || '<span class="goiy">Không thấy học sinh nào.</span>';
+    };
+    gy.onclick = (e) => { const b = e.target.closest('button[data-ma]'); if (!b) return; n.ma.push(b.dataset.ma); luuNhom(); const giu = o.value; veLop(); const o2 = $('#timThem'); o2.value = giu; o2.focus(); o2.oninput(); bao('Đã thêm vào ' + n.ten); };
   }
 
   /* ---------------- 3. Danh bạ GV ---------------- */
@@ -313,7 +400,7 @@
   }
 
   /* ---------------- 4. Sinh nhật ---------------- */
-  let snKhi = 'tuan', snPham = '';
+  let snKhi = 'tuan', snPham = null, snDs = [];
   const TEN_THANG = ['', 'Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'];
   const THU = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
   function veSN() {
@@ -321,139 +408,162 @@
     const selT = $('#snThang');
     if (!selT.options.length) { selT.innerHTML = TEN_THANG.slice(1).map((t, i) => `<option value="${i + 1}">${t}</option>`).join(''); selT.value = nay.getMonth() + 1; }
     selT.hidden = snKhi !== 'chon';
-    const selP = $('#snPham'); const cu = snPham;
+    const selP = $('#snPham');
     selP.innerHTML = (lopCuaToi.size ? '<option value="*">⭐ Lớp của tôi</option>' : '') + '<option value="">Toàn trường</option>' +
+      NHOM.map((n, i) => `<option value="n${i}">🏆 ${esc(n.ten)}</option>`).join('') +
       D.khoi.map((k) => `<option value="k${esc(k)}">Khối ${esc(k)}</option>`).join('') +
       dsLop().map((l) => `<option value="l${esc(l.ten)}">Lớp ${esc(l.ten)}</option>`).join('');
-    if (cu === '' && lopCuaToi.size && !selP.dataset.daChon) snPham = '*';
+    if (snPham === null) snPham = lopCuaToi.size ? '*' : '';
     selP.value = snPham; if (selP.value !== snPham) { snPham = ''; selP.value = ''; }
     $$('#snKhi button').forEach((b) => b.classList.toggle('on', b.dataset.k === snKhi));
 
-    const trongPham = (h) => snPham === '' || (snPham === '*' ? lopCuaToi.has(h.lop) : (snPham[0] === 'k' ? h.khoi === snPham.slice(1) : h.lop === snPham.slice(1)));
-    // Khoảng ngày
+    const maNhom = (i) => new Set((NHOM[i] || { ma: [] }).ma);
+    const nhomCuaToi = new Set(NHOM.filter((n) => lopCuaToi.has('nhom:' + n.ten)).flatMap((n) => n.ma));
+    const trongNhom = snPham[0] === 'n' ? maNhom(+snPham.slice(1)) : null;
+    const trongPham = (h) => snPham === '' || (snPham === '*' ? (lopCuaToi.has(h.lop) || nhomCuaToi.has(h.ma)) :
+      (snPham[0] === 'n' ? trongNhom.has(h.ma) : (snPham[0] === 'k' ? h.khoi === snPham.slice(1) : h.lop === snPham.slice(1))));
     let ngayDs = [];
     if (snKhi === 'homnay') ngayDs = [new Date(nay)];
     else if (snKhi === 'tuan') { const t2 = new Date(nay); t2.setDate(nay.getDate() - ((nay.getDay() + 6) % 7)); for (let i = 0; i < 7; i++) { const d = new Date(t2); d.setDate(t2.getDate() + i); ngayDs.push(d); } }
     else { const th = snKhi === 'thang' ? nay.getMonth() : (+selT.value - 1); const d = new Date(nay.getFullYear(), th, 1); while (d.getMonth() === th) { ngayDs.push(new Date(d)); d.setDate(d.getDate() + 1); } }
     const theoNgay = new Map(ngayDs.map((d) => [(d.getMonth() + 1) + '-' + d.getDate(), d]));
-    const ds = D.hs.filter((h) => h.ns && trongPham(h) && theoNgay.has(h.ns.m + '-' + h.ns.d))
+    snDs = D.hs.filter((h) => h.ns && trongPham(h) && theoNgay.has(h.ns.m + '-' + h.ns.d))
       .map((h) => ({ h, d: theoNgay.get(h.ns.m + '-' + h.ns.d) }))
       .sort((a, b) => (a.d - b.d) || vnSo(a.h.lop, b.h.lop) || xepTen(a.h, b.h));
     const hop = $('#dssn');
-    if (!ds.length) { hop.innerHTML = '<div class="trong" style="grid-column:1/-1"><span class="to">🎈</span>Không có bạn nào sinh nhật trong khoảng này.</div>'; return; }
-    hop.innerHTML = ds.map(({ h, d }) => {
+    if (!snDs.length) { hop.innerHTML = '<div class="trong" style="grid-column:1/-1"><span class="to">🎈</span>Không có bạn nào sinh nhật trong khoảng này.</div>'; return; }
+    hop.innerHTML = '<p class="goiy" style="grid-column:1/-1">🎉 Bấm vào một bạn để chúc mừng sinh nhật trên màn hình.</p>' + snDs.map(({ h, d }, i) => {
       const homnay = +d === +nay; const tuoiMoi = d.getFullYear() - h.ns.y;
-      return `<div class="thesn ${homnay ? 'homnay' : ''}"><div class="ngaysn"><b>${d.getDate()}</b><span>${homnay ? 'Hôm nay' : THU[d.getDay()]}</span></div>
-        <div><h4>${homnay ? '🎉 ' : ''}${esc(h.ten)}</h4><small>Lớp ${esc(h.lop)} · tròn ${tuoiMoi} tuổi · ${nsStr(h.ns)}</small></div></div>`;
+      return `<button class="thesn ${homnay ? 'homnay' : ''}" data-i="${i}"><div class="ngaysn"><b>${d.getDate()}</b><span>${homnay ? 'Hôm nay' : THU[d.getDay()]}</span></div>
+        <div><h4>${homnay ? '🎉 ' : ''}${esc(h.ten)}</h4><small>Lớp ${esc(h.lop)} · tròn ${tuoiMoi} tuổi · ${nsStr(h.ns)}</small></div><span class="banhnho">🎂</span></button>`;
     }).join('');
   }
 
-  /* ---------------- 5. Công cụ lớp ---------------- */
-  let ccLoai = 'goi', ccLop = '', daGoi = [], quay = null, diem = new Map();
-  function veCC() {
-    const sel = $('#ccLop'); const ds = dsLop();
-    const sao = ds.filter((l) => lopCuaToi.has(l.ten)), khac = ds.filter((l) => !lopCuaToi.has(l.ten));
-    sel.innerHTML = (sao.length ? `<optgroup label="⭐ Lớp của tôi">${sao.map((l) => `<option>${esc(l.ten)}</option>`).join('')}</optgroup>` : '') +
-      D.khoi.map((k) => `<optgroup label="Khối ${esc(k)}">${khac.filter((l) => l.khoi === k).map((l) => `<option>${esc(l.ten)}</option>`).join('')}</optgroup>`).join('');
-    if (!ccLop || !D.lop.has(ccLop)) ccLop = lopDangChon || (sao[0] || ds[0] || {}).ten || '';
-    sel.value = ccLop;
-    $$('#ccLoai button').forEach((b) => b.classList.toggle('on', b.dataset.k === ccLoai));
-    ({ goi: veGoi, nhom: veNhom, diem: veDiem })[ccLoai]();
+  /* ---------------- 4b. Màn chúc mừng sinh nhật ---------------- */
+  let tiec = null;
+  function chucMung(h, d) {
+    dongTiec();
+    const tuoiMoi = d.getFullYear() - h.ns.y;
+    const o = document.createElement('div'); o.className = 'tiec'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Chúc mừng sinh nhật');
+    const nen = Array.from({ length: 5 }, (_, i) => `<span class="nen" style="--x:${(i - 2) * 34}px;--tre:${i * 0.13}s"><i></i></span>`).join('');
+    o.innerHTML = `<canvas class="phao"></canvas>
+      <button class="dongtiec" aria-label="Đóng">✕</button>
+      <div class="loichuc">
+        <div class="hb">${'Happy Birthday'.split('').map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
+        <div class="tenchuc">${esc(h.ten)}</div>
+        <div class="phuchuc">Lớp ${esc(h.lop)} · tròn ${tuoiMoi} tuổi 🎈</div>
+      </div>
+      <div class="banh3d" aria-hidden="true">
+        <div class="tang t3"><div class="kem"></div></div>
+        <div class="tang t2"><div class="kem"></div><div class="dautay dautay1"></div><div class="dautay dautay2"></div><div class="dautay dautay3"></div></div>
+        <div class="tang t1"><div class="kem"></div></div>
+        <div class="dia"></div>
+        <div class="cacnen">${nen}</div>
+        <div class="so">${tuoiMoi}</div>
+      </div>
+      <div class="bong-bay" aria-hidden="true">${['#FFB3CF', '#B9E6FF', '#FFE59E', '#D6C4FF', '#B8F0C6', '#FFC9B0'].map((c, i) => `<span style="--c:${c};--l:${6 + i * 17}%;--t:${i * 0.7}s"></span>`).join('')}</div>`;
+    document.body.appendChild(o); document.body.style.overflow = 'hidden';
+    o.querySelector('.dongtiec').onclick = dongTiec;
+    o.addEventListener('keydown', (e) => { if (e.key === 'Escape') dongTiec(); });
+    o.querySelector('.dongtiec').focus();
+    tiec = { o, phao: phaoBong(o.querySelector('.phao')), nhac: nhacVui() };
   }
-  const hsCC = () => { const l = D.lop.get(ccLop); return l ? l.hs.slice().sort((a, b) => a.stt - b.stt) : []; };
-
-  function veGoi() {
-    const hs = hsCC();
-    $('#ccNoi').innerHTML = `<div class="sanchoi">
-      <div class="hoaGoi" id="hoaGoi"><b>${hs.length ? 'Ai sẽ được gọi? 🌸' : 'Lớp chưa có học sinh'}</b></div>
-      <label class="chonso"><input type="checkbox" id="khongLap" checked> Không gọi lại bạn đã gọi</label>
-      <button class="nut nut-hong" id="nutGoi">🎯 Gọi tên</button>
-      <button class="nut nut-trang nho" id="nutLai">↺ Làm lại</button>
-      <div class="daGoi" id="daGoi">${daGoi.map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>`;
-    $('#nutLai').onclick = () => { daGoi = []; veGoi(); };
-    $('#nutGoi').onclick = () => {
-      if (quay || !hs.length) return;
-      let con = $('#khongLap').checked ? hs.filter((h) => !daGoi.includes(h.ten)) : hs;
-      if (!con.length) { bao('Đã gọi hết cả lớp! Bấm Làm lại nhé.'); return; }
-      const hoa = $('#hoaGoi'), b = hoa.querySelector('b'); hoa.classList.remove('xong'); hoa.classList.add('quay');
-      const chon = con[Math.floor(Math.random() * con.length)]; let n = 0; const tong = 22;
-      const buoc = () => {
-        if (!b.isConnected) { daGoi.push(chon.ten); quay = null; return; }
-        b.textContent = hs[Math.floor(Math.random() * hs.length)].ten; n++;
-        if (n < tong) quay = setTimeout(buoc, 40 + n * n * 0.6);
-        else { b.textContent = '🌟 ' + chon.ten; hoa.classList.remove('quay'); hoa.classList.add('xong'); daGoi.push(chon.ten); quay = null;
-          const dg = $('#daGoi'); if (dg) dg.innerHTML = daGoi.map((t) => `<span>${esc(t)}</span>`).join(''); }
-      };
-      buoc();
-    };
+  function dongTiec() {
+    if (!tiec) return;
+    tiec.phao.dung(); tiec.nhac.dung(); tiec.o.remove(); tiec = null; document.body.style.overflow = '';
   }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tiec) dongTiec(); });
 
-  let soNhom = 4, kieuNhom = 'nhom', tronGT = true, nhomKQ = null;
-  function veNhom() {
-    const hs = hsCC();
-    $('#ccNoi').innerHTML = `<div class="sanchoi">
-      <label class="chonso">Chia thành <input type="number" id="soNhom" min="1" max="${Math.max(1, hs.length)}" value="${soNhom}">
-        <select id="kieuNhom"><option value="nhom">nhóm</option><option value="ban">bạn mỗi nhóm</option></select></label>
-      <label class="chonso"><input type="checkbox" id="tronGT" ${tronGT ? 'checked' : ''}> Trộn đều nam nữ</label>
-      <button class="nut nut-xanh" id="nutChia">🧺 Chia nhóm</button>
-      ${nhomKQ ? '<button class="nut nut-trang nho" id="chepNhom">📋 Sao chép</button>' : ''}
-      <div class="luoinhom">${(nhomKQ || []).map((g, i) => { const m = MAU[i % MAU.length]; return `<div class="gionhom" style="--c:${m.c};--d:${m.n}"><h4>Nhóm ${i + 1} <small>(${g.length})</small></h4><ol>${g.map((h) => `<li>${esc(h.ten)}</li>`).join('')}</ol></div>`; }).join('')}</div></div>`;
-    $('#kieuNhom').value = kieuNhom;
-    $('#nutChia').onclick = () => {
-      soNhom = Math.max(1, parseInt($('#soNhom').value, 10) || 1); kieuNhom = $('#kieuNhom').value; tronGT = $('#tronGT').checked;
-      const k = kieuNhom === 'nhom' ? Math.min(soNhom, hs.length) : Math.max(1, Math.ceil(hs.length / soNhom));
-      const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      const thu = tronGT ? tron(hs.filter((h) => h.gt === 'Nam')).concat(tron(hs.filter((h) => h.gt !== 'Nam'))) : tron(hs);
-      const g = Array.from({ length: k }, () => []);
-      // rải lần lượt, bắt đầu từ nhóm đang ít người nhất để số người các nhóm lệch nhau tối đa 1
-      thu.forEach((h) => { let min = 0; g.forEach((x, i) => { if (x.length < g[min].length) min = i; }); g[min].push(h); });
-      nhomKQ = g; veNhom();
-    };
-    const c = $('#chepNhom'); if (c) c.onclick = () => chep(nhomKQ.map((g, i) => `Nhóm ${i + 1}: ` + g.map((h) => h.ten).join(', ')).join('\n'), 'Đã sao chép danh sách nhóm');
+  function phaoBong(cv) {
+    const g = cv.getContext('2d'); let W, H, chay = true, hat = [], ten = [], t0 = 0;
+    const co = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; co(); addEventListener('resize', co);
+    const MAUP = ['#FF8FB8', '#FFD45E', '#7FD3FF', '#B796FF', '#8CE99A', '#FFA07A', '#FFFFFF'];
+    function no(x, y) {
+      const c = MAUP[Math.floor(Math.random() * MAUP.length)], c2 = MAUP[Math.floor(Math.random() * MAUP.length)], n = 70 + Math.random() * 40;
+      for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 5.5; hat.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 1 + Math.random() * 2.4, c: i % 3 ? c : c2, l: 1, g: .012 + Math.random() * .012 }); }
+    }
+    function phong() { ten.push({ x: W * (0.12 + Math.random() * 0.76), y: H, vy: -(H / 75 + Math.random() * 4), dich: H * (0.12 + Math.random() * 0.3) }); }
+    function buoc(t) {
+      if (!chay) return;
+      if (t - t0 > 420) { phong(); if (Math.random() < .5) phong(); t0 = t; }
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      ten = ten.filter((r) => { r.y += r.vy; r.vy *= .985; g.fillStyle = '#FFF3C4'; g.beginPath(); g.arc(r.x, r.y, 2.6, 0, 7); g.fill(); if (r.y <= r.dich || r.vy > -1.2) { no(r.x, r.y); return false; } return true; });
+      hat = hat.filter((p) => { p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .06; p.l -= p.g; if (p.l <= 0) return false; g.globalAlpha = p.l; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill(); return true; });
+      g.globalAlpha = 1; requestAnimationFrame(buoc);
+    }
+    requestAnimationFrame(buoc); no(W * .3, H * .3); no(W * .7, H * .25);
+    return { dung() { chay = false; removeEventListener('resize', co); } };
   }
 
-  function veDiem() {
-    const hs = hsCC();
-    const ttTen = { '': 'Có mặt', p: 'Vắng có phép', k: 'Vắng không phép' };
-    const vang = hs.filter((h) => diem.get(h.ma || h.ten));
-    const p = vang.filter((h) => diem.get(h.ma || h.ten) === 'p'), k = vang.filter((h) => diem.get(h.ma || h.ten) === 'k');
-    const homnay = new Date().toLocaleDateString('vi-VN');
-    const tom = `Lớp ${ccLop} ngày ${homnay}: sĩ số ${hs.length}, có mặt ${hs.length - vang.length}, vắng ${vang.length}` +
-      (vang.length ? ` (${vang.map((h) => `${h.ten} – ${diem.get(h.ma || h.ten) === 'p' ? 'P' : 'K'}`).join('; ')})` : '') + '.';
-    $('#ccNoi').innerHTML = `<p class="goiy">Bấm vào tên để đổi: Có mặt → Vắng có phép → Vắng không phép. Điểm danh chỉ để xem và sao chép, không lưu lại.</p>
-      <div class="dsdiem">${hs.map((h, i) => { const t = diem.get(h.ma || h.ten) || ''; return `<div class="dongdiem ${t}" data-k="${esc(h.ma || h.ten)}"><span class="stt">${i + 1}</span><span class="tn">${esc(h.ten)}</span><span class="tt">${ttTen[t]}</span></div>`; }).join('')}</div>
-      <div class="tomtat">✅ ${esc(tom)}<br>Có phép: ${p.length} · Không phép: ${k.length}</div>
-      <p><button class="nut nut-xanh nho" id="chepDiem">📋 Sao chép kết quả</button> <button class="nut nut-trang nho" id="xoaDiem">↺ Điểm danh lại</button></p>`;
-    $$('.dongdiem').forEach((d) => (d.onclick = () => { const k2 = d.dataset.k; const t = diem.get(k2) || ''; const sau = t === '' ? 'p' : (t === 'p' ? 'k' : ''); sau ? diem.set(k2, sau) : diem.delete(k2); veDiem(); }));
-    $('#chepDiem').onclick = () => chep(tom, 'Đã sao chép kết quả điểm danh');
-    $('#xoaDiem').onclick = () => { hs.forEach((h) => diem.delete(h.ma || h.ten)); veDiem(); };
+  /* Nhạc vui: giai điệu Happy Birthday (dân gian, không bản quyền) phối nhẹ, lặp đến khi đóng */
+  function nhacVui() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return { dung() {} };
+    const a = new AC(); const tong = a.createGain(); tong.gain.value = 0.22; tong.connect(a.destination);
+    const vang = a.createDelay(); vang.delayTime.value = 0.18; const fb = a.createGain(); fb.gain.value = 0.22; vang.connect(fb).connect(vang); vang.connect(tong);
+    const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    function not(n, t, d, kieu, am) {
+      const o = a.createOscillator(), gg = a.createGain(); o.type = kieu; o.frequency.value = hz(n);
+      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(am, t + 0.015); gg.gain.exponentialRampToValueAtTime(0.0008, t + d);
+      o.connect(gg); gg.connect(tong); if (kieu === 'triangle') gg.connect(vang); o.start(t); o.stop(t + d + 0.05);
+    }
+    // [nốt MIDI, số phách]  (giọng Đô trưởng, 3/4)
+    const GIAI = [[67, .75], [67, .25], [69, 1], [67, 1], [72, 1], [71, 2], [67, .75], [67, .25], [69, 1], [67, 1], [74, 1], [72, 2],
+      [67, .75], [67, .25], [79, 1], [76, 1], [72, 1], [71, 1], [69, 2], [77, .75], [77, .25], [76, 1], [72, 1], [74, 1], [72, 2]];
+    const HOP = [[48, 52, 55], [43, 47, 50], [43, 47, 50], [48, 52, 55], [48, 52, 55], [41, 45, 48], [48, 52, 55], [43, 47, 50], [48, 52, 55]];
+    const PHACH = 0.36; let chay = true, hen;
+    function choi(t) {
+      let x = t + PHACH; // phách lấy đà
+      GIAI.forEach(([n, p]) => { not(n, x, p * PHACH * 1.1, 'triangle', .5); not(n + 12, x, .12, 'sine', .08); x += p * PHACH; });
+      // đệm: mỗi ô nhịp 3 phách – bass + hợp âm nảy
+      const soO = Math.ceil((x - t - PHACH) / (3 * PHACH));
+      for (let i = 0; i < soO; i++) {
+        const h = HOP[Math.min(i, HOP.length - 1)], b = t + PHACH + i * 3 * PHACH;
+        not(h[0] - 12, b, PHACH * 1.6, 'sine', .45);
+        [1, 2].forEach((k) => h.forEach((n) => not(n + 12, b + k * PHACH, .16, 'square', .035)));
+      }
+      // tiếng lắc leng keng
+      for (let y = t + PHACH; y < x; y += PHACH / 2) not(96 + (Math.random() * 5 | 0), y, .05, 'sine', .03);
+      return x + PHACH * 2;
+    }
+    function lap() { if (!chay) return; const het = choi(a.currentTime + 0.05); hen = setTimeout(lap, (het - a.currentTime) * 1000); }
+    if (a.state === 'suspended') a.resume();
+    lap();
+    return { dung() { chay = false; clearTimeout(hen); tong.gain.setTargetAtTime(0, a.currentTime, 0.05); setTimeout(() => a.close(), 300); } };
   }
 
-  /* ---------------- 8. So sánh file ---------------- */
+  /* ---------------- 5. So sánh file mới với danh sách đã lưu ---------------- */
+  let banMoi = null;
   async function soSanh(file) {
     if (!file || !D) return;
-    bao('Đang đọc bản cũ trên máy…');
-    let cu;
-    try { cu = await docFile(file); } catch (e) { bao('Không đọc được file bản cũ.'); return; }
-    if (!cu) { bao('File bản cũ không có trang danh sách phù hợp.'); return; }
+    bao('Đang đọc file mới trên máy…');
+    let moiDL;
+    try { moiDL = await docFile(file); } catch (e) { bao('Không đọc được file.'); return; }
+    if (!moiDL) { bao('File không có trang danh sách phù hợp.'); return; }
+    const cu = D;
     const khoa = (h) => h.ma || (bo(h.ten) + '|' + nsStr(h.ns));
-    const mCu = new Map(cu.hs.map((h) => [khoa(h), h])), mMoi = new Map(D.hs.map((h) => [khoa(h), h]));
-    const moi = D.hs.filter((h) => !mCu.has(khoa(h))).sort((a, b) => vnSo(a.lop, b.lop) || xepTen(a, b));
+    const mCu = new Map(cu.hs.map((h) => [khoa(h), h])), mMoi = new Map(moiDL.hs.map((h) => [khoa(h), h]));
+    const moi = moiDL.hs.filter((h) => !mCu.has(khoa(h))).sort((a, b) => vnSo(a.lop, b.lop) || xepTen(a, b));
     const mat = cu.hs.filter((h) => !mMoi.has(khoa(h))).sort((a, b) => vnSo(a.lop, b.lop) || xepTen(a, b));
-    const chuyen = D.hs.filter((h) => mCu.has(khoa(h)) && mCu.get(khoa(h)).lop !== h.lop).map((h) => ({ h, tu: mCu.get(khoa(h)).lop })).sort((a, b) => vnSo(a.h.lop, b.h.lop));
+    const chuyen = moiDL.hs.filter((h) => mCu.has(khoa(h)) && mCu.get(khoa(h)).lop !== h.lop).map((h) => ({ h, tu: mCu.get(khoa(h)).lop })).sort((a, b) => vnSo(a.h.lop, b.h.lop));
     const doiGV = [];
     const pcCu = new Map(cu.gv.map((p) => [p.lop, p]));
-    D.gv.forEach((p) => {
+    moiDL.gv.forEach((p) => {
       const c = pcCu.get(p.lop); if (!c) { if (pcCu.size) doiGV.push(`Lớp ${esc(p.lop)}: lớp mới trong bảng phân công`); return; }
       [['gvcn', 'GVCN'], ['gvbt', 'GVBT'], ['phong', 'Phòng']].forEach(([k, t]) => { if (bo(c[k]) !== bo(p[k])) doiGV.push(`Lớp ${esc(p.lop)} – ${t}: ${esc(c[k] || '(trống)')} <span class="mui">→</span> ${esc(p[k] || '(trống)')}`); });
     });
     const li = (a) => a.length ? `<ul>${a.join('')}</ul>` : '<p class="goiy">Không có.</p>';
+    banMoi = moiDL;
     $('#kqss').innerHTML = `
       <div class="khoiss"><h3>🌱 Học sinh mới (${moi.length})</h3>${li(moi.map((h) => `<li><b>${esc(h.ten)}</b> – lớp ${esc(h.lop)}${h.ma ? ` (${esc(h.ma)})` : ''}</li>`))}</div>
       <div class="khoiss"><h3>🦋 Chuyển lớp (${chuyen.length})</h3>${li(chuyen.map(({ h, tu }) => `<li><b>${esc(h.ten)}</b>: ${esc(tu)} <span class="mui">→</span> ${esc(h.lop)}</li>`))}</div>
       <div class="khoiss"><h3>🍂 Không còn trong danh sách mới (${mat.length})</h3>${li(mat.map((h) => `<li><b>${esc(h.ten)}</b> – lớp cũ ${esc(h.lop)}${h.ma ? ` (${esc(h.ma)})` : ''}</li>`))}</div>
-      <div class="khoiss"><h3>👩‍🏫 Thay đổi phân công (${doiGV.length})</h3>${li(doiGV.map((t) => `<li>${t}</li>`))}</div>`;
-    cu = null; // bỏ bản cũ khỏi bộ nhớ
+      <div class="khoiss"><h3>👩‍🏫 Thay đổi phân công (${doiGV.length})</h3>${li(doiGV.map((t) => `<li>${t}</li>`))}</div>
+      <p style="margin-top:18px"><button class="nut nut-xanh" id="dungBanMoi">💾 Dùng bản mới này thay danh sách đã lưu</button></p>`;
+    $('#dungBanMoi').onclick = () => {
+      if (!banMoi) return; D = banMoi; banMoi = null; const ok = window.DSLop && DSLop.luu(D); D.capNhat = new Date().toLocaleDateString('vi-VN');
+      $('#kqss').innerHTML = ''; batDau(); bao(ok ? 'Đã thay bằng danh sách mới' : 'Đã mở danh sách mới');
+    };
     $('#chonCu').value = '';
     bao('Đã so sánh xong');
   }
@@ -461,29 +571,28 @@
   /* ---------------- Sự kiện ---------------- */
   $('#chonfile').addEventListener('change', (e) => napFile(e.target.files[0]));
   $('#mokhac').onclick = () => $('#chonfile').click();
-  $('#xoadl').onclick = xoaDL;
+  $('#xoadl').onclick = quenMay;
+  $('#nutTQ').onclick = () => { const t = $('#tongquan'); t.hidden = !t.hidden; $('#nutTQ').classList.toggle('on', !t.hidden); };
   const vt = $('#vungtha');
   ['dragenter', 'dragover'].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); vt.classList.add('keo'); }));
   ['dragleave', 'drop'].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) vt.classList.remove('keo'); }));
-  document.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) napFile(f); });
+  document.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && !D) napFile(f); });
   $$('.canh').forEach((b) => (b.onclick = () => moTab(b.dataset.tab)));
   let hanTim; $('#otim').addEventListener('input', () => { clearTimeout(hanTim); hanTim = setTimeout(veTraCuu, 120); });
   $('#timgv').addEventListener('input', () => D && veGV());
   $('#khoiLop').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; khoiDangChon = b.dataset.k; veLop(); });
-  $('#luoiLop').addEventListener('click', (e) => { const b = e.target.closest('.olop'); if (!b) return; lopDangChon = b.dataset.lop; veLop(); $('#inLop').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('#luoiLop').addEventListener('click', (e) => { const b = e.target.closest('.olop[data-lop]'); if (!b) return; lopDangChon = b.dataset.lop; veLop(); $('#inLop').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#khoiGV').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; khoiGV = b.dataset.k; veGV(); });
   $('#snKhi').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; snKhi = b.dataset.k; veSN(); });
   $('#snThang').addEventListener('change', veSN);
-  $('#snPham').addEventListener('change', (e) => { snPham = e.target.value; e.target.dataset.daChon = '1'; veSN(); });
-  $('#ccLop').addEventListener('change', (e) => { ccLop = e.target.value; daGoi = []; nhomKQ = null; veCC(); });
-  $('#ccLoai').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ccLoai = b.dataset.k; veCC(); });
+  $('#snPham').addEventListener('change', (e) => { snPham = e.target.value; veSN(); });
+  $('#dssn').addEventListener('click', (e) => { const b = e.target.closest('.thesn'); if (!b) return; const x = snDs[+b.dataset.i]; if (x) chucMung(x.h, x.d); });
   $('#chonCu').addEventListener('change', (e) => soSanh(e.target.files[0]));
   document.addEventListener('click', (e) => {
     const l = e.target.closest('.nhanlop'); if (l) { const lop = D.lop.get(l.dataset.lop); khoiDangChon = lop ? lop.khoi : khoiDangChon; lopDangChon = l.dataset.lop; moTab('lop'); window.scrollTo({ top: $('#inLop').offsetTop - 20, behavior: 'smooth' }); return; }
     const m = e.target.closest('[data-chep]'); if (m) chep(m.dataset.chep, 'Đã sao chép mã ' + m.dataset.chep);
   });
-  // Rời trang: không giữ gì lại
-  window.addEventListener('pagehide', () => { D = null; });
+  if (tuMayNay()) batDau();
 
   /* ---------------- Nền vườn hoa 3D (vẽ bằng máy, không cần ảnh) ---------------- */
   function veVuon() {
