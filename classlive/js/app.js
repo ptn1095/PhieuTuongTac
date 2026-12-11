@@ -5,6 +5,7 @@ import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.j
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
 import { petPicker, petTag, pet, Garden, shortName } from './pets.js';
 import { fixedOrder } from './shuffle.js';
+import { pageCount } from './pdf.js';
 
 const app = $('#app');
 let view = null;
@@ -272,7 +273,12 @@ async function dashboard(tab) {
     const gui = JSON.parse(localStorage.getItem('nganhang_classlive') || 'null');
     if (gui && Array.isArray(gui.items) && gui.items.length) {
       localStorage.removeItem('nganhang_classlive');
-      const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: gui.items.map(i => ({ ...i, id: rid() })) });
+      const its = [];
+      for (const i of gui.items) {
+        if (i.type === 'pdfAll') { const n = await pageCount(i.src); for (let p = 1; p <= n; p++) its.push({ id: rid(), type: 'pdf', src: i.src, page: p, name: i.name || '' }); }
+        else its.push({ ...i, id: rid() });
+      }
+      const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: its });
       toast(`Đã tạo bài từ ${gui.nguon || 'Ngân hàng câu hỏi'} (${gui.items.filter(i => i.type === 'quiz').length} câu)`);
       location.hash = '#/gv/bai/' + l.id; return;
     }

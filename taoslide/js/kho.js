@@ -21,6 +21,7 @@
   const CH = 'cauhinh-thumuc';
   async function dongCH() { const { data: ss } = await sb.auth.getSession(); if (!ss.session) return null; const r = ok(await sb.from('ts_decks').select('id,deck').eq('owner', ss.session.user.id).eq('nguon', CH).order('created_at').limit(1)); return { uid: ss.session.user.id, r: r[0] || null }; }
   const api = {
+    async phien() { await init(); const { data: ss } = await sb.auth.getSession(); return ss.session ? { token: ss.session.access_token, uid: ss.session.user.id } : null; },
     async layCauHinh(khoa) { await init(); const d = await dongCH(); return d && d.r ? d.r.deck[khoa] || null : null; },
     async luuCauHinh(khoa, gt) {
       await init(); const d = await dongCH(); if (!d) return false;

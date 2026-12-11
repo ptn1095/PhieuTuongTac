@@ -125,3 +125,5 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 .rac-dau h2{margin:0 0 4px}.rac-ds{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .rac-dong{display:flex;gap:12px;align-items:center;border:1px solid var(--vien);border-radius:12px;padding:10px 12px}
 .rac-dong>div{flex:1}.rac-dong .ic{font-size:26px}
+.cai-dat{background:#F5F2FF;border:1px solid #DDD3FF;border-radius:12px;padding:10px 12px}.cai-dat ol{margin:6px 0;padding-left:20px;line-height:1.6}.cai-dat a{color:#5B21B6;font-weight:700}
+#clKq .ket a.nut{margin-left:6px}

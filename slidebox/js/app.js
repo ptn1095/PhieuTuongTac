@@ -131,14 +131,16 @@
     const nh = nhung(deck);
     $('gsXem').classList.toggle('hidden', !nh); $('dsSlide').classList.toggle('hidden', !!nh);
     document.querySelector('.hang-theme').classList.toggle('hidden', !!nh);
-    ['nutPrezi', 'nutSua', 'nutCL'].forEach(x => $(x).classList.toggle('hidden', !!nh));
+    ['nutPrezi', 'nutSua'].forEach(x => $(x).classList.toggle('hidden', !!nh));
+    $('nutCL').classList.toggle('hidden', !!(nh && !nh.office));
+    $('nutKieu').classList.toggle('hidden', !deck.gocFile); $('nutKieu').textContent = nh && nh.office ? '🪄 Xem kiểu SlideBox' : '📊 Xem đúng bản gốc';
     $('nutPptx').classList.toggle('hidden', !!(nh && nh.video));
     $('gsKhung').src = nh ? nh.embed : 'about:blank';
     $('gsKhung').setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
-    if (nh && !nh.video) $('taiNguyen').innerHTML = `🟨 Bài Google Slides cô tải lên. Bấm ▶ Trình chiếu để chiếu toàn màn hình${nh.pptx ? ', ⬇ Tải PowerPoint để lấy file về máy' : ''}. Mở bản gốc: ${lk(nh.url)}`;
+    if (nh && nh.gs !== 0 && !nh.video && !nh.office) $('taiNguyen').innerHTML = `🟨 Bài Google Slides cô tải lên. Bấm ▶ Trình chiếu để chiếu toàn màn hình${nh.pptx ? ', ⬇ Tải PowerPoint để lấy file về máy' : ''}. Mở bản gốc: ${lk(nh.url)}`;
     if (nh && nh.video) $('taiNguyen').innerHTML = `🎬 Video ${nh.yt ? 'YouTube' : 'Google Drive'} cô gắn vào SlideBox (không tốn chỗ lưu, chỉ lưu đường link). Bấm ▶ Trình chiếu để xem toàn màn hình. Link gốc: ${lk(nh.url)}`;
     const goc = deck.gocFile; $('nutGoc').classList.toggle('hidden', !goc); if (goc) { $('nutGoc').href = goc.url; $('nutGoc').textContent = '⬇ File gốc (' + (goc.ten || 'PowerPoint') + ')'; }
-    if (goc) $('taiNguyen').innerHTML = `📊 Bài PowerPoint cô tải lên (${esc(goc.ten || '')}). Máy đã đọc thành slide SlideBox: trình chiếu, Prezi, đổi phong cách, sang ClassLive được. Bấm ⬇ File gốc để tải lại đúng file của cô.`;
+    if (goc) $('taiNguyen').innerHTML = nh && nh.office ? `📊 Bài PowerPoint của cô (${esc(goc.ten || '')}) – hiện <b>đúng bản gốc</b>, giữ nguyên hình, chữ, hiệu ứng. ▶ Trình chiếu: toàn màn hình. 🎬 Sang ClassLive: mỗi slide thành một trang, giữ nguyên hình. Muốn đổi màu, Prezi: bấm 🪄 Xem kiểu SlideBox (bản gốc không bị sửa).` : `🪄 Đang xem bản <b>kiểu SlideBox</b> máy đọc từ file ${esc(goc.ten || '')} (đổi được phong cách, Prezi). File PowerPoint gốc vẫn giữ nguyên: bấm 📊 Xem đúng bản gốc.`;
     $('nutKH').href = '../kehoach/#/moi?' + new URLSearchParams({ nhom: deck.cuaco ? deck.cuaco.nhom : nhom.id, ten: deck.title }).toString(); $('kieuGoc').classList.toggle('hidden', !!deck.cuaco);
     veTheme(); veDS(); scrollTo(0, 0);
   }
@@ -187,7 +189,7 @@
   function tatChieu() { $('chieu').classList.add('hidden'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
   $('nutChieu').onclick = () => {
     const nh = nhung(deck);
-    if (nh && nh.video) { const k = $('gsKhung'); (k.requestFullscreen ? k.requestFullscreen() : Promise.reject()).catch(() => window.open(nh.present, '_blank', 'noopener')); return; }
+    if (nh && (nh.video || nh.office)) { const k = $('gsKhung'); (k.requestFullscreen ? k.requestFullscreen() : Promise.reject()).catch(() => window.open(nh.present, '_blank', 'noopener')); return; }
     if (nh) { window.open(nh.present, '_blank', 'noopener'); return; }
     batChieu(0);
   };
@@ -209,6 +211,7 @@
   // ---------- Prezi, PowerPoint, sửa thêm ----------
   $('nutPrezi').onclick = () => window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0 });
   $('nutPptx').onclick = async () => {
+    if (deck.gocFile && !deck.xemKieuSB) { location.href = deck.gocFile.url; return; }
     if (deck.gslide) { const l = nhung(deck); if (l.pptx) location.href = l.pptx; else bao('Link Google Slides dạng “Xuất bản lên web” không tải được PowerPoint. Cô mở bản gốc rồi chọn Tệp → Tải xuống nhé.', 7000); return; }
     const b = $('nutPptx'); b.disabled = true;
     try {
@@ -370,7 +373,8 @@
     if (dr) return { video: 1, url: u, embed: 'https://drive.google.com/file/d/' + dr[1] + '/preview', present: 'https://drive.google.com/file/d/' + dr[1] + '/view' };
     return null;
   }
-  const nhung = d => d.video ? vidLink(d.video.url) : d.gslide ? Object.assign({ url: d.gslide.url }, gsLink(d.gslide)) : null;
+  const officeLink = u => ({ office: 1, url: u, embed: 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(u), present: 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(u) });
+  const nhung = d => d.video ? vidLink(d.video.url) : d.gslide ? Object.assign({ url: d.gslide.url }, gsLink(d.gslide)) : d.gocFile && !d.xemKieuSB ? officeLink(d.gocFile.url) : null;
   function gsLink(g) {
     const pub = String(g.url).match(/presentation\/d\/e\/([\w-]+)/), m = String(g.url).match(/presentation\/d\/([\w-]{20,})/);
     if (pub) { const b = 'https://docs.google.com/presentation/d/e/' + pub[1]; return { embed: b + '/embed?start=false&loop=false', present: b + '/embed?start=true&loop=false', pptx: '' }; }
@@ -495,13 +499,71 @@
     if (coCuoi) items.push({ type: 'text', title: chu(cuoi.title) || 'Kết thúc', body: dongSlide(cuoi) });
     return { items, soCau };
   }
+  // hộp "Sang ClassLive": bài PowerPoint tải lên → giữ nguyên hình (PDF, trợ lý Google tự đổi) hoặc trang chữ như cũ
   $('nutCL').onclick = () => {
-    const { items, soCau } = sangCL(deck);
-    const title = (deck.cuaco ? '' : nhom.ten + ' – ') + deck.title;
-    if (!confirm(`Tạo bài giảng ClassLive “${title}”?\n${items.length - soCau} trang chữ + ${soCau} câu hỏi trắc nghiệm.\nCô sửa thêm được trong ClassLive.`)) return;
-    try { localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox' })); } catch (e) { return bao('Máy chưa cho lưu tạm, cô thử lại nhé.'); }
-    window.open('../classlive/#/gv', '_blank');
+    const goc = !!deck.gocFile, { items, soCau } = sangCL(deck);
+    $('clTen').value = (deck.cuaco ? '' : nhom.ten + ' – ') + deck.title;
+    $('clGoc').classList.toggle('hidden', !goc); $('clKq').innerHTML = '';
+    document.querySelector('input[name=clKieu][value=' + (goc ? 'pdf' : 'chu') + ']').checked = true;
+    $('clChuSo').textContent = `${items.length - soCau} trang chữ + ${soCau} câu hỏi trắc nghiệm`;
+    $('clCauSo').textContent = soCau ? ` + ${soCau} câu hỏi trắc nghiệm` : '';
+    $('clLink').value = CHD.troLyPdf || '';
+    veCLHop(); $('clHop').classList.remove('hidden');
   };
+  function veCLHop() {
+    const pdf = deck.gocFile && document.querySelector('input[name=clKieu]:checked').value === 'pdf';
+    $('clCaiDat').classList.toggle('hidden', !pdf || !!(deck.pdfFile || CHD.troLyPdf));
+    $('clDaCo').textContent = pdf && deck.pdfFile ? '✅ Bài này đã có bản PDF, máy dùng lại luôn.' : pdf && CHD.troLyPdf ? '🤖 Trợ lý Google sẽ đổi PowerPoint ra PDF (khoảng 10–30 giây).' : '';
+  }
+  document.querySelectorAll('input[name=clKieu]').forEach(r => r.onchange = veCLHop);
+  $('clDong').onclick = () => $('clHop').classList.add('hidden');
+  $('clLuuLink').onclick = () => {
+    const v = $('clLink').value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)) return clKq('Link chưa đúng. Link trợ lý có dạng https://script.google.com/macros/s/…/exec', 1);
+    CHD.troLyPdf = v; luuCH(); veCLHop(); clKq('Đã lưu link trợ lý. Cô bấm 🎬 Tạo bài ClassLive nhé.');
+  };
+  const clKq = (t, loi, html) => { $('clKq').innerHTML = `<div class="${loi ? 'loi' : 'ket'}">${html ? t : esc(t)}</div>`; };
+  async function luuDeckMang(d) { const x = JSON.parse(JSON.stringify(d)); delete x.cuaco; delete x.xemKieuSB; const r = await KHO.luu(x, themeId); d.id = r.id; }
+  async function layPdf() {
+    if (deck.pdfFile) return deck.pdfFile.url;
+    const f = $('clPdf').files[0];
+    if (f) { dangLam('Đang cất file PDF…'); const url = await KHO.taiTep(f, 'slidebox'); deck.pdfFile = { url, luc: Date.now(), tu: 'tay' }; await luuDeckMang(deck); return url; }
+    if (!CHD.troLyPdf) throw new Error('Cô cài trợ lý đổi PDF (dán link ở trên) hoặc chọn file PDF tự xuất nhé.');
+    const ph = KHO && await KHO.phien(); if (!ph) throw new Error('Cô đăng nhập ClassLive trước nhé (nút ⬆ Tải bài / video có sẵn lên có ô đăng nhập).');
+    dangLam('🤖 Google đang đổi PowerPoint ra PDF… (10–30 giây)');
+    const path = `${ph.uid}/slidebox/pdf-${Date.now().toString(36)}.pdf`;
+    const r = await fetch(CHD.troLyPdf, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pptx: deck.gocFile.url, token: ph.token, path }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.loi || 'Trợ lý chưa đổi được.');
+    deck.pdfFile = { url: j.url, luc: Date.now(), tu: 'google' };
+    try { await luuDeckMang(deck); } catch (e) { console.warn('Chưa ghi nhớ bản PDF', e); }
+    return j.url;
+  }
+  $('clTao').onclick = async () => {
+    const b = $('clTao'); b.disabled = true;
+    const title = $('clTen').value.trim() || deck.title, pdf = deck.gocFile && document.querySelector('input[name=clKieu]:checked').value === 'pdf';
+    try {
+      let items;
+      if (pdf) { const url = await layPdf(); items = [{ type: 'pdfAll', src: url, name: deck.gocFile.ten || '' }, ...sangCL(deck).items.filter(i => i.type === 'quiz')]; }
+      else items = sangCL(deck).items;
+      dangLam('');
+      localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox' }));
+      clKq('✅ Xong! <a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a> <span class="nho">ClassLive tự tạo bài giảng mới, cô sửa thêm được ở đó.</span>', 0, 1);
+    } catch (e) { dangLam(''); console.error(e); clKq('Chưa tạo được: ' + (e.message || e), 1); }
+    b.disabled = false;
+  };
+  $('nutKieu').onclick = () => { deck.xemKieuSB = !deck.xemKieuSB; const y = scrollY; const id = deck.cuaco ? 'cuaco-' + deck.cuaco.k : deck.id; moBaiHienTai(); scrollTo(0, y); };
+  function moBaiHienTai() {
+    const nh = nhung(deck);
+    $('gsXem').classList.toggle('hidden', !nh); $('dsSlide').classList.toggle('hidden', !!nh);
+    document.querySelector('.hang-theme').classList.toggle('hidden', !!nh);
+    $('nutPrezi').classList.toggle('hidden', !!nh);
+    $('nutKieu').textContent = nh ? '🪄 Xem kiểu SlideBox' : '📊 Xem đúng bản gốc';
+    $('gsKhung').src = nh ? nh.embed : 'about:blank';
+    const goc = deck.gocFile;
+    $('taiNguyen').innerHTML = nh ? `📊 Bài PowerPoint của cô (${esc(goc.ten || '')}) – hiện <b>đúng bản gốc</b>, giữ nguyên hình, chữ, hiệu ứng. ▶ Trình chiếu: toàn màn hình. 🎬 Sang ClassLive: mỗi slide thành một trang, giữ nguyên hình. Muốn đổi màu, Prezi: bấm 🪄 Xem kiểu SlideBox (bản gốc không bị sửa).` : `🪄 Đang xem bản <b>kiểu SlideBox</b> máy đọc từ file ${esc(goc.ten || '')} (đổi được phong cách, Prezi). File PowerPoint gốc vẫn giữ nguyên: bấm 📊 Xem đúng bản gốc.`;
+    if (!nh) { veTheme(); veDS(); }
+  }
 
   // ---------- Tab ----------
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {

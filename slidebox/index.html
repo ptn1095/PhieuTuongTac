@@ -60,6 +60,7 @@
       <button class="nut phu" id="nutSua" type="button" title="Mở bài trong Tạo slide để sửa thêm">✏️ Sửa thêm</button>
       <a class="nut phu" id="nutKH" href="../kehoach/" target="_blank" rel="noopener" title="Mở kế hoạch dạy học của bài này (chưa có thì tạo mới, máy tự gắn slide, trò chơi, phiếu…)">🗓️ Kế hoạch dạy học</a>
       <button class="nut tim" id="nutCL" type="button" title="Tạo bài giảng ClassLive từ bài này: mỗi mục một trang chữ, kèm câu hỏi trắc nghiệm">🎬 Sang ClassLive</button>
+      <button class="nut phu hidden" id="nutKieu" type="button"></button>
       <a class="nut phu hidden" id="nutGoc" href="#" target="_blank" rel="noopener">⬇ File gốc</a>
       <button class="nut phu" id="nutGo" type="button" title="Chuyển bài vào thùng rác (lấy lại được trong 60 ngày)">🗑 Xoá</button>
     </div>
@@ -77,6 +78,30 @@
 
 <div id="chieu" class="hidden"><div class="vung" id="chieuVung"></div><div class="tien" id="tien"></div><div class="dk"><button id="cTruoc" type="button">‹</button><button id="cThoat" type="button">Thoát (Esc)</button><button id="cSau" type="button">›</button></div></div>
 <div id="menuTM" class="menu-tm hidden"></div>
+<div id="clHop" class="hop hidden" role="dialog" aria-modal="true" aria-labelledby="clTieuDe">
+  <div class="hop-trong">
+    <h2 id="clTieuDe">🎬 Sang ClassLive</h2>
+    <label>Tên bài giảng ClassLive <input id="clTen" type="text"></label>
+    <div id="clGoc" class="loai-tl">
+      <label><input type="radio" name="clKieu" value="pdf"> 📊 Giữ nguyên hình từng slide<span id="clCauSo"></span></label>
+      <label><input type="radio" name="clKieu" value="chu"> 📝 Trang chữ + câu hỏi (<span id="clChuSo"></span>)</label>
+    </div>
+    <p class="nho" id="clDaCo"></p>
+    <div id="clCaiDat" class="hidden cai-dat">
+      <b>🤖 Cài trợ lý đổi PDF (một lần duy nhất)</b>
+      <p class="nho">Trình duyệt không tự đổi PowerPoint ra PDF đúng hình được, nên nhờ Google Drive của cô đổi giúp. Cài 1 lần, về sau bấm là tự đổi.</p>
+      <ol class="nho">
+        <li>Mở <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → Dự án mới</a>, xoá mã mẫu, dán toàn bộ <a href="https://github.com/ptn1095/PhieuTuongTac/blob/main/tools/DoiPdf.gs" target="_blank" rel="noopener">mã trợ lý này</a> (bấm biểu tượng sao chép ở góc file), bấm 💾 Lưu.</li>
+        <li>Chọn hàm <b>thu</b> → bấm ▶ Chạy → cho phép quyền (Google hỏi 1 lần).</li>
+        <li>Triển khai → Tùy chọn triển khai mới → ⚙ Ứng dụng web → Thực thi: <b>Tôi</b>; Ai có quyền: <b>Bất kỳ ai</b> → Triển khai → chép link kết thúc bằng <b>/exec</b>.</li>
+      </ol>
+      <div class="hang-o"><input id="clLink" type="url" placeholder="Dán link trợ lý …/exec"><button class="nut" id="clLuuLink" type="button">Lưu link</button></div>
+      <p class="nho">Hoặc cô tự xuất PDF từ PowerPoint (Tệp → Lưu thành → PDF) rồi chọn ở đây: <input id="clPdf" type="file" accept=".pdf,application/pdf"></p>
+    </div>
+    <div id="clKq"></div>
+    <div class="hang"><button class="nut tim" id="clTao" type="button">🎬 Tạo bài ClassLive</button><button class="nut phu" id="clDong" type="button">Đóng</button></div>
+  </div>
+</div>
 <div id="tlHop" class="hop hidden" role="dialog" aria-modal="true" aria-labelledby="tlTieuDe">
   <div class="hop-trong">
     <h2 id="tlTieuDe">⬆ Tải bài / video có sẵn lên SlideBox</h2>
