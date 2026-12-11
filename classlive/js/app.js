@@ -275,7 +275,12 @@ async function dashboard(tab) {
       localStorage.removeItem('nganhang_classlive');
       const its = [];
       for (const i of gui.items) {
-        if (i.type === 'pdfAll') { const n = await pageCount(i.src); for (let p = 1; p <= n; p++) its.push({ id: rid(), type: 'pdf', src: i.src, page: p, name: i.name || '' }); }
+        if (i.type === 'pdfAll') {
+          // mỗi trang PDF một slide; câu hỏi của trang nào chèn ngay sau trang đó (thừa thì để cuối)
+          const n = await pageCount(i.src), sau = i.sau || {};
+          for (let p = 1; p <= n; p++) { its.push({ id: rid(), type: 'pdf', src: i.src, page: p, name: i.name || '' }); (sau[p] || []).forEach(q => its.push({ ...q, id: rid() })); }
+          Object.keys(sau).filter(p => +p > n).sort((a, b) => a - b).forEach(p => sau[p].forEach(q => its.push({ ...q, id: rid() })));
+        }
         else its.push({ ...i, id: rid() });
       }
       const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: its });

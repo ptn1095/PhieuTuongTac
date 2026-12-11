@@ -127,3 +127,4 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 .rac-dong>div{flex:1}.rac-dong .ic{font-size:26px}
 .cai-dat{background:#F5F2FF;border:1px solid #DDD3FF;border-radius:12px;padding:10px 12px}.cai-dat ol{margin:6px 0;padding-left:20px;line-height:1.6}.cai-dat a{color:#5B21B6;font-weight:700}
 #clKq .ket a.nut{margin-left:6px}
+.hop-trong label.hang-chon{flex-direction:row;align-items:flex-start;gap:8px;font-weight:700}.hang-chon input{margin-top:4px}

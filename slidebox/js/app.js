@@ -483,17 +483,60 @@
     return L.filter(Boolean).join('\n');
   }
   const cauQ = c => ({ type: 'quiz', q: c.q, o: c.o.slice(0, 4), a: c.a != null && c.a < 4 ? c.a : 0, why: c.why || '', points: 10, time: 30 });
-  function sangCL(d) {
+  // ----- câu hỏi cho từng slide: có sẵn trong bài → ngân hàng câu hỏi (khớp từ khoá) → máy tự soạn từ chữ trong slide -----
+  const NH_TEP = id => /^tin\d$/.test(id) ? 'tin-' + id.slice(3) : /^cn\d$/.test(id) ? 'cn-' + id.slice(2) : (id === 'scratch' || id === 'minecraft') ? 'tin-cd' : '';
+  const nhCache = {};
+  function taiNH(id) {
+    const f = NH_TEP(id); if (!f) return Promise.resolve([]);
+    if (!nhCache[f]) nhCache[f] = fetch('../nganhang/kho/' + f + '.json').then(r => r.json()).then(ds => ds.filter(c => c.loai === 'tn' && Array.isArray(c.o) && c.o.length > 1 && c.a >= 0 && c.a < Math.min(4, c.o.length))).catch(() => []);
+    return nhCache[f];
+  }
+  const TU_BO = new Set('cac cua cho khi nao duoc mot nhung trong voi khong the bai nay thi tra hay hoac theo nhu sau truoc day cung rat nhieu dung sai dau dong thuc hien chon nhat ket qua lay hai mot moi lan nhan vao ten cach dung gom biet sau'.split(' '));
+  const tuKhoa = t => new Set(window.TS_ICONS.boDau(String(t || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !TU_BO.has(w)));
+  const dongChu = s => dongSlide(s).split('\n').map(x => x.replace(/\b[a-z]+[A-Z][A-Za-z]*\b\s*/g, '').replace(/^\s*(?:[•–-]|\d+[.)])\s*/, '').replace(/:$/, '').trim()).filter(x => x.length >= 6 && x.length <= 140 && /\p{L}{2}/u.test(x));
+  const tron = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  async function cauTheoSlide(d, tuThem) {
+    const S = d.slides, nh = tuThem ? await taiNH(d.cuaco ? d.cuaco.nhom : nhom.id) : [], dong = S.map(dongChu), dung = new Set();
+    const nhKw = nh.map(c => tuKhoa(c.q + ' ' + c.o.join(' '))), nhKwQ = nh.map(c => tuKhoa(c.q));
+    const dem = { san: 0, nh: 0, tu: 0 };
+    const laCuoi = i => S[i].type === 'end' || /^(Kết thúc giờ học|Trước khi ra về|Cảm ơn|Nội dung chính|Mục tiêu|Dặn dò)/i.test(chu(S[i].title));
+    const ra = S.map((s, i) => {
+      const q = [];
+      if (s.type === 'quiz' && s.quiz) { const o = s.quiz.opts || s.quiz.o || []; if (o.length >= 2) q.push(cauQ({ q: s.quiz.q, o, a: s.quiz.ans != null ? s.quiz.ans : s.quiz.a })); }
+      (s.cau || []).forEach(c => { if (c.o && c.o.length >= 2) q.push(cauQ(c)); });
+      dem.san += q.length;
+      if (q.length || !tuThem || i === 0 || s.type === 'cover' || s.type === 'agenda' || s.type === 'section' || laCuoi(i) || !dong[i].length) return q;
+      const ten = chu(s.title).replace(/^\d+[.)]\s*/, '');
+      // 1) ngân hàng câu hỏi: câu có nhiều từ khoá trùng với slide nhất
+      const kw = tuKhoa(ten + ' ' + dong[i].join(' '));
+      let tot = -1, diem = 0;
+      const kwTen = tuKhoa(ten);   // câu hỏi phải nói về tên mục, trùng ≥ 3 từ khoá và ≥ 30% từ khoá của câu
+      nh.forEach((c, k) => { if (dung.has(k)) return; let sc = 0, ct = 0; nhKw[k].forEach(w => { if (kw.has(w)) sc++; }); nhKwQ[k].forEach(w => { if (kwTen.has(w)) ct++; }); if (!ct || sc < 3 || sc / nhKw[k].size < .3) return; if (sc + ct > diem) { diem = sc + ct; tot = k; } });
+      if (tot >= 0) { dung.add(tot); q.push(Object.assign(cauQ(nh[tot]), { from: 'nganhang' })); dem.nh++; return q; }
+      // 2) máy tự soạn: ý nào thuộc phần này (đáp án lấy từ slide này, phương án nhiễu lấy từ slide khác)
+      if (!ten) return q;
+      const khac = tron(dong.flatMap((L, j) => j !== i && j > 0 && !laCuoi(j) ? L : []).filter(x => !dong[i].includes(x)));
+      const nhieu = [...new Set(khac)].slice(0, 3);
+      if (!nhieu.length) return q;
+      const dap = dong[i][Math.floor(Math.random() * dong[i].length)], o = tron([dap, ...nhieu]);
+      q.push({ type: 'quiz', q: `Ý nào thuộc phần “${ten}”?`, o, a: o.indexOf(dap), why: `Ý đúng: ${dap}`, points: 10, time: 30, from: 'tu-soan' }); dem.tu++;
+      return q;
+    });
+    return { ra, dem };
+  }
+  function sangCL(d, cauSlide) {
     const items = []; let soCau = 0;
     const tenMon = d.cuaco ? (DS.nhom.find(n => n.id === d.cuaco.nhom) || {}).ten : nhom.ten;
     const cuoi = d.slides[d.slides.length - 1], coCuoi = cuoi && (cuoi.type === 'end' || /^(Kết thúc giờ học|Trước khi ra về)/i.test(cuoi.title || ''));
     d.slides.forEach((s, i) => {
       if (coCuoi && i === d.slides.length - 1) return;
-      if (s.type === 'quiz' && s.quiz) { const o = s.quiz.opts || s.quiz.o || []; if (o.length >= 2) { items.push(cauQ({ q: s.quiz.q, o, a: s.quiz.ans != null ? s.quiz.ans : s.quiz.a })); soCau++; } return; }
+      const cq = cauSlide ? cauSlide[i] || [] : null;
+      if (s.type === 'quiz' && s.quiz) { const o = s.quiz.opts || s.quiz.o || []; if (cq) { items.push(...cq); soCau += cq.length; } else if (o.length >= 2) { items.push(cauQ({ q: s.quiz.q, o, a: s.quiz.ans != null ? s.quiz.ans : s.quiz.a })); soCau++; } return; }
       if (s.type === 'cover') { items.push({ type: 'text', title: s.title || d.title, body: [s.kicker || tenMon, s.sub].filter(Boolean).join('\n') }); return; }
       const body = dongSlide(s);
       if (s.title || body) items.push({ type: 'text', title: chu(s.title) || d.title, body });
-      (s.cau || []).forEach(c => { if (c.o && c.o.length >= 2) { items.push(cauQ(c)); soCau++; } });
+      if (cq) { items.push(...cq); soCau += cq.length; }
+      else (s.cau || []).forEach(c => { if (c.o && c.o.length >= 2) { items.push(cauQ(c)); soCau++; } });
     });
     if (!soCau && d.cauNH) d.cauNH.forEach(c => { if (c.o && c.o.length >= 2) { items.push(cauQ(c)); soCau++; } });
     if (coCuoi) items.push({ type: 'text', title: chu(cuoi.title) || 'Kết thúc', body: dongSlide(cuoi) });
@@ -551,11 +594,17 @@
     const title = $('clTen').value.trim() || deck.title, pdf = deck.gocFile && document.querySelector('input[name=clKieu]:checked').value === 'pdf';
     try {
       let items;
-      if (pdf) { const url = await layPdf(); items = [{ type: 'pdfAll', src: url, name: deck.gocFile.ten || '' }, ...sangCL(deck).items.filter(i => i.type === 'quiz')]; }
-      else items = sangCL(deck).items;
+      const { ra, dem } = await cauTheoSlide(deck, $('clTuCau').checked);
+      if (pdf) {
+        const url = await layPdf(), sau = {};
+        ra.forEach((q, i) => { if (q.length) sau[i + 1] = q; });   // trang PDF thứ i+1 = slide thứ i+1 của file gốc
+        items = [{ type: 'pdfAll', src: url, name: deck.gocFile.ten || '', sau }];
+      } else items = sangCL(deck, ra).items;
+      if (!dem.san && !dem.nh && !dem.tu && deck.cauNH) items.push(...deck.cauNH.filter(c => c.o && c.o.length >= 2).map(cauQ));
       dangLam('');
       localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox' }));
-      clKq('✅ Xong! <a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a> <span class="nho">ClassLive tự tạo bài giảng mới, cô sửa thêm được ở đó.</span>', 0, 1);
+      const tong = dem.san + dem.nh + dem.tu, chiTiet = [dem.san ? dem.san + ' câu có sẵn trong bài' : '', dem.nh ? dem.nh + ' câu từ Ngân hàng câu hỏi' : '', dem.tu ? dem.tu + ' câu máy tự soạn' : ''].filter(Boolean).join(', ');
+      clKq(`✅ Xong! ${tong ? `Có ${tong} câu trắc nghiệm chèn sau các trang (${chiTiet}).` : ''} <a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a> <span class="nho">ClassLive tự tạo bài giảng mới; câu hỏi nào chưa ưng cô sửa, xoá hoặc kéo đổi chỗ ở đó.${dem.tu ? ' Câu máy tự soạn có dạng “Ý nào thuộc phần …?”, cô xem lại nhé.' : ''}</span>`, 0, 1);
     } catch (e) { dangLam(''); console.error(e); clKq('Chưa tạo được: ' + (e.message || e), 1); }
     b.disabled = false;
   };
