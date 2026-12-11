@@ -240,8 +240,10 @@ async function dashboard(tab) {
     <div class="glass newcard" id="nq">${glass('text', GR.rose, 64)}<div><h3>Tạo bộ câu hỏi</h3><div class="muted" style="font-size:14px">Tải lên tệp Excel / Word theo mẫu – thành câu hỏi trắc nghiệm</div></div></div>
   </div>
   <h2 class="sech">📚 Bài giảng đã tạo & trình chiếu <span class="muted" style="font-size:15px;font-weight:600">${groups.length} bài</span></h2>
-  ${groups.length ? `<div class="grid">${groups.map(g => { const l = g.l, k = kinds(l); return `<div class="glass lec">
-      <div class="th">${glass(k.zoom ? 'zoom' : k.pdf ? 'folder' : 'text', k.zoom ? GR.grape : GR.sea, 80)}<button class="btn sm ghost icon lecdel" data-del="${g.ids.join(',')}" title="Xoá">${ic('trash', 18)}</button></div>
+  <div class="glass tmbar" id="tmbar"></div>
+  <div id="tmrong" class="glass empty hidden">Thư mục này chưa có bài nào. Cô kéo thẻ bài giảng thả vào tên thư mục (hoặc bấm 📁 trên thẻ) để xếp vào.</div>
+  ${groups.length ? `<div class="grid" id="lecgrid">${groups.map((g, gi) => { const l = g.l, k = kinds(l); return `<div class="glass lec" draggable="true" data-g="${gi}">
+      <div class="th">${glass(k.zoom ? 'zoom' : k.pdf ? 'folder' : 'text', k.zoom ? GR.grape : GR.sea, 80)}<span class="lectmten hidden" data-tmten="${gi}"></span><button class="btn sm ghost icon lecfold" data-tmnut="${gi}" title="Xếp vào thư mục">📁</button><button class="btn sm ghost icon lecdel" data-del="${g.ids.join(',')}" title="Xoá">${ic('trash', 18)}</button></div>
       <h3>${esc(l.title)}</h3>
       <div class="muted" style="font-size:13px">${(l.items || []).length} slide${k.quiz ? ` • ${k.quiz} câu hỏi` : ''}${k.zoom ? ` • ${k.zoom} bài zoom` : ''}</div>
       ${when(g)}
@@ -280,6 +282,59 @@ async function dashboard(tab) {
     if (await confirmBox(ids.length > 1 ? `Xoá bài giảng này (gồm ${ids.length} bản đã mở)?` : 'Xoá bài giảng này?', 'Xoá', 'danger')) { for (const id of ids) await Store.deleteLecture(id); dashboard('bai'); }
   });
   $$('[data-live]').forEach(b => b.onclick = async () => startLive(await Store.getLecture(b.dataset.live)));
+  thuMucBai(groups);
+}
+
+// THƯ MỤC cô tự tạo cho bài giảng: kéo thả thẻ bài vào thư mục (lưu cùng tài khoản, máy nào cũng thấy)
+async function thuMucBai(groups) {
+  const bar = $('#tmbar'); if (!bar) return;
+  let CH = { thuMuc: [], sua: 0 };
+  try { CH = Object.assign(CH, (await Store.getCauHinh('classlive')) || {}); } catch (e) { }
+  let chon = localStorage.getItem('classlive:thumuc') || '';
+  if (chon && !CH.thuMuc.some(f => f.id === chon)) chon = '';
+  const luu = () => { CH.sua = Date.now(); localStorage.setItem('classlive:thumuc', chon); Store.setCauHinh('classlive', CH).catch(e => console.warn(e)); };
+  const cua = g => CH.thuMuc.find(f => g.ids.some(i => f.bai.includes(i)));
+  const tao = () => { const t = (prompt('Tên thư mục mới (ví dụ: Lớp 3 – Học kì 1, Ôn tập, Scratch…):') || '').trim(); if (!t) return null; const f = { id: 'tm' + Date.now().toString(36), ten: t.slice(0, 60), bai: [] }; CH.thuMuc.push(f); return f; };
+  const xep = (g, fid) => { CH.thuMuc.forEach(f => { f.bai = f.bai.filter(i => !g.ids.includes(i)); }); const f = CH.thuMuc.find(x => x.id === fid); if (f) f.bai.push(...g.ids); luu(); ve(); toast(f ? `Đã xếp vào thư mục “${f.ten}”` : 'Đã bỏ ra khỏi thư mục'); };
+  function ve() {
+    const n = f => groups.filter(g => g.ids.some(i => f.bai.includes(i))).length, cur = CH.thuMuc.find(f => f.id === chon);
+    bar.innerHTML = `<button class="tmc${chon ? '' : ' on'}" data-tm="">📚 Tất cả <i>${groups.length}</i></button>${CH.thuMuc.map(f => `<button class="tmc${chon === f.id ? ' on' : ''}" data-tm="${f.id}">📁 ${esc(f.ten)} <i>${n(f)}</i></button>`).join('')}<button class="tmc moi" data-moi="1">＋ Thư mục mới</button>${cur ? `<span class="tmsua"><button data-dt="1">✏️ Đổi tên</button><button data-xt="1">✖ Xoá thư mục</button></span>` : ''}<span class="muted tmgoi">Kéo thẻ bài giảng thả vào thư mục để xếp theo chủ đề.</span>`;
+    let hien = 0;
+    groups.forEach((g, gi) => {
+      const el = document.querySelector(`.lec[data-g="${gi}"]`); if (!el) return;
+      const f = cua(g), ok = !chon || (f && f.id === chon); el.classList.toggle('hidden', !ok); if (ok) hien++;
+      const t = el.querySelector('[data-tmten]'); t.textContent = f ? '📁 ' + f.ten : ''; t.classList.toggle('hidden', !f);
+    });
+    $('#tmrong').classList.toggle('hidden', !(chon && !hien));
+  }
+  bar.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.moi) { const f = tao(); if (f) { chon = f.id; luu(); ve(); } return; }
+    if (b.dataset.dt) { const f = CH.thuMuc.find(x => x.id === chon); const t = f && (prompt('Tên mới cho thư mục:', f.ten) || '').trim(); if (t) { f.ten = t.slice(0, 60); luu(); ve(); } return; }
+    if (b.dataset.xt) { const f = CH.thuMuc.find(x => x.id === chon); if (f && confirm(`Xoá thư mục “${f.ten}”?\nBài giảng bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.`)) { CH.thuMuc = CH.thuMuc.filter(x => x !== f); chon = ''; luu(); ve(); } return; }
+    if (b.dataset.tm != null) { chon = b.dataset.tm; localStorage.setItem('classlive:thumuc', chon); ve(); }
+  };
+  let keo = null;
+  $$('.lec[data-g]').forEach(el => {
+    el.addEventListener('dragstart', e => { keo = groups[+el.dataset.g]; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', el.dataset.g); el.classList.add('keo'); document.body.classList.add('dangkeo'); });
+    el.addEventListener('dragend', () => { el.classList.remove('keo'); document.body.classList.remove('dangkeo'); setTimeout(() => { keo = null; }, 50); });
+  });
+  bar.addEventListener('dragover', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); bar.querySelectorAll('.tha').forEach(x => x !== b && x.classList.remove('tha')); b.classList.add('tha'); });
+  bar.addEventListener('dragleave', e => { const b = e.target.closest('[data-tm]'); if (b && !b.contains(e.relatedTarget)) b.classList.remove('tha'); });
+  bar.addEventListener('drop', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); b.classList.remove('tha'); const g = keo; keo = null; xep(g, b.dataset.tm); });
+  // nút 📁 trên thẻ (dùng được cả trên máy tính bảng / điện thoại)
+  const dongMenu = () => document.querySelectorAll('.tmmenu').forEach(x => x.parentNode.removeChild(x));
+  $$('[data-tmnut]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); const g = groups[+b.dataset.tmnut], f = cua(g);
+    dongMenu();
+    const m = document.createElement('div'); m.className = 'tmmenu glass';
+    m.innerHTML = `<b>Xếp vào thư mục</b>${CH.thuMuc.map(x => `<button data-v="${x.id}"${f === x ? ' class="on"' : ''}>📁 ${esc(x.ten)}</button>`).join('')}${f ? '<button data-v="">↩ Bỏ khỏi thư mục</button>' : ''}<button data-v="+">＋ Thư mục mới…</button>`;
+    const r = b.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - 250, r.left + scrollX - 200)) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
+    document.body.appendChild(m);
+    m.onclick = ev => { const x = ev.target.closest('button'); if (!x) return; dongMenu(); if (x.dataset.v === '+') { const nf = tao(); if (nf) xep(g, nf.id); } else xep(g, x.dataset.v); };
+    setTimeout(() => document.addEventListener('click', function an(ev) { if (!m.contains(ev.target)) { dongMenu(); document.removeEventListener('click', an); } }), 0);
+  });
+  ve();
 }
 
 export const rid = () => Math.random().toString(36).slice(2, 10);

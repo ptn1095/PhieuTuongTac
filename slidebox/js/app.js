@@ -60,15 +60,19 @@
     localStorage.setItem('slidebox_nhom', nhom.id);
     veNhom();
     const tg = nhom.bai.filter(b => b.co.zoom).length;
+    if (TMC && TMC !== 'rac' && !CHD.thuMuc.some(f => f.id === TMC && f.nhom === nhom.id)) TMC = '';
     $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – ${nhom.bai.length} bài${nhom.khoi ? '' : ' (chuyên đề)'}, mỗi bài: bìa (dòng Thứ… ngày… để cô điền), Nội dung chính, các mục kèm ghi nhớ, slide ${nhom.cap === 'th' ? '“Trước khi ra về”' : '“Kết thúc giờ học”'}. ${tg} bài có sẵn slide zoom của cô.`;
     await veBai();
   }
   async function veBai() {
     const decks = await taiNhom(nhom.id), q = TH && $('tim').value.trim().toLowerCase();
+    veThuMuc();
+    const box = $('dsBai'), rac = TMC === 'rac';
+    $('racBox').classList.toggle('hidden', !rac); $('cuaCo').classList.toggle('hidden', rac); box.classList.toggle('hidden', rac);
+    if (rac) { veRac(); return; }
     veCuaCo(q);
-    const box = $('dsBai');
-    const ds = decks.filter(d => !q || window.TS_ICONS.boDau(d.title).includes(window.TS_ICONS.boDau(q)));
-    if (!ds.length) { box.innerHTML = '<p class="nho">Không thấy bài nào.</p>'; return; }
+    const ds = decks.filter(d => trongLoc(d.id) && (!q || window.TS_ICONS.boDau(d.title).includes(window.TS_ICONS.boDau(q))));
+    if (!ds.length) { box.innerHTML = `<p class="nho">${TMC ? 'Thư mục này chưa có bài có sẵn nào. Cô kéo thẻ bài thả vào tên thư mục (hoặc bấm 📁 trên thẻ bài) để xếp vào.' : 'Không thấy bài nào.'}</p>`; return; }
     box.innerHTML = '';
     ds.forEach(d => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'bai';
@@ -77,22 +81,25 @@
       const ctx = { used: {}, docTitle: d.title, kicker: nhom.ten };
       const k = kieuBai(d.id);
       b.firstChild.appendChild(mkSlide(JSON.parse(JSON.stringify(d.slides[0])), 0, TH.doiMau(TH.byId(k.id), k.mau), ctx));
-      b.onclick = () => moBai(d.id);
+      trangTri(b, d.id, d.title, nhom.id);
+      b.onclick = e => { if (!e.target.closest('[data-tac]')) moBai(d.id); };
       box.appendChild(b);
     });
     vua(box);
   }
   function veCuaCo(q) {
     const box = $('cuaCo');
-    const ds = CUACO.filter(x => x.nhom === nhom.id && (!q || window.TS_ICONS.boDau(x.title).includes(window.TS_ICONS.boDau(q))));
+    const ds = CUACO.filter(x => x.nhom === nhom.id && trongLoc('cuaco-' + x.k) && (!q || window.TS_ICONS.boDau(x.title).includes(window.TS_ICONS.boDau(q))));
     box.innerHTML = `<h2>📂 Bài cô tự tạo – ${esc(nhom.ten)} <a href="../taoslide/">＋ Tạo từ giáo án rồi bấm “📦 Lưu vào SlideBox”</a> <a href="#" data-tailen="1">⬆ Tải PowerPoint / Google Slides / video có sẵn</a></h2>` + (ds.length ? '<div class="ds-bai"></div>' : '<p class="nho" style="margin:0">Chưa có bài nào. Cô bấm <b>⬆ Tải bài có sẵn lên</b> để đưa file PowerPoint / link Google Slides vào, hoặc ở “Tạo slide từ giáo án” bấm <b>📦 Lưu vào SlideBox</b> và chọn mục này.</p>');
     const tl = box.querySelector('[data-tailen]'); if (tl) tl.onclick = e => { e.preventDefault(); moTaiLen(); };
+    box.classList.toggle('hidden', !!TMC && !ds.length);
     if (!ds.length) return;
     const g = box.querySelector('.ds-bai');
     ds.forEach(x => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'bai';
       b.innerHTML = `<div class="anh" style="display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#FFE9C7,#D9F2F3)">${x.loai === 'gs' ? '🟨' : x.loai === 'video' ? '🎬' : x.loai === 'pptx' ? '📊' : '🪄'}</div><b>${esc(x.title)}</b><div class="huy"><span>${x.loai === 'gs' ? 'Google Slides' : x.loai === 'video' ? 'Video' : x.so + ' slide'}</span>${x.loai === 'pptx' ? '<span class="co">PowerPoint tải lên</span>' : ''}<span class="cua">${x.may ? '💻 Lưu trên máy này' : '☁ Lưu trên mạng'}</span></div>`;
-      b.onclick = () => moBai('cuaco-' + x.k);
+      trangTri(b, 'cuaco-' + x.k, x.title, x.nhom);
+      b.onclick = e => { if (!e.target.closest('[data-tac]')) moBai('cuaco-' + x.k); };
       g.appendChild(b);
     });
   }
@@ -120,7 +127,7 @@
     $('trangKho').classList.add('hidden'); $('trangXem').classList.remove('hidden');
     $('tenBai').textContent = nhom.ten + ' · ' + deck.title;
     $('taiNguyen').innerHTML = deck.cuaco ? `📂 Bài cô tự tạo ở “Tạo slide từ giáo án”, ${deck.cuaco.may ? 'đang lưu trên máy này' : 'đã lưu trên mạng'}. Muốn sửa: bấm ✏️ Sửa thêm, sửa xong bấm lại 📦 Lưu vào SlideBox.` : lk(deck.slides[0].note || '');
-    $('nutGo').classList.toggle('hidden', !deck.cuaco);
+    $('nutGo').classList.remove('hidden');
     const nh = nhung(deck);
     $('gsXem').classList.toggle('hidden', !nh); $('dsSlide').classList.toggle('hidden', !!nh);
     document.querySelector('.hang-theme').classList.toggle('hidden', !!nh);
@@ -219,15 +226,140 @@
     location.href = '../taoslide/?molai=1';
   };
 
-  $('nutGo').onclick = async () => {
-    const e = deck && deck.cuaco; if (!e) return;
-    if (!confirm('Gỡ bài "' + deck.title + '" khỏi SlideBox?\n' + (e.may ? 'Bài trên máy này sẽ bị xoá khỏi SlideBox.' : 'Bài vẫn còn trong mục Bài đang làm của Tạo slide.'))) return;
-    try {
-      if (e.may) localStorage.setItem('slidebox_cuaco', JSON.stringify(docMay().filter(x => x.k !== e.k)));
-      else await KHO.goSlideBox(e.k);
-      CUACO = CUACO.filter(x => x !== e); bao('Đã gỡ khỏi SlideBox.'); veKho();
-    } catch (er) { bao('Chưa gỡ được: ' + er.message); }
+  $('nutGo').onclick = () => {
+    if (!deck) return;
+    const id = deck.cuaco ? 'cuaco-' + deck.cuaco.k : deck.id;
+    vaoRac(id, deck.title, deck.cuaco ? deck.cuaco.nhom : nhom.id); veKho();
   };
+
+  // ---------- Thư mục (cô tự tạo, kéo thả bài vào) + Thùng rác (60 ngày) ----------
+  // lưu trên máy + lên mạng (cùng tài khoản ClassLive) để máy nào cũng thấy
+  const CHK = 'slidebox_cauhinh', NGAY = 864e5, HAN = 60;
+  const CH0 = () => ({ thuMuc: [], rac: {}, daXoa: [], sua: 0 });
+  const docCH = () => { try { return Object.assign(CH0(), JSON.parse(localStorage.getItem(CHK) || '{}')); } catch (e) { return CH0(); } };
+  let CHD = docCH(), TMC = localStorage.getItem('slidebox_thumuc') || '', chT;
+  function luuCH() {
+    CHD.sua = Date.now(); localStorage.setItem(CHK, JSON.stringify(CHD)); localStorage.setItem('slidebox_thumuc', TMC);
+    clearTimeout(chT); chT = setTimeout(() => KHO && KHO.luuCauHinh && KHO.luuCauHinh('slidebox', CHD).catch(e => console.warn('Chưa lưu thư mục lên mạng', e)), 500);
+  }
+  async function taiCH() {
+    try {
+      const m = KHO && KHO.layCauHinh && await Promise.race([KHO.layCauHinh('slidebox'), new Promise((_, no) => setTimeout(() => no(new Error('chậm')), 8000))]);
+      if (m && (m.sua || 0) > (CHD.sua || 0)) { CHD = Object.assign(CH0(), m); localStorage.setItem(CHK, JSON.stringify(CHD)); return true; }
+      if (CHD.sua && KHO && KHO.luuCauHinh && (!m || (m.sua || 0) < CHD.sua)) KHO.luuCauHinh('slidebox', CHD).catch(() => { });
+    } catch (e) { console.warn('SlideBox: chưa đọc được thư mục trên mạng', e); }
+    return false;
+  }
+  const anDi = id => !!CHD.rac[id] || CHD.daXoa.includes(id);
+  const tmCua = id => CHD.thuMuc.find(f => f.bai.includes(id));
+  function trongLoc(id) { if (anDi(id)) return false; if (!TMC) return true; const f = CHD.thuMuc.find(x => x.id === TMC); return !!f && f.bai.includes(id); }
+  const idNhom = () => nhom.bai.map(b => b.id).concat(CUACO.filter(x => x.nhom === nhom.id).map(x => 'cuaco-' + x.k));
+  function veThuMuc() {
+    const ids = idNhom().filter(i => !anDi(i)), fs = CHD.thuMuc.filter(f => f.nhom === nhom.id), nr = Object.keys(CHD.rac).length;
+    const chip = (tm, nd, so, cls) => `<button type="button" class="tm${TMC === tm ? ' chon' : ''}${cls ? ' ' + cls : ''}" data-tm="${tm}">${nd}${so != null ? ` <i>${so}</i>` : ''}</button>`;
+    const f = fs.find(x => x.id === TMC);
+    $('thuMuc').innerHTML = chip('', '📚 Tất cả', ids.length) + fs.map(x => chip(x.id, '📁 ' + esc(x.ten), x.bai.filter(i => ids.includes(i)).length)).join('')
+      + '<button type="button" class="tm moi" data-moi="1">＋ Thư mục mới</button>' + chip('rac', '🗑 Thùng rác', nr, 'rac')
+      + (f ? `<span class="tm-sua"><button type="button" data-doiten="1">✏️ Đổi tên</button><button type="button" data-xoatm="1">✖ Xoá thư mục</button></span>` : '')
+      + `<span class="nho tm-goi">${TMC === 'rac' ? '' : 'Kéo thẻ bài thả vào thư mục để xếp, thả vào 🗑 để xoá.'}</span>`;
+  }
+  function taoThuMuc(nhomId) {
+    const ten = (prompt('Tên thư mục mới (ví dụ: Ôn tập học kì 1, Chủ đề Internet…):') || '').trim(); if (!ten) return null;
+    const f = { id: 'tm' + Date.now().toString(36), ten: ten.slice(0, 60), nhom: nhomId, bai: [] }; CHD.thuMuc.push(f); luuCH(); return f;
+  }
+  function vaoThuMuc(id, tmId) {
+    CHD.thuMuc.forEach(f => { f.bai = f.bai.filter(i => i !== id); });
+    const f = CHD.thuMuc.find(x => x.id === tmId); if (f) f.bai.push(id);
+    luuCH(); veBai(); bao(f ? 'Đã xếp vào thư mục “' + f.ten + '”.' : 'Đã bỏ ra khỏi thư mục.');
+  }
+  function vaoRac(id, ten, nhomId) {
+    const e = id.startsWith('cuaco-') && CUACO.find(x => 'cuaco-' + x.k === id);
+    CHD.rac[id] = { luc: Date.now(), ten, nhom: nhomId, loai: e ? e.loai || 'tu' : '', may: e ? !!e.may : false };
+    luuCH(); bao('Đã chuyển “' + ten + '” vào 🗑 Thùng rác. Cô lấy lại được trong ' + HAN + ' ngày.', 5000);
+    if (!deck) veBai();
+  }
+  $('thuMuc').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.moi) { const f = taoThuMuc(nhom.id); if (f) { TMC = f.id; luuCH(); veBai(); } return; }
+    if (b.dataset.doiten) { const f = CHD.thuMuc.find(x => x.id === TMC); const t = f && (prompt('Tên mới cho thư mục:', f.ten) || '').trim(); if (t) { f.ten = t.slice(0, 60); luuCH(); veThuMuc(); } return; }
+    if (b.dataset.xoatm) { const f = CHD.thuMuc.find(x => x.id === TMC); if (f && confirm('Xoá thư mục “' + f.ten + '”?\nCác bài bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.')) { CHD.thuMuc = CHD.thuMuc.filter(x => x !== f); TMC = ''; luuCH(); veBai(); } return; }
+    if (b.dataset.tm != null) { TMC = b.dataset.tm; localStorage.setItem('slidebox_thumuc', TMC); veBai(); }
+  };
+  // kéo thả: thẻ bài → tên thư mục / Tất cả / Thùng rác
+  let keo = null;
+  $('thuMuc').addEventListener('dragover', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); $('thuMuc').querySelectorAll('.tha').forEach(x => x !== b && x.classList.remove('tha')); b.classList.add('tha'); });
+  $('thuMuc').addEventListener('dragleave', e => { const b = e.target.closest('[data-tm]'); if (b && !b.contains(e.relatedTarget)) b.classList.remove('tha'); });
+  $('thuMuc').addEventListener('drop', e => {
+    const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); b.classList.remove('tha');
+    const k = keo; keo = null;
+    if (b.dataset.tm === 'rac') vaoRac(k.id, k.ten, k.nhom); else vaoThuMuc(k.id, b.dataset.tm);
+  });
+  function trangTri(b, id, ten, nhomId) {
+    b.draggable = true; b.dataset.id = id;
+    b.addEventListener('dragstart', e => { keo = { id, ten, nhom: nhomId }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); b.classList.add('dang-keo'); document.body.classList.add('dang-keo-bai'); });
+    b.addEventListener('dragend', () => { b.classList.remove('dang-keo'); document.body.classList.remove('dang-keo-bai'); setTimeout(() => { keo = null; }, 50); });
+    const f = tmCua(id);
+    const t = document.createElement('div'); t.className = 'tac';
+    t.innerHTML = `${f ? `<span class="o-tm">📁 ${esc(f.ten)}</span>` : ''}<span data-tac="tm" title="Xếp vào thư mục">📁</span><span data-tac="xoa" title="Xoá (vào thùng rác, lấy lại được trong ${HAN} ngày)">🗑</span>`;
+    t.onclick = e => {
+      const a = e.target.closest('[data-tac]'); if (!a) return; e.stopPropagation();
+      if (a.dataset.tac === 'xoa') vaoRac(id, ten, nhomId); else menuTM(a, id, nhomId);
+    };
+    b.firstChild.appendChild(t);
+  }
+  function menuTM(nut, id, nhomId) {
+    const m = $('menuTM'), fs = CHD.thuMuc.filter(f => f.nhom === nhomId), cu = tmCua(id);
+    m.innerHTML = '<b>Xếp vào thư mục</b>' + fs.map(f => `<button type="button" data-v="${f.id}"${cu === f ? ' class="chon"' : ''}>📁 ${esc(f.ten)}</button>`).join('') + (cu ? '<button type="button" data-v="">↩ Bỏ khỏi thư mục</button>' : '') + '<button type="button" data-v="+">＋ Thư mục mới…</button>';
+    const r = nut.getBoundingClientRect(); m.style.left = Math.min(innerWidth - 240, r.left + scrollX - 180) + 'px'; m.style.top = (r.bottom + scrollY + 4) + 'px'; m.classList.remove('hidden');
+    m.onclick = e => { const b = e.target.closest('button'); if (!b) return; m.classList.add('hidden'); if (b.dataset.v === '+') { const f = taoThuMuc(nhomId); if (f) vaoThuMuc(id, f.id); } else vaoThuMuc(id, b.dataset.v); };
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('#menuTM') && !e.target.closest('[data-tac=tm]')) $('menuTM').classList.add('hidden'); });
+
+  const conNgay = r => Math.max(0, HAN - Math.floor((Date.now() - r.luc) / NGAY));
+  function veRac() {
+    const ds = Object.entries(CHD.rac).sort((a, b) => b[1].luc - a[1].luc), tenN = id => (DS.nhom.find(n => n.id === id) || {}).ten || '';
+    $('racBox').innerHTML = `<div class="rac-dau"><h2>🗑 Thùng rác</h2><p class="nho">Bài xoá nằm ở đây ${HAN} ngày, cô bấm ↺ Khôi phục để lấy lại. Quá ${HAN} ngày máy tự xoá hẳn.</p>
+      <div class="hang">${ds.length ? '<button type="button" class="nut phu" data-don="1">🧹 Xoá hẳn tất cả</button>' : ''}${CHD.daXoa.length ? `<button type="button" class="nut phu" data-laicu="1">↺ Hiện lại ${CHD.daXoa.length} bài có sẵn đã xoá hẳn</button>` : ''}</div></div>`
+      + (ds.length ? '<div class="rac-ds">' + ds.map(([id, r]) => `<div class="rac-dong"><span class="ic">${id.startsWith('cuaco-') ? ({ gs: '🟨', video: '🎬', pptx: '📊' }[r.loai] || '🪄') : '📦'}</span><div><b>${esc(r.ten)}</b><div class="nho">${esc(tenN(r.nhom))} · ${id.startsWith('cuaco-') ? 'Bài cô tự tạo' : 'Bài có sẵn'} · còn <b>${conNgay(r)}</b> ngày</div></div><button type="button" class="nut" data-kp="${id}">↺ Khôi phục</button><button type="button" class="nut phu" data-xh="${id}">Xoá hẳn</button></div>`).join('') + '</div>' : '<p class="nho">Thùng rác trống.</p>');
+  }
+  $('racBox').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.kp) { const r = CHD.rac[b.dataset.kp]; delete CHD.rac[b.dataset.kp]; luuCH(); bao('Đã khôi phục “' + r.ten + '”.'); veBai(); return; }
+    if (b.dataset.xh) { const r = CHD.rac[b.dataset.xh]; if (!confirm('Xoá hẳn “' + r.ten + '”? Không lấy lại được nữa.' + (b.dataset.xh.startsWith('cuaco-') && r.loai === 'tu' ? '\n(Bài vẫn còn trong Bài đang làm của Tạo slide.)' : ''))) return; await xoaHan(b.dataset.xh); luuCH(); veBai(); return; }
+    if (b.dataset.don) { if (!confirm('Xoá hẳn tất cả ' + Object.keys(CHD.rac).length + ' bài trong thùng rác? Không lấy lại được nữa.')) return; dangLam('Đang xoá…'); for (const id of Object.keys(CHD.rac)) await xoaHan(id); dangLam(''); luuCH(); veBai(); return; }
+    if (b.dataset.laicu) { CHD.daXoa = []; luuCH(); bao('Đã hiện lại các bài có sẵn.'); veBai(); }
+  };
+  async function xoaHan(id) {
+    const r = CHD.rac[id] || {};
+    try {
+      if (!id.startsWith('cuaco-')) { if (!CHD.daXoa.includes(id)) CHD.daXoa.push(id); }
+      else {
+        const k = id.slice(6), e = CUACO.find(x => x.k === k), may = e ? e.may : r.may;
+        if (may) localStorage.setItem('slidebox_cuaco', JSON.stringify(docMay().filter(x => x.k !== k)));
+        else if (KHO) {
+          const row = await KHO.lay(k);
+          if (row) {
+            const d = row.deck || {}, sb = d.slidebox || {};
+            if (['pptx', 'gs', 'video'].includes(sb.loai)) {   // bài chỉ có trong SlideBox: xoá cả bài và file gốc, ảnh trên kho tệp
+              const tep = []; if (d.gocFile) tep.push(d.gocFile.url);
+              (function duyet(o) { if (!o || typeof o !== 'object') return; Object.values(o).forEach(v => { if (typeof v === 'string' && v.includes('/object/public/slides/')) tep.push(v); else duyet(v); }); })(d.slides);
+              try { await KHO.xoaTep(tep); } catch (er) { console.warn('Chưa xoá được tệp', er); }
+              await KHO.xoa(k);
+            } else await KHO.goSlideBox(k);   // bài làm ở Tạo slide: chỉ bỏ khỏi SlideBox, bài vẫn còn trong Bài đang làm
+          }
+        }
+        CUACO = CUACO.filter(x => x.k !== k);
+      }
+      delete CHD.rac[id];
+      CHD.thuMuc.forEach(f => { f.bai = f.bai.filter(i => i !== id); });
+    } catch (er) { console.warn('Chưa xoá hẳn được', id, er); bao('Chưa xoá hẳn được “' + (r.ten || '') + '”: ' + er.message); }
+  }
+  async function donRac() {   // quá 60 ngày → tự xoá hẳn
+    const cu = Object.entries(CHD.rac).filter(([, r]) => Date.now() - r.luc > HAN * NGAY).map(([id]) => id);
+    if (!cu.length) return;
+    for (const id of cu) await xoaHan(id);
+    luuCH(); if (!deck) veBai();
+  }
 
   // ---------- Google Slides ----------
   // video: YouTube / Google Drive → khung xem nhúng
@@ -388,8 +520,9 @@
     const q = new URLSearchParams(location.search), id = location.hash.slice(1);
     const n0 = (id && DS.nhom.find(n => id.startsWith(n.id + '-'))) || DS.nhom.find(n => n.id === q.get('nhom')) || DS.nhom.find(n => n.id === localStorage.getItem('slidebox_nhom')) || DS.nhom[0];
     taiCuaCo();
+    const chXong = taiCH();
     await chonNhom(n0.id);
-    cuaCoXong.then(() => { if (!deck) veCuaCo($('tim').value.trim().toLowerCase()); if (id && id.startsWith('cuaco-')) moBai(id, true); });
+    Promise.all([cuaCoXong, chXong]).then(() => { if (!deck) veBai(); if (id && id.startsWith('cuaco-')) moBai(id, true); donRac(); });
     if (id && !id.startsWith('cuaco-')) moBai(id, true);
   })().catch(e => { console.error(e); $('dsBai').innerHTML = '<p class="nho">Chưa tải được kho slide, cô tải lại trang nhé.</p>'; });
 })();

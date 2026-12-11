@@ -32,6 +32,8 @@
       <button class="nut cam" id="nutTaiLen" type="button" title="Đưa file PowerPoint, link Google Slides hoặc video YouTube / Drive vào SlideBox">⬆ Tải bài / video có sẵn lên</button>
     </div>
     <p class="nho" id="ghiNhom"></p>
+    <div class="thu-muc" id="thuMuc"></div>
+    <div id="racBox" class="hidden"></div>
     <div id="cuaCo"></div>
     <div class="ds-bai" id="dsBai"></div>
   </section>
@@ -59,7 +61,7 @@
       <a class="nut phu" id="nutKH" href="../kehoach/" target="_blank" rel="noopener" title="Mở kế hoạch dạy học của bài này (chưa có thì tạo mới, máy tự gắn slide, trò chơi, phiếu…)">🗓️ Kế hoạch dạy học</a>
       <button class="nut tim" id="nutCL" type="button" title="Tạo bài giảng ClassLive từ bài này: mỗi mục một trang chữ, kèm câu hỏi trắc nghiệm">🎬 Sang ClassLive</button>
       <a class="nut phu hidden" id="nutGoc" href="#" target="_blank" rel="noopener">⬇ File gốc</a>
-      <button class="nut phu hidden" id="nutGo" type="button" title="Bỏ bài này khỏi SlideBox (bài vẫn còn trong Tạo slide)">🗑 Gỡ khỏi SlideBox</button>
+      <button class="nut phu" id="nutGo" type="button" title="Chuyển bài vào thùng rác (lấy lại được trong 60 ngày)">🗑 Xoá</button>
     </div>
     <div class="hang-theme">
       <label>🎨 Phong cách <select id="chonTheme"></select></label>
@@ -74,6 +76,7 @@
 </main>
 
 <div id="chieu" class="hidden"><div class="vung" id="chieuVung"></div><div class="tien" id="tien"></div><div class="dk"><button id="cTruoc" type="button">‹</button><button id="cThoat" type="button">Thoát (Esc)</button><button id="cSau" type="button">›</button></div></div>
+<div id="menuTM" class="menu-tm hidden"></div>
 <div id="tlHop" class="hop hidden" role="dialog" aria-modal="true" aria-labelledby="tlTieuDe">
   <div class="hop-trong">
     <h2 id="tlTieuDe">⬆ Tải bài / video có sẵn lên SlideBox</h2>

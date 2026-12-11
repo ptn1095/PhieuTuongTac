@@ -593,3 +593,22 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .nqw { font-size: 13px; font-weight: 700; margin-top: 3px; }
 .newgrid .newcard { min-height: 190px; padding: 18px 14px; }
 .sech + .grid { margin-top: 0; }
+
+/* Thư mục bài giảng (cô tự tạo, kéo thả) */
+.tmbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin: 0 0 14px; }
+.tmc { border: 2px dashed transparent; background: rgba(255,255,255,.7); border-radius: 14px; padding: 7px 13px; font: inherit; font-weight: 800; font-size: 14.5px; color: #4A4778; cursor: pointer; transition: transform .12s, background .12s; }
+.tmc i { font-style: normal; font-size: 12px; background: #EDEBFF; border-radius: 999px; padding: 1px 7px; margin-left: 3px; }
+.tmc.on { background: linear-gradient(135deg, #8B7CF6, #6C5CE7); color: #fff; } .tmc.on i { color: #4A4778; background: #fff; }
+.tmc.moi { background: transparent; border-color: #CFC9F5; color: #8A86B0; }
+.dangkeo .tmc[data-tm] { border-color: #8B7CF6; }
+.tmc.tha { transform: scale(1.08); background: #FFE9A8 !important; border-color: #F5A524 !important; color: #7A4A00 !important; }
+.tmsua { display: inline-flex; gap: 6px; } .tmsua button { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 13px; color: #8A86B0; }
+.tmgoi { flex-basis: 100%; font-size: 13px; }
+.lec.keo { opacity: .45; } .lec[draggable] { cursor: grab; }
+.lec .lecfold { position: absolute; top: 8px; right: 52px; background: rgba(255,255,255,.75); font-size: 16px; }
+.lec .lectmten { position: absolute; left: 8px; bottom: 8px; background: rgba(108,92,231,.9); color: #fff; font-size: 12px; font-weight: 800; border-radius: 9px; padding: 3px 9px; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tmmenu { position: absolute; z-index: 300; width: 240px; padding: 8px; display: flex; flex-direction: column; gap: 2px; background: #fff; border-radius: 14px; box-shadow: 0 14px 34px rgba(60,40,120,.22); }
+.tmmenu b { font-size: 12.5px; color: #8A86B0; padding: 4px 8px; }
+.tmmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 9px; cursor: pointer; font: inherit; font-weight: 700; color: #4A4778; }
+.tmmenu button:hover, .tmmenu button.on { background: #F1EEFF; }
+.tmbar ~ .grid .lec.hidden, #tmrong.hidden, .lec .lectmten.hidden { display: none !important; }

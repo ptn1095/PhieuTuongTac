@@ -17,7 +17,18 @@
     if (error) { if (chuaCaiDat(error)) throw loi('Máy chủ chưa có chỗ lưu bài', 'chuaCaiDat'); if (chuaQuyen(error)) throw loi('Chỗ lưu bài chưa được cấp quyền', 'chuaCaiDat'); throw loi(error.message || String(error)); }
     return data;
   };
+  // thư mục, thùng rác… của cô: một dòng riêng trong ts_decks (nguon = CH), dùng chung cho SlideBox và ClassLive
+  const CH = 'cauhinh-thumuc';
+  async function dongCH() { const { data: ss } = await sb.auth.getSession(); if (!ss.session) return null; const r = ok(await sb.from('ts_decks').select('id,deck').eq('owner', ss.session.user.id).eq('nguon', CH).order('created_at').limit(1)); return { uid: ss.session.user.id, r: r[0] || null }; }
   const api = {
+    async layCauHinh(khoa) { await init(); const d = await dongCH(); return d && d.r ? d.r.deck[khoa] || null : null; },
+    async luuCauHinh(khoa, gt) {
+      await init(); const d = await dongCH(); if (!d) return false;
+      if (d.r) { d.r.deck[khoa] = gt; ok(await sb.from('ts_decks').update({ deck: d.r.deck }).eq('id', d.r.id)); }
+      else ok(await sb.from('ts_decks').insert({ title: '⚙ Thư mục SlideBox / ClassLive (máy tự dùng, cô đừng xoá)', so_slide: 0, nguon: CH, deck: { slides: [], [khoa]: gt } }));
+      return true;
+    },
+    async xoaTep(urls) { await init(); const ps = (urls || []).map(u => (String(u).match(/\/object\/public\/slides\/(.+)$/) || [])[1]).filter(Boolean).map(decodeURIComponent); if (ps.length) ok(await sb.storage.from('slides').remove(ps)); },
     async user() { await init(); const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
     async dangNhap(email, mk) {
       await init();
@@ -26,7 +37,7 @@
       return data.user;
     },
     async dangXuat() { await init(); await sb.auth.signOut(); },
-    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at'); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
+    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').neq('nguon', CH); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
     async lay(id) { await init(); return ok(await sb.from('ts_decks').select('*').eq('id', id).maybeSingle()); },
     async luu(deck, theme) {
       await init();

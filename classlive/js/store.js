@@ -60,6 +60,8 @@ function localStore() {
       }));
     },
     async deleteLecture(id) { tx(d => { d.lectures = d.lectures.filter(l => l.id !== id); }); },
+    async getCauHinh(k) { try { return JSON.parse(localStorage.getItem('classlive:cauhinh:' + k)); } catch (e) { return null; } },
+    async setCauHinh(k, v) { localStorage.setItem('classlive:cauhinh:' + k, JSON.stringify(v)); },
     async uploadPdf(file) { const k = 'pdf-' + uid(); await idbPut(k, file); return 'idb:' + k; },
     async pdfUrl(src) {
       if (!src.startsWith('idb:')) return src;
@@ -323,6 +325,20 @@ async function cloudStore() {
       return r;
     },
     async deleteLecture(id) { ok(await sb.from('lectures').delete().eq('id', id)); },
+    // thư mục của cô: lưu chung dòng cấu hình với SlideBox (ts_decks, nguon = 'cauhinh-thumuc'); chưa có bảng thì giữ trên máy
+    async getCauHinh(k) {
+      const may = (() => { try { return JSON.parse(localStorage.getItem('classlive:cauhinh:' + k)); } catch (e) { return null; } })();
+      try { const { data: ss } = await sb.auth.getSession(); if (!ss.session) return may; const r = ok(await sb.from('ts_decks').select('deck').eq('owner', ss.session.user.id).eq('nguon', 'cauhinh-thumuc').order('created_at').limit(1)); const m = r[0] && r[0].deck[k]; return m && (!may || (m.sua || 0) >= (may.sua || 0)) ? m : may; } catch (e) { return may; }
+    },
+    async setCauHinh(k, v) {
+      localStorage.setItem('classlive:cauhinh:' + k, JSON.stringify(v));
+      try {
+        const { data: ss } = await sb.auth.getSession(); if (!ss.session) return;
+        const r = ok(await sb.from('ts_decks').select('id,deck').eq('owner', ss.session.user.id).eq('nguon', 'cauhinh-thumuc').order('created_at').limit(1));
+        if (r[0]) { r[0].deck[k] = v; ok(await sb.from('ts_decks').update({ deck: r[0].deck }).eq('id', r[0].id)); }
+        else ok(await sb.from('ts_decks').insert({ title: '⚙ Thư mục SlideBox / ClassLive (máy tự dùng, cô đừng xoá)', so_slide: 0, nguon: 'cauhinh-thumuc', deck: { slides: [], [k]: v } }));
+      } catch (e) { console.warn('Chưa lưu thư mục lên mạng', e); }
+    },
     async uploadPdf(file) {
       const u = await api.getUser(), path = `${u.id}/${uid()}.pdf`;
       ok(await sb.storage.from('slides').upload(path, file, { contentType: 'application/pdf', cacheControl: '31536000' }));

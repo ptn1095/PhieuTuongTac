@@ -159,8 +159,8 @@ export const taiClassLive = () => mot('cl', async () => {
 export const taiSlide = () => mot('slide', async () => {
   const u = await nguoiDungCL(); if (!u) return null;
   const sb = await supabase();
-  let { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at,sb:deck->slidebox').eq('owner', u.id).order('updated_at', { ascending: false }).limit(300);
-  if (error) ({ data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).order('updated_at', { ascending: false }).limit(300));
+  let { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at,sb:deck->slidebox').eq('owner', u.id).neq('nguon', 'cauhinh-thumuc').order('updated_at', { ascending: false }).limit(300);
+  if (error) ({ data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).neq('nguon', 'cauhinh-thumuc').order('updated_at', { ascending: false }).limit(300));
   if (error) return [];
   // bài đã "Lưu vào SlideBox": mở trong SlideBox, xếp đúng môn – lớp
   return (data || []).map(d => d.sb && d.sb.nhom
