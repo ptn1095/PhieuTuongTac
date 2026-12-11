@@ -6,6 +6,8 @@
 //   ds   đúng / sai : y = [{ t: ý, d: true|false }] (một ý thì t = '' và câu hỏi chính là nhận định)
 //   dien điền từ / trả lời ngắn: da = [[cách viết 1, cách viết 2…] cho chỗ trống 1, […] chỗ trống 2…]
 //   ghep ghép cặp   : cap = [[vế trái, vế phải]…]
+// Ảnh (không bắt buộc): hinh = ảnh của câu hỏi; oh = ảnh của từng lựa chọn trắc nghiệm (cùng vị trí với o).
+//   Trên trang là mã ảnh ('a…', xem anh.js); lúc vừa đọc từ Word là dataURL.
 
 export const MUC = { B: 'Biết', H: 'Hiểu', V: 'Vận dụng' };
 export const MUC_TH = { B: 'Mức 1', H: 'Mức 2', V: 'Mức 3' };
@@ -65,11 +67,12 @@ const laDung = v => { const b = bo(v).replace(/[().]/g, ''); return DA_DUNG.test
 /* ================= Kiểm tra một câu ================= */
 export function loiCau(c) {
   const p = [];
-  if (!c.q && !(c.loai === 'ds' && c.y && c.y.some(x => x.t))) p.push('thiếu nội dung câu hỏi');
+  if (!c.q && !c.hinh && !(c.loai === 'ds' && c.y && c.y.some(x => x.t))) p.push('thiếu nội dung câu hỏi');
   if (c.loai === 'tn') {
-    const n = (c.o || []).filter(x => sach(x)).length;
+    const coLC = i => !!(sach((c.o || [])[i]) || (c.oh && c.oh[i]));
+    const n = (c.o || []).filter((x, i) => coLC(i)).length;
     if (n < 2) p.push(`mới có ${n} lựa chọn`);
-    if (c.a == null || c.a < 0 || !sach((c.o || [])[c.a])) p.push('chưa đánh dấu đáp án đúng');
+    if (c.a == null || c.a < 0 || !coLC(c.a)) p.push('chưa đánh dấu đáp án đúng');
   } else if (c.loai === 'ds') {
     if (!c.y || !c.y.length) p.push('chưa có ý Đúng / Sai');
     else if (c.y.some(x => x.d !== true && x.d !== false)) p.push('có ý chưa ghi Đúng hay Sai');
@@ -119,23 +122,25 @@ export function tuDong(rows, md = {}) {
 }
 
 // dựng câu từ các phần đã tách (dùng chung cho Excel và Word)
-function taoCau({ mon, khoi, bai, muc, loai, q, o = [], daChu = '', why = '', y, cap, a = null }) {
-  o = o.map(sach); const coO = o.filter(Boolean);
+function taoCau({ mon, khoi, bai, muc, loai, q, o = [], daChu = '', why = '', y, cap, a = null, hinh = null, oh = null }) {
+  o = Array.from({ length: Math.max(o.length, oh ? oh.length : 0) }, (_, i) => sach(o[i])); const coO = o.filter((x, i) => x || (oh && oh[i]));
   const da = sach(daChu);
   // đoán dạng khi không ghi
   if (!loai) {
     if (cap && cap.length) loai = 'ghep';
     else if (y && y.length) loai = 'ds';
-    else if (coO.length && coO.every(x => /\s(=|→|->|⇒)\s/.test(x))) loai = 'ghep';
+    else if (coO.length && !oh && coO.every(x => /\s(=|→|->|⇒)\s/.test(x))) loai = 'ghep';
     else if (coO.length >= 2) loai = 'tn';
     else if (laDung(da) != null || /^([a-h]\s*[-:.)]?\s*[đds]\b[,;\s]*)+$/i.test(bo(da))) loai = 'ds';
     else loai = 'dien';
   }
   const c = { mon, khoi, bai: sach(bai), muc: muc || doanMuc(q), loai, q: sach(q), why: sach(why) };
+  if (hinh) c.hinh = hinh;
   if (loai === 'tn') {
     // bỏ ô trống ở cuối, giữ thứ tự A, B, C…
-    while (o.length && !o[o.length - 1]) o.pop();
+    while (o.length && !o[o.length - 1] && !(oh && oh[o.length - 1])) o.pop();
     c.o = o; c.a = a;
+    if (oh && oh.some(Boolean)) c.oh = o.map((_, i) => oh[i] || '');
     if (c.a == null && da) {
       const m = da.match(/^\(?([A-Ha-h])\)?[.)]?$/);
       if (m) c.a = LET.indexOf(m[1].toUpperCase());
@@ -180,12 +185,16 @@ export function tuChu(paras, md = {}) {
   const xong = () => {
     if (!cur) return;
     if (cur.a == null && cur.marks.length === 1) cur.a = cur.marks[0];
-    const c = taoCau({ ...cur.bc, muc: cur.muc || cur.bc.muc, loai: cur.loai, q: cur.q, o: cur.o, daChu: cur.da, why: cur.why, y: cur.y.length ? cur.y : null, cap: cur.cap, a: cur.a });
+    const c = taoCau({ ...cur.bc, muc: cur.muc || cur.bc.muc, loai: cur.loai, q: cur.q, o: cur.o, daChu: cur.da, why: cur.why, y: cur.y.length ? cur.y : null, cap: cur.cap, a: cur.a, hinh: cur.hinh, oh: cur.oh });
     c.dong = cur.dong; out.push(c); cur = null;
   };
   for (const p of paras) {
-    const t = sach(p.t); if (!t) continue;
+    const t = sach(p.t), anh = p.anh && p.anh[0];
     let m;
+    if (!t) {   // đoạn chỉ có ảnh: ảnh của lựa chọn vừa viết, hoặc ảnh của câu hỏi
+      if (anh && cur) { if (last === 'o' && cur.o.length) (cur.oh = cur.oh || [])[cur.o.length - 1] = anh; else if (!cur.hinh) cur.hinh = anh; }
+      continue;
+    }
     // dòng bối cảnh: có thể nhiều mục trên một dòng, cách nhau bởi |
     const phan = t.split(/\s*\|\s*/), nhan = phan.map(x => x.match(/^(môn|mon|khối|khoi|lớp|lop|bài|bai|chủ đề|chu de|mức độ|muc do|mức|muc)\s*[:：]\s*(.+)$/i));
     if (nhan.every(Boolean)) {
@@ -204,7 +213,7 @@ export function tuChu(paras, md = {}) {
     if ((m = t.match(QRE)) || ((!cur || cur.o.length >= 2 && (cur.a != null || cur.da)) && (m = t.match(NRE)))) {
       xong();
       const the = m.length > 3 ? m[2] : '', rest = m.length > 3 ? m[3] : m[2];
-      cur = { bc: { ...bc }, q: '', o: [], a: null, da: '', why: '', y: [], cap: [], marks: [], loai: null, muc: null, dong: 'câu ' + m[1] };
+      cur = { bc: { ...bc }, q: '', o: [], a: null, da: '', why: '', y: [], cap: [], marks: [], loai: null, muc: null, dong: 'câu ' + m[1], hinh: anh || null, oh: null };
       (the.match(/[([][^)\]]*[)\]]/g) || []).forEach(x => { const s = x.slice(1, -1); cur.loai = docLoai(s) || cur.loai; cur.muc = docMuc(s) || cur.muc; });
       const s = tachLC(rest);
       if (s.opts.length >= 2) { cur.q = s.pre; themLC(cur, s.opts, p.mark); last = 'o'; } else { cur.q = rest; last = 'q'; }
@@ -216,6 +225,12 @@ export function tuChu(paras, md = {}) {
     if ((m = t.match(/^(?:giải thích|giai thich|lời giải|loi giai|hướng dẫn|huong dan)\s*[:.\-–]\s*(.*)$/i))) { cur.why = m[1]; last = 'gt'; continue; }
     if ((m = t.match(/^(?:mức độ|muc do|mức|muc)\s*[:：]\s*(.+)$/i))) { cur.muc = docMuc(m[1]) || cur.muc; continue; }
     if ((m = t.match(/^(?:dạng|dang|loại|loai)\s*[:：]\s*(.+)$/i))) { cur.loai = docLoai(m[1]) || cur.loai; continue; }
+    // lựa chọn có ảnh: "A." (hoặc "A. chữ") kèm ảnh trong cùng đoạn
+    if (anh && (m = t.match(/^(\*?)\s*([A-H])\s*[.)]\s*(.*)$/))) {
+      const i = LET.indexOf(m[2]); cur.o[i] = m[3].replace(/\*\s*$/, ''); (cur.oh = cur.oh || [])[i] = anh;
+      if (m[1] || /\*\s*$/.test(m[3])) cur.a = i; last = 'o'; continue;
+    }
+    if (anh && !cur.hinh && last !== 'o') cur.hinh = anh;
     const s = tachLC(t);
     if (s.opts.length && !s.pre) { themLC(cur, s.opts, p.mark); last = 'o'; continue; }
     if ((m = t.match(YRE)) && !cur.o.length) { cur.y.push({ t: m[2], d: null }); last = 'y'; continue; }
@@ -298,7 +313,8 @@ export function doanHTML(html) {
         const t = e.textContent || '';
         const dam = [...e.querySelectorAll('strong, b, u')].map(x => x.textContent).join('');
         const than = t.replace(/^\s*\*?\s*[A-H]\s*[.)]\s*/, '');
-        out.push({ t, mark: !!than.trim() && sach(dam).replace(/^\*?\s*[A-H]\s*[.)]\s*/, '').length >= sach(than).length * .9 });
+        const anh = [...e.querySelectorAll('img')].map(i => i.getAttribute('src')).filter(x => /^data:image\//.test(x || ''));
+        out.push({ t, mark: !!than.trim() && sach(dam).replace(/^\*?\s*[A-H]\s*[.)]\s*/, '').length >= sach(than).length * .9, ...(anh.length ? { anh } : {}) });
       } else duyet(e);
     }
   };

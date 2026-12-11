@@ -90,3 +90,13 @@ body.co-chon main{padding-bottom:120px}
 .trang-thai{font-size:12.5px;font-weight:800;color:var(--mo)}
 .trang-thai.ok{color:#2E7D32}
 .trang-thai.cho{color:#B4492A}
+
+/* ảnh trong câu hỏi */
+.anh-cau{display:block;max-width:min(100%,420px);max-height:240px;border-radius:12px;margin:6px 0;border:2px solid #F1E7DD;background:#fff}
+.anh-lc{display:block;max-width:180px;max-height:110px;border-radius:9px;margin:3px 0 0 18px;border:2px solid #F1E7DD;background:#fff}
+.anh-thieu{font-size:13px;color:var(--mo);font-weight:700}
+.o-anh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.o-anh .anh-lc{margin-left:0}
+.o-anh .xoa{align-self:flex-start}
+.dong-sua{grid-template-columns:auto 1fr auto}
+#sAnh{gap:10px}

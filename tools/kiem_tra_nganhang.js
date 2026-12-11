@@ -60,14 +60,19 @@ const server = http.createServer((req, res) => {
   await page.fill('#tim', ''); await page.waitForTimeout(400);
 
   console.log('Nhập từ tệp');
-  for (const [tep, so] of [['mau-ngan-hang-cau-hoi.xlsx', 5], ['mau-ngan-hang-cau-hoi.docx', 6]]) {
+  for (const [tep, so] of [['mau-ngan-hang-cau-hoi.xlsx', 5], ['mau-ngan-hang-cau-hoi.docx', 9]]) {
     await page.click('#nhap');
     await page.setInputFiles('#tep', path.join(GOC, 'nganhang/mau', tep));
     await page.waitForSelector('#themVao', { timeout: 15000 });
     const t = await page.textContent('#xt');
     const n = +(t.match(/Đọc được (\d+)/) || [])[1];
     bao(n === so && !/cần sửa/.test(t), `${tep}: đọc ${n}/${so} câu, không lỗi`);
-    if (tep.endsWith('docx')) await page.screenshot({ path: path.join(OUT, '3-nhap-word.png') });
+    if (tep.endsWith('docx')) {
+      bao(/6<\/b> ảnh/.test(await page.innerHTML('#xt')) && await page.$$eval('#xt img.anh-cau', a => a.length === 2) && await page.$$eval('#xt img.anh-lc', a => a.length === 4), 'Word: đọc được ảnh câu hỏi (2) và ảnh lựa chọn (4)');
+      await page.screenshot({ path: path.join(OUT, '3-nhap-word.png') });
+      await page.evaluate(() => document.querySelector('#xt .mot:nth-child(8)').scrollIntoView());
+      await page.screenshot({ path: path.join(OUT, '3b-nhap-word-anh.png') });
+    }
     await page.click('#themVao'); await page.waitForTimeout(400);
   }
   // PDF: in mẫu chữ thành PDF rồi nhập
@@ -94,6 +99,11 @@ Câu 2 (Đúng/Sai). Không nên mở cửa tủ lạnh quá lâu.
   await page.waitForTimeout(1600);   // lưu lên Sheet sau 1,2 giây
   const luu = guiDi.filter(x => x.a === 'ndluu');
   bao(luu.length > 0 && /Câu|cau/.test(decodeURIComponent(luu[luu.length - 1].b)), 'Câu cô thêm được gửi lên Google Sheet (giả lập)');
+  {
+    const goi = luu.filter(x => /tro=nganhang-anh/.test(x.b)), chinh = luu.filter(x => /tro=nganhang&/.test(x.b) || /tro=nganhang$/.test(x.b));
+    const nd = chinh.length ? JSON.parse(new URLSearchParams(chinh[chinh.length - 1].b).get('nd')) : {};
+    bao(goi.length >= 1 && (nd.goi || []).length >= 1 && !/data:image/.test(JSON.stringify(nd.cau || [])), `Ảnh được gửi thành gói riêng (${goi.length} gói), dòng chính chỉ giữ mã ảnh`);
+  }
 
   console.log('Thêm, sửa, đánh dấu');
   await page.click('#boLoc'); await page.waitForTimeout(200);
@@ -111,6 +121,30 @@ Câu 2 (Đúng/Sai). Không nên mở cửa tủ lạnh quá lâu.
   await page.fill('[data-cl="1"]', 'Ctrl + V'); await page.fill('[data-cr="1"]', 'Dán');
   await page.click('#sLuu'); await page.waitForTimeout(300);
   bao(await page.$$eval('.cau', a => a.some(x => x.textContent.includes('Ghép phím tắt'))), 'Thêm câu ghép cặp bằng tay');
+  {
+    const anh = path.join(OUT, 'anh-thu.png');
+    const pa = await browser.newPage({ viewport: { width: 200, height: 120 } }); await pa.setContent('<div style="width:200px;height:120px;background:linear-gradient(90deg,red,blue)"></div>'); await pa.screenshot({ path: anh }); await pa.close();
+    await page.click('#them');
+    await page.fill('#sQ', 'Câu thử có ảnh: màu bên trái là màu gì?');
+    await page.click('#chonAnh'); await page.setInputFiles('#sTep', anh); await page.waitForSelector('#sAnh img');
+    await page.fill('[data-o="0"]', 'Đỏ'); await page.fill('[data-o="1"]', 'Xanh');
+    await page.click('[data-anh="1"]'); await page.setInputFiles('#sTep', anh); await page.waitForSelector('#sThan img');
+    await page.click('[data-a="0"]'); await page.click('#sLuu'); await page.waitForTimeout(300);
+    bao(await page.$$eval('.cau', a => a.some(x => x.textContent.includes('Câu thử có ảnh') && x.querySelectorAll('img').length === 2)), 'Thêm câu bằng tay có ảnh câu hỏi + ảnh lựa chọn');
+    // Word các câu có ảnh: mở bằng LibreOffice (nếu có) để xem ảnh hiện được
+    await page.selectOption('#chonNguon', 'co'); await page.waitForTimeout(300);
+    await page.click('#chonHet');
+    const [dw] = await Promise.all([page.waitForEvent('download'), page.click('#cWord')]);
+    const fw = path.join(OUT, 'cau-co-anh.docx'); await dw.saveAs(fw);
+    const w = fs.readFileSync(fw, 'latin1');
+    bao(dw.suggestedFilename().endsWith('.docx') && w.startsWith('PK') && (w.match(/word\/media\/anh\d+\.(png|jpeg)/g) || []).length >= 8, 'Tải Word (.docx) câu có ảnh: ảnh gói kèm trong tệp');
+    try {
+      execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', OUT, fw], { stdio: 'pipe', timeout: 90000 });
+      const anhPdf = (fs.readFileSync(fw.replace(/\.docx$/, '.pdf'), 'latin1').match(/\/Subtype\s*\/Image/g) || []).length;
+      bao(anhPdf >= 4, `Mở tệp Word bằng phần mềm văn phòng: thấy ${anhPdf} ảnh`);
+    } catch (e) { console.log('  (bỏ qua thử mở Word: máy không có LibreOffice)'); }
+    await page.click('#cBo'); await page.selectOption('#chonNguon', '');
+  }
 
   console.log('Tạo đề kiểm tra');
   await page.selectOption('#chonNguon', ''); await page.click('[data-mon="Tin học"]'); await page.click('[data-khoi="3"]'); await page.waitForTimeout(300);
@@ -122,7 +156,8 @@ Câu 2 (Đúng/Sai). Không nên mở cửa tủ lạnh quá lâu.
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#tWord')]);
   const fw = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(fw);
   const w = fs.readFileSync(fw, 'utf8');
-  bao(['101', '102', '103', '104'].every(m => w.includes('Mã đề ' + m)), 'Tải Word: đủ 4 mã đề (' + dl.suggestedFilename() + ')');
+  bao(dl.suggestedFilename().endsWith('.docx') && ['101', '102', '103', '104'].every(m => w.includes('Mã đề ' + m)), 'Tải Word: đủ 4 mã đề (' + dl.suggestedFilename() + ')');
+  try { execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', OUT, fw], { stdio: 'pipe', timeout: 90000 }); bao(fs.statSync(fw.replace(/\.docx$/, '.pdf')).size > 5000, 'Mở tệp đề .docx bằng phần mềm văn phòng được'); } catch (e) { console.log('  (bỏ qua thử mở đề Word)'); }
   const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('#tDA')]);
   const fa = path.join(OUT, dl2.suggestedFilename()); await dl2.saveAs(fa);
   bao(/ĐÁP ÁN/.test(fs.readFileSync(fa, 'utf8')), 'Tải Word đáp án');
