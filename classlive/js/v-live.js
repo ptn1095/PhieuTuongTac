@@ -56,7 +56,7 @@ export async function liveView(app, sid) {
   const pubSlide = (i, z) => {
     const it = items[i]; if (!it) return {};
     if (it.type === 'zoom') return { type: 'zoom', url: it.url, title: it.title, z: z || { s: 1, r: 0 } };
-    if (it.type === 'quiz') return { type: 'quiz', qid: it.id, q: it.q, o: it.o, points: it.points, time: it.time };
+    if (it.type === 'quiz') return { type: 'quiz', qid: it.id, q: it.q, o: it.o, img: it.img || '', points: it.points, time: it.time };
     return it;
   };
   const apply = st => {

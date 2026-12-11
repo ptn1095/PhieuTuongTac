@@ -41,7 +41,7 @@ create index if not exists sessions_owner on public.sessions(owner, created_at d
 create table if not exists public.session_questions (
   session_id  uuid not null references public.sessions(id) on delete cascade,
   qid         text not null,
-  body        jsonb not null,            -- {q, o:[4], why}
+  body        jsonb not null,            -- {q, o:[4], why, img}
   answer      int  not null check (answer between 0 and 3),
   points      int  not null default 10,
   time_limit  int  not null default 0,   -- giây, 0 = không giới hạn
@@ -153,7 +153,7 @@ language sql stable as $$
 $$;
 
 -- phiên bản mã máy chủ (trang web kiểm tra trước khi dùng tính năng mới)
-create or replace function public.cl_version() returns int language sql immutable as $$ select 4 $$;
+create or replace function public.cl_version() returns int language sql immutable as $$ select 5 $$;
 
 -- ---------- Giáo viên ----------
 create or replace function public.cl_create_session(p_lecture uuid, p_title text, p_items jsonb, p_questions jsonb, p_settings jsonb)
@@ -170,7 +170,7 @@ begin
     returning id into v_id;
   for q in select * from jsonb_array_elements(coalesce(p_questions, '[]')) loop
     insert into session_questions(session_id, qid, body, answer, points, time_limit, ord)
-      values (v_id, q->>'id', jsonb_build_object('q', q->'q', 'o', q->'o', 'why', q->'why'),
+      values (v_id, q->>'id', jsonb_build_object('q', q->'q', 'o', q->'o', 'why', q->'why', 'img', coalesce(q->'img', '""')),
               (q->>'a')::int, coalesce((q->>'points')::int, 10), coalesce((q->>'time')::int, 0), i);
     i := i + 1;
   end loop;
@@ -209,7 +209,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   perform cl_own(p_sid);
   insert into session_questions(session_id, qid, body, answer, points, time_limit, ord)
-    values (p_sid, p_q->>'id', jsonb_build_object('q', p_q->'q', 'o', p_q->'o', 'why', p_q->'why'),
+    values (p_sid, p_q->>'id', jsonb_build_object('q', p_q->'q', 'o', p_q->'o', 'why', p_q->'why', 'img', coalesce(p_q->'img', '""')),
             (p_q->>'a')::int, coalesce((p_q->>'points')::int, 10), coalesce((p_q->>'time')::int, 0),
             (select coalesce(max(ord), 0) + 1 from session_questions where session_id = p_sid))
   on conflict (session_id, qid) do update set body = excluded.body, answer = excluded.answer,
@@ -234,7 +234,7 @@ begin
     where session_id = p_sid and qid = p_qid returning * into v;
   if v.qid is null then raise exception 'Không tìm thấy câu hỏi'; end if;
   update sessions set active_question_id = p_qid, question_status = 'open', reveal = null,
-    question = jsonb_build_object('id', v.qid, 'q', v.body->'q', 'o', v.body->'o', 'points', v.points,
+    question = jsonb_build_object('id', v.qid, 'q', v.body->'q', 'o', v.body->'o', 'img', coalesce(v.body->'img', '""'), 'points', v.points,
       'time', v.time_limit, 'opened_at', (extract(epoch from now()) * 1000)::bigint,
       'closes_at', case when v.closes_at is null then null else (extract(epoch from v.closes_at) * 1000)::bigint end)
     where id = p_sid returning * into s;
@@ -407,7 +407,7 @@ begin
     if p.self_qid is distinct from v.qid or p.self_at is null then
       update participants set self_qid = v.qid, self_at = now() where id = p.id returning * into p;
     end if;
-    r := r || jsonb_build_object('question', jsonb_build_object('id', v.qid, 'q', v.body->'q', 'o', v.body->'o', 'points', v.points, 'time', v.time_limit,
+    r := r || jsonb_build_object('question', jsonb_build_object('id', v.qid, 'q', v.body->'q', 'o', v.body->'o', 'img', coalesce(v.body->'img', '""'), 'points', v.points, 'time', v.time_limit,
       'started_at', (extract(epoch from p.self_at) * 1000)::bigint,
       'closes_at', case when v.time_limit > 0 then (extract(epoch from p.self_at + make_interval(secs => v.time_limit)) * 1000)::bigint end));
   end if;

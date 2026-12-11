@@ -445,9 +445,10 @@ export function startLive(lec) {
     if (onlyQ) localStorage.setItem('cl_mode', mode);
     if (self) localStorage.setItem('cl_selftime', st);
     {
-      if ((await Store.version()) < 4) {
+      const ver = await Store.version();
+      if (ver < 4 || (ver < 5 && self && items.some(i => i.type === 'quiz' && i.img))) {
         m.$('#go').disabled = false;
-        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Các tính năng mới (khảo sát cuối giờ, học sinh tự chơi, tiến hoá, đảo đáp án cho từng em) cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
+        return modal(`<h2 style="font-size:20px">${glass('folder', GR.fire, 44)} Cần cập nhật máy chủ một lần</h2><p class="muted" style="line-height:1.6">Các tính năng mới (khảo sát cuối giờ, học sinh tự chơi, tiến hoá, đảo đáp án cho từng em, ảnh trong câu hỏi khi học sinh tự chơi) cần mã máy chủ mới. Cô vào <b>supabase.com</b> → dự án <b>classlive</b> → <b>SQL Editor</b> → <b>New query</b>, dán toàn bộ tệp <b>classlive/supabase.sql</b> (bản mới trong kho) rồi bấm <b>Run</b>. Dữ liệu cũ giữ nguyên. Xong cô tải lại trang này và bấm Bắt đầu Live lần nữa.</p><div class="row" style="justify-content:flex-end"><a class="btn" target="_blank" rel="noopener" href="https://github.com/ptn1095/PhieuTuongTac/blob/main/classlive/supabase.sql">Mở tệp supabase.sql</a><button class="btn pri" data-close>Đã hiểu</button></div>`);
       }
     }
     const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');
@@ -457,7 +458,7 @@ export function startLive(lec) {
     let its = dao ? items.map(daoDapAn) : items;
     if (self) its = its.filter(i => i.type === 'quiz').map(i => st === 'q' ? i : { ...i, time: +st });
     const pubItems = its.map(({ a, why, ...r }) => r);
-    const questions = its.filter(i => i.type === 'quiz').map(i => ({ id: i.id, q: i.q, o: i.o, a: i.a, why: i.why, points: i.points ?? 10, time: i.time ?? 30 }));
+    const questions = its.filter(i => i.type === 'quiz').map(i => ({ id: i.id, q: i.q, o: i.o, a: i.a, why: i.why, img: i.img || '', points: i.points ?? 10, time: i.time ?? 30 }));
     try {
       const s = await Store.createSession({ lecture_id: lec.id, title: lec.title, items: pubItems, questions, settings });
       m.close(); location.hash = '#/gv/live/' + s.id;

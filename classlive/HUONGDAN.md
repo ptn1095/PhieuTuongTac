@@ -25,6 +25,8 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Từ bộ câu hỏi soạn sẵn**: ở trang chính bấm thẻ này → chọn bộ (VD *Tin 9 – Ôn tập cuối HKI 2026-2027*, 60 câu, đáp án đặt sẵn) → tự tạo bài giảng gồm trang tiêu đề + câu hỏi. Bộ câu hỏi nằm trong `classlive/bocauhoi/` (thêm bộ mới: thêm tệp .json và một dòng vào `danhsach.json`).
 - **Câu hỏi**: chèn sau slide đang chọn. Gõ câu hỏi, 4 lựa chọn, bấm chữ A/B/C/D để chọn đáp án đúng, đặt điểm và thời gian (30 giây, 60 giây, không giới hạn…).
 - **Trang chữ**: thêm trang tiêu đề / ghi chú.
+- **Ảnh trong câu hỏi và trang chữ**: chọn câu hỏi / trang chữ → ô **Ảnh** → **🖼️ Thêm ảnh** (chọn tệp), hoặc chụp màn hình rồi bấm **Ctrl+V** để dán. Ảnh tự thu nhỏ (cạnh dài tối đa 1280 điểm ảnh, nén WebP, thường 50–200 KB) rồi cất vào **kho tệp Supabase** (cùng chỗ với PDF, thư mục `anh/` của cô); trong bài chỉ giữ đường link nên bài vẫn nhẹ. Câu hỏi: ảnh hiện bên phải câu hỏi trên màn chiếu, dưới câu hỏi trên máy học sinh. Trang chữ: ảnh bên phải nội dung (không có nội dung thì ảnh ở giữa). Nút **Đổi ảnh / Bỏ ảnh**; bỏ ảnh, xoá slide hoặc xoá bài thì ảnh không còn bài nào dùng được xoá khỏi kho tệp.
+  Câu hỏi có ảnh ở chế độ **học sinh tự chơi** cần chạy lại `supabase.sql` một lần (máy sẽ nhắc khi cô bấm Bắt đầu Live).
 - Nút ↑ ↓ đổi thứ tự, nút nhân đôi, nút thùng rác xoá slide. Bài tự lưu.
 
 ### Tạo bộ câu hỏi từ Excel / Word

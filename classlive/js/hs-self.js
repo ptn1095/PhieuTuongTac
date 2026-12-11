@@ -106,7 +106,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
     qp.innerHTML = `<div class="glass qpanel pop">
       <div class="qbar"><span class="pill">Câu ${Math.min(total, done ? idx : idx + 1)}/${total}</span><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && phase === 'q' ? '' : 'hide'}" id="tm"></span></div>
       <div class="qprog"><i style="width:${Math.round(100 * idx / Math.max(1, total))}%"></i></div>
-      <div class="qt">${esc(q.q)}</div>
+      <div class="qt">${esc(q.q)}</div>${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="">` : ''}
       <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${mine === i ? 'sel' : ''} ${phase !== 'q' ? 'lock' : ''} ${done && a != null ? (i === a ? 'okA' : 'badA') : ''} ${done && a == null && mine === i ? (fb.correct ? 'okA' : 'badA') : ''}" data-i="${i}" ${phase !== 'q' ? 'disabled' : ''}>
         <b>${LET[di]}</b><span>${esc(q.o[i])}</span></button>`).join('')}</div>
       ${phase === 'q' ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn</div>` : ''}

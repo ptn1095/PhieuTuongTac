@@ -13,7 +13,8 @@ export function quizHtml(q, o = {}) {
   return `<div class="qh"><span class="pill" style="font-size:24px;padding:8px 18px">❓ Câu hỏi${q.points != null ? ` • ${q.points} điểm` : ''}</span>
       ${q.time ? `<span class="pill" style="font-size:24px;padding:8px 18px">⏱ ${q.time} giây</span>` : ''}
       <span class="sp"></span>${o.right || ''}</div>
-    <div class="qt"${fq < 62 ? ` style="font-size:${fq}px"` : ''}>${esc(q.q)}</div>
+    ${q.img ? `<div class="qtrow"><div class="qt" style="font-size:${Math.min(fq, 50)}px">${esc(q.q)}</div><img class="qim" src="${esc(q.img)}" alt=""></div>`
+      : `<div class="qt"${fq < 62 ? ` style="font-size:${fq}px"` : ''}>${esc(q.q)}</div>`}
     <div class="qo">${(q.o || []).map((t, i) => {
       const pc = o.stats ? Math.round(100 * o.stats[i] / Math.max(1, tot)) : null;
       const cls = o.a != null ? (i === o.a ? 'okq' : 'dimq') : '';
@@ -50,7 +51,8 @@ export class Stage {
     if (item.type === 'pdf') {
       this.el = h('<canvas class="sl"></canvas>'); this.box.appendChild(this.el);
     } else if (item.type === 'text') {
-      this.el = h(`<div class="sl tslide"><h1>${esc(item.title || '')}</h1><div class="bd">${esc(item.body || '')}</div></div>`); this.box.appendChild(this.el);
+      this.el = h(item.img ? `<div class="sl tslide timg${String(item.body || '').trim() ? '' : ' only'}"><h1>${esc(item.title || '')}</h1><div class="tbody"><div class="bd">${esc(item.body || '')}</div><img src="${esc(item.img)}" alt=""></div></div>`
+        : `<div class="sl tslide"><h1>${esc(item.title || '')}</h1><div class="bd">${esc(item.body || '')}</div></div>`); this.box.appendChild(this.el);
     } else if (item.type === 'quiz') {
       this.el = h(`<div class="sl qslide">${quizHtml(item, extra)}</div>`); this.box.appendChild(this.el);
     }

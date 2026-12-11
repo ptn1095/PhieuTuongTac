@@ -60,6 +60,9 @@ function localStore() {
       }));
     },
     async deleteLecture(id) { tx(d => { d.lectures = d.lectures.filter(l => l.id !== id); }); },
+    // chế độ thử: ảnh nằm ngay trong bài (dạng data:), không cần cất riêng
+    async uploadImage(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); },
+    async cleanImages() {},
     async getCauHinh(k) { try { return JSON.parse(localStorage.getItem('classlive:cauhinh:' + k)); } catch (e) { return null; } },
     async setCauHinh(k, v) { localStorage.setItem('classlive:cauhinh:' + k, JSON.stringify(v)); },
     async uploadPdf(file) { const k = 'pdf-' + uid(); await idbPut(k, file); return 'idb:' + k; },
@@ -76,7 +79,7 @@ function localStore() {
         const s = { id: uid(), owner: USER.id, lecture_id, title, join_code: code, items, settings: settings || {}, status: 'lobby',
           current_slide: 0, slide: {}, active_question_id: null, question_status: 'none', question: null, reveal: null, rev: 0, created_at: now() };
         d.sessions.push(s);
-        questions.forEach((q, i) => d.questions.push({ session_id: s.id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: i }));
+        questions.forEach((q, i) => d.questions.push({ session_id: s.id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '', img: q.img || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: i }));
         return { id: s.id, join_code: code };
       }));
     },
@@ -110,7 +113,7 @@ function localStore() {
     async addQuestion(id, q) {
       tx(d => {
         const ex = d.questions.find(x => x.session_id === id && x.qid === q.id);
-        const row = { session_id: id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: d.questions.length };
+        const row = { session_id: id, qid: q.id, body: { q: q.q, o: q.o, why: q.why || '', img: q.img || '' }, answer: q.a, points: q.points ?? 10, time_limit: q.time || 0, ord: d.questions.length };
         if (!ex) d.questions.push(row); else if (!ex.opened_at) Object.assign(ex, row, { ord: ex.ord });
       });
     },
@@ -123,7 +126,7 @@ function localStore() {
         if (!v) throw err('Không tìm thấy câu hỏi');
         v.opened_at = now(); v.closes_at = v.time_limit > 0 ? now() + v.time_limit * 1000 : null; v.closed_at = null;
         Object.assign(s, { active_question_id: qid, question_status: 'open', reveal: null,
-          question: { id: qid, q: v.body.q, o: v.body.o, points: v.points, time: v.time_limit, opened_at: v.opened_at, closes_at: v.closes_at } });
+          question: { id: qid, q: v.body.q, o: v.body.o, img: v.body.img || '', points: v.points, time: v.time_limit, opened_at: v.opened_at, closes_at: v.closes_at } });
         touch(s); return pub(s);
       });
       emit({ sid: id, kind: 'state', state: r }); return r;
@@ -233,7 +236,7 @@ function localStore() {
         if (s.status === 'live' && p.self_idx < qs.length) {
           const v = qs[p.self_idx];
           if (p.self_qid !== v.qid || !p.self_at) { p.self_qid = v.qid; p.self_at = now(); }
-          r.question = { id: v.qid, q: v.body.q, o: v.body.o, points: v.points, time: v.time_limit, started_at: p.self_at, closes_at: v.time_limit > 0 ? p.self_at + v.time_limit * 1000 : null };
+          r.question = { id: v.qid, q: v.body.q, o: v.body.o, img: v.body.img || '', points: v.points, time: v.time_limit, started_at: p.self_at, closes_at: v.time_limit > 0 ? p.self_at + v.time_limit * 1000 : null };
         }
         return r;
       });
@@ -324,7 +327,28 @@ async function cloudStore() {
       const r = l.id ? ok(await sb.from('lectures').update(row).eq('id', l.id).select().single()) : ok(await sb.from('lectures').insert(row).select().single());
       return r;
     },
-    async deleteLecture(id) { ok(await sb.from('lectures').delete().eq('id', id)); },
+    async deleteLecture(id) {
+      const l = await api.getLecture(id).catch(() => null);
+      ok(await sb.from('lectures').delete().eq('id', id));
+      if (l) await api.cleanImages((l.items || []).map(i => i && i.img).filter(Boolean)).catch(e => console.warn('Chưa xoá được ảnh', e));
+    },
+    // ảnh câu hỏi / trang chữ: cất vào kho tệp (cùng chỗ với PDF), bài chỉ giữ đường link
+    async uploadImage(blob) {
+      const u = await api.getUser(), ext = blob.type === 'image/webp' ? 'webp' : 'jpg', path = `${u.id}/anh/${uid()}.${ext}`;
+      ok(await sb.storage.from('slides').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' }));
+      return sb.storage.from('slides').getPublicUrl(path).data.publicUrl;
+    },
+    // xoá các ảnh không còn bài giảng nào dùng (ảnh do ClassLive cất, trong thư mục của cô)
+    async cleanImages(urls) {
+      const u = await api.getUser(); if (!u || !urls || !urls.length) return;
+      const mark = '/object/public/slides/' + u.id + '/anh/';
+      const mine = [...new Set(urls.filter(x => typeof x === 'string' && x.includes(mark)))];
+      if (!mine.length) return;
+      const used = new Set();
+      ok(await sb.from('lectures').select('items')).forEach(l => (l.items || []).forEach(i => i && i.img && used.add(i.img)));
+      const del = mine.filter(x => !used.has(x)).map(x => x.split('/object/public/slides/')[1]);
+      if (del.length) ok(await sb.storage.from('slides').remove(del));
+    },
     // thư mục của cô: lưu chung dòng cấu hình với SlideBox (ts_decks, nguon = 'cauhinh-thumuc'); chưa có bảng thì giữ trên máy
     async getCauHinh(k) {
       const may = (() => { try { return JSON.parse(localStorage.getItem('classlive:cauhinh:' + k)); } catch (e) { return null; } })();

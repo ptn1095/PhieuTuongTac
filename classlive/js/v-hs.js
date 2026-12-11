@@ -187,12 +187,13 @@ export async function studentView(app) {
     else if (st.qstatus === 'closed') msg = `<div class="state">Câu hỏi đã đóng</div>`;
     const tot = r && r.stats ? r.stats.reduce((a, b) => a + b, 0) : 0;
     // chỉ vẽ lại khi có gì thay đổi – tránh nháy màn hình mỗi lần máy hỏi lại máy chủ
-    const key = JSON.stringify([st.shuffle, st.nq, st.me && st.me.nc, st.qid, st.qstatus, q.q, q.o, q.points, !!q.closes_at, chosen, locked, r && [r.a, r.why, r.stats], msg]);
+    const qimg = q.img || (st.slide && st.slide.type === 'quiz' && st.slide.qid === st.qid ? st.slide.img : '');   // máy chủ cũ chưa gửi ảnh: lấy theo slide
+    const key = JSON.stringify([qimg, st.shuffle, st.nq, st.me && st.me.nc, st.qid, st.qstatus, q.q, q.o, q.points, !!q.closes_at, chosen, locked, r && [r.a, r.why, r.stats], msg]);
     if (key === lastKey) return tickTimer();
     const fresh = st.qid !== lastQid; lastKey = key; lastQid = st.qid;
     qp.innerHTML = `<div class="glass qpanel${fresh ? ' pop' : ''}">
       <div class="qbar"><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && st.qstatus === 'open' ? '' : 'hide'}" id="tm"></span></div>
-      <div class="qt">${esc(q.q)}</div>
+      <div class="qt">${esc(q.q)}</div>${qimg ? `<img class="qimg" src="${esc(qimg)}" alt="">` : ''}
       <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>
         <b>${LET[di]}</b><span>${esc(q.o[i])}${r && r.stats ? ` <small style="opacity:.85">(${Math.round(100 * r.stats[i] / Math.max(1, tot))}%)</small>` : ''}</span></button>`).join('')}</div>
       ${!locked ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn – gửi ngay</div>` : ''}

@@ -7,6 +7,7 @@ import { readZoomQuizzes } from './zoom.js';
 import { Stage } from './stage.js';
 import { topbar, rid, pickZoom, zoomQuizItem, startLive } from './app.js';
 import { pickNganHang, pickSlideBox } from './chonnguon.js';
+import { uploadImage, pastedImage, imagesOf } from './anh.js';
 
 const thumbs = new Map();
 const TYPE = { pdf: ['PDF', 'b-pdf'], zoom: ['ZOOM', 'b-zoom'], quiz: ['CÂU HỎI', 'b-quiz'], text: ['CHỮ', 'b-text'] };
@@ -45,7 +46,7 @@ export async function editorView(app, id) {
   function drawList() {
     $('#cnt').textContent = lec.items.length;
     $('#sl').innerHTML = lec.items.map((it, i) => `<div class="sitem ${i === sel ? 'on' : ''}" data-i="${i}"><span class="n">${i + 1}</span>
-      <div class="tb">${it.type === 'pdf' ? `<img data-th="${esc(it.src)}#${it.page}" alt="">` : `<div class="tl">${it.type === 'zoom' ? glass('zoom', GR.grape, 34) + '<br>' : ''}${esc(it.type === 'quiz' ? '❓ ' + (it.q || '(chưa có câu hỏi)') : it.title || '')}</div>`}</div>
+      <div class="tb">${it.type === 'pdf' ? `<img data-th="${esc(it.src)}#${it.page}" alt="">` : `<div class="tl">${it.type === 'zoom' ? glass('zoom', GR.grape, 34) + '<br>' : ''}${it.img ? '🖼️ ' : ''}${esc(it.type === 'quiz' ? '❓ ' + (it.q || '(chưa có câu hỏi)') : it.title || '')}</div>`}</div>
       <span class="badge ${TYPE[it.type][1]}">${TYPE[it.type][0]}</span></div>`).join('') || '<div class="dim" style="font-size:14px;padding:10px">Chưa có slide. Bấm các nút phía trên để thêm.</div>';
     $$('.sitem').forEach(e => e.onclick = () => { sel = +e.dataset.i; drawList(); show(); });
     $$('img[data-th]').forEach(async img => {
@@ -71,8 +72,8 @@ export async function editorView(app, id) {
       <button class="btn sm grape" id="iq">${ic('quiz', 16)} Nhập câu đố thành slide câu hỏi</button>
       <a class="btn sm" style="margin-top:8px" href="${esc(it.url)}" target="_blank">${ic('eye', 16)} Mở bài riêng</a>`;
     else if (it.type === 'text') html += `<label class="lb">Tiêu đề</label><input class="inp" id="xt" value="${esc(it.title)}">
-      <label class="lb">Nội dung</label><textarea class="inp" id="xb" rows="8">${esc(it.body)}</textarea>`;
-    else if (it.type === 'quiz') html += `<label class="lb">Câu hỏi</label><textarea class="inp" id="qq" rows="3">${esc(it.q)}</textarea>
+      <label class="lb">Nội dung</label><textarea class="inp" id="xb" rows="8">${esc(it.body)}</textarea>${imgBox(it)}`;
+    else if (it.type === 'quiz') html += `<label class="lb">Câu hỏi</label><textarea class="inp" id="qq" rows="3">${esc(it.q)}</textarea>${imgBox(it)}
       <label class="lb">Các lựa chọn – bấm chữ cái để chọn đáp án đúng</label>
       <div class="opts-ed">${[0, 1, 2, 3].map(i => `<div class="o"><span class="let L${LET[i]} ${it.a === i ? 'ok' : ''}" data-a="${i}">${LET[i]}</span><input class="inp" data-o="${i}" value="${esc(it.o[i] || '')}" placeholder="Lựa chọn ${LET[i]}"></div>`).join('')}</div>
       <label class="lb">Lời giải (hiện khi công bố đáp án)</label><input class="inp" id="qw" value="${esc(it.why || '')}">
@@ -81,7 +82,11 @@ export async function editorView(app, id) {
     P.innerHTML = html;
     $('#tt').oninput = e => { lec.title = e.target.value; dirty(); };
     if (!it) return;
-    const upd = () => { stage.show({ ...it }, it.type === 'quiz' ? { a: it.a, why: it.why, force: true } : { force: true }); const t = $(`.sitem[data-i="${sel}"] .tl`); if (t) t.textContent = it.type === 'quiz' ? '❓ ' + it.q : it.title; dirty(); };
+    const upd = () => { stage.show({ ...it }, it.type === 'quiz' ? { a: it.a, why: it.why, force: true } : { force: true }); const t = $(`.sitem[data-i="${sel}"] .tl`); if (t) t.textContent = (it.img ? '🖼️ ' : '') + (it.type === 'quiz' ? '❓ ' + it.q : it.title); dirty(); };
+    if (it.type === 'text' || it.type === 'quiz') {
+      const fi = $('#imf'); if (fi) fi.onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addImg(it, f); };
+      const ix = $('#imx'); if (ix) ix.onclick = () => { const old = it.img; delete it.img; drawProps(); upd(); setTimeout(() => saved && Store.cleanImages([old]).catch(() => {}), 2500); };
+    }
     if (it.type === 'text') { $('#xt').oninput = e => { it.title = e.target.value; upd(); }; $('#xb').oninput = e => { it.body = e.target.value; upd(); }; }
     if (it.type === 'quiz') {
       $('#qq').oninput = e => { it.q = e.target.value; upd(); };
@@ -100,6 +105,26 @@ export async function editorView(app, id) {
       } catch (e) { toast(errMsg(e)); } finally { const b = $('#iq'); if (b) b.disabled = false; }
     };
   }
+  // ảnh của câu hỏi / trang chữ
+  const imgBox = it => `<label class="lb">Ảnh <span style="text-transform:none;letter-spacing:0;font-weight:600">(không bắt buộc)</span></label><div class="imged">${it.img
+    ? `<img src="${esc(it.img)}" alt=""><div class="row"><label class="btn sm">🖼️ Đổi ảnh<input type="file" id="imf" accept="image/*" hidden></label><button class="btn sm danger" id="imx">✕ Bỏ ảnh</button></div>`
+    : `<label class="btn sm sea">🖼️ Thêm ảnh<input type="file" id="imf" accept="image/*" hidden></label><span class="dim" style="font-size:13px">hoặc chụp màn hình rồi bấm <b>Ctrl+V</b> để dán. Ảnh tự thu nhỏ cho nhẹ.</span>`}</div>`;
+  let imgBusy = false;
+  async function addImg(it, f) {
+    if (imgBusy) return; imgBusy = true;
+    const box = $('.imged'); if (box) box.innerHTML = '<span class="muted">⏳ Đang thu nhỏ và cất ảnh…</span>';
+    try { const old = it.img; it.img = await uploadImage(f); if (old) setTimeout(() => saved && Store.cleanImages([old]).catch(() => {}), 2500); toast('Đã thêm ảnh'); }
+    catch (e) { toast('Chưa thêm được ảnh: ' + errMsg(e), 5000); }
+    imgBusy = false;
+    if (lec.items[sel] === it) { drawProps(); stage.show({ ...it }, it.type === 'quiz' ? { a: it.a, why: it.why, force: true } : { force: true }); }
+    drawList(); dirty();
+  }
+  const onPaste = e => {
+    const it = lec.items[sel]; if (!it || (it.type !== 'quiz' && it.type !== 'text')) return;
+    const f = pastedImage(e); if (!f) return;
+    e.preventDefault(); addImg(it, f);
+  };
+  addEventListener('paste', onPaste);
   const insert = (...its) => { const at = sel < 0 ? lec.items.length : sel + 1; lec.items.splice(at, 0, ...its); sel = at + its.length - 1; drawList(); show(); dirty(); };
 
   $('#fp').onchange = async e => {
@@ -123,7 +148,7 @@ export async function editorView(app, id) {
   const mv = d => { const j = sel + d; if (sel < 0 || j < 0 || j >= lec.items.length) return; [lec.items[sel], lec.items[j]] = [lec.items[j], lec.items[sel]]; sel = j; drawList(); dirty(); };
   $('#mu').onclick = () => mv(-1); $('#md').onclick = () => mv(1);
   $('#dp').onclick = () => { const it = lec.items[sel]; if (it) insert({ ...JSON.parse(JSON.stringify(it)), id: rid() }); };
-  $('#rm').onclick = async () => { if (sel < 0) return; lec.items.splice(sel, 1); sel = Math.min(sel, lec.items.length - 1); drawList(); show(); dirty(); };
+  $('#rm').onclick = async () => { if (sel < 0) return; const gone = imagesOf([lec.items[sel]]); if (gone.length) setTimeout(() => saved && Store.cleanImages(gone).catch(() => {}), 2500); lec.items.splice(sel, 1); sel = Math.min(sel, lec.items.length - 1); drawList(); show(); dirty(); };
   $('#live').onclick = async () => {
     const bad = lec.items.findIndex(i => i.type === 'quiz' && (!i.q.trim() || i.o.some(o => !String(o).trim())));
     if (bad >= 0) { sel = bad; drawList(); show(); return toast('Câu hỏi này còn thiếu nội dung hoặc lựa chọn'); }
@@ -137,5 +162,5 @@ export async function editorView(app, id) {
   };
   addEventListener('keydown', key);
   drawList(); show();
-  return { destroy() { stage.destroy(); removeEventListener('keydown', key); } };
+  return { destroy() { stage.destroy(); removeEventListener('keydown', key); removeEventListener('paste', onPaste); } };
 }
