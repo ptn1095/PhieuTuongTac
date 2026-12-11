@@ -51,9 +51,10 @@ function doPost(e) {
     // 4. cất PDF về kho tệp ClassLive (thư mục của cô, bằng phiên đăng nhập của cô)
     const cat = UrlFetchApp.fetch(SUPABASE + '/storage/v1/object/slides/' + duongDan, {
       method: 'post', contentType: 'application/pdf', payload: pdf.getBlob().getBytes(),
-      headers: { Authorization: 'Bearer ' + token, apikey: ANON_KEY, 'x-upsert': 'true', 'cache-control': 'max-age=31536000' }, muteHttpExceptions: true
+      headers: { Authorization: 'Bearer ' + token, apikey: ANON_KEY, 'cache-control': 'max-age=31536000' }, muteHttpExceptions: true
     });
-    if (cat.getResponseCode() !== 200) return tra({ ok: false, loi: 'Chưa cất được PDF lên kho tệp: ' + cat.getContentText().slice(0, 200) });
+    // không cất được (quyền kho tệp…) → gửi PDF về để trang web tự cất bằng tài khoản của cô
+    if (cat.getResponseCode() !== 200) return tra({ ok: true, b64: Utilities.base64Encode(pdf.getBlob().getBytes()), ghi: cat.getContentText().slice(0, 200) });
     return tra({ ok: true, url: SUPABASE + '/storage/v1/object/public/slides/' + duongDan });
   } catch (er) {
     return tra({ ok: false, loi: String(er && er.message || er) });

@@ -535,9 +535,16 @@
     const r = await fetch(CHD.troLyPdf, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pptx: deck.gocFile.url, token: ph.token, path }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.loi || 'Trợ lý chưa đổi được.');
-    deck.pdfFile = { url: j.url, luc: Date.now(), tu: 'google' };
+    let url = j.url;
+    if (!url && j.b64) {   // trợ lý gửi PDF về → trang tự cất lên kho tệp
+      dangLam('Đang cất PDF lên kho tệp…');
+      const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      url = await KHO.taiTep(new File([u8], (deck.gocFile.ten || 'bai').replace(/\.pptx?$/i, '') + '.pdf', { type: 'application/pdf' }), 'slidebox');
+    }
+    if (!url) throw new Error('Trợ lý chưa trả về PDF.');
+    deck.pdfFile = { url, luc: Date.now(), tu: 'google' };
     try { await luuDeckMang(deck); } catch (e) { console.warn('Chưa ghi nhớ bản PDF', e); }
-    return j.url;
+    return url;
   }
   $('clTao').onclick = async () => {
     const b = $('clTao'); b.disabled = true;
