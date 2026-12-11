@@ -164,7 +164,7 @@ export const taiSlide = () => mot('slide', async () => {
   if (error) return [];
   // bài đã "Lưu vào SlideBox": mở trong SlideBox, xếp đúng môn – lớp
   return (data || []).map(d => d.sb && d.sb.nhom
-    ? { loai: 'slidebox', ref: d.id, ten: d.sb.ten || d.title, nhom: [d.sb.nhom], url: '../slidebox/?nhom=' + d.sb.nhom + '#cuaco-' + d.id, url2: '../taoslide/?bai=' + d.id, nhan: 'SlideBox • Bài cô tự tạo • ' + d.so_slide + ' slide', ic: '🪄' }
+    ? { loai: 'slidebox', ref: d.id, ten: d.sb.ten || d.title, nhom: [d.sb.nhom], url: '../slidebox/?nhom=' + d.sb.nhom + '#cuaco-' + d.id, url2: '../taoslide/?bai=' + d.id, nhan: 'SlideBox • ' + (d.sb.loai === 'video' ? 'Video' : d.sb.loai === 'gs' ? 'Google Slides' : d.sb.loai === 'pptx' ? 'PowerPoint cô tải lên • ' + d.so_slide + ' slide' : 'Bài cô tự tạo • ' + d.so_slide + ' slide'), ic: d.sb.loai === 'video' ? '🎬' : '🪄' }
     : { loai: 'slide', ref: d.id, ten: d.title, nhom: [], url: '../taoslide/?bai=' + d.id, nhan: d.so_slide + ' slide • Tạo slide' });
 });
 

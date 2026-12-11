@@ -85,13 +85,13 @@
   function veCuaCo(q) {
     const box = $('cuaCo');
     const ds = CUACO.filter(x => x.nhom === nhom.id && (!q || window.TS_ICONS.boDau(x.title).includes(window.TS_ICONS.boDau(q))));
-    box.innerHTML = `<h2>📂 Bài cô tự tạo – ${esc(nhom.ten)} <a href="../taoslide/">＋ Tạo từ giáo án rồi bấm “📦 Lưu vào SlideBox”</a> <a href="#" data-tailen="1">⬆ Tải PowerPoint / Google Slides có sẵn</a></h2>` + (ds.length ? '<div class="ds-bai"></div>' : '<p class="nho" style="margin:0">Chưa có bài nào. Cô bấm <b>⬆ Tải bài có sẵn lên</b> để đưa file PowerPoint / link Google Slides vào, hoặc ở “Tạo slide từ giáo án” bấm <b>📦 Lưu vào SlideBox</b> và chọn mục này.</p>');
+    box.innerHTML = `<h2>📂 Bài cô tự tạo – ${esc(nhom.ten)} <a href="../taoslide/">＋ Tạo từ giáo án rồi bấm “📦 Lưu vào SlideBox”</a> <a href="#" data-tailen="1">⬆ Tải PowerPoint / Google Slides / video có sẵn</a></h2>` + (ds.length ? '<div class="ds-bai"></div>' : '<p class="nho" style="margin:0">Chưa có bài nào. Cô bấm <b>⬆ Tải bài có sẵn lên</b> để đưa file PowerPoint / link Google Slides vào, hoặc ở “Tạo slide từ giáo án” bấm <b>📦 Lưu vào SlideBox</b> và chọn mục này.</p>');
     const tl = box.querySelector('[data-tailen]'); if (tl) tl.onclick = e => { e.preventDefault(); moTaiLen(); };
     if (!ds.length) return;
     const g = box.querySelector('.ds-bai');
     ds.forEach(x => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'bai';
-      b.innerHTML = `<div class="anh" style="display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#FFE9C7,#D9F2F3)">${x.loai === 'gs' ? '🟨' : x.loai === 'pptx' ? '📊' : '🪄'}</div><b>${esc(x.title)}</b><div class="huy"><span>${x.loai === 'gs' ? 'Google Slides' : x.so + ' slide'}</span>${x.loai === 'pptx' ? '<span class="co">PowerPoint tải lên</span>' : ''}<span class="cua">${x.may ? '💻 Lưu trên máy này' : '☁ Lưu trên mạng'}</span></div>`;
+      b.innerHTML = `<div class="anh" style="display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#FFE9C7,#D9F2F3)">${x.loai === 'gs' ? '🟨' : x.loai === 'video' ? '🎬' : x.loai === 'pptx' ? '📊' : '🪄'}</div><b>${esc(x.title)}</b><div class="huy"><span>${x.loai === 'gs' ? 'Google Slides' : x.loai === 'video' ? 'Video' : x.so + ' slide'}</span>${x.loai === 'pptx' ? '<span class="co">PowerPoint tải lên</span>' : ''}<span class="cua">${x.may ? '💻 Lưu trên máy này' : '☁ Lưu trên mạng'}</span></div>`;
       b.onclick = () => moBai('cuaco-' + x.k);
       g.appendChild(b);
     });
@@ -121,12 +121,15 @@
     $('tenBai').textContent = nhom.ten + ' · ' + deck.title;
     $('taiNguyen').innerHTML = deck.cuaco ? `📂 Bài cô tự tạo ở “Tạo slide từ giáo án”, ${deck.cuaco.may ? 'đang lưu trên máy này' : 'đã lưu trên mạng'}. Muốn sửa: bấm ✏️ Sửa thêm, sửa xong bấm lại 📦 Lưu vào SlideBox.` : lk(deck.slides[0].note || '');
     $('nutGo').classList.toggle('hidden', !deck.cuaco);
-    const gs = deck.gslide;
-    $('gsXem').classList.toggle('hidden', !gs); $('dsSlide').classList.toggle('hidden', !!gs);
-    document.querySelector('.hang-theme').classList.toggle('hidden', !!gs);
-    ['nutPrezi', 'nutSua', 'nutCL'].forEach(x => $(x).classList.toggle('hidden', !!gs));
-    $('gsKhung').src = gs ? gsLink(gs).embed : 'about:blank';
-    if (gs) $('taiNguyen').innerHTML = `🟨 Bài Google Slides cô tải lên. Bấm ▶ Trình chiếu để chiếu toàn màn hình${gsLink(gs).pptx ? ', ⬇ Tải PowerPoint để lấy file về máy' : ''}. Mở bản gốc: ${lk(gs.url)}`;
+    const nh = nhung(deck);
+    $('gsXem').classList.toggle('hidden', !nh); $('dsSlide').classList.toggle('hidden', !!nh);
+    document.querySelector('.hang-theme').classList.toggle('hidden', !!nh);
+    ['nutPrezi', 'nutSua', 'nutCL'].forEach(x => $(x).classList.toggle('hidden', !!nh));
+    $('nutPptx').classList.toggle('hidden', !!(nh && nh.video));
+    $('gsKhung').src = nh ? nh.embed : 'about:blank';
+    $('gsKhung').setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+    if (nh && !nh.video) $('taiNguyen').innerHTML = `🟨 Bài Google Slides cô tải lên. Bấm ▶ Trình chiếu để chiếu toàn màn hình${nh.pptx ? ', ⬇ Tải PowerPoint để lấy file về máy' : ''}. Mở bản gốc: ${lk(nh.url)}`;
+    if (nh && nh.video) $('taiNguyen').innerHTML = `🎬 Video ${nh.yt ? 'YouTube' : 'Google Drive'} cô gắn vào SlideBox (không tốn chỗ lưu, chỉ lưu đường link). Bấm ▶ Trình chiếu để xem toàn màn hình. Link gốc: ${lk(nh.url)}`;
     const goc = deck.gocFile; $('nutGoc').classList.toggle('hidden', !goc); if (goc) { $('nutGoc').href = goc.url; $('nutGoc').textContent = '⬇ File gốc (' + (goc.ten || 'PowerPoint') + ')'; }
     if (goc) $('taiNguyen').innerHTML = `📊 Bài PowerPoint cô tải lên (${esc(goc.ten || '')}). Máy đã đọc thành slide SlideBox: trình chiếu, Prezi, đổi phong cách, sang ClassLive được. Bấm ⬇ File gốc để tải lại đúng file của cô.`;
     $('nutKH').href = '../kehoach/#/moi?' + new URLSearchParams({ nhom: deck.cuaco ? deck.cuaco.nhom : nhom.id, ten: deck.title }).toString(); $('kieuGoc').classList.toggle('hidden', !!deck.cuaco);
@@ -175,7 +178,12 @@
   function chieu(i) { showIdx = Math.max(0, Math.min(deck.slides.length - 1, i)); veChieu(); }
   function batChieu(i) { $('chieu').classList.remove('hidden'); const r = document.documentElement; if (r.requestFullscreen) r.requestFullscreen().catch(() => { }); chieu(i || 0); }
   function tatChieu() { $('chieu').classList.add('hidden'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
-  $('nutChieu').onclick = () => { if (deck.gslide) { window.open(gsLink(deck.gslide).present, '_blank', 'noopener'); return; } batChieu(0); };
+  $('nutChieu').onclick = () => {
+    const nh = nhung(deck);
+    if (nh && nh.video) { const k = $('gsKhung'); (k.requestFullscreen ? k.requestFullscreen() : Promise.reject()).catch(() => window.open(nh.present, '_blank', 'noopener')); return; }
+    if (nh) { window.open(nh.present, '_blank', 'noopener'); return; }
+    batChieu(0);
+  };
   $('cTruoc').onclick = e => { e.stopPropagation(); chieu(showIdx - 1); };
   $('cSau').onclick = e => { e.stopPropagation(); chieu(showIdx + 1); };
   $('cThoat').onclick = e => { e.stopPropagation(); tatChieu(); };
@@ -194,7 +202,7 @@
   // ---------- Prezi, PowerPoint, sửa thêm ----------
   $('nutPrezi').onclick = () => window.TS_PREZI.bat({ deck, theme: theme(), mkSlide, newCtx, RD, start: 0 });
   $('nutPptx').onclick = async () => {
-    if (deck.gslide) { const l = gsLink(deck.gslide); if (l.pptx) location.href = l.pptx; else bao('Link Google Slides dạng “Xuất bản lên web” không tải được PowerPoint. Cô mở bản gốc rồi chọn Tệp → Tải xuống nhé.', 7000); return; }
+    if (deck.gslide) { const l = nhung(deck); if (l.pptx) location.href = l.pptx; else bao('Link Google Slides dạng “Xuất bản lên web” không tải được PowerPoint. Cô mở bản gốc rồi chọn Tệp → Tải xuống nhé.', 7000); return; }
     const b = $('nutPptx'); b.disabled = true;
     try {
       await window.TS_PPTX.xuat(Object.assign({}, deck, { title: deck.cuaco ? deck.title : nhom.ten + ' - ' + deck.title }), theme(), (i, n) => dangLam(`Đang làm PowerPoint… ${i}/${n}`), newCtx, mkSlide);
@@ -222,6 +230,15 @@
   };
 
   // ---------- Google Slides ----------
+  // video: YouTube / Google Drive → khung xem nhúng
+  function vidLink(url) {
+    const u = String(url || ''), yt = u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    if (/youtu/.test(u) && yt) return { video: 1, yt: 1, url: u, embed: 'https://www.youtube.com/embed/' + yt[1] + '?rel=0', present: 'https://www.youtube.com/watch?v=' + yt[1] };
+    const dr = /drive\.google\.com/.test(u) && (u.match(/\/file\/d\/([\w-]{10,})/) || u.match(/[?&]id=([\w-]{10,})/));
+    if (dr) return { video: 1, url: u, embed: 'https://drive.google.com/file/d/' + dr[1] + '/preview', present: 'https://drive.google.com/file/d/' + dr[1] + '/view' };
+    return null;
+  }
+  const nhung = d => d.video ? vidLink(d.video.url) : d.gslide ? Object.assign({ url: d.gslide.url }, gsLink(d.gslide)) : null;
   function gsLink(g) {
     const pub = String(g.url).match(/presentation\/d\/e\/([\w-]+)/), m = String(g.url).match(/presentation\/d\/([\w-]{20,})/);
     if (pub) { const b = 'https://docs.google.com/presentation/d/e/' + pub[1]; return { embed: b + '/embed?start=false&loop=false', present: b + '/embed?start=true&loop=false', pptx: '' }; }
@@ -239,14 +256,14 @@
   function moTaiLen() {
     $('tlMon').innerHTML = MON.map(m => `<option>${m}</option>`).join('');
     $('tlMon').value = nhom ? nhom.mon : 'Tin học'; veNhomTL(); if (nhom) $('tlNhom').value = nhom.id;
-    $('tlKq').innerHTML = ''; $('tlTen').value = ''; $('tlFile').value = ''; $('tlLink').value = '';
+    $('tlKq').innerHTML = ''; $('tlTen').value = ''; $('tlFile').value = ''; $('tlLink').value = ''; $('tlVid').value = '';
     $('tlHop').classList.remove('hidden'); kiemDN();
   }
   $('nutTaiLen').onclick = moTaiLen;
   $('tlDong').onclick = () => $('tlHop').classList.add('hidden');
   $('tlHop').addEventListener('click', e => { if (e.target === $('tlHop')) $('tlHop').classList.add('hidden'); });
   $('tlMon').onchange = veNhomTL;
-  document.querySelectorAll('input[name=tlLoai]').forEach(r => r.onchange = () => { const gs = loaiTL() === 'gs'; $('tlFileO').classList.toggle('hidden', gs); $('tlGsO').classList.toggle('hidden', !gs); });
+  document.querySelectorAll('input[name=tlLoai]').forEach(r => r.onchange = () => { const l = loaiTL(); $('tlFileO').classList.toggle('hidden', l !== 'pptx'); $('tlGsO').classList.toggle('hidden', l !== 'gs'); $('tlVidO').classList.toggle('hidden', l !== 'video'); });
   $('tlFile').onchange = () => { const f = $('tlFile').files[0]; if (f && !$('tlTen').value.trim()) $('tlTen').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(); };
   $('tlDangNhap').onclick = async () => {
     const b = $('tlDangNhap'); b.disabled = true;
@@ -258,16 +275,20 @@
   $('tlLuu').onclick = async () => {
     const nh = $('tlNhom').value, n = DS.nhom.find(x => x.id === nh), loai = loaiTL();
     if (!KHO) return kq('Chưa kết nối được chỗ lưu trên mạng.', 1);
-    const f = $('tlFile').files[0], link = $('tlLink').value.trim();
+    const f = $('tlFile').files[0], link = loai === 'video' ? $('tlVid').value.trim() : $('tlLink').value.trim();
     if (loai === 'pptx' && !f) return kq('Cô chọn file PowerPoint (.pptx) trước nhé.', 1);
     if (loai === 'pptx' && !/\.pptx$/i.test(f.name)) return kq(/\.ppt$/i.test(f.name) ? 'File .ppt (PowerPoint cũ): cô mở trong PowerPoint → Lưu thành → .pptx rồi chọn lại nhé.' : 'Cô chọn đúng file PowerPoint (.pptx) nhé.', 1);
     if (loai === 'gs' && !/docs\.google\.com\/presentation\/d\//.test(link)) return kq('Link chưa đúng. Link Google Slides có dạng docs.google.com/presentation/d/…', 1);
+    if (loai === 'video' && !vidLink(link)) return kq('Link video chưa đúng. Cô dán link YouTube (youtube.com/watch?v=… hoặc youtu.be/…) hoặc link Google Drive (drive.google.com/file/d/…) nhé.', 1);
     const u = await kiemDN(); if (!u) return kq('Cô đăng nhập tài khoản ClassLive ở ô phía trên trước nhé.', 1);
     const b = $('tlLuu'); b.disabled = true;
     const ten = $('tlTen').value.trim(), at = new Date().toISOString();
     let d, ghi = '';
     try {
-      if (loai === 'gs') {
+      if (loai === 'video') {
+        const t = ten || 'Video bài học';
+        d = { title: t, nguon: 'Video', video: { url: link }, slides: [{ type: 'cover', kicker: n.ten, title: t }] };
+      } else if (loai === 'gs') {
         const t = ten || 'Bài Google Slides';
         d = { title: t, nguon: 'Google Slides', gslide: { url: link }, slides: [{ type: 'cover', ngay: 'Thứ ………… ngày ……… tháng ……… năm 20………', kicker: n.ten, title: t }] };
       } else {
