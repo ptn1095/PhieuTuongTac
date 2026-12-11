@@ -447,10 +447,12 @@
     b.disabled = false; b.textContent = '📚 Tạo slide zoom & đưa vào Chứng nhận ClickLearn';
   };
   // ---------- Lưu vào SlideBox ----------
-  const SB_TEN = { tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5', tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5' };
+  const SB_TEN = { tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5', tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5', scratch: 'Lập trình Scratch', minecraft: 'MakeCode Minecraft', khac: 'Chuyên đề khác' };
   function doanNhom(d) {
     if (d.slidebox && SB_TEN[d.slidebox.nhom]) return d.slidebox.nhom;
     const t = IC.boDau([d.nguon, d.title, d.md || '', ...(d.slides || []).slice(0, 3).map(s => [s.title, s.kicker, s.sub, s.lead].join(' '))].join(' ')).toLowerCase();
+    if (/scratch/.test(t)) return 'scratch';
+    if (/minecraft|makecode/.test(t)) return 'minecraft';
     let m = t.match(/cong nghe\s*(?:lop\s*)?([345])\b/); if (m) return 'cn' + m[1];
     m = t.match(/tin hoc\s*(?:lop\s*)?([3-9])\b/) || t.match(/\blop\s*([3-9])\b/); if (m) return (/cong nghe/.test(t) && +m[1] <= 5 ? 'cn' : 'tin') + m[1];
     return localStorage.getItem('slidebox_nhom') || 'tin3';

@@ -29,6 +29,10 @@ const NHOM = [
   { id: 'cn3', ten: 'Công nghệ 3', mon: 'Công nghệ', khoi: 3, cap: 'th', bg: 'congnghevui', nh: 'cn-3' },
   { id: 'cn4', ten: 'Công nghệ 4', mon: 'Công nghệ', khoi: 4, cap: 'th', bg: 'congnghevui4', nh: 'cn-4' },
   { id: 'cn5', ten: 'Công nghệ 5', mon: 'Công nghệ', khoi: 5, cap: 'th', bg: 'congnghevui5', nh: 'cn-5' },
+  // chuyên đề: không theo SGK, lấy theo bài giảng zoom của cô
+  { id: 'scratch', ten: 'Lập trình Scratch', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: ['clicklearning', 'clicklearn-da3'], nh: 'tin-cd', tenCo: 'Scratch' },
+  { id: 'minecraft', ten: 'MakeCode Minecraft', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: ['minecraft3d'], nh: 'tin-cd', tenCo: 'Minecraft' },
+  { id: 'khac', ten: 'Chuyên đề khác', mon: 'Chuyên đề', khoi: 0, cap: 'thcs', bg: ['bangtinh'], nh: '', tenCo: 'Chuyên đề khác' },
 ];
 const TEN_TRO = { nghieng: 'Nghiêng đầu chọn đáp án', timtu: 'Tìm từ khoá', ochu: 'Ô chữ bí mật', duoihinh: 'Đuổi hình bắt chữ', latthe: 'Lật thẻ tìm cặp', sapxep: 'Sắp xếp các bước', matthu: 'Giải mật thư', bienmat: 'Hình nào biến mất?' };
 
@@ -42,9 +46,11 @@ const cungBai = (a, b) => { const x = maBai(a), y = maBai(b); if (!x || !y || pa
 function docBaiGiang(dir) {
   const d = path.join(GOC, 'baigiang', dir, '_nguon'), out = [];
   if (!fs.existsSync(d)) return out;
-  for (const f of fs.readdirSync(d).filter(f => /^bai\w*\.js$/.test(f))) {
+  const ten = fs.readdirSync(path.join(GOC, 'baigiang', dir)).filter(f => fs.existsSync(path.join(GOC, 'baigiang', dir, f, 'index.html')));
+  for (const f of fs.readdirSync(d).filter(f => /\.js$/.test(f) && !/^(build|hinh)\.js$/.test(f))) {
     const src = fs.readFileSync(path.join(d, f), 'utf8');
-    const M = vm.runInNewContext('(' + src.match(/const META = (\{[\s\S]*?\});/)[1] + ')');
+    const mm = src.match(/const META = (\{[\s\S]*?\});/); if (!mm) continue;
+    const M = vm.runInNewContext('(' + mm[1] + ')');
     const i = src.indexOf('const TOPICS = ['); if (i < 0) continue;
     let j = src.indexOf('[', i), dep = 0, k = j, q = null;
     for (; k < src.length; k++) {
@@ -58,12 +64,15 @@ function docBaiGiang(dir) {
       { has: () => true, get: (t, p) => p in t ? t[p] : (p === Symbol.unscopables ? undefined : stub) });
     let T;
     try { T = new Function('sb', 'with(sb){return ' + src.slice(j, k + 1) + '}')(sb); } catch (e) { console.warn('  ! bỏ qua', dir, f, e.message); continue; }
+    const tenBai = strip(M.title || M.ten || M.key);
     out.push({
-      key: M.key, num: M.num, ten: strip(M.title), link: `baigiang/${dir}/${M.key}/`,
+      key: M.key, num: M.num, ten: tenBai, link: `baigiang/${dir}/${ten.includes(M.key) ? M.key + '/' : ''}`,
       muc: T.map((t, n) => {
         const h = t.html || {};
-        const nho = h.gn ? h.gn.map(strip).filter(Boolean) : [...(h.items || []).map(strip).filter(Boolean).slice(0, 3)];
-        return { ten: strip(t.name), nho, chot: h.nho ? strip(h.nho) : '', hd: n + 1, quiz: (t.quiz || []).slice(0, 2).map(z => ({ q: strip(z.q), d: strip(z.o[z.a]) })) };
+        let nho = h.gn ? h.gn.map(strip).filter(Boolean) : h.items ? h.items.map(strip).filter(Boolean).slice(0, 3) : [];
+        if (!nho.length && typeof h === 'string') nho = [...h.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => strip(x[1])).filter(Boolean).slice(0, 4);
+        if (!nho.length && t.key) nho = String(t.key).split(/<br\s*\/?>/).map(strip).filter(Boolean);
+        return { ten: strip(t.name || t.title), nho, chot: h.nho ? strip(h.nho) : '', hd: n + 1, quiz: (t.quiz || []).slice(0, 2).map(z => ({ q: strip(z.q), d: strip(z.o[z.a]), o: z.o.map(strip), a: z.a })) };
       }).filter(m => m.ten && m.nho.length),
     });
   }
@@ -97,7 +106,7 @@ const dong = a => a.filter(Boolean).join('\n');
 function boSlide(n, bai, nguon) {
   const tn = taiNguyen(n, bai.ten);
   const coSan = [], chuaCo = [];
-  if (nguon === 'bg') coSan.push(`Slide zoom ${n.mon === 'Tin học' ? 'ClickLearn' : 'Công nghệ vui'} ${n.ten} – ${bai.ten}: ${WEB}${bai.link} (mỗi mục là 1 hoạt động, có câu đố + giấy chứng nhận)`);
+  if (nguon === 'bg') coSan.push(`Slide zoom ${n.mon === 'Công nghệ' ? 'Công nghệ vui' : 'ClickLearn'} ${n.ten} – ${bai.ten}: ${WEB}${bai.link} (mỗi mục là 1 hoạt động, có câu đố + giấy chứng nhận)`);
   else chuaCo.push(`Chưa có slide zoom cho bài này → cô có thể dùng 🪐 Prezi ngay trong SlideBox hoặc tạo slide zoom ở "Tạo slide từ giáo án".`);
   tn.phieu.forEach(p => coSan.push(`Phiếu tương tác "${p.ten}": ${p.link}`));
   if (!tn.phieu.length) chuaCo.push('Chưa có phiếu tương tác → gửi Claude file Word phiếu bài tập để tạo.');
@@ -108,7 +117,7 @@ function boSlide(n, bai, nguon) {
   if (bai.can) chuaCo.push('Cô tự chuẩn bị: ' + bai.can);
   const ghiBia = dong(['TÀI NGUYÊN CHO BÀI NÀY', '✅ Có sẵn trên web cô:', ...coSan.map(x => '• ' + x), ...(chuaCo.length ? ['⚠️ Chưa có sẵn / cô tự chuẩn bị:', ...chuaCo.map(x => '• ' + x)] : ['⚠️ Chưa có sẵn: (bài này đã đủ tài nguyên)'])]);
 
-  const slides = [{ type: 'cover', ngay: NGAY, kicker: n.ten, title: bai.ten, icon: n.mon === 'Tin học' ? 'maytinh' : 'banhrang', note: ghiBia, ghiChuDong: 1 }];
+  const slides = [{ type: 'cover', ngay: NGAY, kicker: n.ten, title: bai.ten, icon: { scratch: 'meo', minecraft: 'xephinh', khac: 'bieudo' }[n.id] || (n.mon === 'Tin học' ? 'maytinh' : 'banhrang'), note: ghiBia, ghiChuDong: 1 }];
   slides.push({ type: 'agenda', title: 'Nội dung chính', items: bai.muc.map(m => m.ten), note: dong(['Giới thiệu nhanh các mục của bài.', tn.tro[0] ? `Khởi động gợi ý (có sẵn): ${tn.tro[0].tro} – ${tn.tro[0].link}` : 'Khởi động gợi ý: Góc trò chơi › Cô bảo / Màu hay chữ? (dùng cho mọi bài, có sẵn).']), ghiChuDong: 1 });
   bai.muc.forEach((m, i) => {
     const nt = [];
@@ -116,12 +125,13 @@ function boSlide(n, bai, nguon) {
     m.quiz && m.quiz.forEach(z => nt.push(`❓ Hỏi nhanh: ${z.q} → ${z.d}`));
     if (m.chot && !m.nho.includes(m.chot)) nt.push('📌 Chốt: ' + m.chot);
     if (nguon !== 'bg') nt.push('⚠️ Chưa có hoạt động zoom có sẵn cho mục này' + (bai.can ? ' – cô dùng: ' + bai.can : '.'));
-    slides.push({ type: 'bullets', title: `${i + 1}. ${m.ten}`, lead: m.chot && !m.nho.includes(m.chot) ? '📌 ' + m.chot : '', items: m.nho.map(t => ({ t, d: 0 })), note: dong(nt), ghiChuDong: 1 });
+    slides.push({ cau: (m.quiz || []).filter(z => z.o && z.o.length > 1).map(z => ({ q: z.q, o: z.o, a: z.a })), type: 'bullets', title: `${i + 1}. ${m.ten}`, lead: m.chot && !m.nho.includes(m.chot) ? '📌 ' + m.chot : '', items: m.nho.map(t => ({ t, d: 0 })), note: dong(nt), ghiChuDong: 1 });
   });
   const k = KET[n.cap];
   slides.push({ type: 'cards', title: k.title, cards: k.cards.map(([t, s]) => ({ t, s, icon: '' })), note: dong([tn.phieu[0] ? `Bài tập về nhà (có sẵn): phiếu "${tn.phieu[0].ten}" – ${tn.phieu[0].link}` : 'Bài tập về nhà: chưa có phiếu tương tác cho bài này.', n.cap === 'th' ? 'Nhắc học sinh: tắt máy, đẩy ghế, xếp hàng, chào cô.' : 'Nhắc học sinh: tắt máy, cất máy đúng nơi quy định, về đọc lại bài cũ.']), ghiChuDong: 1 });
   return {
     id: n.id + '-' + (maBai(bai.ten) || bai.key), nhom: n.id, mon: n.ten, so: soCua(bai.ten), ma: maBai(bai.ten), title: bai.ten, nguon,
+    cauNH: NH[n.id].filter(c => cungBai(c.bai || '', bai.ten) && c.loai === 'tn' && Array.isArray(c.o) && c.o.length > 1 && c.a >= 0 && c.a < 4).slice(0, 8).map(c => ({ q: c.q, o: c.o.slice(0, 4), a: c.a })),
     co: { zoom: nguon === 'bg' ? WEB + bai.link : '', phieu: tn.phieu.length, tro: tn.tro.length, cau: tn.cau },
     slides,
   };
@@ -131,16 +141,16 @@ const outDir = path.join(GOC, 'slidebox/kho');
 fs.mkdirSync(outDir, { recursive: true });
 const ds = [], bam = crypto.createHash('md5');
 for (const n of NHOM) {
-  const bg = docBaiGiang(n.bg);
+  const bg = [].concat(n.bg).flatMap(docBaiGiang);
   const decks = bg.map(b => boSlide(n, b, 'bg'));
   for (const b of SOAN_TAY[n.id] || []) {
     if (decks.some(d => d.ma && d.ma === maBai(b.ten))) continue;
     decks.push(boSlide(n, Object.assign({ key: 'bai' + maBai(b.ten) }, b), 'tay'));
   }
-  decks.sort((a, b) => a.so - b.so || a.ma.localeCompare(b.ma));
+  if (n.khoi) decks.sort((a, b) => a.so - b.so || a.ma.localeCompare(b.ma));
   const txt = JSON.stringify(decks); bam.update(txt);
   fs.writeFileSync(path.join(outDir, n.id + '.json'), txt);
-  ds.push({ id: n.id, ten: n.ten, mon: n.mon, khoi: n.khoi, cap: n.cap, bai: decks.map(d => ({ id: d.id, title: d.title, so: d.slides.length, muc: d.slides.length - 3, co: d.co, nguon: d.nguon })) });
+  ds.push({ id: n.id, ten: n.ten, tenCo: n.tenCo || '', mon: n.mon, khoi: n.khoi, cap: n.cap, bai: decks.map(d => ({ id: d.id, title: d.title, so: d.slides.length, muc: d.slides.length - 3, co: d.co, nguon: d.nguon })) });
   console.log(`${n.ten}: ${decks.length} bài (${decks.filter(d => d.nguon === 'tay').length} soạn tay)`);
 }
 fs.writeFileSync(path.join(outDir, 'ds.json'), JSON.stringify({ _ghi: 'Tự sinh bởi tools/build_slidebox.mjs – không sửa tay', phienBan: bam.digest('hex').slice(0, 10), nhom: ds }, null, 1));

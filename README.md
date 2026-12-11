@@ -24,7 +24,7 @@ tools/NhanDiem.gs     Apps Script nhận điểm + số liệu cho trang tổng 
 tools/kiem_tra_gs.js  Chạy thử NhanDiem.gs với Sheet giả lập
 giaovien/             Trang tổng hợp điểm cho cô (cần mật khẩu)
 thuvien/              Chứng nhận ClickLearn (trước gọi là Thư viện bài giảng; giá sách bài zoom có giấy chứng nhận) – tự đọc baigiang/ds.json
-slidebox/             SlideBox: kho slide có sẵn mỗi bài Tin 3–9, Công nghệ 3–5 (dùng chung bộ vẽ của taoslide)
+slidebox/             SlideBox: kho slide có sẵn mỗi bài Tin 3–9, Công nghệ 3–5, Scratch, Minecraft, chuyên đề (dùng chung bộ vẽ của taoslide)
   kho/                Tự sinh bởi tools/build_slidebox.mjs, không sửa tay
   noidung/soantay.mjs Nội dung các bài chưa có bài giảng ClickLearn / Công nghệ vui – sửa / thêm ở đây
 taoslide/             Tạo slide từ giáo án Word/PDF/link web: 23 theme, tự vẽ biểu đồ/sơ đồ/hình minh hoạ, xuất PowerPoint (chạy trên trình duyệt, không gọi AI)
@@ -57,12 +57,14 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/kehoach/** (có trong CoThuyToo
 
 ## SlideBox – Kho slide bài giảng
 Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTools).
-- Chọn môn – lớp (Tin học 3–9, Công nghệ 3–5) → chọn bài. Mỗi bài: **bìa** (dòng *Thứ … ngày … tháng … năm …* để cô điền, tên môn, tên bài chữ to), **Nội dung chính**, mỗi mục một slide (số thứ tự, tên mục, ghi nhớ chính), slide cuối: tiểu học *Tắt máy – Đẩy ghế – Xếp hàng – Chào cô*; THCS *Tắt máy – Cất máy đúng nơi quy định – Đọc lại bài cũ*.
+- Chọn môn – lớp (Tin học 3–9, Công nghệ 3–5, **Chuyên đề**: Scratch, Minecraft, Chuyên đề khác – lấy từ `baigiang/clicklearning`, `clicklearn-da3`, `minecraft3d`, `bangtinh`) → chọn bài. Mỗi bài: **bìa** (dòng *Thứ … ngày … tháng … năm …* để cô điền, tên môn, tên bài chữ to), **Nội dung chính**, mỗi mục một slide (số thứ tự, tên mục, ghi nhớ chính), slide cuối: tiểu học *Tắt máy – Đẩy ghế – Xếp hàng – Chào cô*; THCS *Tắt máy – Cất máy đúng nơi quy định – Đọc lại bài cũ*.
 - Nội dung lấy từ các bài giảng ClickLearn / Công nghệ vui của cô (tên hoạt động + phần ghi nhớ); bài chưa có bài giảng soạn tay trong `slidebox/noidung/soantay.mjs`.
 - **Ghi chú** (Notes trong PowerPoint) ghi tài nguyên **có sẵn** (slide zoom, phiếu tương tác, bộ trò chơi, số câu ngân hàng, câu hỏi nhanh kèm đáp án) và **chưa có sẵn / cô tự chuẩn bị**. Tự cập nhật mỗi lần đăng web.
 - Nút: ▶ Trình chiếu, 🪐 Prezi, ⬇ Tải PowerPoint, ✏️ Sửa thêm (mở bài trong Tạo slide). Đổi phong cách, bộ màu (nhớ theo từng lớp). Tab **🪄 Tạo slide từ giáo án** mở công cụ Tạo slide.
 - **Mỗi bài một phong cách**: các bài lần lượt đi hết 23 phong cách, hết vòng thì đổi bộ màu, không bài nào trùng kiểu. Cô đổi kiểu bài nào thì máy nhớ riêng bài đó (nút ↺ Kiểu mặc định để trả lại).
 - **Bài cô tự tạo**: ở Tạo slide từ giáo án, bấm **📦 Lưu vào SlideBox** → chọn môn – lớp. Bài hiện ở mục *Bài cô tự tạo* của lớp đó (đã đăng nhập ClassLive: lưu trên mạng, đánh dấu `deck.slidebox` trong bảng `ts_decks`; chưa đăng nhập: lưu trên máy). Có nút Gỡ khỏi SlideBox.
+- **⬆ Tải bài có sẵn lên**: file PowerPoint (.pptx) trong máy hoặc link Google Slides → chọn môn, lớp / chủ đề → lưu lên mạng (cần đăng nhập ClassLive; bảng `ts_decks`, `deck.slidebox.loai` = `pptx` / `gs`). PowerPoint được đọc thành slide SlideBox (dùng `taoslide/js/docpptx.js`), file gốc cất ở kho tệp `slides/<uid>/slidebox/` (`deck.gocFile`, nút ⬇ File gốc). Google Slides (`deck.gslide.url`) hiện khung xem nhúng, ▶ Trình chiếu mở `/present`, ⬇ Tải PowerPoint dùng `/export/pptx`.
+- **🎬 Sang ClassLive**: bìa, Nội dung chính, mỗi mục một trang chữ, ngay sau là câu hỏi trắc nghiệm của mục (`cau`; bài không có thì lấy `cauNH` từ ngân hàng câu hỏi), cuối là slide kết thúc. Gửi qua `localStorage.nganhang_classlive` (`nguon: 'SlideBox'`), ClassLive tự tạo bài giảng mới.
 - Dựng lại: `node tools/build_slidebox.mjs`.
 
 ## Góc trò chơi

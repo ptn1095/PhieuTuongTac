@@ -16,7 +16,7 @@
 </head>
 <body>
 <header class="dau"><div class="trong">
-  <h1>📦 SlideBox<small>Kho slide bài giảng Tin học 3–9, Công nghệ 3–5 (SGK Kết nối tri thức) – trình chiếu, Prezi, tải PowerPoint</small></h1>
+  <h1>📦 SlideBox<small>Kho slide bài giảng Tin học 3–9, Công nghệ 3–5 (SGK Kết nối tri thức), Scratch, Minecraft, chuyên đề – trình chiếu, Prezi, tải PowerPoint</small></h1>
   <nav class="the-tab">
     <button type="button" class="tab chon" data-tab="kho">📦 Kho slide</button>
     <button type="button" class="tab" data-tab="giaoan">🪄 Tạo slide từ giáo án</button>
@@ -29,6 +29,7 @@
     <div class="loc">
       <div class="nhom-mon" id="dsNhom"></div>
       <input id="tim" type="search" placeholder="🔎 Tìm tên bài…" autocomplete="off">
+      <button class="nut cam" id="nutTaiLen" type="button" title="Đưa file PowerPoint hoặc link Google Slides cô đã có vào SlideBox">⬆ Tải bài có sẵn lên</button>
     </div>
     <p class="nho" id="ghiNhom"></p>
     <div id="cuaCo"></div>
@@ -56,6 +57,8 @@
       <button class="nut cam" id="nutPptx" type="button">⬇ Tải PowerPoint</button>
       <button class="nut phu" id="nutSua" type="button" title="Mở bài trong Tạo slide để sửa thêm">✏️ Sửa thêm</button>
       <a class="nut phu" id="nutKH" href="../kehoach/" target="_blank" rel="noopener" title="Mở kế hoạch dạy học của bài này (chưa có thì tạo mới, máy tự gắn slide, trò chơi, phiếu…)">🗓️ Kế hoạch dạy học</a>
+      <button class="nut tim" id="nutCL" type="button" title="Tạo bài giảng ClassLive từ bài này: mỗi mục một trang chữ, kèm câu hỏi trắc nghiệm">🎬 Sang ClassLive</button>
+      <a class="nut phu hidden" id="nutGoc" href="#" target="_blank" rel="noopener">⬇ File gốc</a>
       <button class="nut phu hidden" id="nutGo" type="button" title="Bỏ bài này khỏi SlideBox (bài vẫn còn trong Tạo slide)">🗑 Gỡ khỏi SlideBox</button>
     </div>
     <div class="hang-theme">
@@ -65,20 +68,43 @@
       <label class="nho"><input type="checkbox" id="hienGhi" checked> Hiện ghi chú (tài nguyên gợi ý)</label>
     </div>
     <div class="tai-nguyen" id="taiNguyen"></div>
+    <div class="gs-xem hidden" id="gsXem"><iframe id="gsKhung" title="Google Slides" allowfullscreen></iframe></div>
     <div class="ds-slide" id="dsSlide"></div>
   </section>
 </main>
 
 <div id="chieu" class="hidden"><div class="vung" id="chieuVung"></div><div class="tien" id="tien"></div><div class="dk"><button id="cTruoc" type="button">‹</button><button id="cThoat" type="button">Thoát (Esc)</button><button id="cSau" type="button">›</button></div></div>
+<div id="tlHop" class="hop hidden" role="dialog" aria-modal="true" aria-labelledby="tlTieuDe">
+  <div class="hop-trong">
+    <h2 id="tlTieuDe">⬆ Tải bài có sẵn lên SlideBox</h2>
+    <div id="tlDN" class="hidden">
+      <p class="nho">Bài được cất lên mạng (cùng tài khoản ClassLive) để mở ở máy nào cũng thấy. Cô đăng nhập trước nhé.</p>
+      <div class="hang-o"><input id="tlEmail" type="email" placeholder="Email ClassLive" autocomplete="username"><input id="tlMk" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="nut" id="tlDangNhap" type="button">Đăng nhập</button></div>
+    </div>
+    <div class="loai-tl">
+      <label><input type="radio" name="tlLoai" value="pptx" checked> 📊 File PowerPoint (.pptx) trong máy</label>
+      <label><input type="radio" name="tlLoai" value="gs"> 🟨 Link Google Slides</label>
+    </div>
+    <div id="tlFileO"><input id="tlFile" type="file" accept=".pptx"><p class="nho">Máy đọc file thành slide của SlideBox (trình chiếu, Prezi, đổi phong cách, sang ClassLive được), đồng thời giữ nguyên file gốc để cô tải về.</p></div>
+    <div id="tlGsO" class="hidden"><input id="tlLink" type="url" placeholder="Dán link Google Slides (docs.google.com/presentation/…)"><p class="nho">Trong Google Slides, cô bấm <b>Chia sẻ → Bất kỳ ai có đường liên kết → Người xem</b> thì SlideBox mới hiện được bài.</p></div>
+    <label>Môn <select id="tlMon"></select></label>
+    <label>Lớp / chủ đề <select id="tlNhom"></select></label>
+    <label>Tên bài <input id="tlTen" type="text" placeholder="Tên bài (để trống thì lấy theo file)"></label>
+    <div id="tlKq"></div>
+    <div class="hang"><button class="nut xanh" id="tlLuu" type="button">☁ Lưu lên SlideBox</button><button class="nut phu" id="tlDong" type="button">Đóng</button></div>
+  </div>
+</div>
 <div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
 <div id="bao" class="hidden" role="status"></div>
 
 <script src="../classlive/cauhinh.js"></script>
 <script src="../taoslide/js/themes.js"></script>
 <script src="../taoslide/js/icons.js"></script>
+<script src="../taoslide/js/parse.js"></script>
 <script src="../taoslide/js/render.js"></script>
 <script src="../taoslide/js/pptx.js"></script>
 <script src="../taoslide/js/prezi.js"></script>
+<script src="../taoslide/js/docpptx.js"></script>
 <script src="../taoslide/js/kho.js"></script>
 <script src="js/app.js"></script>
 </body>

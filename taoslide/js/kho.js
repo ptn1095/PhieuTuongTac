@@ -49,6 +49,15 @@
     // SlideBox: bài cô đã "Lưu vào SlideBox" (đánh dấu deck.slidebox = { nhom })
     async dsSlideBox() { await init(); const { data: ss } = await sb.auth.getSession(); if (!ss.session) return []; return ok(await sb.from('ts_decks').select('id,title,theme,so_slide,updated_at,sb:deck->slidebox').eq('owner', ss.session.user.id).not('deck->slidebox', 'is', null).order('updated_at', { ascending: false }).limit(300)); },
     async goSlideBox(id) { await init(); const r = ok(await sb.from('ts_decks').select('deck').eq('id', id).maybeSingle()); if (!r) return; delete r.deck.slidebox; ok(await sb.from('ts_decks').update({ deck: r.deck }).eq('id', id)); },
+    // tải file gốc (PowerPoint…) lên kho tệp của cô, trả về link tải
+    async taiTep(file, thuMuc) {
+      await init(); const { data: ss } = await sb.auth.getSession(); if (!ss.session) throw loi('Cô đăng nhập trước nhé.');
+      const ten = String(file.name || 'tep').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w.-]+/g, '-').replace(/-+/g, '-').slice(-80) || 'tep';
+      const path = `${ss.session.user.id}/${thuMuc || 'slidebox'}/${Date.now().toString(36)}-${ten}`;
+      const { error } = await sb.storage.from('slides').upload(path, file, { contentType: file.type || 'application/octet-stream', cacheControl: '31536000' });
+      if (error) throw loi(/exceed|too large|size/i.test(error.message) ? 'File quá lớn (tối đa khoảng 50 MB).' : error.message);
+      return sb.storage.from('slides').getPublicUrl(path).data.publicUrl;
+    },
     async daTai(id) { await init(); ok(await sb.from('ts_decks').update({ downloaded_at: new Date().toISOString() }).eq('id', id)); },
   };
   window.TS_KHO = api;

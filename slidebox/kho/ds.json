@@ -1,10 +1,11 @@
 {
  "_ghi": "Tự sinh bởi tools/build_slidebox.mjs – không sửa tay",
- "phienBan": "929d821425",
+ "phienBan": "e5405e6b2e",
  "nhom": [
   {
    "id": "tin3",
    "ten": "Tin học 3",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 3,
    "cap": "th",
@@ -222,6 +223,7 @@
   {
    "id": "tin4",
    "ten": "Tin học 4",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 4,
    "cap": "th",
@@ -452,6 +454,7 @@
   {
    "id": "tin5",
    "ten": "Tin học 5",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 5,
    "cap": "th",
@@ -695,6 +698,7 @@
   {
    "id": "tin6",
    "ten": "Tin học 6",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 6,
    "cap": "thcs",
@@ -925,6 +929,7 @@
   {
    "id": "tin7",
    "ten": "Tin học 7",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 7,
    "cap": "thcs",
@@ -1142,6 +1147,7 @@
   {
    "id": "tin8",
    "ten": "Tin học 8",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 8,
    "cap": "thcs",
@@ -1359,6 +1365,7 @@
   {
    "id": "tin9",
    "ten": "Tin học 9",
+   "tenCo": "",
    "mon": "Tin học",
    "khoi": 9,
    "cap": "thcs",
@@ -1589,6 +1596,7 @@
   {
    "id": "cn3",
    "ten": "Công nghệ 3",
+   "tenCo": "",
    "mon": "Công nghệ",
    "khoi": 3,
    "cap": "th",
@@ -1728,6 +1736,7 @@
   {
    "id": "cn4",
    "ten": "Công nghệ 4",
+   "tenCo": "",
    "mon": "Công nghệ",
    "khoi": 4,
    "cap": "th",
@@ -1893,6 +1902,7 @@
   {
    "id": "cn5",
    "ten": "Công nghệ 5",
+   "tenCo": "",
    "mon": "Công nghệ",
    "khoi": 5,
    "cap": "th",
@@ -2013,6 +2023,634 @@
       "cau": 0
      },
      "nguon": "tay"
+    }
+   ]
+  },
+  {
+   "id": "scratch",
+   "ten": "Lập trình Scratch",
+   "tenCo": "Scratch",
+   "mon": "Chuyên đề",
+   "khoi": 0,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "scratch-motion",
+     "title": "Nhóm lệnh Motion",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/motion/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-looks",
+     "title": "Nhóm lệnh Looks",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/looks/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-sound",
+     "title": "Nhóm lệnh Sound",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/sound/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-events",
+     "title": "Nhóm lệnh Events",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/events/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-control",
+     "title": "Nhóm lệnh Control",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/control/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-sensing",
+     "title": "Nhóm lệnh Sensing",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/sensing/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-operators",
+     "title": "Nhóm lệnh Operators",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/operators/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-variables",
+     "title": "Nhóm lệnh Variables",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/variables/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-myblocks",
+     "title": "Nhóm lệnh My Blocks",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/myblocks/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-pen",
+     "title": "Nhóm lệnh Pen (Bút vẽ)",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/pen/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-toado",
+     "title": "Chuyên đề Toạ độ",
+     "so": 6,
+     "muc": 3,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/toado/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-bansao",
+     "title": "Chuyên đề Bản sao (Clone)",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/bansao/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-thongdiep",
+     "title": "Chuyên đề Thông điệp",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearning/thongdiep/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-1",
+     "title": "Bài 1. Khám phá chu trình của nước",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-da3/bai1/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-2",
+     "title": "Bài 2. Dựng sân khấu & tạo biến",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-da3/bai2/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-3",
+     "title": "Bài 3. Lập trình bay hơi – ngưng tụ",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-da3/bai3/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-4",
+     "title": "Bài 4. Lập trình mưa & phát tin",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-da3/bai4/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "scratch-5",
+     "title": "Bài 5. Hoàn thiện & báo cáo",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-da3/bai5/",
+      "phieu": 0,
+      "tro": 1,
+      "cau": 0
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "minecraft",
+   "ten": "MakeCode Minecraft",
+   "tenCo": "Minecraft",
+   "mon": "Chuyên đề",
+   "khoi": 0,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "minecraft-player",
+     "title": "Nhóm lệnh Player",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/player/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-blocks",
+     "title": "Nhóm lệnh Blocks",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/blocks/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-mobs",
+     "title": "Nhóm lệnh Mobs",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/mobs/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-agent",
+     "title": "Nhóm lệnh Agent",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/agent/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-gameplay",
+     "title": "Nhóm lệnh Gameplay",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/gameplay/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-positions",
+     "title": "Nhóm lệnh Positions",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/positions/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-loops",
+     "title": "Nhóm lệnh Loops",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/loops/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-logic",
+     "title": "Nhóm lệnh Logic",
+     "so": 7,
+     "muc": 4,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/logic/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-variables",
+     "title": "Nhóm lệnh Variables",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/variables/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-math",
+     "title": "Nhóm lệnh Math",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/math/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-builder",
+     "title": "Nhóm lệnh Builder",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/builder/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-shapes",
+     "title": "Nhóm lệnh Shapes",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/shapes/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-functions",
+     "title": "Nhóm lệnh Functions",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/functions/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-arrays",
+     "title": "Nhóm lệnh Arrays",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/arrays/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "minecraft-text",
+     "title": "Nhóm lệnh Text",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/minecraft3d/text/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "khac",
+   "ten": "Chuyên đề khác",
+   "tenCo": "Chuyên đề khác",
+   "mon": "Chuyên đề",
+   "khoi": 0,
+   "cap": "thcs",
+   "bai": [
+    {
+     "id": "khac-b1-lam-quen",
+     "title": "Làm quen với phần mềm bảng tính",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b1-lam-quen/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b2-nhap-du-lieu",
+     "title": "Nhập và chỉnh sửa dữ liệu",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b2-nhap-du-lieu/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b3-cong-thuc",
+     "title": "Tính toán với công thức",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b3-cong-thuc/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b4-ham",
+     "title": "Sử dụng hàm để tính toán",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b4-ham/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b5-dinh-dang",
+     "title": "Định dạng và trình bày trang tính",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b5-dinh-dang/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b6-hoan-thien-in",
+     "title": "Hoàn thiện và in bảng tính",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b6-hoan-thien-in/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b7-dia-chi-o",
+     "title": "Sao chép công thức – địa chỉ tương đối, tuyệt đối",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b7-dia-chi-o/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b8-sap-xep-loc",
+     "title": "Sắp xếp và lọc dữ liệu",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b8-sap-xep-loc/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-b9-bieu-do",
+     "title": "Trình bày dữ liệu bằng biểu đồ",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/b9-bieu-do/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-tin9-bai9-xac-thuc-du-lieu",
+     "title": "Sử dụng công cụ xác thực dữ liệu",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/tin9-bai9-xac-thuc-du-lieu/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-tin9-bai10-ham-countif",
+     "title": "Sử dụng hàm COUNTIF",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/tin9-bai10-ham-countif/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-tin9-bai11-ham-sumif",
+     "title": "Sử dụng hàm SUMIF",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/tin9-bai11-ham-sumif/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
+    },
+    {
+     "id": "khac-tin9-bai12-ham-if",
+     "title": "Sử dụng hàm IF",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/bangtinh/tin9-bai12-ham-if/",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "bg"
     }
    ]
   }
