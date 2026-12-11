@@ -6,6 +6,7 @@ import { pageCount, thumb } from './pdf.js';
 import { readZoomQuizzes } from './zoom.js';
 import { Stage } from './stage.js';
 import { topbar, rid, pickZoom, zoomQuizItem, startLive } from './app.js';
+import { pickNganHang, pickSlideBox } from './chonnguon.js';
 
 const thumbs = new Map();
 const TYPE = { pdf: ['PDF', 'b-pdf'], zoom: ['ZOOM', 'b-zoom'], quiz: ['CÂU HỎI', 'b-quiz'], text: ['CHỮ', 'b-text'] };
@@ -24,6 +25,8 @@ export async function editorView(app, id) {
         <button class="btn sm grape" id="az">${ic('zoom', 16)} Bài slide zoom</button>
         <button class="btn sm pri" id="aq">${ic('quiz', 16)} Câu hỏi</button>
         <button class="btn sm lime" id="at">${ic('text', 16)} Trang chữ</button>
+        <button class="btn sm" id="anh" title="Chèn câu hỏi có sẵn trong Ngân hàng câu hỏi">🏦 Từ ngân hàng</button>
+        <button class="btn sm sea" id="asb" title="Chèn các trang và câu hỏi của một bài SlideBox">📦 Từ SlideBox</button>
         <span class="sp"></span>
         <button class="btn sm icon" id="mu" title="Lên">${ic('up', 18)}</button><button class="btn sm icon" id="md" title="Xuống">${ic('down', 18)}</button>
         <button class="btn sm icon" id="dp" title="Nhân đôi">${ic('copy', 18)}</button><button class="btn sm icon" id="rm" title="Xoá slide">${ic('trash', 18)}</button>
@@ -34,8 +37,8 @@ export async function editorView(app, id) {
   </div>`;
   const stage = new Stage($('#pv'), 'preview');
   const save = debounce(async () => {
-    try { const r = await Store.saveLecture({ id: lec.id, title: lec.title, items: lec.items }); saved = true; $('#sv').textContent = '✓ Đã lưu'; }
-    catch (e) { $('#sv').textContent = '⚠ Chưa lưu được'; toast(errMsg(e)); }
+    try { const r = await Store.saveLecture({ id: lec.id, title: lec.title, items: lec.items }); saved = true; const sv = $('#sv'); if (sv) sv.textContent = '✓ Đã lưu'; }
+    catch (e) { const sv = $('#sv'); if (sv) sv.textContent = '⚠ Chưa lưu được'; toast(errMsg(e)); }
   }, 700);
   const dirty = () => { saved = false; $('#sv').textContent = 'Đang lưu…'; save(); };
 
@@ -114,6 +117,8 @@ export async function editorView(app, id) {
   };
   $('#az').onclick = () => pickZoom(z => insert({ id: rid(), type: 'zoom', url: z.url, title: z.title }));
   $('#aq').onclick = () => insert({ id: rid(), type: 'quiz', q: '', o: ['', '', '', ''], a: 0, why: '', points: 10, time: 30 });
+  $('#anh').onclick = () => pickNganHang(items => { insert(...items); toast(`Đã chèn ${items.length} câu hỏi`); }, { nut: 'Chèn vào bài' });
+  $('#asb').onclick = () => pickSlideBox((t, items) => { insert(...items); toast(`Đã chèn ${items.length} trang từ SlideBox`); });
   $('#at').onclick = () => insert({ id: rid(), type: 'text', title: 'Tiêu đề', body: 'Nội dung…' });
   const mv = d => { const j = sel + d; if (sel < 0 || j < 0 || j >= lec.items.length) return; [lec.items[sel], lec.items[j]] = [lec.items[j], lec.items[sel]]; sel = j; drawList(); dirty(); };
   $('#mu').onclick = () => mv(-1); $('#md').onclick = () => mv(1);

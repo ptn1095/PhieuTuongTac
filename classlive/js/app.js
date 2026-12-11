@@ -6,6 +6,7 @@ import { zoomCatalog, readZoomQuizzes } from './zoom.js';
 import { petPicker, petTag, pet, Garden, shortName } from './pets.js';
 import { fixedOrder } from './shuffle.js';
 import { pageCount } from './pdf.js';
+import { pickSlideBox, pickNganHang } from './chonnguon.js';
 
 const app = $('#app');
 let view = null;
@@ -239,6 +240,8 @@ async function dashboard(tab) {
     <div class="glass newcard" id="nz">${glass('zoom', GR.grape, 64, 'circle')}<div><h3>Từ bài slide zoom</h3><div class="muted" style="font-size:14px">Chọn bài có sẵn – tự nhập câu đố thành câu hỏi Live</div></div></div>
     <div class="glass newcard" id="nb">${glass('quiz', GR.lime, 64)}<div><h3>Từ bộ câu hỏi soạn sẵn</h3><div class="muted" style="font-size:14px">Đề cương, ôn tập – đáp án đã đặt sẵn</div></div></div>
     <div class="glass newcard" id="nq">${glass('text', GR.rose, 64)}<div><h3>Tạo bộ câu hỏi</h3><div class="muted" style="font-size:14px">Tải lên tệp Excel / Word theo mẫu – thành câu hỏi trắc nghiệm</div></div></div>
+    <div class="glass newcard" id="nsb">${glass('folder', GR.sea, 64)}<div><h3>Từ SlideBox</h3><div class="muted" style="font-size:14px">Chọn môn – lớp – bài: mỗi mục một trang, kèm câu hỏi của bài</div></div></div>
+    <div class="glass newcard" id="nnh">${glass('quiz', GR.sun, 64)}<div><h3>Từ Ngân hàng câu hỏi</h3><div class="muted" style="font-size:14px">Chọn môn – lớp – bài rồi tích những câu muốn hỏi</div></div></div>
   </div>
   <h2 class="sech">📚 Bài giảng đã tạo & trình chiếu <span class="muted" style="font-size:15px;font-weight:600">${groups.length} bài</span></h2>
   <div class="glass tmbar" id="tmbar"></div>
@@ -264,6 +267,13 @@ async function dashboard(tab) {
       const l = await Store.saveLecture({ title: d.title, items: d.items.map(i => ({ ...i, id: rid() })) });
       location.hash = '#/gv/bai/' + l.id;
     } catch (e) { toast('Không tải được bộ câu hỏi: ' + errMsg(e), 4500); }
+  });
+  $('#nsb').onclick = () => pickSlideBox(async (title, items) => {
+    const l = await Store.saveLecture({ title, items }); toast(`Đã tạo bài từ SlideBox (${items.filter(i => i.type === 'quiz').length} câu hỏi)`); location.hash = '#/gv/bai/' + l.id;
+  });
+  $('#nnh').onclick = () => pickNganHang(async (items, goiY) => {
+    const l = await Store.saveLecture({ title: goiY, items: [{ id: rid(), type: 'text', title: goiY, body: `${items.length} câu hỏi – từ Ngân hàng câu hỏi` }, ...items] });
+    toast(`Đã tạo bài với ${items.length} câu hỏi`); location.hash = '#/gv/bai/' + l.id;
   });
   $('#nq').onclick = async () => (await import('./nhapcauhoi.js')).nhapCauHoi(async (title, items) => {
     const l = await Store.saveLecture({ title, items }); toast(`Đã tạo bài với ${items.length} câu hỏi`); location.hash = '#/gv/bai/' + l.id;

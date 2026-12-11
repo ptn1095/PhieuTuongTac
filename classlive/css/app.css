@@ -612,3 +612,11 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .tmmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 9px; cursor: pointer; font: inherit; font-weight: 700; color: #4A4778; }
 .tmmenu button:hover, .tmmenu button.on { background: #F1EEFF; }
 .tmbar ~ .grid .lec.hidden, #tmrong.hidden, .lec .lectmten.hidden { display: none !important; }
+
+/* Chọn câu từ Ngân hàng câu hỏi */
+.nhlist { max-height: 52vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.nhc { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; border: 1.5px solid #ECE6FF; background: #fff; cursor: pointer; }
+.nhc.on { border-color: #8B7CF6; background: #F6F3FF; }
+.nhc input { margin-top: 4px; width: 18px; height: 18px; accent-color: #6C5CE7; flex: none; }
+.nhc span { display: flex; flex-direction: column; gap: 3px; } .nhc b { font-size: 15px; line-height: 1.35; }
+.nhc small { color: #5B5784; font-size: 13px; line-height: 1.4; } .nhc em { color: #9A96BF; font-size: 12px; font-style: normal; }
