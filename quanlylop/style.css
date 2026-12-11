@@ -323,3 +323,5 @@ button.thesn:hover .banhnho{transform:scale(1.25) rotate(-10deg)}
 .bong-bay span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(255,255,255,.55)}
 @keyframes bay{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(24px,-60vh) rotate(4deg)}100%{transform:translate(-10px,-125vh) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.hb span,.tenchuc,.banh3d,.bong-bay span{animation:none}}
+
+.chonkhoi button.taomoi{background:linear-gradient(180deg,#FFB0CD,#FF7FAE);color:#fff;box-shadow:0 4px 0 var(--hong-d);margin-left:auto}

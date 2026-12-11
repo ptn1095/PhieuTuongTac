@@ -287,8 +287,9 @@
     const laLopTab = hop.id === 'khoiLop';
     hop.innerHTML = (coTatCa ? `<button data-k="" class="${dangChon === '' ? 'on' : ''}">Tất cả</button>` : '') +
       (laLopTab && lopCuaToi.size ? `<button data-k="*" class="${dangChon === '*' ? 'on' : ''}">⭐ Lớp của tôi</button>` : '') +
-      (laLopTab ? `<button data-k="DT" class="${dangChon === 'DT' ? 'on' : ''}">🏆 Đội tuyển</button>` : '') +
-      D.khoi.map((k) => `<button data-k="${esc(k)}" class="${dangChon === k ? 'on' : ''}">Khối ${esc(k)}</button>`).join('');
+      (laLopTab ? `<button data-k="DT" class="${dangChon === 'DT' ? 'on' : ''}">🏆 Lớp tự tạo</button>` : '') +
+      D.khoi.map((k) => `<button data-k="${esc(k)}" class="${dangChon === k ? 'on' : ''}">Khối ${esc(k)}</button>`).join('') +
+      (laLopTab ? '<button class="taomoi" data-tao="1">＋ Tạo lớp mới</button>' : '');
   }
   function oNhom(n, i) {
     const m = MAU[(i + 3) % MAU.length]; const id = 'nhom:' + i;
@@ -299,7 +300,7 @@
     nutKhoi($('#khoiLop'), khoiDangChon, false);
     let html;
     if (khoiDangChon === 'DT') {
-      html = NHOM.map(oNhom).join('') + '<button class="olop them" id="taoNhom" style="--c:#ddd;--d:#c9c9c9;--n:#fff"><b>＋</b><span>Tạo nhóm mới</span></button>';
+      html = NHOM.map(oNhom).join('') + '<button class="olop them" id="taoNhom" style="--c:#ddd;--d:#c9c9c9;--n:#fff"><b>＋</b><span>Tạo lớp mới</span></button>';
     } else {
       const ds = dsLop().filter((l) => (khoiDangChon === '*' ? lopCuaToi.has(l.ten) : l.khoi === khoiDangChon));
       html = (khoiDangChon === '*' ? NHOM.map((n, i) => (lopCuaToi.has('nhom:' + n.ten) ? oNhom(n, i) : '')).join('') : '') + ds.map((l) => {
@@ -309,11 +310,15 @@
       }).join('');
     }
     $('#luoiLop').innerHTML = html || '<div class="trong">Chưa có lớp nào.</div>';
-    const t = $('#taoNhom'); if (t) t.onclick = () => {
-      const ten = (prompt('Tên nhóm mới (ví dụ: Đội tuyển Tin K4-5):') || '').trim(); if (!ten) return;
-      NHOM.push({ ten, ma: [] }); luuNhom(); lopDangChon = 'nhom:' + (NHOM.length - 1); veLop();
-    };
+    const t = $('#taoNhom'); if (t) t.onclick = taoLopMoi;
     veMotLop();
+  }
+  function taoLopMoi() {
+    const ten = (prompt('Tên lớp mới (ví dụ: CLB Robotics, Đội tuyển Tin K4-5):') || '').trim(); if (!ten) return;
+    if (NHOM.some((n) => n.ten === ten) || D.lop.has(ten)) { bao('Đã có lớp tên “' + ten + '”, cô đặt tên khác nhé.'); return; }
+    NHOM.push({ ten, ma: [] }); luuNhom(); khoiDangChon = 'DT'; lopDangChon = 'nhom:' + (NHOM.length - 1); veLop();
+    setTimeout(() => { const o = $('#timThem'); if (o) { o.scrollIntoView({ behavior: 'smooth', block: 'center' }); o.focus(); } }, 100);
+    bao('Đã tạo lớp ' + ten + '. Gõ tên học sinh để thêm vào lớp.');
   }
   const sapXep = (a) => (xepTheoTen ? a.slice().sort(xepTen) : a);
   function nutChung(ten, hs, laNhom) {
@@ -340,7 +345,7 @@
       XLSX.writeFile(wb, `Danh sach ${ten}.xlsx`);
     };
   }
-  const dongHS = (h, i, xoa) => `<tr><td>${i + 1}</td><td class="ten">${esc(h.ten)}</td><td class="an-dt">${esc(h.ma)}</td><td>${xoa ? esc(h.lop) : nsStr(h.ns)}</td><td>${h.gt ? `<span class="gt ${h.gt === 'Nam' ? 'nam' : 'nu'}">${esc(h.gt)}</span>` : ''}</td>${xoa ? `<td class="cacnut-in"><button class="xoahs" data-ma="${esc(h.ma)}" title="Bỏ khỏi nhóm">✕</button></td>` : ''}</tr>`;
+  const dongHS = (h, i, xoa) => `<tr><td>${i + 1}</td><td class="ten">${esc(h.ten)}</td><td class="an-dt">${esc(h.ma)}</td><td>${xoa ? esc(h.lop) : nsStr(h.ns)}</td><td>${h.gt ? `<span class="gt ${h.gt === 'Nam' ? 'nam' : 'nu'}">${esc(h.gt)}</span>` : ''}</td>${xoa ? `<td class="cacnut-in"><button class="xoahs" data-ma="${esc(h.ma)}" title="Bỏ khỏi lớp">✕</button></td>` : ''}</tr>`;
   function veMotLop() {
     const hop = $('#inLop');
     if (lopDangChon.startsWith('nhom:')) return veMotNhom(+lopDangChon.slice(5));
@@ -363,9 +368,9 @@
     const hs = sapXep(hsNhom(n));
     hop.innerHTML = `<div class="dauLop"><div>
         <h2>🏆 ${esc(n.ten)}</h2>
-        <div class="gvl">Học sinh chọn từ toàn trường. Danh sách nhóm chỉ lưu mã học sinh trên máy này.</div>
+        <div class="gvl">Lớp cô tự tạo, học sinh chọn từ danh sách toàn trường (lưu trên máy này).</div>
         <div class="sl"><span>👧👦 Sĩ số: ${hs.length}</span><span>Nam: ${hs.filter((h) => h.gt === 'Nam').length}</span><span>Nữ: ${hs.filter((h) => h.gt === 'Nữ').length}</span>
-          <button class="nut nut-trang nho" id="doiTen">✏️ Đổi tên</button><button class="nut nut-trang nho" id="xoaNhom">🗑️ Xoá nhóm</button></div>
+          <button class="nut nut-trang nho" id="doiTen">✏️ Đổi tên</button><button class="nut nut-trang nho" id="xoaNhom">🗑️ Xoá lớp</button></div>
       </div>${nutChung(n.ten, hs, true)}</div>
       <div class="themhs">
         <div class="otim nho"><span>➕</span><input id="timThem" type="search" placeholder="Thêm học sinh: gõ tên hoặc mã, có thể kèm lớp (vd: minh 3a2)" autocomplete="off"></div>
@@ -374,7 +379,7 @@
       <table class="bang"><thead><tr><th>STT</th><th>Họ và tên</th><th class="an-dt">Mã HS</th><th>Lớp</th><th>Giới tính</th><th></th></tr></thead><tbody>
       ${hs.map((h, j) => dongHS(h, j, true)).join('') || '<tr><td colspan="6" class="trong">Chưa có học sinh. Gõ tên vào ô ở trên để thêm.</td></tr>'}</tbody></table>`;
     ganNutChung(n.ten, hs);
-    $('#doiTen').onclick = () => { const t = (prompt('Tên mới của nhóm:', n.ten) || '').trim(); if (!t) return; if (lopCuaToi.delete('nhom:' + n.ten)) { lopCuaToi.add('nhom:' + t); luuCuaToi(); } n.ten = t; luuNhom(); veLop(); };
+    $('#doiTen').onclick = () => { const t = (prompt('Tên mới của lớp:', n.ten) || '').trim(); if (!t) return; if (lopCuaToi.delete('nhom:' + n.ten)) { lopCuaToi.add('nhom:' + t); luuCuaToi(); } n.ten = t; luuNhom(); veLop(); };
     $('#xoaNhom').onclick = (e) => {
       const b = e.currentTarget; if (!b.dataset.chac) { b.dataset.chac = 1; b.textContent = '❓ Bấm lần nữa để xoá'; return; }
       NHOM.splice(i, 1); luuNhom(); lopDangChon = ''; veLop();
@@ -580,7 +585,7 @@
   $$('.canh').forEach((b) => (b.onclick = () => moTab(b.dataset.tab)));
   let hanTim; $('#otim').addEventListener('input', () => { clearTimeout(hanTim); hanTim = setTimeout(veTraCuu, 120); });
   $('#timgv').addEventListener('input', () => D && veGV());
-  $('#khoiLop').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; khoiDangChon = b.dataset.k; veLop(); });
+  $('#khoiLop').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tao) { taoLopMoi(); return; } khoiDangChon = b.dataset.k; veLop(); });
   $('#luoiLop').addEventListener('click', (e) => { const b = e.target.closest('.olop[data-lop]'); if (!b) return; lopDangChon = b.dataset.lop; veLop(); $('#inLop').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#khoiGV').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; khoiGV = b.dataset.k; veGV(); });
   $('#snKhi').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; snKhi = b.dataset.k; veSN(); });
