@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi (để trống thì tự chọn). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -25,7 +25,7 @@
    "mau": "#FF9E7D",
    "nhom": "day",
    "link": "../kehoach/",
-   "dungcu": "",
+   "dungcu": "eke",
    "loi": "Soạn bài gọn gàng!"
   },
   {
@@ -55,7 +55,7 @@
    "mau": "#0E7C86",
    "nhom": "day",
    "link": "../slidebox/",
-   "dungcu": "",
+   "dungcu": "bangdinh",
    "loi": "Slide có sẵn rồi!"
   },
   {
@@ -95,7 +95,7 @@
    "mau": "#2FAEB4",
    "nhom": "day",
    "link": "../nganhang/",
-   "dungcu": "",
+   "dungcu": "ocvit",
    "loi": "Kho câu hỏi đây rồi!"
   },
   {
@@ -155,7 +155,7 @@
    "mau": "#FF8FB8",
    "nhom": "quanly",
    "link": "../quanlylop/",
-   "dungcu": "",
+   "dungcu": "binhtuoi",
    "loi": "Vườn lớp nở hoa!"
   },
   {
