@@ -3,7 +3,7 @@
 // Lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã "kehoach-cua-co") khi cô đăng nhập mật khẩu trang Giáo viên.
 // Tệp cô tải lên nằm trong kho tệp ClassLive (Supabase, thư mục riêng của cô) – cần đăng nhập tài khoản ClassLive.
 import { $, $$, esc, hop, bao, boDau } from '../../trochoi/js/chung.js';
-import { NHOM, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
+import { quenCache, NHOM, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
 const KEY_GV = 'coThuyTin_gv', KEY_CO = 'kh_cua_co', KEY_LOC = 'kh_loc', ID_SHEET = 'kehoach-cua-co';
@@ -31,7 +31,8 @@ const TAI = { tro: () => taiTroChoi(URL_GS()), zoom: taiZoom, phieu: taiPhieu, c
   const r = a.concat(b || []); if (b === null) r.canDN = true; return r;
 }, khac: async () => [] };
 const DU = {};   // dữ liệu nguồn đã tải: { tro: [...], ... } (null = cần đăng nhập ClassLive)
-async function napNguon(id) {
+async function napNguon(id, moi) {
+  if (moi) { delete DU[id]; quenCache(...({ classlive: ['cl'], slide: ['slide', 'slidebox'] }[id] || [])); }
   if (id in DU && DU[id] !== undefined) return DU[id];
   try { DU[id] = await TAI[id](); } catch (e) { DU[id] = []; }
   return DU[id];
@@ -291,7 +292,7 @@ async function veMuc(kh, m) {
   if (ds === null) { ve('<div class="goi-y ghi">🎬 <a href="#" data-dn>Đăng nhập tài khoản ClassLive</a> để thấy các bài ' + (m.id === 'slide' ? 'trong Tạo slide' : 'ClassLive') + ' của cô.</div>'); return; }
   const gy = goiY(kh, ds.filter(x => !co.some(i => i.ref === x.ref)), m.id === 'tro' ? 4 : 3, 5);
   if (ds.canDN && !gy.length) { ve('<div class="goi-y ghi">🎬 <a href="#" data-dn>Đăng nhập tài khoản ClassLive</a> để thấy cả các bài trong Tạo slide của cô.</div>'); return; }
-  ve(gy.length ? `<div class="goi-y"><span class="ghi">💡 Gợi ý:</span>${gy.map(x => `<button class="chip-gy" data-gy="${esc(x.ref)}" title="${esc(x.nhan || '')}">＋ <span class="emo">${esc(x.ic || m.icon)}</span> ${esc(x.ten)}${x.loai === 'tro' ? ` <small>${esc(x.nhan.split(' • ')[0])}</small>` : ''}</button>`).join('')}</div>` : '');
+  ve(gy.length ? `<div class="goi-y"><span class="ghi">💡 Gợi ý:</span>${gy.map(x => `<button class="chip-gy" data-gy="${esc(x.ref)}" title="${esc(x.nhan || '')}">＋ <span class="emo">${esc(x.ic || m.icon)}</span> ${esc(x.tenHien || x.ten)}${x.loai === 'tro' ? ` <small>${esc(x.nhan.split(' • ')[0])}</small>` : ''}</button>`).join('')}</div>` : '');
 }
 
 /* ===================== Chọn từ kho ===================== */
@@ -301,7 +302,7 @@ async function hopKho(kh, m) {
     <div class="ds-kho" id="dsKho"><div class="ghi">Đang tải…</div></div>
     <div class="hang" style="margin-top:12px"><button class="nut mo" id="dong">Xong</button></div>`, { rong: 760 });
   $('#dong', h.el).onclick = () => { h.tat(); veMuc(kh, m); };
-  const ds = await napNguon(m.id);
+  const ds = await napNguon(m.id, m.id === 'classlive' || m.id === 'slide');   // luôn đọc lại: bài cô vừa làm ở ClassLive / SlideBox cũng có
   const veDS = () => {
     const box = $('#dsKho', h.el);
     if (ds === null) { box.innerHTML = '<div class="ghi">Cô <a href="#" id="dnKho">đăng nhập tài khoản ClassLive</a> để thấy bài của cô.</div>'; $('#dnKho', h.el).onclick = e => { e.preventDefault(); h.tat(); hopDangNhap(); }; return; }
@@ -456,4 +457,15 @@ window.addEventListener('hashchange', veLai);
   veLai();
   tuDongCapNhat().catch(e => console.warn('Tự cập nhật tài liệu mới chưa được', e));
 })();
+// Cô quay lại thẻ này (vừa tạo bài ở ClassLive / SlideBox / Tạo slide): đọc lại bài của cô, tự gắn bài mới vào đúng kế hoạch
+let lanDoc = Date.now();
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || Date.now() - lanDoc < 5000 || $('.man')) return;
+  lanDoc = Date.now();
+  await Promise.all(['classlive', 'slide'].map(id => napNguon(id, true)));
+  CL = await nguoiDungCL();
+  const truoc = JSON.stringify(CO.kh.map(k => k.tl));
+  await tuDongCapNhat().catch(() => {});
+  if (JSON.stringify(CO.kh.map(k => k.tl)) === truoc) { const y = scrollY; veLai(); scrollTo(0, y); }
+});
 export { nhomCua };

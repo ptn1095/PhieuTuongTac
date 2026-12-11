@@ -293,6 +293,7 @@ async function dashboard(tab) {
         }
         else its.push({ ...i, id: rid() });
       }
+      if (gui.sb && its[0]) its[0].sb = gui.sb;   // nhớ bài SlideBox gốc (Kế hoạch dạy học dùng để tự gắn đúng bài)
       const l = await Store.saveLecture({ title: gui.title || 'Từ ngân hàng câu hỏi', items: its });
       toast(`Đã tạo bài từ ${gui.nguon || 'Ngân hàng câu hỏi'} (${gui.items.filter(i => i.type === 'quiz').length} câu)`);
       location.hash = '#/gv/bai/' + l.id; return;

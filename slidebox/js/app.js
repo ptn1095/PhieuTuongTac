@@ -602,7 +602,8 @@
       } else items = sangCL(deck, ra).items;
       if (!dem.san && !dem.nh && !dem.tu && deck.cauNH) items.push(...deck.cauNH.filter(c => c.o && c.o.length >= 2).map(cauQ));
       dangLam('');
-      localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox' }));
+      localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox',
+        sb: { ref: deck.cuaco ? deck.cuaco.k : deck.id, nhom: deck.cuaco ? deck.cuaco.nhom : (nhom && nhom.id) || '', ten: deck.title } }));   // Kế hoạch dạy học nhận ra bài này thuộc bài SlideBox nào
       clKq('<a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a>', 0, 1);
       b.classList.add('hidden');   // xong rồi thì ẩn nút tạo, tránh bấm lại
     } catch (e) { dangLam(''); console.error(e); clKq('Chưa tạo được: ' + (e.message || e), 1); }

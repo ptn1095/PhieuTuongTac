@@ -58,12 +58,16 @@ export function diemHop(kh, x) {
   let d = g * 6;
   if (a.length && b.length) d += a.some(n => b.includes(n)) ? 8 + (b.length === 1 ? 2 : 0) : -6;
   if (x.nhom && x.nhom.includes(kh.nhom)) d += 1;
+  // bài ClassLive làm từ đúng bộ SlideBox đã gắn trong kế hoạch → chắc chắn hợp
+  if (x.sbRef && (kh.tl && kh.tl.slide || []).some(i => [x.sbRef, 'sb:' + x.sbRef, 'sbm:' + x.sbRef].includes(i.ref))) d += 20;
   return d;
 }
 export const goiY = (kh, ds, n = 3, nguong = 5) => ds.map(x => ({ x, d: diemHop(kh, x) })).filter(o => o.d >= nguong).sort((p, q) => q.d - p.d).slice(0, n).map(o => o.x);
 
 /* ===================== Tải các nguồn ===================== */
 const cache = {};
+/** Quên dữ liệu đã tải để đọc lại (cô vừa thêm bài ở ClassLive / SlideBox / Tạo slide trong thẻ khác) */
+export const quenCache = (...ks) => (ks.length ? ks : Object.keys(cache)).forEach(k => delete cache[k]);
 const mot = (k, f) => cache[k] || (cache[k] = f().catch(e => { delete cache[k]; throw e; }));
 const docJS = t => JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1));
 
@@ -149,8 +153,9 @@ export const taiClassLive = () => mot('cl', async () => {
   const lan = {};
   (ss || []).forEach(s => { if (s.lecture_id) (lan[s.lecture_id] = lan[s.lecture_id] || []).push(s.created_at); });
   return (ls || []).map(l => {
-    const items = l.items || [], q = items.filter(i => i.type === 'quiz').length;
-    return { loai: 'classlive', ref: l.id, ten: l.title, nhom: [], url: '../classlive/#/gv/batdau/' + l.id, url2: '../classlive/#/gv/bai/' + l.id,
+    const items = l.items || [], q = items.filter(i => i.type === 'quiz').length, sb = (items.find(i => i.sb) || {}).sb;
+    // bài tạo từ SlideBox: xếp theo môn – lớp và tên bài SlideBox gốc để tự gắn đúng kế hoạch
+    return { loai: 'classlive', ref: l.id, ten: sb && sb.ten ? sb.ten + ' ' + l.title : l.title, tenHien: l.title, sbRef: sb && sb.ref, nhom: sb && sb.nhom ? [sb.nhom] : [], url: '../classlive/#/gv/batdau/' + l.id, url2: '../classlive/#/gv/bai/' + l.id,
       nhan: items.length + ' slide' + (q ? ' • ' + q + ' câu hỏi' : ''), lan: (lan[l.id] || []).length };
   });
 });
