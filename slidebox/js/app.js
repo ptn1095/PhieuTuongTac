@@ -550,13 +550,13 @@
     document.querySelector('input[name=clKieu][value=' + (goc ? 'pdf' : 'chu') + ']').checked = true;
     $('clChuSo').textContent = `${items.length - soCau} trang chữ + ${soCau} câu hỏi trắc nghiệm`;
     $('clCauSo').textContent = soCau ? ` + ${soCau} câu hỏi trắc nghiệm` : '';
-    $('clLink').value = CHD.troLyPdf || '';
+    $('clLink').value = CHD.troLyPdf || ''; $('clTao').classList.remove('hidden');
     veCLHop(); $('clHop').classList.remove('hidden');
   };
   function veCLHop() {
     const pdf = deck.gocFile && document.querySelector('input[name=clKieu]:checked').value === 'pdf';
     $('clCaiDat').classList.toggle('hidden', !pdf || !!(deck.pdfFile || CHD.troLyPdf));
-    $('clDaCo').textContent = pdf && deck.pdfFile ? '✅ Bài này đã có bản PDF, máy dùng lại luôn.' : pdf && CHD.troLyPdf ? '🤖 Trợ lý Google sẽ đổi PowerPoint ra PDF (khoảng 10–30 giây).' : '';
+    $('clDaCo').textContent = '';
   }
   document.querySelectorAll('input[name=clKieu]').forEach(r => r.onchange = veCLHop);
   $('clDong').onclick = () => $('clHop').classList.add('hidden');
@@ -570,17 +570,17 @@
   async function layPdf() {
     if (deck.pdfFile) return deck.pdfFile.url;
     const f = $('clPdf').files[0];
-    if (f) { dangLam('Đang cất file PDF…'); const url = await KHO.taiTep(f, 'slidebox'); deck.pdfFile = { url, luc: Date.now(), tu: 'tay' }; await luuDeckMang(deck); return url; }
+    if (f) { dangLam('Đang tiến hành…'); const url = await KHO.taiTep(f, 'slidebox'); deck.pdfFile = { url, luc: Date.now(), tu: 'tay' }; await luuDeckMang(deck); return url; }
     if (!CHD.troLyPdf) throw new Error('Cô cài trợ lý đổi PDF (dán link ở trên) hoặc chọn file PDF tự xuất nhé.');
     const ph = KHO && await KHO.phien(); if (!ph) throw new Error('Cô đăng nhập ClassLive trước nhé (nút ⬆ Tải bài / video có sẵn lên có ô đăng nhập).');
-    dangLam('🤖 Google đang đổi PowerPoint ra PDF… (10–30 giây)');
+    dangLam('Đang tiến hành…');
     const path = `${ph.uid}/slidebox/pdf-${Date.now().toString(36)}.pdf`;
     const r = await fetch(CHD.troLyPdf, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pptx: deck.gocFile.url, token: ph.token, path }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.loi || 'Trợ lý chưa đổi được.');
     let url = j.url;
     if (!url && j.b64) {   // trợ lý gửi PDF về → trang tự cất lên kho tệp
-      dangLam('Đang cất PDF lên kho tệp…');
+      dangLam('Đang tiến hành…');
       const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       url = await KHO.taiTep(new File([u8], (deck.gocFile.ten || 'bai').replace(/\.pptx?$/i, '') + '.pdf', { type: 'application/pdf' }), 'slidebox');
     }
@@ -590,7 +590,7 @@
     return url;
   }
   $('clTao').onclick = async () => {
-    const b = $('clTao'); b.disabled = true;
+    const b = $('clTao'); b.disabled = true; dangLam('Đang tiến hành…');
     const title = $('clTen').value.trim() || deck.title, pdf = deck.gocFile && document.querySelector('input[name=clKieu]:checked').value === 'pdf';
     try {
       let items;
@@ -603,8 +603,8 @@
       if (!dem.san && !dem.nh && !dem.tu && deck.cauNH) items.push(...deck.cauNH.filter(c => c.o && c.o.length >= 2).map(cauQ));
       dangLam('');
       localStorage.setItem('nganhang_classlive', JSON.stringify({ title, items, luc: Date.now(), nguon: 'SlideBox' }));
-      const tong = dem.san + dem.nh + dem.tu, chiTiet = [dem.san ? dem.san + ' câu có sẵn trong bài' : '', dem.nh ? dem.nh + ' câu từ Ngân hàng câu hỏi' : '', dem.tu ? dem.tu + ' câu máy tự soạn' : ''].filter(Boolean).join(', ');
-      clKq(`✅ Xong! ${tong ? `Có ${tong} câu trắc nghiệm chèn sau các trang (${chiTiet}).` : ''} <a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a> <span class="nho">ClassLive tự tạo bài giảng mới; câu hỏi nào chưa ưng cô sửa, xoá hoặc kéo đổi chỗ ở đó.${dem.tu ? ' Câu máy tự soạn có dạng “Ý nào thuộc phần …?”, cô xem lại nhé.' : ''}</span>`, 0, 1);
+      clKq('<a class="nut xanh" href="../classlive/#/gv" target="_blank" rel="noopener">🎬 Mở ClassLive</a>', 0, 1);
+      b.classList.add('hidden');   // xong rồi thì ẩn nút tạo, tránh bấm lại
     } catch (e) { dangLam(''); console.error(e); clKq('Chưa tạo được: ' + (e.message || e), 1); }
     b.disabled = false;
   };
