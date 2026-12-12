@@ -38,3 +38,21 @@ const ERRS = [
   [/Password should be at least/i, 'Mật khẩu cần ít nhất 6 kí tự.'],
   [/Failed to fetch|NetworkError|Load failed/i, 'Không kết nối được máy chủ. Kiểm tra mạng; nếu mạng tốt thì có thể dự án Supabase đang tạm ngủ – vào supabase.com, mở dự án và bấm Restore.']];
 export const errMsg = e => { const m = (e && (e.message || e.error_description)) || ''; const f = ERRS.find(([r]) => r.test(m)); return f ? f[1] : m || 'Có lỗi, thử lại nhé'; };
+
+// Thu nhỏ chữ câu hỏi + đáp án (biến --k) cho vừa khung, không phải kéo xuống mới thấy đáp án
+export function fitPanel(box, root) {
+  const run = () => {
+    const pn = box && box.querySelector('.qpanel'); if (!pn || !box.clientHeight) return;
+    if (root) root.classList.toggle('tight', false), root.classList.toggle('tight2', false);
+    const cs = getComputedStyle(box), room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(getComputedStyle(pn).marginBottom) - 4, fits = () => pn.offsetHeight <= room;
+    pn.classList.add('fitting');   // tắt hiệu ứng chuyển động khi đo, kẻo đo nhầm lúc chữ đang to / nhỏ dần
+    let k = 1; pn.style.setProperty('--k', k);
+    while (!fits() && k > .5) { k = Math.round((k - .06) * 100) / 100; pn.style.setProperty('--k', k); }
+    if (!fits() && root) { root.classList.add('tight'); if (!fits()) root.classList.add('tight2'); }
+    pn.offsetHeight; pn.classList.remove('fitting');
+  };
+  run(); requestAnimationFrame(run); setTimeout(run, 400); setTimeout(run, 1500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(run, 30));   // đo lại khi khung đã ổn định (phong cảnh, phông chữ)
+  if (box) box.querySelectorAll('.qpanel img').forEach(i => { if (!i.complete) i.addEventListener('load', run, { once: true }); });
+  return run;
+}

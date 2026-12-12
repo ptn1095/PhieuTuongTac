@@ -1,7 +1,7 @@
 // Màn hình học sinh – chế độ tự chơi: câu hỏi tự hiện, máy chủ chấm ngay, tự chuyển câu tiếp theo.
 // Bạn đồng hành tiến hoá sau mỗi chặng 20% số câu trả lời đúng (hiện ở góc màn hình, có màn chúc mừng).
 import { Store, KV } from './store.js';
-import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
+import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
 import { pet } from './pets.js';
 import { EVO, MAXEVO, evoStage, evoNext, evoHTML, evoStars, celebrateEvo } from './evo.js';
 import { permFor } from './shuffle.js';
@@ -76,7 +76,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
 
   function draw() {
     if (dead) return;
-    root.classList.add('hasq', 'qonly', 'selfm');
+    root.classList.add('hasq', 'qonly', 'selfm'); root.classList.toggle('tight', false); root.classList.toggle('tight2', false);
     drawCorner();
     if (phase === 'paused') { qp.innerHTML = `<div class="glass qpanel selfwait"><div style="font-size:54px">⏸</div><h2>Cô đang tạm dừng</h2><div class="muted">Em chờ một chút nhé, câu hỏi sẽ tiếp tục ngay khi cô bấm Tiếp tục.</div></div>`; return; }
     if (phase === 'wait') { qp.innerHTML = `<div class="glass qpanel selfwait"><div class="muted">Đang tải câu hỏi…</div></div>`; return; }
@@ -113,6 +113,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
       ${msg}</div>`;
     $$('.ans', qp).forEach(b => b.onclick = () => { if (!b.disabled) answer(+b.dataset.i); });
     const nq = $('#nq', qp); if (nq) nq.onclick = next;
+    fitPanel(qp, root);
     tick();
   }
 

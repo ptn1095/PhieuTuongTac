@@ -1,11 +1,11 @@
 // Cờ ca-rô trong lúc chờ: bạn đồng hành của em đấu với một bạn đồng hành khác (máy chơi)
 //  - Bàn 3×3: 3 quân thẳng hàng là thắng
-//  - Bàn 10×10: 5 quân thẳng hàng (ngang, dọc, chéo) là thắng
+//  - Bàn 15×15: 5 quân thẳng hàng (ngang, dọc, chéo) là thắng. Bàn cờ phóng to vừa cả màn hình, có nút toàn màn hình
 import { PETS, pet, petImg } from './pets.js';
 import { esc } from './ui.js';
 
 const KEY = 'classlive:caro';
-const MODES = { 3: { n: 3, k: 3, t: '3×3' }, 10: { n: 10, k: 5, t: '10×10 • 5 quân' } };
+const MODES = { 3: { n: 3, k: 3, t: '3×3' }, 15: { n: 15, k: 5, t: '15×15 • 5 quân' } };
 const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
 export class CaroGame {
@@ -13,13 +13,13 @@ export class CaroGame {
     this.onClose = onClose;
     this.me = pet(petId) ? petId : 'tao';
     let sv = {}; try { sv = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    this.size = MODES[sv.size] ? +sv.size : 3;
+    this.size = MODES[sv.size] ? +sv.size : +sv.size === 10 ? 15 : 3;
     this.tally = { w: sv.w || 0, l: sv.l || 0, d: sv.d || 0 };
     this.meFirst = true;
     this.pickFoe();
     this.el = document.createElement('div'); this.el.className = 'mg';
     this.el.innerHTML = `<div class="mgbox glass crbox">
-      <div class="mghd"><b>⭕ Cờ ca-rô</b><span class="mgsc" id="crt"></span><button class="btn sm icon ghost" id="mgx" title="Đóng trò chơi">✕</button></div>
+      <div class="mghd"><b>⭕ Cờ ca-rô</b><span class="mgsc" id="crt"></span><button class="btn sm icon ghost" id="crfs" title="Toàn màn hình">⛶</button><button class="btn sm icon ghost" id="mgx" title="Đóng trò chơi">✕</button></div>
       <div class="crbar"><div class="crvs" id="crvs"></div>
         <div class="crmode">${Object.keys(MODES).map(k => `<button class="btn sm" data-size="${k}">${MODES[k].t}</button>`).join('')}<button class="btn sm" id="crfoe" title="Đấu với bạn khác">🔄 Đổi bạn</button></div></div>
       <div class="crmsg" id="crm"></div>
@@ -28,6 +28,7 @@ export class CaroGame {
     host.append(this.el);
     this.$ = s => this.el.querySelector(s);
     this.$('#mgx').onclick = () => this.close();
+    this.$('#crfs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject()).catch(() => {}); };
     this.$('#crn').onclick = () => this.newGame();
     this.$('#crfoe').onclick = () => { this.pickFoe(); this.newGame(); };
     this.el.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { this.size = +b.dataset.size; this.save(); this.newGame(); });
@@ -161,5 +162,6 @@ export class CaroGame {
   close() { this.destroy(); this.onClose && this.onClose(); }
   destroy() {
     if (this.dead) return; this.dead = true; clearTimeout(this.tm); this.ro.disconnect(); this.el.remove();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 }

@@ -1,7 +1,7 @@
 // Màn hình học sinh: xem slide theo cô, trả lời câu hỏi, xem điểm cuối giờ
 import { Store, KV } from './store.js';
 import { glass, ic, GR } from './icons.js';
-import { $, $$, esc, h, toast, errMsg, LET } from './ui.js';
+import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
 import { Stage } from './stage.js';
 import { makeCert } from './zoom.js';
 import { Garden, pet, petImg, petTag } from './pets.js';
@@ -43,17 +43,19 @@ export async function studentView(app) {
   const closeGame = () => { if (game) { game.destroy(); if (game.wrap) game.wrap.remove(); game = null; } };
   wait.addEventListener('click', e => {
     const b = e.target.closest('[data-game]'); if (!b) return;
+    if (b.dataset.game === 'caro') { floatGame('caro'); game.lobby = true; return; }   // cờ ca-rô: bàn cờ phóng to cả màn hình
     closeGame();
     game = openGame(wait, myPet(), b.dataset.game, () => { game = null; });
     game.lobby = true;
   });
+  function floatGame(kind) {
+    closeGame();
+    const wrap = h(`<div class="mgfix${kind === 'caro' ? ' big' : ''}"></div>`); document.body.append(wrap);
+    game = openGame(wrap, myPet(), kind, () => { wrap.remove(); game = null; });
+    game.wrap = wrap;
+  }
   $('#qp').addEventListener('click', e => {
-    const b = e.target.closest('[data-game]'); if (b) {
-      closeGame();
-      const wrap = h('<div class="mgfix"></div>'); document.body.append(wrap);
-      game = openGame(wrap, myPet(), b.dataset.game, () => { wrap.remove(); game = null; });
-      game.wrap = wrap; return;
-    }
+    const b = e.target.closest('[data-game]'); if (b) { floatGame(b.dataset.game); return; }
     if (e.target.closest('[data-again]')) replay();
   });
   // Chơi lại từ đầu (chế độ tự chơi): kết quả lần trước vẫn giữ cho cô; em vào lại phòng với tên thêm số 2, 3…
@@ -174,7 +176,7 @@ export async function studentView(app) {
       scene.setPet(sz => evoHTML(pid, n.k, sz), 'e' + n.k);
       scene.setCard(evo ? `<b>${esc(EVO[n.k].n)}</b>${evoStars(n.k)}<div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div><small>${n.k >= MAXEVO ? 'Đã tiến hoá cao nhất!' : `Còn ${n.left} câu đúng để tiến hoá`}</small>` : '');
       scene.show(!!show); }
-    if (!show) { qp.innerHTML = ''; lastKey = ''; return; }
+    if (!show) { qp.innerHTML = ''; lastKey = ''; $('#hs').classList.toggle('tight', false); $('#hs').classList.toggle('tight2', false); return; }
     const sent = mine[st.qid], pend = pending()[st.qid], chosen = sent ?? (pend ? pend.choice : pick);
     const locked = sent != null || !!pend || st.qstatus !== 'open';
     const r = st.reveal && st.reveal.qid === st.qid ? st.reveal : null;
@@ -199,6 +201,7 @@ export async function studentView(app) {
       ${!locked ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn – gửi ngay</div>` : ''}
       ${msg}</div>`;
     $$('.ans', qp).forEach(b => b.onclick = () => { if (b.disabled) return; pick = +b.dataset.i; submit(); });
+    fitPanel(qp, $('#hs'));
     tickTimer();
   }
   function tickTimer() {
@@ -273,9 +276,11 @@ export async function studentView(app) {
 
   const unlisten = Store.listen(me.sid, s => apply(s, Store.mode === 'cloud'));
   const t1 = setInterval(() => { refresh(); flushSurvey(); }, 4000), t2 = setInterval(() => { tickTimer(); if (Object.keys(pending()).length) flush(); }, 1000);
+  const onRs = () => { if ($('#hs') && $('#hs').classList.contains('hasq')) fitPanel($('#qp'), $('#hs')); };
+  addEventListener('resize', onRs);
   const onl = () => { refresh(); flush(); };
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { closeGame(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { closeGame(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); removeEventListener('resize', onRs); document.removeEventListener('visibilitychange', onl); } };
 }
