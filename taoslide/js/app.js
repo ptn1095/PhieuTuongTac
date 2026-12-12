@@ -174,7 +174,8 @@
     const th = theme(), ctx = newCtx();
     deck.slides.forEach((s, i) => {
       const k = document.createElement('div'); k.className = 'khung';
-      const xem = document.createElement('div'); xem.className = 'xem'; xem.title = 'Bấm để phóng to và sửa';
+      k.dataset.i = i;
+      const xem = document.createElement('div'); xem.className = 'xem'; xem.title = 'Bấm để phóng to và sửa · kéo thả để đổi chỗ'; xem.draggable = true;
       k.appendChild(xem);
       const opts = s.type === 'chart' && s.chart ? BD.map(([k, t]) => `<option value="chart:${k}"${s.chart.kind === k ? ' selected' : ''}>${t}</option>`).join('') + (texts(s).length ? `<option value="bullets">${KIEU.bullets}</option>` : '')
         : (DOI_DUOC.includes(s.type) ? DOI_DUOC : [s.type, ...(texts(s).length ? ['bullets'] : [])]).map(t => `<option value="${t}"${t === s.type ? ' selected' : ''}>${KIEU[t] || t}</option>`).join('');
@@ -202,6 +203,28 @@
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     requestAnimationFrame(() => box.querySelectorAll('.xem').forEach(x => { const sc = x.clientWidth / RD.W; const sl = x.firstChild; sl.style.transform = `scale(${sc})`; RD.fit(sl); }));
   }
+
+  // kéo thả slide nhỏ để đổi chỗ
+  (() => {
+    const box = $('dsSlide'); let keoI = -1;
+    const dich = e => { const t = e.target.closest('.khung'); if (!t) return null; const r = t.getBoundingClientRect(); const sau = e.clientX > r.left + r.width / 2; return { t, sau, j: +t.dataset.i + (sau ? 1 : 0) }; };
+    const bo = () => box.querySelectorAll('.tha-trai,.tha-phai').forEach(x => x.classList.remove('tha-trai', 'tha-phai'));
+    box.addEventListener('dragstart', e => { const t = e.target.closest && e.target.closest('.khung'); if (!t) return; keoI = +t.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(keoI)); requestAnimationFrame(() => t.classList.add('keo')); });
+    box.addEventListener('dragover', e => {
+      if (keoI < 0) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      if (e.clientY < 70) scrollBy(0, -18); else if (e.clientY > innerHeight - 70) scrollBy(0, 18);
+      const d = dich(e); if (!d) return; bo(); d.t.classList.add(d.sau ? 'tha-phai' : 'tha-trai');
+    });
+    box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) bo(); });
+    box.addEventListener('drop', e => {
+      if (keoI < 0) return; e.preventDefault();
+      const d = dich(e), i = keoI; keoI = -1; bo(); if (!d) return veDS();
+      let j = d.j; if (j > i) j--; if (j === i) return veDS();
+      const [s] = deck.slides.splice(i, 1); deck.slides.splice(j, 0, s);
+      veDS(); luu();
+    });
+    box.addEventListener('dragend', () => { keoI = -1; bo(); box.querySelectorAll('.keo').forEach(x => x.classList.remove('keo')); });
+  })();
 
   // ---------- Đổi kiểu ----------
   function texts(s) {

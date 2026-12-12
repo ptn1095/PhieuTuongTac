@@ -45,7 +45,7 @@ export async function editorView(app, id) {
 
   function drawList() {
     $('#cnt').textContent = lec.items.length;
-    $('#sl').innerHTML = lec.items.map((it, i) => `<div class="sitem ${i === sel ? 'on' : ''}" data-i="${i}"><span class="n">${i + 1}</span>
+    $('#sl').innerHTML = lec.items.map((it, i) => `<div class="sitem ${i === sel ? 'on' : ''}" data-i="${i}" draggable="true" title="Bấm để xem · kéo thả để đổi chỗ"><span class="n">${i + 1}</span>
       <div class="tb">${it.type === 'pdf' ? `<img data-th="${esc(it.src)}#${it.page}" alt="">` : `<div class="tl">${it.type === 'zoom' ? glass('zoom', GR.grape, 34) + '<br>' : ''}${it.img ? '🖼️ ' : ''}${esc(it.type === 'quiz' ? '❓ ' + (it.q || '(chưa có câu hỏi)') : it.title || '')}</div>`}</div>
       <span class="badge ${TYPE[it.type][1]}">${TYPE[it.type][0]}</span></div>`).join('') || '<div class="dim" style="font-size:14px;padding:10px">Chưa có slide. Bấm các nút phía trên để thêm.</div>';
     $$('.sitem').forEach(e => e.onclick = () => { sel = +e.dataset.i; drawList(); show(); });
@@ -66,7 +66,7 @@ export async function editorView(app, id) {
     let html = `<label class="lb" style="margin-top:0">Tên bài giảng</label><input class="inp" id="tt" value="${esc(lec.title)}">`;
     if (!it) html += `<div class="dim" style="margin-top:20px;font-size:14px">Chọn một slide để sửa.</div>`;
     else if (it.type === 'pdf') html += `<div style="margin-top:20px" class="row">${glass('folder', GR.sea, 46)}<div><b>Trang PDF số ${it.page}</b><div class="muted" style="font-size:13px">${esc(it.name || '')}</div></div></div>
-      <p class="muted" style="font-size:14px;line-height:1.55">Kéo lên / xuống bằng nút mũi tên, nhân đôi hoặc xoá trang. Muốn hỏi sau trang này, chọn trang rồi bấm <b>Câu hỏi</b> – câu hỏi sẽ chèn ngay sau.</p>`;
+      <p class="muted" style="font-size:14px;line-height:1.55">Đổi chỗ: <b>kéo thả slide nhỏ</b> bên trái (hoặc bấm nút mũi tên). Có thể nhân đôi hoặc xoá trang. Muốn hỏi sau trang này, chọn trang rồi bấm <b>Câu hỏi</b> – câu hỏi sẽ chèn ngay sau.</p>`;
     else if (it.type === 'zoom') html += `<div style="margin-top:20px" class="row">${glass('zoom', GR.grape, 46)}<div><b>${esc(it.title)}</b><div class="muted" style="font-size:13px">Bài slide zoom</div></div></div>
       <p class="muted" style="font-size:14px;line-height:1.55">Khi dạy, bấm ▶ để đi từng bước trong bài zoom – học sinh đi theo. Gặp khung câu đố, ClassLive mở câu hỏi cho cả lớp trả lời trên máy.</p>
       <button class="btn sm grape" id="iq">${ic('quiz', 16)} Nhập câu đố thành slide câu hỏi</button>
@@ -147,6 +147,39 @@ export async function editorView(app, id) {
   $('#at').onclick = () => insert({ id: rid(), type: 'text', title: 'Tiêu đề', body: 'Nội dung…' });
   const mv = d => { const j = sel + d; if (sel < 0 || j < 0 || j >= lec.items.length) return; [lec.items[sel], lec.items[j]] = [lec.items[j], lec.items[sel]]; sel = j; drawList(); dirty(); };
   $('#mu').onclick = () => mv(-1); $('#md').onclick = () => mv(1);
+  // kéo thả slide nhỏ bên trái để đổi chỗ
+  const SL = $('#sl'); let keoI = -1;
+  const dichDen = e => {
+    const t = e.target.closest('.sitem'); if (!t) return null;
+    const r = t.getBoundingClientRect(), ngang = getComputedStyle(SL).flexDirection === 'row';
+    const sau = ngang ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
+    return { t, sau, j: +t.dataset.i + (sau ? 1 : 0) };
+  };
+  const boVach = () => SL.querySelectorAll('.tha-tren,.tha-duoi').forEach(x => x.classList.remove('tha-tren', 'tha-duoi'));
+  SL.addEventListener('dragstart', e => {
+    const t = e.target.closest && e.target.closest('.sitem'); if (!t) return;
+    keoI = +t.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(keoI));
+    requestAnimationFrame(() => t.classList.add('keo'));
+  });
+  SL.addEventListener('dragover', e => {
+    if (keoI < 0) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    const C = SL.closest('.col'), rc = C.getBoundingClientRect(), r = SL.getBoundingClientRect(); // tự cuộn khi kéo gần mép danh sách
+    if (e.clientY < rc.top + 60) C.scrollTop -= 16; else if (e.clientY > rc.bottom - 60) C.scrollTop += 16;
+    if (e.clientX < r.left + 50) SL.scrollLeft -= 14; else if (e.clientX > r.right - 50) SL.scrollLeft += 14;
+    const d = dichDen(e); if (!d) return;
+    boVach(); d.t.classList.add(d.sau ? 'tha-duoi' : 'tha-tren');
+  });
+  SL.addEventListener('dragleave', e => { if (!SL.contains(e.relatedTarget)) boVach(); });
+  SL.addEventListener('drop', e => {
+    if (keoI < 0) return; e.preventDefault();
+    const d = dichDen(e), i = keoI; keoI = -1; boVach(); if (!d) return;
+    let j = d.j; if (j > i) j--;
+    if (j === i) return drawList();
+    const [it] = lec.items.splice(i, 1); lec.items.splice(j, 0, it);
+    sel = j; // chọn luôn slide vừa kéo
+    drawList(); show(); dirty();
+  });
+  SL.addEventListener('dragend', () => { keoI = -1; boVach(); SL.querySelectorAll('.keo').forEach(x => x.classList.remove('keo')); });
   $('#dp').onclick = () => { const it = lec.items[sel]; if (it) insert({ ...JSON.parse(JSON.stringify(it)), id: rid() }); };
   $('#rm').onclick = async () => { if (sel < 0) return; const gone = imagesOf([lec.items[sel]]); if (gone.length) setTimeout(() => saved && Store.cleanImages(gone).catch(() => {}), 2500); lec.items.splice(sel, 1); sel = Math.min(sel, lec.items.length - 1); drawList(); show(); dirty(); };
   $('#live').onclick = async () => {
