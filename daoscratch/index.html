@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1279B8">
+<title>Đảo file Scratch – Cô Thùy Tin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
+<link rel="stylesheet" href="dao.css">
+</head>
+<body>
+<header class="dau"><div class="trong">
+  <h1>🖥️ Đảo file Scratch<small>Cất file .sb3 trên mạng, mở ở máy nào cũng thấy · Tạo thư mục, kéo thả để xếp · Tải lên, tải về, chạy thử</small></h1>
+  <span id="taiKhoan" class="tk"></span>
+  <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
+</div><div class="song" aria-hidden="true"></div></header>
+
+<main>
+  <section id="oDN" class="o dn hidden">
+    <div class="bieu">🏝️</div>
+    <div>
+      <h2>Cô đăng nhập để mở đảo</h2>
+      <p class="nho">Dùng tài khoản ClassLive (cùng tài khoản SlideBox). File của cô chỉ cô thấy trong danh sách.</p>
+      <form id="fDN" class="hang">
+        <input id="dnEmail" type="email" placeholder="Email ClassLive" autocomplete="username" required>
+        <input id="dnMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+        <button class="nut" type="submit">Đăng nhập</button>
+      </form>
+      <div id="dnKq"></div>
+      <p class="nho">Chưa đăng nhập cô vẫn xem và tải được các file 🤖 Claude làm ở bên dưới.</p>
+    </div>
+  </section>
+
+  <div class="loc">
+    <button class="nut cam" id="nutTai" type="button">⬆ Tải file .sb3 lên</button>
+    <input id="chonFile" type="file" accept=".sb3" multiple hidden>
+    <input id="tim" type="search" placeholder="🔎 Tìm tên file…" autocomplete="off">
+    <select id="sapXep" title="Sắp xếp"><option value="moi">Mới nhất trước</option><option value="ten">Theo tên A → Z</option></select>
+  </div>
+  <div class="thu-muc" id="thuMuc"></div>
+  <p class="nho" id="goiY"></p>
+  <div class="ds" id="ds"></div>
+</main>
+
+<div id="thaVao" class="hidden"><div>⬇ Thả file .sb3 vào đây để cất lên đảo</div></div>
+<div id="menu" class="menu hidden"></div>
+<div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
+<div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
+<div id="bao" class="hidden" role="status"></div>
+
+<script src="../classlive/cauhinh.js"></script>
+<script src="../taoslide/js/kho.js"></script>
+<script src="dao.js"></script>
+</body>
+</html>

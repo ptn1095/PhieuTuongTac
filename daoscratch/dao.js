@@ -1,0 +1,219 @@
+// ĐẢO FILE SCRATCH: cất file .sb3 trên mạng (kho tệp Supabase của tài khoản ClassLive), thư mục, kéo thả, xoá.
+// Danh sách thư mục + file nằm trong dòng cấu hình của cô (TS_KHO.luuCauHinh('daoscratch', …)).
+// File Claude làm: nằm trong kho GitHub daoscratch/claude/, danh sách claude.json (node tools/build_daoscratch.mjs).
+(function () {
+  'use strict';
+  const KHO = window.TS_KHO, $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const LK = 'daoscratch_ch', MAX = 50 * 1024 * 1024;
+  let CH = docLocal(), CLAUDE = [], USER = null, TMC = localStorage.getItem('daoscratch_tm') || '', keo = null, luuT;
+
+  function docLocal() { try { return chuan(JSON.parse(localStorage.getItem(LK))); } catch (e) { return chuan(null); } }
+  function chuan(c) { c = c && typeof c === 'object' ? c : {}; return { sua: c.sua || 0, thuMuc: c.thuMuc || [], tep: c.tep || [], claude: c.claude || {} }; }
+  function bao(t, ms) { const b = $('bao'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(bao.t); bao.t = setTimeout(() => b.classList.add('hidden'), ms || 3500); }
+  function dangLam(t) { $('dangLamChu').textContent = t || ''; $('dangLam').classList.toggle('hidden', !t); }
+
+  // ---------- lưu ----------
+  function luu(ngay) {
+    CH.sua = Date.now(); localStorage.setItem(LK, JSON.stringify(CH));
+    clearTimeout(luuT);
+    const go = () => USER && KHO.luuCauHinh('daoscratch', CH).catch(e => bao('Chưa lưu được lên mạng: ' + e.message, 6000));
+    if (ngay) return go(); luuT = setTimeout(go, 400);
+  }
+  async function taiMang() {
+    if (!USER) return;
+    try {
+      const m = await KHO.layCauHinh('daoscratch');
+      if (m && (m.sua || 0) >= (CH.sua || 0)) { CH = chuan(m); localStorage.setItem(LK, JSON.stringify(CH)); }
+      else if (CH.sua) luu(true);   // máy này có thay đổi mới hơn
+    } catch (e) { bao('Chưa đọc được đảo trên mạng: ' + e.message, 6000); }
+  }
+
+  // ---------- danh sách gộp (file cô + file Claude làm) ----------
+  function tatCa() {
+    const a = CH.tep.map(t => ({ ...t, cl: false }));
+    CLAUDE.forEach(c => { const x = CH.claude[c.file] || {}; if (!x.an) a.push({ id: 'cl:' + c.file, file: c.file, ten: x.ten || c.ten, mota: c.mota || '', kb: c.kb, ngay: c.ngay, tm: x.tm || '', url: new URL('claude/' + c.file, location.href).href, cl: true }); });
+    return a;
+  }
+  const tenTM = id => (CH.thuMuc.find(f => f.id === id) || {}).ten;
+
+  function veThuMuc() {
+    const a = tatCa(), dem = f => a.filter(f).length;
+    if (TMC && !['chua', 'claude'].includes(TMC) && !tenTM(TMC)) TMC = '';
+    const chip = (id, nhan, n, cls) => `<button type="button" class="tm ${cls || ''}${TMC === id ? ' chon' : ''}" data-tm="${id}">${nhan}<i>${n}</i></button>`;
+    const f = tenTM(TMC);
+    $('thuMuc').innerHTML = chip('', '🏝️ Tất cả', a.length) + chip('chua', '📄 Chưa xếp', dem(x => !x.tm || !tenTM(x.tm)))
+      + CH.thuMuc.map(t => chip(t.id, '📁 ' + esc(t.ten), dem(x => x.tm === t.id))).join('')
+      + `<button type="button" class="tm moi" data-moi="1">＋ Thư mục mới</button>`
+      + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' ? ' chon' : ''}" data-xem="claude">🤖 Claude làm<i>${dem(x => x.cl)}</i></button>` : '')
+      + (f ? `<span class="tm-sua"><button type="button" data-doiten="1">✏️ Đổi tên thư mục</button><button type="button" data-xoatm="1">✖ Xoá thư mục</button></span>` : '');
+  }
+
+  function ve() {
+    veThuMuc();
+    const q = $('tim').value.trim().toLowerCase();
+    let a = tatCa().filter(x => TMC === '' ? true : TMC === 'chua' ? !x.tm || !tenTM(x.tm) : TMC === 'claude' ? x.cl : x.tm === TMC);
+    if (q) a = a.filter(x => (x.ten + ' ' + (x.mota || '')).toLowerCase().includes(q));
+    a.sort($('sapXep').value === 'ten' ? (x, y) => x.ten.localeCompare(y.ten, 'vi') : (x, y) => String(y.ngay).localeCompare(String(x.ngay)));
+    $('goiY').textContent = USER ? 'Kéo thẻ file thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ). Kéo file .sb3 từ máy thả vào trang để tải lên.' : '';
+    if (!a.length) {
+      $('ds').innerHTML = `<div class="trong-rong"><div class="to">🏝️</div><b>${q ? 'Không thấy file nào khớp.' : TMC && TMC !== 'chua' ? 'Thư mục này chưa có file.' : 'Đảo còn trống.'}</b>
+        <p class="nho">${USER ? 'Bấm ⬆ Tải file .sb3 lên, hoặc kéo file từ máy thả vào đây' + (TMC && tenTM(TMC) ? ' (file sẽ vào thẳng thư mục này)' : '') + '.' : 'Cô đăng nhập để cất file của mình.'}</p></div>`;
+      return;
+    }
+    $('ds').innerHTML = a.map(x => {
+      const tm = tenTM(x.tm), ngay = x.ngay ? new Date(x.ngay).toLocaleDateString('vi-VN') : '';
+      const tai = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
+      return `<div class="the${x.cl ? ' cl' : ''}" draggable="${USER ? 'true' : 'false'}" data-id="${esc(x.id)}">
+        <div class="dau-the"><div class="ic">${x.cl ? '🤖' : '🐱'}</div><div><b>${esc(x.ten)}</b>${x.mota ? `<div class="nho">${esc(x.mota)}</div>` : ''}</div></div>
+        <div class="huy">${x.cl ? '<span class="cl">🤖 Claude làm</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
+        <div class="tac">
+          <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.sb3" title="Tải file .sb3 về máy, mở bằng Scratch">⬇ Tải về</a>
+          <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web (TurboWarp – trình chạy Scratch)">▶ Chạy thử</a>
+          <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
+          <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
+          <button type="button" class="nut phu" data-tac="xoa" title="Xoá file">🗑</button>
+        </div></div>`;
+    }).join('');
+  }
+
+  // ---------- thao tác ----------
+  const can = () => { if (USER) return true; bao('Cô đăng nhập ở ô phía trên trước nhé.'); $('dnEmail').focus(); return false; };
+  const timX = id => tatCa().find(x => x.id === id);
+  function datTM(x, tm) {
+    if (x.cl) CH.claude[x.file] = { ...(CH.claude[x.file] || {}), tm };
+    else CH.tep.find(t => t.id === x.id).tm = tm;
+  }
+  function chuyen(id, tm) {
+    const x = timX(id); if (!x || (x.tm || '') === tm) return;
+    datTM(x, tm); luu(); ve();
+    bao(tm ? 'Đã xếp “' + x.ten + '” vào 📁 ' + tenTM(tm) + '.' : 'Đã bỏ “' + x.ten + '” ra khỏi thư mục.');
+  }
+  function taoTM() {
+    const ten = (prompt('Tên thư mục mới (ví dụ: Lớp 4 – Chủ đề 5, Trò chơi, Bài mẫu…):') || '').trim().slice(0, 60); if (!ten) return null;
+    const f = { id: uid(), ten }; CH.thuMuc.push(f); luu(); return f;
+  }
+  async function xoa(id) {
+    const x = timX(id); if (!x) return;
+    if (x.cl) {
+      if (!confirm('Bỏ “' + x.ten + '” khỏi đảo của cô?')) return;
+      CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; luu(); ve(); return bao('Đã bỏ file.');
+    }
+    if (!confirm('Xoá hẳn file “' + x.ten + '”?\nFile bị xoá khỏi mạng, không lấy lại được.')) return;
+    dangLam('Đang xoá…');
+    try { await KHO.xoaTep([x.url]); } catch (e) { dangLam(''); return bao('Chưa xoá được: ' + e.message, 6000); }
+    CH.tep = CH.tep.filter(t => t.id !== id); await luu(true); dangLam(''); ve(); bao('Đã xoá “' + x.ten + '”.');
+  }
+  function doiTen(id) {
+    const x = timX(id); if (!x) return;
+    const t = (prompt('Tên mới cho file:', x.ten) || '').trim().replace(/\.sb3$/i, '').slice(0, 120); if (!t || t === x.ten) return;
+    if (x.cl) CH.claude[x.file] = { ...(CH.claude[x.file] || {}), ten: t }; else CH.tep.find(f => f.id === id).ten = t;
+    luu(); ve();
+  }
+  function xoaThuMuc() {
+    const f = CH.thuMuc.find(t => t.id === TMC); if (!f) return;
+    const trong = tatCa().filter(x => x.tm === f.id), coRieng = trong.filter(x => !x.cl).length;
+    $('hopTrong').innerHTML = `<h2>✖ Xoá thư mục “${esc(f.ten)}”</h2><p>Thư mục có <b>${trong.length}</b> file.</p>
+      <div class="hang"><button class="nut" data-x="giu">Xoá thư mục, giữ file<br>(file về mục Chưa xếp)</button>${trong.length ? '<button class="nut do" data-x="het">Xoá cả thư mục và file</button>' : ''}<button class="nut phu" data-x="">Thôi</button></div>
+      ${coRieng ? '<p class="nho">Xoá cả file thì file bị xoá hẳn khỏi mạng, không lấy lại được.</p>' : ''}`;
+    $('hop').classList.remove('hidden');
+    $('hopTrong').onclick = async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return; $('hop').classList.add('hidden');
+      if (!b.dataset.x) return;
+      if (b.dataset.x === 'het') {
+        dangLam('Đang xoá…');
+        const rieng = trong.filter(x => !x.cl);
+        try { if (rieng.length) await KHO.xoaTep(rieng.map(x => x.url)); } catch (er) { dangLam(''); return bao('Chưa xoá được: ' + er.message, 6000); }
+        CH.tep = CH.tep.filter(t => !rieng.some(x => x.id === t.id));
+        trong.filter(x => x.cl).forEach(x => { CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; });
+        dangLam('');
+      } else trong.forEach(x => datTM(x, ''));
+      CH.thuMuc = CH.thuMuc.filter(t => t !== f); TMC = ''; await luu(true); ve(); bao('Đã xoá thư mục “' + f.ten + '”.');
+    };
+  }
+  async function taiLen(files) {
+    if (!can()) return;
+    files = [...files]; const sai = files.filter(f => !/\.sb3$/i.test(f.name)), lon = files.filter(f => f.size > MAX);
+    files = files.filter(f => /\.sb3$/i.test(f.name) && f.size <= MAX);
+    if (sai.length) bao('Bỏ qua ' + sai.length + ' file không phải .sb3.', 5000);
+    if (lon.length) bao('File quá lớn (trên 50 MB): ' + lon.map(f => f.name).join(', '), 6000);
+    if (!files.length) return;
+    const tm = tenTM(TMC) ? TMC : '';
+    let xong = 0;
+    for (const f of files) {
+      dangLam(`Đang tải lên ${xong + 1}/${files.length}: ${f.name}`);
+      try {
+        const url = await KHO.taiTep(new File([f], f.name, { type: 'application/x.scratch.sb3' }), 'scratch');
+        CH.tep.push({ id: uid(), ten: f.name.replace(/\.sb3$/i, ''), url, kb: Math.max(1, Math.round(f.size / 1024)), tm, ngay: new Date().toISOString() });
+        xong++; await luu(true);
+      } catch (e) { bao('Chưa tải lên được ' + f.name + ': ' + e.message, 7000); }
+    }
+    dangLam(''); if (TMC === 'claude') TMC = ''; ve();
+    if (xong) bao('Đã cất ' + xong + ' file lên đảo' + (tm ? ' (📁 ' + tenTM(tm) + ')' : '') + '.');
+  }
+  function moMenu(id, nut) {
+    const x = timX(id), m = $('menu'), r = nut.getBoundingClientRect();
+    m.innerHTML = '<b>Xếp vào thư mục</b>' + CH.thuMuc.map(f => `<button type="button" data-v="${f.id}"${x.tm === f.id ? ' class="chon"' : ''}>📁 ${esc(f.ten)}</button>`).join('')
+      + (x.tm ? '<button type="button" data-v="">↩ Bỏ khỏi thư mục</button>' : '') + '<button type="button" data-v="+">＋ Thư mục mới…</button>';
+    m.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - 240) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
+    m.classList.remove('hidden');
+    m.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden'); let v = b.dataset.v; if (v === '+') { const f = taoTM(); if (!f) return; v = f.id; } chuyen(id, v); };
+  }
+
+  // ---------- sự kiện ----------
+  $('thuMuc').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.moi) { if (can()) { const f = taoTM(); if (f) { TMC = f.id; localStorage.setItem('daoscratch_tm', TMC); ve(); } } return; }
+    if (b.dataset.doiten) { const f = CH.thuMuc.find(x => x.id === TMC); const t = f && (prompt('Tên mới cho thư mục:', f.ten) || '').trim(); if (t) { f.ten = t.slice(0, 60); luu(); ve(); } return; }
+    if (b.dataset.xoatm) return xoaThuMuc();
+    const v = b.dataset.tm != null ? b.dataset.tm : b.dataset.xem; if (v == null) return;
+    TMC = v; localStorage.setItem('daoscratch_tm', TMC); ve();
+  });
+  $('ds').addEventListener('click', e => {
+    const b = e.target.closest('[data-tac]'); if (!b) return; const id = b.closest('.the').dataset.id;
+    if (!can()) return;
+    ({ tm: () => moMenu(id, b), ten: () => doiTen(id), xoa: () => xoa(id) })[b.dataset.tac]();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=tm]')) $('menu').classList.add('hidden'); });
+  $('hop').addEventListener('click', e => { if (e.target === $('hop')) $('hop').classList.add('hidden'); });
+  $('tim').oninput = ve; $('sapXep').onchange = () => { localStorage.setItem('daoscratch_sx', $('sapXep').value); ve(); };
+  $('sapXep').value = localStorage.getItem('daoscratch_sx') || 'moi';
+  $('nutTai').onclick = () => { if (can()) $('chonFile').click(); };
+  $('chonFile').onchange = () => { const f = $('chonFile').files; if (f.length) taiLen(f); $('chonFile').value = ''; };
+
+  // kéo thẻ file → tên thư mục
+  $('ds').addEventListener('dragstart', e => { const t = e.target.closest('.the'); if (!t) return; keo = t.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', keo); t.classList.add('dang'); document.body.classList.add('dang-keo'); });
+  $('ds').addEventListener('dragend', e => { const t = e.target.closest('.the'); if (t) t.classList.remove('dang'); document.body.classList.remove('dang-keo'); $('thuMuc').querySelectorAll('.tha').forEach(x => x.classList.remove('tha')); setTimeout(() => { keo = null; }, 50); });
+  $('thuMuc').addEventListener('dragover', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); $('thuMuc').querySelectorAll('.tha').forEach(x => x !== b && x.classList.remove('tha')); b.classList.add('tha'); });
+  $('thuMuc').addEventListener('dragleave', e => { const b = e.target.closest('[data-tm]'); if (b && !b.contains(e.relatedTarget)) b.classList.remove('tha'); });
+  $('thuMuc').addEventListener('drop', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); b.classList.remove('tha'); const v = b.dataset.tm; chuyen(keo, v === 'chua' ? '' : v); });
+  // kéo file từ máy tính vào trang → tải lên
+  let demVao = 0; const laFile = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  addEventListener('dragenter', e => { if (!laFile(e)) return; demVao++; $('thaVao').classList.remove('hidden'); });
+  addEventListener('dragleave', e => { if (!laFile(e)) return; if (--demVao <= 0) { demVao = 0; $('thaVao').classList.add('hidden'); } });
+  addEventListener('dragover', e => { if (laFile(e)) e.preventDefault(); });
+  addEventListener('drop', e => { if (!laFile(e)) return; e.preventDefault(); demVao = 0; $('thaVao').classList.add('hidden'); taiLen(e.dataTransfer.files); });
+
+  // ---------- đăng nhập ----------
+  function veTK() {
+    $('oDN').classList.toggle('hidden', !!USER);
+    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
+    if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; CH = chuan(null); localStorage.removeItem(LK); veTK(); ve(); };
+  }
+  $('fDN').onsubmit = async e => {
+    e.preventDefault(); const b = $('fDN').querySelector('button'); b.disabled = true; $('dnKq').innerHTML = '';
+    try { USER = await KHO.dangNhap($('dnEmail').value, $('dnMk').value); $('dnMk').value = ''; await taiMang(); veTK(); ve(); bao('Chào cô! Đảo đã mở.'); }
+    catch (er) { $('dnKq').innerHTML = `<div class="loi">${esc(er.message)}</div>`; }
+    b.disabled = false;
+  };
+
+  (async function batDau() {
+    ve();
+    const pCl = fetch('claude.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(d => { CLAUDE = Array.isArray(d) ? d : d.tep || []; }).catch(() => { });
+    try { USER = KHO ? await Promise.race([KHO.user(), new Promise((_, no) => setTimeout(() => no(new Error('chậm')), 8000))]) : null; } catch (e) { USER = null; }
+    if (!USER) CH = chuan(null);
+    await Promise.all([pCl, taiMang()]);
+    veTK(); ve();
+  })();
+})();

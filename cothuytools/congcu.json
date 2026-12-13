@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -97,6 +97,16 @@
    "link": "../nganhang/",
    "dungcu": "ocvit",
    "loi": "Kho câu hỏi đây rồi!"
+  },
+  {
+   "ten": "Đảo file Scratch",
+   "mota": "Cất file Scratch (.sb3) trên mạng: tải lên, tải về, chạy thử ngay trên web; tạo thư mục, kéo thả để xếp; xoá file, xoá thư mục. File Claude làm cho cô tự có mặt trong mục 🤖 Claude làm.",
+   "icon": "🖥️",
+   "mau": "#1279B8",
+   "nhom": "day",
+   "link": "../daoscratch/",
+   "dungcu": "manhinh",
+   "loi": "Cất file Scratch nào!"
   },
   {
    "ten": "Phiếu tương tác – Giáo viên",

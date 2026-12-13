@@ -22,3 +22,5 @@ Góc trò chơi (`trochoi/`): thư viện mẫu `trochoi/kho/` tự sinh bằng 
 SlideBox (`slidebox/`): kho slide tự sinh bằng `node tools/build_slidebox.mjs` (từ `baigiang/*/_nguon` + `slidebox/noidung/soantay.mjs`); không sửa tay `slidebox/kho/`.
 
 Tạo phiếu trên web (`taophieu/`, nút "＋ Tạo phiếu mới"): phiếu lưu trên Google Sheet, mở bằng `phieu/cuaco/?p=<slug>` (xem skill mục 2a). Mẫu viền: `assets/vien/` tự sinh bằng `python3 tools/tao_vien.py`; không sửa tay.
+
+Đảo file Scratch (`daoscratch/`): file .sb3 em (Claude) làm cho cô thì luôn cất vào `daoscratch/claude/` (tên không dấu, nối gạch ngang), ghi tên đẹp + mô tả vào `daoscratch/claude/_ten.json`, chạy `node tools/build_daoscratch.mjs`, rồi commit, push lên `main` – file tự hiện trong mục 🤖 Claude làm. Không sửa tay `daoscratch/claude.json`. File cô tự tải lên nằm trong kho tệp Supabase (thư mục `<uid>/scratch/`), danh sách trong cấu hình `daoscratch` của cô.
