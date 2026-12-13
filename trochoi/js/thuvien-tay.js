@@ -104,7 +104,16 @@ Events | Sự kiện
 Control | Điều khiển
 Sensing | Cảm biến
 Operators | Phép toán
-Variables | Biến`) } }
+Variables | Biến`) } },
+    { id: 'tv-latthe-scratch-dtk23-t1', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 1: Khởi động', nd: { cap: cap(`
+broadcast | Phát thông điệp
+when I receive | Khi nhận thông điệp
+switch backdrop to | Đổi phông nền
+when this sprite clicked | Khi bấm vào nhân vật
+show | Hiện nhân vật
+hide | Ẩn nhân vật
+go to x: y: | Đi tới vị trí x, y
+start sound | Phát âm thanh`) } }
   ],
   sapxep: [
     { id: 'tv-sapxep-cn3', nhom: ['cn3'], ten: 'Sử dụng đồ dùng điện', nd: { bai: [

@@ -1,6 +1,6 @@
 {
  "_ghi": "Tự sinh bởi tools/build_slidebox.mjs – không sửa tay",
- "phienBan": "8fc530b72b",
+ "phienBan": "ec9cebe83f",
  "nhom": [
   {
    "id": "tin3",
@@ -314,7 +314,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai7/",
       "phieu": 0,
-      "tro": 1,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -327,7 +327,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai8/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -571,7 +571,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai8b/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 3,
       "cau": 10
      },
      "nguon": "bg"
@@ -584,7 +584,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai9a/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 1,
       "cau": 10
      },
      "nguon": "bg"
@@ -623,7 +623,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai11/",
       "phieu": 1,
-      "tro": 3,
+      "tro": 4,
       "cau": 17
      },
      "nguon": "bg"
@@ -636,7 +636,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin5/bai12/",
       "phieu": 1,
-      "tro": 2,
+      "tro": 1,
       "cau": 16
      },
      "nguon": "bg"
@@ -815,7 +815,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai9/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -867,7 +867,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai13/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 10
      },
      "nguon": "bg"
@@ -942,7 +942,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai1/",
       "phieu": 0,
-      "tro": 4,
+      "tro": 5,
       "cau": 22
      },
      "nguon": "bg"
@@ -968,7 +968,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin7/bai3/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 22
      },
      "nguon": "bg"
@@ -1160,7 +1160,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai1/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 10
      },
      "nguon": "bg"
@@ -1264,7 +1264,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai9a/",
       "phieu": 0,
-      "tro": 4,
+      "tro": 3,
       "cau": 22
      },
      "nguon": "bg"
@@ -1648,7 +1648,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai4/",
       "phieu": 1,
-      "tro": 2,
+      "tro": 1,
       "cau": 16
      },
      "nguon": "bg"
@@ -1915,7 +1915,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai1/",
       "phieu": 1,
-      "tro": 5,
+      "tro": 4,
       "cau": 22
      },
      "nguon": "bg"
@@ -1941,7 +1941,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui5/bai3/",
       "phieu": 1,
-      "tro": 3,
+      "tro": 4,
       "cau": 24
      },
      "nguon": "bg"

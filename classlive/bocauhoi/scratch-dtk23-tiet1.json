@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 1)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 1",
+   "body": "Màn hình chờ và Menu chọn môn\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh nào dùng để phát thông điệp cho các nhân vật và sân khấu?",
+   "o": [
+    "switch backdrop to",
+    "broadcast",
+    "when I receive",
+    "say"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. broadcast\nbroadcast (nhóm Events) dùng để phát thông điệp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối “when I receive [vào menu]” có tác dụng gì?",
+   "o": [
+    "Phát thông điệp vào menu",
+    "Chạy các lệnh bên dưới khi nhận được thông điệp vào menu",
+    "Đổi phông nền sang Menu",
+    "Ẩn nhân vật"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chạy các lệnh bên dưới khi nhận được thông điệp vào menu\nwhen I receive là khối bắt đầu: nhận đúng thông điệp thì chạy các lệnh bên dưới.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Để sân khấu đổi sang phông nền “Menu”, em dùng khối nào?",
+   "o": [
+    "switch backdrop to [Menu]",
+    "switch costume to [Menu]",
+    "next costume",
+    "show"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. switch backdrop to [Menu]\nswitch backdrop to đổi phông nền của sân khấu.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối “go to x: (0) y: (0)” dùng để làm gì?",
+   "o": [
+    "Đưa nhân vật tới đúng vị trí x, y",
+    "Xoay nhân vật",
+    "Đổi trang phục",
+    "Phát âm thanh"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đưa nhân vật tới đúng vị trí x, y\ngo to x: y: đặt nhân vật ở đúng toạ độ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khi bấm nút Bắt đầu, vì sao nút cần chạy khối hide?",
+   "o": [
+    "Để nút không còn hiện ở màn hình Menu",
+    "Để nút to hơn",
+    "Để phát âm thanh",
+    "Để đổi phông nền"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Để nút không còn hiện ở màn hình Menu\nSang menu thì nút Bắt đầu không cần nữa nên ẩn đi.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Vì sao khi bấm lá cờ xanh, 4 nút môn học phải ẩn?",
+   "o": [
+    "Vì ở màn hình chờ chưa cần nút môn học",
+    "Vì nút môn học bị lỗi",
+    "Vì sân khấu không có phông nền",
+    "Vì linh vật cần nói"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vì ở màn hình chờ chưa cần nút môn học\nNút môn học chỉ hiện ở màn hình Menu.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Nút Toán phát thông điệp “chọn môn” để làm gì?",
+   "o": [
+    "Để các nút môn học và linh vật cùng ẩn đi",
+    "Để đổi phông nền sang Toán",
+    "Để phát nhạc nền",
+    "Để quay lại màn hình chờ"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Để các nút môn học và linh vật cùng ẩn đi\nMọi nút môn và linh vật đều có kịch bản: khi nhận chọn môn thì ẩn.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Một thông điệp được phát ra thì những ai nhận được?",
+   "o": [
+    "Chỉ nhân vật phát ra thông điệp",
+    "Chỉ sân khấu",
+    "Tất cả nhân vật và sân khấu có khối when I receive thông điệp đó",
+    "Chỉ nhân vật đầu tiên"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tất cả nhân vật và sân khấu có khối when I receive thông điệp đó\nThông điệp gửi tới mọi nhân vật và sân khấu.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Muốn tạo thông điệp mới, em bấm ▼ trên khối broadcast rồi chọn mục nào?",
+   "o": [
+    "New message",
+    "Rename",
+    "Delete",
+    "Add Sprite"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. New message\nChọn New message rồi gõ tên thông điệp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Bạn An nhân bản Nút Toán thành Nút Tiếng Việt. Bấm Nút Tiếng Việt lại mở màn hình Toán. Bạn An quên sửa chỗ nào?",
+   "o": [
+    "Quên đổi thông điệp môn Toán thành môn Tiếng Việt",
+    "Quên đổi màu nút",
+    "Quên bấm lá cờ xanh",
+    "Quên thêm âm thanh Pop"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Quên đổi thông điệp môn Toán thành môn Tiếng Việt\nNút Tiếng Việt phải phát thông điệp môn Tiếng Việt.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

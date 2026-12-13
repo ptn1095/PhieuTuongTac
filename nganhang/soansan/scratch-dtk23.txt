@@ -1,0 +1,96 @@
+Môn: Tin học | Khối: Chuyên đề
+Câu soạn sẵn cho chuyên đề Dự án môn học ĐT K23 (game Scratch Bé vui học 4 môn). Cách viết giống tệp mẫu Word.
+
+Bài: Scratch – Dự án môn học ĐT K23
+Câu 1 (Trắc nghiệm) [Biết]: Khối lệnh nào dùng để phát thông điệp cho các nhân vật và sân khấu?
+A. switch backdrop to
+*B. broadcast
+C. when I receive
+D. say
+Giải thích: broadcast (nhóm Events) dùng để phát thông điệp.
+Câu 2 (Trắc nghiệm) [Biết]: Khối “when I receive [vào menu]” có tác dụng gì?
+A. Phát thông điệp vào menu
+*B. Chạy các lệnh bên dưới khi nhận được thông điệp vào menu
+C. Đổi phông nền sang Menu
+D. Ẩn nhân vật
+Giải thích: when I receive là khối bắt đầu: nhận đúng thông điệp thì chạy các lệnh bên dưới.
+Câu 3 (Trắc nghiệm) [Biết]: Để sân khấu đổi sang phông nền “Menu”, em dùng khối nào?
+*A. switch backdrop to [Menu]
+B. switch costume to [Menu]
+C. next costume
+D. show
+Giải thích: switch backdrop to đổi phông nền của sân khấu.
+Câu 4 (Trắc nghiệm) [Biết]: Khối “go to x: (0) y: (0)” dùng để làm gì?
+*A. Đưa nhân vật tới đúng vị trí x, y
+B. Xoay nhân vật
+C. Đổi trang phục
+D. Phát âm thanh
+Giải thích: go to x: y: đặt nhân vật ở đúng toạ độ.
+Câu 5 (Trắc nghiệm) [Hiểu]: Khi bấm nút Bắt đầu, vì sao nút cần chạy khối hide?
+*A. Để nút không còn hiện ở màn hình Menu
+B. Để nút to hơn
+C. Để phát âm thanh
+D. Để đổi phông nền
+Giải thích: Sang menu thì nút Bắt đầu không cần nữa nên ẩn đi.
+Câu 6 (Trắc nghiệm) [Hiểu]: Vì sao khi bấm lá cờ xanh, 4 nút môn học phải ẩn?
+*A. Vì ở màn hình chờ chưa cần nút môn học
+B. Vì nút môn học bị lỗi
+C. Vì sân khấu không có phông nền
+D. Vì linh vật cần nói
+Giải thích: Nút môn học chỉ hiện ở màn hình Menu.
+Câu 7 (Trắc nghiệm) [Hiểu]: Nút Toán phát thông điệp “chọn môn” để làm gì?
+*A. Để các nút môn học và linh vật cùng ẩn đi
+B. Để đổi phông nền sang Toán
+C. Để phát nhạc nền
+D. Để quay lại màn hình chờ
+Giải thích: Mọi nút môn và linh vật đều có kịch bản: khi nhận chọn môn thì ẩn.
+Câu 8 (Trắc nghiệm) [Hiểu]: Một thông điệp được phát ra thì những ai nhận được?
+A. Chỉ nhân vật phát ra thông điệp
+B. Chỉ sân khấu
+*C. Tất cả nhân vật và sân khấu có khối when I receive thông điệp đó
+D. Chỉ nhân vật đầu tiên
+Giải thích: Thông điệp gửi tới mọi nhân vật và sân khấu.
+Câu 9 (Trắc nghiệm) [Biết]: Muốn tạo thông điệp mới, em bấm ▼ trên khối broadcast rồi chọn mục nào?
+*A. New message
+B. Rename
+C. Delete
+D. Add Sprite
+Giải thích: Chọn New message rồi gõ tên thông điệp.
+Câu 10 (Trắc nghiệm) [Vận dụng]: Bạn An nhân bản Nút Toán thành Nút Tiếng Việt. Bấm Nút Tiếng Việt lại mở màn hình Toán. Bạn An quên sửa chỗ nào?
+*A. Quên đổi thông điệp môn Toán thành môn Tiếng Việt
+B. Quên đổi màu nút
+C. Quên bấm lá cờ xanh
+D. Quên thêm âm thanh Pop
+Giải thích: Nút Tiếng Việt phải phát thông điệp môn Tiếng Việt.
+Câu 11 (Trắc nghiệm) [Vận dụng]: Muốn lời nói “Em muốn học môn nào?” tự tắt sau 2 giây, em dùng khối nào?
+*A. say [Em muốn học môn nào?] for (2) seconds
+B. say [Em muốn học môn nào?]
+C. think [Em muốn học môn nào?]
+D. wait (2) seconds
+Giải thích: say … for … seconds nói trong 2 giây rồi tự tắt.
+Câu 12 (Trắc nghiệm) [Vận dụng]: Bấm nút Về menu thì menu hiện lại. Nút Về menu cần phát thông điệp nào?
+*A. vào menu
+B. chọn môn
+C. môn Toán
+D. Không cần thông điệp
+Giải thích: Dùng lại thông điệp vào menu: sân khấu, linh vật và 4 nút đã biết phải làm gì.
+Câu 13 (Đúng/Sai) [Biết]: Sân khấu cũng nhận được thông điệp và có thể đổi phông nền khi nhận.
+Đáp án: Đúng
+Câu 14 (Đúng/Sai) [Biết]: Khối broadcast nằm trong nhóm lệnh Looks (màu tím).
+Đáp án: Sai
+Câu 15 (Đúng/Sai) [Hiểu]: Một nút có thể phát hai thông điệp liên tiếp.
+Đáp án: Đúng
+Câu 16 (Đúng/Sai) [Hiểu]: Cho các nhận định về nút Về menu:
+a) Khi bấm lá cờ xanh, nút Về menu ẩn đi. (Đ)
+b) Nút Về menu hiện ra khi nhận thông điệp chọn môn. (Đ)
+c) Nút Về menu phải phát thông điệp môn Toán. (S)
+d) Bấm nút Về menu thì 4 nút môn học hiện lại. (Đ)
+Câu 17 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+broadcast = Phát thông điệp
+when I receive = Khi nhận thông điệp
+switch backdrop to = Đổi phông nền
+hide = Ẩn nhân vật
+Câu 18 (Điền từ) [Biết]: Khối …… dùng để phát thông điệp, khối …… chạy lệnh khi nhận được thông điệp.
+Đáp án: broadcast; when I receive
+Câu 19 (Điền từ) [Hiểu]: Màn hình môn học hiện ra khi sân khấu nhận thông điệp “môn Toán” và đổi …… sang Toán.
+Đáp án: phông nền | phong nen | backdrop

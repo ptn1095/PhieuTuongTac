@@ -1,5 +1,20 @@
 [
   {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 1: Màn hình chờ và menu",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 26,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t1-man-hinh-cho/",
+    "ma": "DT K23 - Du an Tiet 1",
+    "chuaGiao": true
+  },
+  {
     "khoi": "khoi-3",
     "mon": "Công nghệ 3",
     "ten": "Kiểm tra cuối học kì I",
