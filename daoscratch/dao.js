@@ -46,7 +46,7 @@
     $('thuMuc').innerHTML = chip('', '🏝️ Tất cả', a.length) + chip('chua', '📄 Chưa xếp', dem(x => !x.tm || !tenTM(x.tm)))
       + CH.thuMuc.map(t => chip(t.id, '📁 ' + esc(t.ten), dem(x => x.tm === t.id))).join('')
       + `<button type="button" class="tm moi" data-moi="1">＋ Thư mục mới</button>`
-      + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' ? ' chon' : ''}" data-xem="claude">🤖 Claude làm<i>${dem(x => x.cl)}</i></button>` : '')
+      + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' ? ' chon' : ''}" data-xem="claude">📚 Tham khảo<i>${dem(x => x.cl)}</i></button>` : '')
       + (f ? `<span class="tm-sua"><button type="button" data-doiten="1">✏️ Đổi tên thư mục</button><button type="button" data-xoatm="1">✖ Xoá thư mục</button></span>` : '');
   }
 
@@ -66,8 +66,8 @@
       const tm = tenTM(x.tm), ngay = x.ngay ? new Date(x.ngay).toLocaleDateString('vi-VN') : '';
       const tai = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
       return `<div class="the${x.cl ? ' cl' : ''}" draggable="${USER ? 'true' : 'false'}" data-id="${esc(x.id)}">
-        <div class="dau-the"><div class="ic">${x.cl ? '🤖' : '🐱'}</div><div><b>${esc(x.ten)}</b>${x.mota ? `<div class="nho">${esc(x.mota)}</div>` : ''}</div></div>
-        <div class="huy">${x.cl ? '<span class="cl">🤖 Claude làm</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
+        <div class="dau-the"><div class="ic">${x.cl ? "📚" : "🐱"}</div><div><b>${esc(x.ten)}</b>${x.mota ? `<div class="nho">${esc(x.mota)}</div>` : ''}</div></div>
+        <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.sb3" title="Tải file .sb3 về máy, mở bằng Scratch">⬇ Tải về</a>
           <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web (TurboWarp – trình chạy Scratch)">▶ Chạy thử</a>
