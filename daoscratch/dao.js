@@ -70,7 +70,7 @@
         <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.sb3" title="Tải file .sb3 về máy, mở bằng Scratch">⬇ Tải về</a>
-          <a class="nut phu" href="https://turbowarp.org/editor?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở file này trong TurboWarp: chạy thử, xem và sửa khối lệnh">▶ Mở TurboWarp</a>
+          <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>
           <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
           <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
           <button type="button" class="nut phu" data-tac="xoa" title="Xoá file">🗑</button>
