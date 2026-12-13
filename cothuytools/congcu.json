@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -117,6 +117,16 @@
    "link": "../nacthang/",
    "dungcu": "thang",
    "loi": "Leo nấc thang Python nào!"
+  },
+  {
+   "ten": "Tài liệu đọc tham khảo",
+   "mota": "Cất tài liệu đọc (PDF, Word, PowerPoint, Excel, ảnh…) trên mạng: tải lên, tải về, đọc ngay trên web; tạo thư mục, kéo thả để xếp; đổi tên, xoá. Mục 📚 Tham khảo có sẵn tài liệu mẫu.",
+   "icon": "📚",
+   "mau": "#9A5B2C",
+   "nhom": "day",
+   "link": "../tailieu/",
+   "dungcu": "sach",
+   "loi": "Mở sách đọc nào!"
   },
   {
    "ten": "Phiếu tương tác – Giáo viên",

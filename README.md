@@ -38,6 +38,8 @@ trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiê
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
 nacthang/             Nấc thang Python: cất file .py (tải lên/về, thư mục kéo thả, xoá), viết & chạy Python trên web (Pyodide)
   claude/             File .py mẫu Claude làm (+ _ten.json: tên, mô tả, nấc) → node tools/build_nacthang.mjs
+tailieu/              Tài liệu đọc tham khảo: cất PDF, Word, PowerPoint, Excel, ảnh… (tải lên/về, đọc trên web, thư mục kéo thả, đổi tên, xoá)
+  claude/             Tài liệu mẫu Claude làm (+ _ten.json: tên, mô tả) → node tools/build_tailieu.mjs
 ```
 
 ## Thêm hoặc sửa phiếu
