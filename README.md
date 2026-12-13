@@ -36,6 +36,8 @@ kehoach/              Kế hoạch dạy học: mỗi bài gắn sẵn trò chơ
 trochoi/              Góc trò chơi: 11 trò khởi động / ôn bài (nghiêng đầu qua webcam, tìm từ khoá, ô chữ…), kho câu sẵn ở trochoi/js/kho.js
   kho/                Thư viện mẫu theo khối – tự sinh bởi tools/build_trochoi.mjs (từ ngân hàng câu hỏi + trochoi/js/thuvien-tay.js), không sửa tay
 .claude/skills/       Skill hướng dẫn Claude tạo phiếu
+nacthang/             Nấc thang Python: cất file .py (tải lên/về, thư mục kéo thả, xoá), viết & chạy Python trên web (Pyodide)
+  claude/             File .py mẫu Claude làm (+ _ten.json: tên, mô tả, nấc) → node tools/build_nacthang.mjs
 ```
 
 ## Thêm hoặc sửa phiếu

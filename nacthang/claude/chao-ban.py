@@ -1,0 +1,5 @@
+# Nấc 1: print() và input()
+ten = input("Em tên là gì? ")
+lop = input("Em học lớp mấy? ")
+print("Chào", ten, "lớp", lop + "!")
+print("Chúc em leo nấc thang Python thật vui 🪜")

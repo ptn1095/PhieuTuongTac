@@ -1,0 +1,8 @@
+{
+ "chao-ban.py": { "ten": "Chào bạn", "mota": "Hỏi tên, lớp rồi chào. Làm quen với print() và input().", "nac": 1 },
+ "tinh-diem-trung-binh.py": { "ten": "Tính điểm trung bình", "mota": "Nhập 3 điểm, tính trung bình. Biến, phép tính, float, round.", "nac": 2 },
+ "xep-loai-hoc-luc.py": { "ten": "Xếp loại học lực", "mota": "Nhập điểm, máy xếp loại Tốt / Khá / Đạt. Câu lệnh if – elif – else.", "nac": 3 },
+ "bang-cuu-chuong.py": { "ten": "Bảng cửu chương", "mota": "In bảng cửu chương em chọn. Vòng lặp for với range().", "nac": 4 },
+ "doan-so-bi-mat.py": { "ten": "Đoán số bí mật", "mota": "Máy nghĩ một số, em đoán, máy gợi ý lớn hơn / nhỏ hơn. Vòng lặp while, random.", "nac": 5 },
+ "danh-sach-lop.py": { "ten": "Danh sách lớp", "mota": "Xếp loại cả lớp, tìm điểm cao nhất, tính trung bình. List, hàm def, f-string.", "nac": 6 }
+}

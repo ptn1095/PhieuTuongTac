@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -107,6 +107,16 @@
    "link": "../daoscratch/",
    "dungcu": "manhinh",
    "loi": "Cất file Scratch nào!"
+  },
+  {
+   "ten": "Nấc thang Python",
+   "mota": "Cất file Python (.py) trên mạng: tải lên, tải về, xem code và chạy thử ngay trên web; viết Python mới; tạo thư mục, kéo thả để xếp; xoá file, xoá thư mục. Mục 📚 Tham khảo có sẵn bài mẫu theo từng nấc dễ → khó.",
+   "icon": "🪜",
+   "mau": "#2B6CB0",
+   "nhom": "day",
+   "link": "../nacthang/",
+   "dungcu": "thang",
+   "loi": "Leo nấc thang Python nào!"
   },
   {
    "ten": "Phiếu tương tác – Giáo viên",

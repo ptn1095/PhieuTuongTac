@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2B6CB0">
+<title>Nấc thang Python – Cô Thùy Tin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&subset=vietnamese&display=swap">
+<link rel="stylesheet" href="nac.css">
+</head>
+<body>
+<div class="canh" aria-hidden="true">
+  <div class="mattroi"></div>
+  <div class="may m1"></div><div class="may m2"></div><div class="may m3"></div>
+  <svg class="thang" viewBox="0 0 520 400">
+    <defs>
+      <linearGradient id="bXanh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9BE0"/><stop offset="1" stop-color="#2B6CB0"/></linearGradient>
+      <linearGradient id="bVang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F5B921"/></linearGradient>
+    </defs>
+    <g class="bac">
+      <rect x="10"  y="340" width="90" height="60"  rx="8" fill="url(#bXanh)"/><text x="55"  y="378" text-anchor="middle">1</text>
+      <rect x="95"  y="290" width="90" height="110" rx="8" fill="url(#bVang)"/><text x="140" y="328" text-anchor="middle" class="t2">2</text>
+      <rect x="180" y="240" width="90" height="160" rx="8" fill="url(#bXanh)"/><text x="225" y="278" text-anchor="middle">3</text>
+      <rect x="265" y="190" width="90" height="210" rx="8" fill="url(#bVang)"/><text x="310" y="228" text-anchor="middle" class="t2">4</text>
+      <rect x="350" y="140" width="90" height="260" rx="8" fill="url(#bXanh)"/><text x="395" y="178" text-anchor="middle">5</text>
+      <rect x="435" y="90"  width="80" height="310" rx="8" fill="url(#bVang)"/><text x="475" y="128" text-anchor="middle" class="t2">6</text>
+      <g fill="#fff" opacity=".35"><rect x="16" y="345" width="78" height="5" rx="2.5"/><rect x="101" y="295" width="78" height="5" rx="2.5"/><rect x="186" y="245" width="78" height="5" rx="2.5"/><rect x="271" y="195" width="78" height="5" rx="2.5"/><rect x="356" y="145" width="78" height="5" rx="2.5"/><rect x="441" y="95" width="68" height="5" rx="2.5"/></g>
+    </g>
+    <g class="co"><path d="M475 90V22" stroke="#6B4A2B" stroke-width="5" stroke-linecap="round"/><path d="M477 24h38l-10 13 10 13h-38z" fill="#E8453C"/><path d="M490 31l2.5 5 5.5.6-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.6z" fill="#FFE27A"/></g>
+    <g class="ran">
+      <path d="M150 288c-18 0-22-14-8-18s30 6 44-2 6-22-8-20" stroke="#2B6CB0" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M150 288c-18 0-22-14-8-18s30 6 44-2" stroke="#FFD43B" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="3 9"/>
+      <ellipse cx="176" cy="245" rx="15" ry="12" fill="#2B6CB0"/>
+      <circle cx="171" cy="241" r="4" fill="#fff"/><circle cx="172" cy="241.5" r="2" fill="#1F2A30"/>
+      <circle cx="182" cy="241" r="4" fill="#fff"/><circle cx="183" cy="241.5" r="2" fill="#1F2A30"/>
+      <path d="M172 251q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M190 248l8 1-5 2 5 2-8 0" fill="#E8453C"/>
+    </g>
+  </svg>
+  <div class="ma m1">print("Xin chào")</div>
+  <div class="ma m2">for i in range(5):</div>
+  <div class="ma m3">if diem &gt;= 5:</div>
+  <div class="ma m4">while True:</div>
+  <div class="doi"><div class="d1"></div><div class="d2"></div></div>
+</div>
+
+<header class="dau"><div class="trong">
+  <h1>🪜 Nấc thang Python<small>Cất file Python (.py) trên mạng, mở ở máy nào cũng thấy · Tạo thư mục, kéo thả để xếp · Chạy thử ngay trên web</small></h1>
+  <span id="taiKhoan" class="tk"></span>
+  <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
+</div></header>
+
+<main>
+  <section id="oDN" class="o dn hidden">
+    <div class="bieu">🐍</div>
+    <div>
+      <h2>Cô đăng nhập để leo nấc thang</h2>
+      <p class="nho">Dùng tài khoản ClassLive (cùng tài khoản SlideBox). File của cô chỉ cô thấy trong danh sách.</p>
+      <form id="fDN" class="hang">
+        <input id="dnEmail" type="email" placeholder="Email ClassLive" autocomplete="username" required>
+        <input id="dnMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+        <button class="nut" type="submit">Đăng nhập</button>
+      </form>
+      <div id="dnKq"></div>
+      <p class="nho">Chưa đăng nhập cô vẫn xem, chạy thử và tải được các file 📚 Tham khảo ở bên dưới.</p>
+    </div>
+  </section>
+
+  <div class="loc">
+    <button class="nut cam" id="nutTai" type="button">⬆ Tải file .py lên</button>
+    <button class="nut tim" id="nutViet" type="button" title="Mở khung viết và chạy Python ngay trên trang này">🐍 Viết &amp; chạy Python</button>
+    <input id="chonFile" type="file" accept=".py" multiple hidden>
+    <input id="tim" type="search" placeholder="🔎 Tìm tên file…" autocomplete="off">
+    <select id="sapXep" title="Sắp xếp"><option value="moi">Mới nhất trước</option><option value="ten">Theo tên A → Z</option><option value="nac">Theo nấc (dễ → khó)</option></select>
+  </div>
+  <div class="thu-muc" id="thuMuc"></div>
+  <p class="nho" id="goiY"></p>
+  <div class="ds" id="ds"></div>
+</main>
+
+<div id="thaVao" class="hidden"><div>⬇ Thả file .py vào đây để cất lên nấc thang</div></div>
+<div id="menu" class="menu hidden"></div>
+<div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
+
+<div id="chay" class="hop hidden" role="dialog" aria-modal="true" aria-labelledby="chayTen">
+  <div class="chay-trong">
+    <div class="chay-dau">
+      <b id="chayTen">🐍 Python</b>
+      <span class="chay-nut">
+        <button type="button" class="nut xanhla" id="nutChay">▶ Chạy</button>
+        <button type="button" class="nut phu" id="nutDung" title="Xoá kết quả">🧹 Xoá kết quả</button>
+        <button type="button" class="nut phu" id="nutLuuMay" title="Tải đoạn code này về máy thành file .py">⬇ Tải về</button>
+        <button type="button" class="nut phu" id="nutCat" title="Cất đoạn code này lên nấc thang thành file mới">💾 Cất thành file</button>
+        <button type="button" class="nut phu" id="nutDong" title="Đóng">✖</button>
+      </span>
+    </div>
+    <div class="chay-than">
+      <textarea id="code" spellcheck="false" autocomplete="off" aria-label="Code Python"></textarea>
+      <div class="ket"><div class="ket-dau">Kết quả</div><pre id="ra"></pre></div>
+    </div>
+    <p class="nho chay-chu">Bấm ▶ Chạy (hoặc Ctrl + Enter). Lệnh <code>input()</code> sẽ hiện ô để gõ. Python chạy ngay trên trình duyệt, lần đầu cần vài giây để tải.</p>
+  </div>
+</div>
+
+<div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
+<div id="bao" class="hidden" role="status"></div>
+
+<script src="../classlive/cauhinh.js"></script>
+<script src="../taoslide/js/kho.js"></script>
+<script src="nac.js"></script>
+</body>
+</html>
