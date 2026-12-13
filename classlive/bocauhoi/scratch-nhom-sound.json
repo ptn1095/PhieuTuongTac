@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Sound (Âm thanh)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Sound (Âm thanh)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh start sound meow có tác dụng gì?",
+   "o": [
+    "Bật âm thanh meow và đợi phát xong mới chạy tiếp",
+    "Bật âm thanh meow và chạy ngay lệnh tiếp theo, không đợi",
+    "Tắt tất cả âm thanh",
+    "Đổi âm lượng thành meow"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Bật âm thanh meow và chạy ngay lệnh tiếp theo, không đợi\nstart sound bật âm thanh rồi chương trình chạy tiếp ngay, không chờ. Mẹo nhớ: start = bắt đầu, chạy tiếp luôn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối lệnh play sound meow until done khác start sound meow ở điểm nào?",
+   "o": [
+    "Phát âm thanh to hơn",
+    "Chỉ phát được một lần duy nhất",
+    "Đợi âm thanh phát xong mới chạy lệnh tiếp theo",
+    "Không cần chọn tên âm thanh"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Đợi âm thanh phát xong mới chạy lệnh tiếp theo\nuntil done = cho đến khi xong: chương trình dừng lại chờ âm thanh phát hết rồi mới chạy lệnh kế tiếp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: [ĐỐ VUI] Chương trình: when flag clicked → start sound meow → say Hello! for 2 seconds. Điều gì xảy ra?",
+   "o": [
+    "Mèo vừa kêu meow vừa nói Hello! cùng lúc",
+    "Mèo kêu meow xong rồi mới nói Hello!",
+    "Mèo nói Hello! xong rồi mới kêu meow",
+    "Mèo chỉ nói Hello!, không kêu"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Mèo vừa kêu meow vừa nói Hello! cùng lúc\nstart sound không chờ nên khối say chạy ngay trong lúc tiếng meow đang phát. Muốn nói sau khi kêu xong phải dùng play sound until done.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối lệnh stop all sounds dùng để làm gì?",
+   "o": [
+    "Dừng toàn bộ chương trình",
+    "Bật tất cả âm thanh cùng lúc",
+    "Xoá các hiệu ứng pitch và pan",
+    "Tắt tất cả âm thanh đang phát"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Tắt tất cả âm thanh đang phát\nstop all sounds chỉ tắt âm thanh (của mọi nhân vật và sân khấu). Các lệnh khác vẫn chạy bình thường.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Ô thả xuống (▾) của khối start sound dùng để làm gì?",
+   "o": [
+    "Chọn hiệu ứng pitch hoặc pan",
+    "Chọn âm thanh cần phát (ví dụ: meow)",
+    "Nhập âm lượng từ 0 đến 100",
+    "Chọn màu của khối lệnh"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chọn âm thanh cần phát (ví dụ: meow)\nÔ thả xuống của start sound / play sound là danh sách âm thanh của nhân vật (meow, pop, Record...).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối lệnh change volume by -10 làm gì?",
+   "o": [
+    "Làm âm lượng tăng thêm 10 %",
+    "Đặt âm lượng bằng -10 %",
+    "Làm âm lượng giảm đi 10 %",
+    "Tắt tất cả âm thanh"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Làm âm lượng giảm đi 10 %\nSố dương làm âm thanh to lên, số âm làm âm thanh nhỏ đi. -10 nghĩa là giảm 10 %.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối lệnh set volume to 100 % có nghĩa là gì?",
+   "o": [
+    "Đặt âm lượng bằng đúng 100 % (to nhất)",
+    "Tăng âm lượng thêm 100 %",
+    "Giảm âm lượng đi 100 %",
+    "Âm thanh phát trong 100 giây"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đặt âm lượng bằng đúng 100 % (to nhất)\nset = đặt thẳng bằng đúng số trong ô tròn. 100 % là âm lượng to nhất (mặc định).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: [ĐỐ VUI] Nhân vật chạy set volume to 0 % rồi chạy start sound meow. Em nghe thấy gì?",
+   "o": [
+    "Nghe tiếng meow rất to",
+    "Nghe tiếng meow nhỏ xíu",
+    "Nghe tiếng meow nhưng giọng cao hơn",
+    "Không nghe thấy gì vì âm lượng bằng 0"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Không nghe thấy gì vì âm lượng bằng 0\nÂm lượng 0 % là im lặng: âm thanh vẫn được phát nhưng không nghe được.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối lệnh volume có hình bầu dục dùng để làm gì?",
+   "o": [
+    "Bật âm thanh",
+    "Tăng âm lượng thêm 10",
+    "Cho biết âm lượng hiện tại (một con số)",
+    "Xoá hiệu ứng âm thanh"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Cho biết âm lượng hiện tại (một con số)\nKhối bầu dục là khối \"hàm\": chỉ trả về một con số (âm lượng hiện tại), không làm thay đổi âm lượng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: [ĐỐ VUI] Âm lượng đang là 100 %. Chạy khối change volume by 10 thì âm lượng là bao nhiêu?",
+   "o": [
+    "100 %",
+    "110 %",
+    "90 %",
+    "10 %"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 100 %\nÂm lượng chỉ nằm trong khoảng 0 đến 100 %, không thể vượt quá 100 %.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối lệnh change pitch effect by 10 làm gì?",
+   "o": [
+    "Đặt hiệu ứng pitch bằng đúng 10",
+    "Tăng âm lượng thêm 10 %",
+    "Xoá hiệu ứng pitch",
+    "Cộng thêm 10 vào hiệu ứng pitch (cao độ) của âm thanh"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Cộng thêm 10 vào hiệu ứng pitch (cao độ) của âm thanh\nchange ... by = cộng thêm vào giá trị hiện tại. pitch càng tăng thì giọng càng cao.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Ô thả xuống của khối change effect by có những lựa chọn nào?",
+   "o": [
+    "meow và pop",
+    "pitch và pan left/right",
+    "color và fisheye",
+    "volume và tempo"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. pitch và pan left/right\nNhóm Sound chỉ có 2 hiệu ứng: pitch (cao độ) và pan left/right (trái - phải). color, fisheye là hiệu ứng của nhóm Looks.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Hiệu ứng pan left/right làm âm thanh thay đổi thế nào?",
+   "o": [
+    "Âm thanh nghiêng về loa bên trái hoặc bên phải",
+    "Âm thanh to hơn hoặc nhỏ hơn",
+    "Âm thanh nhanh hơn hoặc chậm hơn",
+    "Âm thanh dừng lại hoặc phát tiếp"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Âm thanh nghiêng về loa bên trái hoặc bên phải\npan left/right quyết định âm thanh phát ra từ loa trái hay loa phải (nên nghe bằng tai nghe để thấy rõ).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khối set pitch effect to 10 khác khối change pitch effect by 10 ở điểm nào?",
+   "o": [
+    "set cộng thêm 10; change đặt bằng đúng 10",
+    "Hai khối hoàn toàn giống nhau",
+    "set đặt hiệu ứng bằng đúng 10; change cộng thêm 10 vào giá trị hiện tại",
+    "set chỉ dùng được cho âm lượng"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. set đặt hiệu ứng bằng đúng 10; change cộng thêm 10 vào giá trị hiện tại\nVí dụ pitch đang là 20: change by 10 → 30; set to 10 → 10.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ VUI] Hiệu ứng pitch đang là 20. Em chạy lần lượt: change pitch effect by 10, rồi set pitch effect to 5. Pitch cuối cùng là bao nhiêu?",
+   "o": [
+    "15",
+    "5",
+    "30",
+    "35"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 5\n20 + 10 = 30, nhưng khối set pitch effect to 5 ghi đè thành đúng 5.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Khối lệnh clear sound effects làm gì?",
+   "o": [
+    "Tắt tất cả âm thanh",
+    "Đặt âm lượng về 0 %",
+    "Xoá âm thanh khỏi nhân vật",
+    "Xoá hết hiệu ứng âm thanh (pitch, pan), trả về bình thường"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Xoá hết hiệu ứng âm thanh (pitch, pan), trả về bình thường\nclear sound effects chỉ xoá các hiệu ứng pitch và pan, không đụng tới âm thanh hay âm lượng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: [ĐỐ VUI] Em chạy set volume to 30 % rồi chạy clear sound effects. Âm lượng bây giờ là bao nhiêu?",
+   "o": [
+    "0 %",
+    "100 %",
+    "30 %",
+    "60 %"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 30 %\nÂm lượng không phải là hiệu ứng nên clear sound effects không làm đổi âm lượng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Khối nào trong nhóm Sound có hình bầu dục (khối \"hàm\")?",
+   "o": [
+    "volume",
+    "start sound",
+    "stop all sounds",
+    "clear sound effects"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. volume\nvolume là khối bầu dục duy nhất của nhóm Sound; các khối còn lại là khối lệnh hình chữ nhật có khớp nối.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [ĐỐ VUI] Khối lệnh nào KHÔNG thuộc nhóm Sound?",
+   "o": [
+    "stop all sounds",
+    "set volume to 100 %",
+    "clear sound effects",
+    "move 10 steps"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. move 10 steps\nmove 10 steps thuộc nhóm Motion (màu xanh dương). Ba khối còn lại là khối màu hồng của nhóm Sound.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [ĐỐ VUI] Muốn con mèo kêu meow xong rồi MỚI nói Xin chào, em đặt khối nào ngay trước khối say?",
+   "o": [
+    "start sound meow",
+    "play sound meow until done",
+    "stop all sounds",
+    "set volume to 100 %"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. play sound meow until done\nChỉ play sound until done mới đợi phát xong rồi mới chạy khối say.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

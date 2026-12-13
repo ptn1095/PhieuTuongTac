@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Events (Sự kiện)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Events (Sự kiện)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối when [lá cờ xanh] clicked có tác dụng gì?",
+   "o": [
+    "Dừng chương trình",
+    "Bắt đầu chạy nhóm lệnh khi nháy vào lá cờ xanh",
+    "Gửi một thông điệp",
+    "Đổi nền sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Bắt đầu chạy nhóm lệnh khi nháy vào lá cờ xanh\nĐây là lệnh \"bắt đầu chương trình\": nhóm lệnh bên dưới chạy khi nháy lá cờ xanh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Các khối bắt đầu bằng chữ when có hình dạng \"chiếc mũ\". Khối hình mũ thường đặt ở đâu trong nhóm lệnh?",
+   "o": [
+    "Ở cuối nhóm lệnh",
+    "Ở giữa nhóm lệnh",
+    "Ở đầu nhóm lệnh",
+    "Đặt ở đâu cũng được"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Ở đầu nhóm lệnh\nKhối hình mũ bắt đầu một nhóm lệnh nên luôn nằm ở đầu, không gắn được phía trên nó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối when [space] key pressed là sự kiện của thiết bị nào?",
+   "o": [
+    "Chuột",
+    "Micro",
+    "Bàn phím",
+    "Loa"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Bàn phím\nĐây là sự kiện bàn phím: chạy khi phím được chọn trong ô thả xuống được bấm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối when this sprite clicked chạy khi em làm gì?",
+   "o": [
+    "Nháy chuột lên chính nhân vật",
+    "Bấm phím Space",
+    "Nháy vào lá cờ xanh",
+    "Nói to vào micro"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Nháy chuột lên chính nhân vật\nĐây là sự kiện chuột: chạy khi nháy chuột lên nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Ô thả xuống của khối when [space] key pressed dùng để làm gì?",
+   "o": [
+    "Chọn nhân vật",
+    "Chọn nền sân khấu",
+    "Chọn phím cần bấm",
+    "Chọn tên thông điệp"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Chọn phím cần bấm\nTrong ô thả xuống chọn phím: space, mũi tên, any, chữ a–z, số 0–9.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Ô thả xuống của khối when [loudness] > 10 có những lựa chọn nào?",
+   "o": [
+    "loudness và timer",
+    "loudness, timer và space",
+    "space và any",
+    "message1 và backdrop1"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. loudness và timer\nÔ thả xuống chỉ có 2 lựa chọn: loudness (âm lượng micro) và timer (đồng hồ bấm giờ).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối when [loudness] > 10 phản ứng với điều gì?",
+   "o": [
+    "Độ to của nhân vật",
+    "Màu sắc của nền",
+    "Tốc độ của nhân vật",
+    "Độ ồn (âm lượng) từ micro"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Độ ồn (âm lượng) từ micro\nloudness là âm lượng micro thu được; khi lớn hơn giá trị trong ô số thì nhóm lệnh chạy.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Ô thả xuống của khối when backdrop switches to [backdrop1] chứa danh sách gì?",
+   "o": [
+    "Các nền sân khấu của dự án",
+    "Các phím trên bàn phím",
+    "Các nhân vật",
+    "Các thông điệp"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Các nền sân khấu của dự án\nDanh sách các nền sân khấu (backdrop) của dự án.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối when backdrop switches to [backdrop1] chạy khi nào?",
+   "o": [
+    "Khi nháy chuột lên nền",
+    "Khi nền sân khấu chuyển sang nền đã chọn",
+    "Khi nháy lá cờ xanh",
+    "Khi nhân vật chạm vào nền"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khi nền sân khấu chuyển sang nền đã chọn\nSự kiện đổi nền sân khấu: chỉ chạy khi nền chuyển sang đúng nền trong ô thả xuống.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối broadcast [message1] có tác dụng gì?",
+   "o": [
+    "Nhận thông điệp",
+    "Gửi thông điệp, các lệnh sau vẫn chạy tiếp",
+    "Gửi thông điệp rồi dừng hẳn chương trình",
+    "Xóa thông điệp"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Gửi thông điệp, các lệnh sau vẫn chạy tiếp\nbroadcast gửi thông điệp; các lệnh khác vẫn chạy bình thường, không chờ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối when I receive [message1] dùng để làm gì?",
+   "o": [
+    "Gửi thông điệp đi",
+    "Đổi phím bấm",
+    "Chạy nhóm lệnh khi nhận được thông điệp đã chọn",
+    "Tạo nhân vật mới"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Chạy nhóm lệnh khi nhận được thông điệp đã chọn\nwhen I receive là khối nhận: nhóm lệnh chạy khi nhận được thông điệp đã chọn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Muốn tạo một thông điệp mới trong ô thả xuống của khối broadcast, em chọn mục nào?",
+   "o": [
+    "Add message",
+    "Make a message",
+    "Create new",
+    "New message"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. New message\nChọn New message trong ô thả xuống để tạo thông điệp mới; khối broadcast và broadcast and wait đều có chức năng này.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: [MẸO] broadcast [message1] khác broadcast [message1] and wait ở điểm nào?",
+   "o": [
+    "Giống hệt nhau",
+    "\"and wait\" chờ các nhóm nhận chạy xong rồi mới chạy lệnh tiếp",
+    "broadcast chờ, \"and wait\" không chờ",
+    "\"and wait\" không gửi thông điệp"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. \"and wait\" chờ các nhóm nhận chạy xong rồi mới chạy lệnh tiếp\nbroadcast không chờ; broadcast and wait tạm dừng cho đến khi nhóm nhận thông điệp chạy xong.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: [MẸO] Có khối broadcast [meo meo] nhưng KHÔNG có khối when I receive [meo meo] nào. Điều gì xảy ra?",
+   "o": [
+    "Scratch báo lỗi",
+    "Nhân vật kêu meo meo",
+    "Thông điệp được gửi nhưng không nhóm lệnh nào chạy",
+    "Chương trình dừng lại"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Thông điệp được gửi nhưng không nhóm lệnh nào chạy\nKhông có khối nhận thì không nhóm lệnh nào phản ứng, không có lỗi và không có gì xảy ra thêm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ VUI] Nhóm 1: when [space] key pressed → broadcast [meo meo] and wait → hide. Nhóm 2: when I receive [meo meo] → say [Meo meo] for 2 seconds. Nhân vật ẩn (hide) vào lúc nào?",
+   "o": [
+    "Ngay khi bấm Space",
+    "Trước khi nói Meo meo",
+    "Sau khi nói xong (hết 2 giây)",
+    "Không bao giờ ẩn"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Sau khi nói xong (hết 2 giây)\n\"and wait\" làm nhóm 1 chờ nhóm 2 nói xong 2 giây, rồi mới chạy hide.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: [ĐỐ VUI] Ở ví dụ trên, nếu thay broadcast [meo meo] and wait bằng broadcast [meo meo] thì hide chạy lúc nào?",
+   "o": [
+    "Gần như ngay lập tức, không chờ nhóm 2 nói xong",
+    "Sau khi nói xong 2 giây",
+    "Không chạy",
+    "Chỉ chạy khi bấm lá cờ xanh"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Gần như ngay lập tức, không chờ nhóm 2 nói xong\nbroadcast không chờ nên hide chạy ngay, nhân vật ẩn trong khi nhóm 2 vẫn đang nói.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: [MẸO] Em muốn khi nháy chuột lên con mèo thì mèo nói \"Chào\". Khối say nên gắn dưới khối nào?",
+   "o": [
+    "when backdrop switches to [backdrop1]",
+    "when [loudness] > 10",
+    "when I receive [message1]",
+    "when this sprite clicked"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. when this sprite clicked\nNháy chuột lên nhân vật là sự kiện của when this sprite clicked.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: [MẸO] Khối nào KHÔNG phải khối hình mũ (không dùng để bắt đầu nhóm lệnh)?",
+   "o": [
+    "when I receive [message1]",
+    "when this sprite clicked",
+    "when [space] key pressed",
+    "broadcast [message1]"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. broadcast [message1]\nbroadcast là khối gửi thông điệp, gắn vào giữa hoặc cuối nhóm lệnh; ba khối còn lại là khối hình mũ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [ĐỐ VUI] Khi chọn any trong ô thả xuống của khối when [any] key pressed thì nhóm lệnh chạy khi nào?",
+   "o": [
+    "Chỉ khi bấm phím Space",
+    "Chỉ khi bấm phím mũi tên",
+    "Khi bấm bất kỳ phím nào",
+    "Khi không bấm phím nào"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Khi bấm bất kỳ phím nào\nany nghĩa là bất kỳ: bấm phím nào nhóm lệnh cũng chạy.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [MẸO] Khối nào dưới đây KHÔNG có ô thả xuống?",
+   "o": [
+    "when this sprite clicked",
+    "when [space] key pressed",
+    "when I receive [message1]",
+    "broadcast [message1]"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. when this sprite clicked\nwhen this sprite clicked không có ô thả xuống; ba khối còn lại đều có.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

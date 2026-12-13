@@ -61,6 +61,7 @@
     veNhom();
     const tg = nhom.bai.filter(b => b.co.zoom).length;
     if (TMC && TMC !== 'rac' && !CHD.thuMuc.some(f => f.id === TMC && f.nhom === nhom.id)) TMC = '';
+    if (nhom.bai.length && nhom.bai.every(b => b.pp)) $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – ${nhom.bai.length} bài PowerPoint của cô. Bấm vào bài để xem đúng bản gốc, trình chiếu, tải về hoặc đưa sang ClassLive.`; else
     $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – ${nhom.bai.length} bài${nhom.khoi ? '' : ' (chuyên đề)'}, mỗi bài: bìa (dòng Thứ… ngày… để cô điền), Nội dung chính, các mục kèm ghi nhớ, slide ${nhom.cap === 'th' ? '“Trước khi ra về”' : '“Kết thúc giờ học”'}. ${tg} bài có sẵn slide zoom của cô.`;
     await veBai();
   }
@@ -77,7 +78,7 @@
     ds.forEach(d => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'bai';
       const c = d.co;
-      b.innerHTML = `<div class="anh"></div><b>${esc(d.title)}</b><div class="huy"><span>${d.slides.length} slide</span>${c.zoom ? '<span class="co">🔍 Slide zoom</span>' : '<span class="chua">Chưa có slide zoom</span>'}${c.phieu ? `<span class="co">📝 ${c.phieu} phiếu</span>` : ''}${c.tro ? `<span class="co">🎮 ${c.tro} trò chơi</span>` : ''}${c.cau ? `<span>🏦 ${c.cau} câu hỏi</span>` : ''}</div>`;
+      b.innerHTML = `<div class="anh"></div><b>${esc(d.title)}</b><div class="huy"><span>${d.slides.length} slide</span>${d.gocFile ? '<span class="co">📊 PowerPoint của cô</span>' : c.zoom ? '<span class="co">🔍 Slide zoom</span>' : '<span class="chua">Chưa có slide zoom</span>'}${c.phieu ? `<span class="co">📝 ${c.phieu} phiếu</span>` : ''}${c.tro ? `<span class="co">🎮 ${c.tro} trò chơi</span>` : ''}${c.cau ? `<span>🏦 ${c.cau} câu hỏi</span>` : ''}</div>`;
       const ctx = { used: {}, docTitle: d.title, kicker: nhom.ten };
       const k = kieuBai(d.id);
       b.firstChild.appendChild(mkSlide(JSON.parse(JSON.stringify(d.slides[0])), 0, TH.doiMau(TH.byId(k.id), k.mau), ctx));

@@ -32,6 +32,9 @@ const NHOM = [
   // chuyên đề: không theo SGK, lấy theo bài giảng zoom của cô
   { id: 'scratch', ten: 'Lập trình Scratch', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: ['clicklearning', 'clicklearn-da3'], nh: 'tin-cd', tenCo: 'Scratch' },
   { id: 'minecraft', ten: 'MakeCode Minecraft', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: ['minecraft3d'], nh: 'tin-cd', tenCo: 'Minecraft' },
+  // PowerPoint gốc của cô (slidebox/goc/*.pptx, danh sách + chữ trích ở slidebox/noidung/goc.json): xem đúng bản gốc qua Office
+  { id: 'scratch-tht', ten: 'Scratch – Tin học trẻ', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: [], nh: 'tin-cd', tenCo: 'Scratch – Tin học trẻ' },
+  { id: 'scratch-bvh', ten: 'Scratch – Thiết kế phần mềm (Bùi Việt Hà)', mon: 'Chuyên đề', khoi: 0, cap: 'th', bg: [], nh: 'tin-cd', tenCo: 'Scratch – Bùi Việt Hà' },
   { id: 'khac', ten: 'Chuyên đề khác', mon: 'Chuyên đề', khoi: 0, cap: 'thcs', bg: ['bangtinh'], nh: '', tenCo: 'Chuyên đề khác' },
 ];
 const TEN_TRO = { nghieng: 'Nghiêng đầu chọn đáp án', timtu: 'Tìm từ khoá', ochu: 'Ô chữ bí mật', duoihinh: 'Đuổi hình bắt chữ', latthe: 'Lật thẻ tìm cặp', sapxep: 'Sắp xếp các bước', matthu: 'Giải mật thư', bienmat: 'Hình nào biến mất?' };
@@ -137,6 +140,17 @@ function boSlide(n, bai, nguon) {
   };
 }
 
+// ---------- PowerPoint gốc của cô ----------
+const GOCPP = fs.existsSync(path.join(GOC, 'slidebox/noidung/goc.json')) ? json('slidebox/noidung/goc.json') : [];
+function boGoc(n, g) {
+  const url = WEB + 'slidebox/goc/' + g.file, ds = g.slides.slice(1).filter(x => x.title || x.items.length);
+  const note = dong(['TÀI NGUYÊN CHO BÀI NÀY', '📊 Bài PowerPoint của cô: ' + g.mota, '• File gốc: ' + url, '• Bấm 📊 Xem đúng bản gốc để chiếu nguyên hình, chữ, hiệu ứng.']);
+  const slides = [{ type: 'cover', ngay: NGAY, kicker: n.ten, title: g.title, icon: 'meo', note, ghiChuDong: 1 }];
+  if (ds.length > 1) slides.push({ type: 'agenda', title: 'Nội dung chính', items: [...new Set(ds.map(x => x.title).filter(Boolean))].slice(0, 8), note: 'Giới thiệu nhanh các mục của bài.', ghiChuDong: 1 });
+  ds.forEach(x => slides.push({ type: 'bullets', title: x.title || g.title, lead: '', items: x.items.map(t => ({ t, d: 0 })), note: '', ghiChuDong: 1 }));
+  return { id: n.id + '-pp-' + g.file.replace(/\.pptx$/i, ''), nhom: n.id, mon: n.ten, so: 0, ma: '', title: g.title, nguon: 'pptx', cauNH: [], co: { zoom: '', phieu: 0, tro: 0, cau: 0 }, gocFile: { url, ten: g.file }, slides };
+}
+
 const outDir = path.join(GOC, 'slidebox/kho');
 fs.mkdirSync(outDir, { recursive: true });
 const ds = [], bam = crypto.createHash('md5');
@@ -147,10 +161,11 @@ for (const n of NHOM) {
     if (decks.some(d => d.ma && d.ma === maBai(b.ten))) continue;
     decks.push(boSlide(n, Object.assign({ key: 'bai' + maBai(b.ten) }, b), 'tay'));
   }
+  for (const g of GOCPP.filter(g => g.nhom === n.id)) decks.push(boGoc(n, g));
   if (n.khoi) decks.sort((a, b) => a.so - b.so || a.ma.localeCompare(b.ma));
   const txt = JSON.stringify(decks); bam.update(txt);
   fs.writeFileSync(path.join(outDir, n.id + '.json'), txt);
-  ds.push({ id: n.id, ten: n.ten, tenCo: n.tenCo || '', mon: n.mon, khoi: n.khoi, cap: n.cap, bai: decks.map(d => ({ id: d.id, title: d.title, so: d.slides.length, muc: d.slides.length - 3, co: d.co, nguon: d.nguon })) });
+  ds.push({ id: n.id, ten: n.ten, tenCo: n.tenCo || '', mon: n.mon, khoi: n.khoi, cap: n.cap, bai: decks.map(d => ({ id: d.id, title: d.title, so: d.slides.length, muc: d.slides.length - 3, co: d.co, nguon: d.nguon, ...(d.gocFile ? { pp: 1 } : {}) })) });
   console.log(`${n.ten}: ${decks.length} bài (${decks.filter(d => d.nguon === 'tay').length} soạn tay)`);
 }
 fs.writeFileSync(path.join(outDir, 'ds.json'), JSON.stringify({ _ghi: 'Tự sinh bởi tools/build_slidebox.mjs – không sửa tay', phienBan: bam.digest('hex').slice(0, 10), nhom: ds }, null, 1));

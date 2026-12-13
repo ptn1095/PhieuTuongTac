@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Operators (Phép toán)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Operators (Phép toán)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh ( ) * ( ) dùng để làm gì?",
+   "o": [
+    "Cộng 2 số",
+    "Nhân 2 số",
+    "Chia 2 số",
+    "Trừ 2 số"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nhân 2 số\nDấu * là phép NHÂN. Cộng là +, trừ là -, chia là /.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối ( 10 ) / ( 4 ) cho kết quả là bao nhiêu?",
+   "o": [
+    "2",
+    "4",
+    "6",
+    "2.5"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 2.5\nKhối / chia ra số thập phân: 10 : 4 = 2.5.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Muốn lấy kết quả NGUYÊN của 7 chia 2 (được 3), em dùng khối nào?",
+   "o": [
+    "floor of ( 7 / 2 )",
+    "round ( 7 / 2 )",
+    "( 7 ) mod ( 2 )",
+    "( 7 ) - ( 2 )"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. floor of ( 7 / 2 )\n7 / 2 = 3.5; floor làm tròn xuống thành 3. Bẫy: round 3.5 sẽ ra 4.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối pick random 1 to 10 KHÔNG THỂ cho kết quả nào sau đây?",
+   "o": [
+    "1",
+    "5",
+    "11",
+    "10"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 11\nSố ngẫu nhiên nằm từ 1 đến 10, nên không bao giờ ra 11.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khối lệnh có hình LỤC GIÁC trả lại giá trị nào?",
+   "o": [
+    "Một số bất kỳ",
+    "Đúng hoặc Sai",
+    "Một chữ cái",
+    "Một màu sắc"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đúng hoặc Sai\nHình lục giác là khối logic: trả lại Đúng (true) hoặc Sai (false).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối ( 3 ) < ( 5 ) trả lại giá trị nào?",
+   "o": [
+    "Đúng (true)",
+    "Sai (false)",
+    "3",
+    "5"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đúng (true)\n3 nhỏ hơn 5 nên kết quả là Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: [ĐỐ VUI] Khối ( 10 ) > ( 10 ) trả lại giá trị nào?",
+   "o": [
+    "Đúng (true)",
+    "10",
+    "0",
+    "Sai (false)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Sai (false)\n10 không LỚN HƠN 10 (chỉ bằng nhau) nên là Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối ( 3 < 5 ) and ( 2 > 4 ) trả lại giá trị nào?",
+   "o": [
+    "Đúng",
+    "3",
+    "Sai",
+    "5"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Sai\nand cần CẢ HAI bên Đúng. 3 < 5 Đúng nhưng 2 > 4 Sai nên kết quả Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối ( 3 < 5 ) or ( 2 > 4 ) trả lại giá trị nào?",
+   "o": [
+    "Sai",
+    "Đúng",
+    "2",
+    "4"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đúng\nor chỉ cần MỘT bên Đúng. 3 < 5 Đúng nên kết quả Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối not ( 5 = 5 ) trả lại giá trị nào?",
+   "o": [
+    "Đúng",
+    "5",
+    "0",
+    "Sai"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Sai\n5 = 5 là Đúng; not đảo ngược thành Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối join ( apple ) ( banana ) cho kết quả là gì?",
+   "o": [
+    "applebanana",
+    "apple banana",
+    "apple",
+    "banana"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. applebanana\njoin chỉ nối 2 chữ lại, KHÔNG tự thêm dấu cách.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Muốn join ( ? ) ( Mai ) ra \"Xin chào Mai\" có dấu cách, ô thứ nhất phải gõ gì?",
+   "o": [
+    "Xin chào (không có dấu cách)",
+    "Xin chào +",
+    "Xin chào (có 1 dấu cách ở cuối)",
+    "Xin chào,"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Xin chào (có 1 dấu cách ở cuối)\nDấu cách cũng là một ký tự, phải gõ vào ô của khối join.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khối letter ( 2 ) of ( apple ) cho kết quả là gì?",
+   "o": [
+    "a",
+    "l",
+    "e",
+    "p"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. p\nKý tự thứ 2 của \"apple\" là p (a-p-p-l-e).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khối length of ( apple ) cho kết quả là bao nhiêu?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "1"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 5\n\"apple\" có 5 ký tự.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Khối ( apple ) contains ( z ) ? trả lại giá trị nào?",
+   "o": [
+    "Sai",
+    "Đúng",
+    "z",
+    "apple"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Sai\nTrong \"apple\" không có chữ z nên kết quả Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Số nào khi chạy ( số đó ) mod ( 2 ) cho kết quả bằng 0?",
+   "o": [
+    "7",
+    "9",
+    "8",
+    "5"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 8\nmod là số dư. Số chẵn chia 2 dư 0; 8 là số chẵn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối round ( 3.6 ) cho kết quả là bao nhiêu?",
+   "o": [
+    "3",
+    "4",
+    "3.5",
+    "6"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 4\nround làm tròn đến số nguyên gần nhất: 3.6 gần 4 hơn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Trong khối ▾ of ( 9 ), em chọn mục nào trong danh sách thả xuống để được kết quả 3?",
+   "o": [
+    "abs",
+    "floor",
+    "ceiling",
+    "sqrt"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. sqrt\nsqrt là căn bậc hai: căn bậc hai của 9 là 3.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Chọn abs trong danh sách thả xuống: abs of ( -8 ) cho kết quả là bao nhiêu?",
+   "o": [
+    "-8",
+    "0",
+    "8",
+    "16"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 8\nabs là giá trị tuyệt đối: bỏ dấu âm, -8 thành 8.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Chọn ceiling trong danh sách thả xuống: ceiling of ( 3.2 ) cho kết quả là bao nhiêu?",
+   "o": [
+    "4",
+    "3",
+    "3.2",
+    "2"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 4\nceiling làm tròn LÊN: 3.2 thành 4 (khác floor làm tròn xuống thành 3).",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

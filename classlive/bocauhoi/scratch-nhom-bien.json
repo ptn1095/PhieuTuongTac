@@ -1,0 +1,220 @@
+{
+ "title": "Scratch – Variables – Biến nhớ",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Variables – Biến nhớ",
+   "body": "15 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh Make a Variable dùng để làm gì?",
+   "o": [
+    "Xóa một biến",
+    "Hiện biến lên sân khấu",
+    "Tạo một biến nhớ mới",
+    "Gán giá trị cho biến"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tạo một biến nhớ mới\nMake a Variable (nút xám) để đặt tên và tạo biến mới.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Biến nhớ giống vật nào nhất?",
+   "o": [
+    "Chiếc hộp có dán nhãn tên, bên trong đựng một giá trị",
+    "Chiếc bút luôn viết một màu",
+    "Cánh cửa chỉ mở một lần",
+    "Cuốn sách nhiều trang"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chiếc hộp có dán nhãn tên, bên trong đựng một giá trị\nTên biến là nhãn dán, giá trị là vật đựng trong hộp và có thể thay đổi.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối bầu dục màu cam ghi tên m (không có chữ set, change) có tác dụng gì?",
+   "o": [
+    "Gán giá trị cho biến m",
+    "Xóa biến m",
+    "Tạo biến m mới",
+    "Trả lại giá trị hiện tại của biến m"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Trả lại giá trị hiện tại của biến m\nĐây là khối \"hàm\" (reporter): chỉ cho biết giá trị hiện tại của m.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Ô tích ☑ nằm cạnh khối biến m có tác dụng gì?",
+   "o": [
+    "Xóa biến m",
+    "Đổi tên biến m",
+    "Bật/tắt hiển thị giá trị biến m trên sân khấu",
+    "Cộng thêm 1 vào m"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Bật/tắt hiển thị giá trị biến m trên sân khấu\nTích = hiện ô giá trị trên sân khấu; bỏ tích = ẩn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khối set m to 0 làm gì?",
+   "o": [
+    "Gán giá trị 0 cho biến m",
+    "Cộng thêm 0 vào m",
+    "Ẩn biến m",
+    "Xóa biến m"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Gán giá trị 0 cho biến m\nset = đặt bằng một giá trị cụ thể, đè lên giá trị cũ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối change m by 1 làm gì?",
+   "o": [
+    "Gán m bằng 1",
+    "Cộng thêm 1 vào giá trị hiện tại của m",
+    "Đổi tên m thành 1",
+    "Xóa m sau 1 giây"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Cộng thêm 1 vào giá trị hiện tại của m\nchange = thay đổi (cộng thêm) so với giá trị hiện tại.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: [ĐỐ VUI] Ban đầu m = 5. Chạy khối set m to 2. Giá trị m bây giờ là:",
+   "o": [
+    "7",
+    "2",
+    "3",
+    "5"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 2\nset đè giá trị cũ: m = 2 (không cộng với 5).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: [ĐỐ VUI] Ban đầu m = 0. Chạy change m by 3 rồi change m by -1. Giá trị m là:",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 2\n0 + 3 = 3, rồi 3 + (-1) = 2.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối lệnh show variable m có tác dụng gì?",
+   "o": [
+    "Hiện số 1 trên sân khấu",
+    "Hiện tên nhân vật",
+    "Xóa biến m",
+    "Hiện giá trị biến m trên sân khấu"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Hiện giá trị biến m trên sân khấu\nshow variable = hiện ô giá trị biến (giống tích vào ô tích).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối lệnh hide variable m có tác dụng gì?",
+   "o": [
+    "Xóa biến m vĩnh viễn",
+    "Ẩn ô giá trị biến m khỏi sân khấu, biến vẫn còn",
+    "Đặt m bằng 0",
+    "Hiện danh sách"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Ẩn ô giá trị biến m khỏi sân khấu, biến vẫn còn\nhide chỉ ẩn ô hiển thị; biến và giá trị vẫn còn nguyên.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: [Ô THẢ XUỐNG] Khối set m ▾ to 0, muốn gán cho biến khác tên score thì em làm gì?",
+   "o": [
+    "Nhấn mũi tên ▾ trong khối và chọn score",
+    "Gõ chữ score lên sân khấu",
+    "Kéo thêm một khối Make a Variable",
+    "Xóa biến m"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Nhấn mũi tên ▾ trong khối và chọn score\nÔ thả xuống ▾ cho chọn đúng tên biến cần dùng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: [ĐỐ MẸO] Có hai biến m và score. Khối nào làm score tăng thêm 1?",
+   "o": [
+    "change m by 1",
+    "show variable score",
+    "change score by 1",
+    "hide variable score"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. change score by 1\nPhải chọn đúng biến trong ô ▾: change score by 1.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: [ĐỐ MẸO] Đầu trò chơi, muốn đưa biến score về 0 thì dùng khối nào?",
+   "o": [
+    "change score by 0",
+    "hide variable score",
+    "show variable score",
+    "set score to 0"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. set score to 0\nchange by 0 không thay đổi gì; muốn về 0 phải dùng set.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: [ĐỐ MẸO] Khối nào BẮT BUỘC nhập số (không nhập chữ)?",
+   "o": [
+    "set m to",
+    "change m by",
+    "show variable m",
+    "hide variable m"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. change m by\nset nhập được số hoặc chữ; change phải là số (âm hoặc dương).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ VUI] Biến nhớ m có thể chứa loại giá trị nào?",
+   "o": [
+    "Số hoặc chữ",
+    "Chỉ số",
+    "Chỉ chữ",
+    "Chỉ màu sắc"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Số hoặc chữ\nGiá trị của biến là số hoặc chữ.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

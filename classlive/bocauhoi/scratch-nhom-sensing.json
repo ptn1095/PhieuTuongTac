@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Sensing (Cảm biến)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Sensing (Cảm biến)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối touching mouse-pointer ▼ ? trả về giá trị gì khi nhân vật đang chạm vào con trỏ chuột?",
+   "o": [
+    "Sai (false)",
+    "Đúng (true)",
+    "Số 1",
+    "Chữ mouse-pointer"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đúng (true)\nKhối hình lục giác chỉ trả về Đúng hoặc Sai. Có chạm thì Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối touching [ ] ? có hình dạng nào?",
+   "o": [
+    "Bầu dục",
+    "Khối ghép (có rãnh trên, mấu dưới)",
+    "Hình tròn",
+    "Lục giác"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Lục giác\ntouching là khối điều kiện (Đúng/Sai) nên có hình lục giác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Muốn kiểm tra nhân vật có chạm vào cạnh sân khấu không, em chọn gì trong ô thả xuống ▼ của khối touching?",
+   "o": [
+    "edge",
+    "mouse-pointer",
+    "Dog",
+    "timer"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. edge\nDanh sách thả xuống có: mouse-pointer (con trỏ chuột), edge (cạnh sân khấu), tên nhân vật khác (ví dụ Dog).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối touching color ● ? dùng để làm gì?",
+   "o": [
+    "Đổi màu cho nhân vật",
+    "Tô màu cho sân khấu",
+    "Kiểm tra nhân vật có chạm vào màu đã chọn không",
+    "Đo khoảng cách đến màu"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Kiểm tra nhân vật có chạm vào màu đã chọn không\nMàu được chọn bằng cách nháy ô màu rồi nháy vào màu muốn chọn trên sân khấu. Chạm màu đó thì Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khối color ● is touching ● ? có mấy ô màu và kiểm tra điều gì?",
+   "o": [
+    "1 ô màu; kiểm tra nhân vật có chạm màu không",
+    "2 ô màu; trộn hai màu với nhau",
+    "2 ô màu; kiểm tra hai màu có chạm nhau không",
+    "3 ô màu; đếm số màu trên sân khấu"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 2 ô màu; kiểm tra hai màu có chạm nhau không\nKhác touching color (1 ô màu): khối này có 2 ô màu, hai màu chạm nhau thì Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối distance to mouse-pointer ▼ cho em biết điều gì?",
+   "o": [
+    "Khoảng cách từ nhân vật đến con trỏ chuột",
+    "Nhân vật có chạm chuột hay không",
+    "Tốc độ di chuyển của chuột",
+    "Số lần bấm chuột"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Khoảng cách từ nhân vật đến con trỏ chuột\ndistance to đo khoảng cách (tâm) nhân vật đến con trỏ chuột hoặc một nhân vật khác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: [ĐỐ VUI] Khối distance to mouse-pointer ▼ khác khối touching mouse-pointer ▼ ? ở điểm nào?",
+   "o": [
+    "Hai khối giống hệt nhau về hình dạng",
+    "distance to hình lục giác; touching hình bầu dục",
+    "distance to là khối ghép; touching là khối bầu dục",
+    "distance to hình bầu dục (cho một số); touching hình lục giác (Đúng/Sai)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. distance to hình bầu dục (cho một số); touching hình lục giác (Đúng/Sai)\nCả hai đều có ô thả xuống giống nhau nhưng kết quả khác: distance to cho một số, touching cho Đúng/Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối ask [What's your name?] and wait làm gì?",
+   "o": [
+    "Nhân vật nói câu đó rồi biến mất",
+    "Nhân vật hỏi câu hỏi và chờ em gõ câu trả lời",
+    "Nhân vật chờ 1 giây",
+    "Đổi tên của nhân vật"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nhân vật hỏi câu hỏi và chờ em gõ câu trả lời\nask and wait là khối ghép: hỏi rồi chờ nhập dữ liệu từ bàn phím.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Sau khi em gõ câu trả lời và bấm Enter, câu trả lời được lưu ở đâu?",
+   "o": [
+    "Trong khối answer",
+    "Trong khối timer",
+    "Trong khối loudness",
+    "Không được lưu ở đâu cả"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Trong khối answer\nGiá trị nhập (số hoặc chữ) được lưu trong biến nhớ answer.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: [MẸO] Em đã gõ chữ vào ô trả lời nhưng CHƯA bấm Enter. Khối answer thế nào?",
+   "o": [
+    "Đã nhận câu trả lời ngay khi gõ xong chữ cuối",
+    "answer tự động bằng 0",
+    "Chưa nhận câu trả lời mới vì phải bấm Enter",
+    "Chương trình tự động dừng lại"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Chưa nhận câu trả lời mới vì phải bấm Enter\nChỉ khi bấm Enter, câu trả lời mới được lưu vào answer.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối key space ▼ pressed? trả về Đúng khi nào?",
+   "o": [
+    "Khi bấm chuột trái",
+    "Khi phím Space đang được bấm",
+    "Khi nhân vật chạm vào phím",
+    "Luôn luôn trả về Đúng"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khi phím Space đang được bấm\nPhím được chọn trong ô thả xuống đang bấm thì Đúng, ngược lại Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: [MẸO] Muốn kiểm tra phím mũi tên lên (up arrow) có được bấm không, em làm thế nào với khối key pressed?",
+   "o": [
+    "Gõ chữ up arrow vào khối",
+    "Kéo thêm khối touching vào",
+    "Đổi sang khối mouse down?",
+    "Nháy ô thả xuống ▼ rồi chọn up arrow"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nháy ô thả xuống ▼ rồi chọn up arrow\nÔ thả xuống ▼ của khối key pressed? dùng để chọn phím cần kiểm tra.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khối mouse down? trả về Đúng khi nào?",
+   "o": [
+    "Khi con trỏ chuột ở phía dưới sân khấu",
+    "Khi bấm phím Space",
+    "Khi chuột chạm cạnh sân khấu",
+    "Khi chuột trái đang được nhấn"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Khi chuột trái đang được nhấn\nmouse down? là cảm biến chuột: Đúng khi nhấn chuột trái.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: [ĐỐ VUI] Khối nào dưới đây KHÔNG có hình lục giác?",
+   "o": [
+    "mouse down?",
+    "mouse x",
+    "key space ▼ pressed?",
+    "touching color ● ?"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. mouse x\nmouse x là khối bầu dục (cho một giá trị). Ba khối còn lại là khối Đúng/Sai nên hình lục giác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Khối mouse x cho em biết điều gì?",
+   "o": [
+    "Tọa độ Y (dọc) của con trỏ chuột",
+    "Số lần bấm chuột",
+    "Tọa độ X (ngang) của con trỏ chuột",
+    "Khoảng cách đến nhân vật"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tọa độ X (ngang) của con trỏ chuột\nmouse x là tọa độ X, mouse y là tọa độ Y của con trỏ chuột hiện tại.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: [ĐỐ VUI] Con trỏ chuột đang ở góc trên bên phải sân khấu. Khối mouse x và mouse y có giá trị thế nào?",
+   "o": [
+    "mouse x dương (+), mouse y dương (+)",
+    "mouse x âm (−), mouse y dương (+)",
+    "mouse x dương (+), mouse y âm (−)",
+    "Cả hai đều âm (−)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. mouse x dương (+), mouse y dương (+)\nBên phải: x dương. Phía trên: y dương (x từ −240 đến 240, y từ −180 đến 180).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối loudness đo điều gì?",
+   "o": [
+    "Độ to của âm thanh thu từ micro máy tính",
+    "Độ sáng của màn hình",
+    "Tốc độ chạy của nhân vật",
+    "Độ to của loa máy tính"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Độ to của âm thanh thu từ micro máy tính\nloudness dùng micro làm cảm biến âm thanh; theo tài liệu giá trị từ 1 đến 100.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Khối timer cho biết điều gì?",
+   "o": [
+    "Giờ hiện tại của máy tính",
+    "Số lần chương trình đã chạy",
+    "Số lần bấm chuột",
+    "Số giây tính từ lúc chương trình chạy hoặc từ lần dùng reset timer"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Số giây tính từ lúc chương trình chạy hoặc từ lần dùng reset timer\ntimer đếm thời gian bằng giây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [MẸO] Muốn đồng hồ timer đếm lại từ 0, em dùng khối nào?",
+   "o": [
+    "answer",
+    "loudness",
+    "reset timer",
+    "ask and wait"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. reset timer\nreset timer đặt lại timer về 0.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [ĐỐ VUI] Hai khối nào trong nhóm Sensing là khối ghép (có rãnh ở trên, mấu ở dưới)?",
+   "o": [
+    "touching và key pressed?",
+    "ask and wait và reset timer",
+    "answer và timer",
+    "mouse x và mouse y"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. ask and wait và reset timer\nKhối ghép làm một việc: ask and wait (hỏi và chờ), reset timer (đặt lại đồng hồ). Các khối còn lại là lục giác hoặc bầu dục.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

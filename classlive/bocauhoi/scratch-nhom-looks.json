@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Looks (Hiển thị)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Looks (Hiển thị)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối say Hello! (không có for … seconds) hoạt động thế nào?",
+   "o": [
+    "Hiện lời nói 2 giây rồi tắt",
+    "Hiện lời nói và chương trình chạy tiếp ngay, không chờ",
+    "Dừng chương trình mãi mãi",
+    "Hiện lời nói rồi xóa nhân vật"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Hiện lời nói và chương trình chạy tiếp ngay, không chờ\nKhông có for … seconds nên lời nói hiện ra và các lệnh sau chạy ngay.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối say Hello! for 2 seconds có tác dụng gì?",
+   "o": [
+    "Nói Hello! 2 lần",
+    "Nói Hello! và đi 2 bước",
+    "Nói Hello! trong 2 giây rồi mới chạy lệnh tiếp",
+    "Nói Hello! sau khi chờ 2 giây"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Nói Hello! trong 2 giây rồi mới chạy lệnh tiếp\nLời nói hiện đúng 2 giây, chương trình tạm dừng trong thời gian đó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối think Hmm... khác khối say Hello! ở điểm nào?",
+   "o": [
+    "Think hiện bong bóng suy nghĩ, say hiện bong bóng lời nói",
+    "Think làm nhân vật dừng lại",
+    "Think làm lời nói to hơn",
+    "Hai khối hoàn toàn giống nhau"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Think hiện bong bóng suy nghĩ, say hiện bong bóng lời nói\nSay = nói (bong bóng lời nói); think = nghĩ (bong bóng suy nghĩ hình đám mây).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: [ĐỐ VUI] Chạy say Hello! for 2 seconds rồi think Hmm... for 2 seconds. Tổng thời gian hai khối chạy là bao lâu?",
+   "o": [
+    "2 giây",
+    "3 giây",
+    "6 giây",
+    "4 giây"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 4 giây\nMỗi khối chờ 2 giây, hai khối nối tiếp nhau: 2 + 2 = 4 giây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khối hide có tác dụng gì?",
+   "o": [
+    "Xóa nhân vật khỏi dự án mãi mãi",
+    "Ẩn nhân vật, không nhìn thấy trên sân khấu",
+    "Thu nhỏ nhân vật",
+    "Đổi sang trang phục khác"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Ẩn nhân vật, không nhìn thấy trên sân khấu\nhide chỉ ẩn nhân vật; nhân vật vẫn còn trong dự án và có thể hiện lại bằng show.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: [MẸO] Nhân vật đang bị ẩn bằng khối hide. Muốn nhìn thấy lại, em dùng khối nào?",
+   "o": [
+    "next costume",
+    "switch costume to",
+    "show",
+    "set size to 100 %"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. show\nChỉ khối show mới hiện nhân vật lại. Đổi trang phục hay đổi kích thước không làm nhân vật hiện ra.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Ô danh sách thả xuống ▾ của khối switch costume to costume1 dùng để làm gì?",
+   "o": [
+    "Chọn trang phục muốn đổi sang",
+    "Nhập số giây",
+    "Chọn màu hiệu ứng",
+    "Chọn phông nền"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chọn trang phục muốn đổi sang\nMở danh sách thả xuống để chọn tên trang phục (costume) muốn nhân vật mặc.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối costume [number ▾] là khối tròn. Chọn number thì khối trả về điều gì?",
+   "o": [
+    "Tên của trang phục",
+    "Kích thước nhân vật",
+    "Tổng số trang phục",
+    "Số thứ tự của trang phục hiện tại"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Số thứ tự của trang phục hiện tại\nChọn number cho ta số thứ tự trang phục hiện tại; chọn name cho ta tên trang phục.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối switch backdrop to backdrop1 ▾ dùng để đổi cái gì?",
+   "o": [
+    "Trang phục của nhân vật",
+    "Phông nền của sân khấu",
+    "Kích thước nhân vật",
+    "Màu của nhân vật"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Phông nền của sân khấu\nBackdrop là phông nền (sân khấu), khác với costume là trang phục của nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối switch backdrop to … and wait khác khối không có and wait ở điểm nào?",
+   "o": [
+    "Đổi nền 2 lần",
+    "Đổi nền sau khi chờ 1 giây",
+    "Đổi nền và chờ các lệnh when backdrop switches to chạy xong",
+    "Không có gì khác"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Đổi nền và chờ các lệnh when backdrop switches to chạy xong\nand wait = đổi nền rồi chờ các lệnh when backdrop switches to chạy xong mới đi tiếp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: [MẸO] Trong 4 khối sau, khối nào KHÔNG có ô thả xuống?",
+   "o": [
+    "next backdrop",
+    "switch costume to",
+    "change color effect by 25",
+    "go to front layer"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. next backdrop\nnext backdrop tự chuyển nền kế tiếp nên không cần chọn. Ba khối còn lại đều có ô thả xuống ▾.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: [MẸO] Trong ô thả xuống của change color effect by 25, lựa chọn nào KHÔNG phải là hiệu ứng?",
+   "o": [
+    "fisheye",
+    "whirl",
+    "mosaic",
+    "rotate"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. rotate\nBảy hiệu ứng: color, fisheye, whirl, pixelate, mosaic, brightness, ghost. Không có rotate.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: [ĐỐ VUI] Muốn nhân vật mờ dần như bóng ma, em chọn hiệu ứng nào trong ô thả xuống?",
+   "o": [
+    "brightness",
+    "ghost",
+    "whirl",
+    "fisheye"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. ghost\nghost làm nhân vật mờ dần (trong suốt). brightness đổi độ sáng, whirl làm xoáy, fisheye làm phồng như mắt cá.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: [ĐỐ VUI] Hiệu ứng color đang là 50. Chạy khối set color effect to 10, hiệu ứng color bằng bao nhiêu?",
+   "o": [
+    "60",
+    "40",
+    "10",
+    "25"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 10\nset … to là ĐẶT đúng bằng giá trị cho trước (10), không cộng thêm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ VUI] Hiệu ứng color đang là 0. Chạy change color effect by 25 hai lần liên tiếp, hiệu ứng color bằng bao nhiêu?",
+   "o": [
+    "50",
+    "25",
+    "75",
+    "0"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 50\nchange … by là cộng thêm: 0 + 25 + 25 = 50.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Khối clear graphic effects có tác dụng gì?",
+   "o": [
+    "Xóa nhân vật",
+    "Xóa phông nền",
+    "Hủy tất cả hiệu ứng, nhân vật trở về trạng thái ban đầu",
+    "Làm nhân vật nhỏ lại"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Hủy tất cả hiệu ứng, nhân vật trở về trạng thái ban đầu\nclear graphic effects xóa hết hiệu ứng đồ họa của nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: [ĐỐ VUI] Nhân vật có kích thước 100%. Chạy change size by 10 rồi set size to 50 %. Kích thước cuối cùng là bao nhiêu?",
+   "o": [
+    "110%",
+    "50%",
+    "60%",
+    "150%"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 50%\n100 + 10 = 110, sau đó set size to 50 % ĐẶT lại đúng 50%. Giá trị âm (ví dụ -20) thì làm nhân vật nhỏ lại.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Trong khối go forward ▾ 1 layers, nếu chọn backward thì nhân vật làm gì?",
+   "o": [
+    "Đi lùi 1 bước",
+    "Lên trên 1 lớp",
+    "Nằm dưới cùng tất cả",
+    "Xuống dưới 1 lớp"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Xuống dưới 1 lớp\nforward = lên trên, backward = xuống dưới, số 1 là số lớp di chuyển.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [MẸO] Muốn nhân vật nằm TRÊN CÙNG (che các nhân vật khác), em chọn gì trong ô thả xuống của khối go to ▾ layer?",
+   "o": [
+    "front",
+    "back",
+    "forward",
+    "backward"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. front\nfront = lớp trên cùng, back = lớp dưới cùng. forward/backward thuộc khối go … layers, không phải khối này.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [MẸO] Trong 4 khối sau, khối nào là khối TRÒN (trả về giá trị, không đứng riêng lẻ)?",
+   "o": [
+    "say Hello!",
+    "show",
+    "next costume",
+    "size"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. size\nsize là khối tròn cho biết kích thước hiện tại (tính theo % so với gốc). Ba khối còn lại là khối lệnh thường.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

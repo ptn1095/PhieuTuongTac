@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Control (Điều khiển)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Control (Điều khiển)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh wait 1 seconds có tác dụng gì?",
+   "o": [
+    "Chương trình tạm dừng 1 giây",
+    "Nhân vật đi tới 1 bước",
+    "Lặp lại nhóm lệnh 1 lần",
+    "Nhân vật nói trong 1 giây"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chương trình tạm dừng 1 giây\nwait = chờ. Chương trình tạm dừng đúng số giây trong ô số rồi mới chạy lệnh tiếp theo.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối lệnh repeat 10 có tác dụng gì?",
+   "o": [
+    "Chờ 10 giây",
+    "Nhân vật đi tới 10 bước",
+    "Lặp lại nhóm lệnh trong khung 10 lần",
+    "Lặp lại nhóm lệnh mãi mãi"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Lặp lại nhóm lệnh trong khung 10 lần\nrepeat <10> lặp lại nhóm lệnh trong khung đúng 10 lần rồi dừng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối lệnh forever lặp lại nhóm lệnh trong khung bao nhiêu lần?",
+   "o": [
+    "1 lần",
+    "100 lần",
+    "Chờ mãi không chạy",
+    "Vô hạn lần"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Vô hạn lần\nforever lặp lại vô hạn lần, không tự dừng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: [MẸO] Theo tài liệu, muốn dừng vòng lặp forever, ta chỉ có thể dùng lệnh nào?",
+   "o": [
+    "wait 1 seconds",
+    "stop this script",
+    "repeat 10",
+    "if … then"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. stop this script\nVòng lặp forever muốn dừng chỉ có thể dùng lệnh stop this script (trong tài liệu gốc).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Với khối lệnh if … then, khi điều kiện là Đúng thì chuyện gì xảy ra?",
+   "o": [
+    "Nhóm lệnh trong khung được chạy",
+    "Nhóm lệnh trong khung không chạy",
+    "Chương trình dừng hẳn",
+    "Nhóm lệnh được lặp mãi mãi"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Nhóm lệnh trong khung được chạy\nif … then: điều kiện Đúng thì chạy nhóm lệnh trong khung; điều kiện Sai thì bỏ qua khung.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Với khối lệnh if … then … else, khi điều kiện là Sai thì chạy khung nào?",
+   "o": [
+    "Khung trên (then)",
+    "Không chạy khung nào",
+    "Khung dưới (else)",
+    "Chạy cả hai khung"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Khung dưới (else)\nĐúng → khung trên (then). Sai → khung dưới (else).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: [ĐỐ VUI] Mỗi lần chạy lệnh if … then … else, có bao nhiêu khung được chạy?",
+   "o": [
+    "Cả hai khung",
+    "Chỉ một trong hai khung",
+    "Không có khung nào",
+    "Luôn luôn là khung trên"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chỉ một trong hai khung\nif-else rẽ nhánh: chỉ chạy một khung, tùy điều kiện Đúng hay Sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối lệnh wait until <điều kiện> có tác dụng gì?",
+   "o": [
+    "Chờ đúng 1 giây",
+    "Lặp lại cho đến khi hết giờ",
+    "Dừng hẳn chương trình",
+    "Tạm dừng cho đến khi điều kiện Đúng"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Tạm dừng cho đến khi điều kiện Đúng\nwait until = chờ đến khi. Chương trình đứng chờ, khi điều kiện Đúng mới chạy tiếp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối lệnh repeat until <điều kiện> có tác dụng gì?",
+   "o": [
+    "Lặp lại nhóm lệnh cho đến khi điều kiện Đúng thì dừng lặp",
+    "Chỉ lặp đúng 1 lần",
+    "Lặp mãi mãi, không bao giờ dừng",
+    "Chờ đến khi điều kiện Đúng rồi chạy 1 lần"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Lặp lại nhóm lệnh cho đến khi điều kiện Đúng thì dừng lặp\nrepeat until lặp nhóm lệnh trong khung và dừng lặp khi điều kiện trở thành Đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: [MẸO] Trong vòng lặp repeat until, nếu điều kiện đang là Sai thì chuyện gì xảy ra?",
+   "o": [
+    "Dừng lặp ngay",
+    "Không chạy lệnh nào cả",
+    "Vẫn tiếp tục lặp",
+    "Chờ mãi, đứng yên"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Vẫn tiếp tục lặp\nĐiều kiện Sai thì còn lặp; điều kiện Đúng thì dừng lặp. Dễ nhầm với if … then!",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: [ĐỐ VUI] Khối lệnh nào dưới đây KHÔNG phải là vòng lặp?",
+   "o": [
+    "repeat 10",
+    "wait until",
+    "forever",
+    "repeat until"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. wait until\nwait until chỉ chờ rồi chạy tiếp, không lặp lại nhóm lệnh nào.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Khối lệnh stop có ô thả xuống. Khi chọn all thì chuyện gì xảy ra?",
+   "o": [
+    "Dừng toàn bộ chương trình Scratch",
+    "Chỉ dừng script chứa lệnh này",
+    "Dừng các script khác của nhân vật",
+    "Chỉ dừng nhân vật đang chọn"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Dừng toàn bộ chương trình Scratch\nstop all dừng toàn bộ chương trình Scratch.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khối lệnh stop, khi chọn this script từ danh sách thả xuống thì:",
+   "o": [
+    "Dừng toàn bộ chương trình",
+    "Chỉ dừng script (chương trình) chứa lệnh này",
+    "Dừng tất cả script khác",
+    "Xóa nhân vật khỏi sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chỉ dừng script (chương trình) chứa lệnh này\nthis script = chỉ dừng script chứa lệnh stop đó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: [ĐỐ VUI] Khối lệnh stop chọn other scripts in sprite: điều gì xảy ra?",
+   "o": [
+    "Chỉ script này dừng",
+    "Tất cả đều dừng, kể cả script này",
+    "Không có script nào dừng",
+    "Các script khác của nhân vật dừng, script chứa lệnh này vẫn chạy"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Các script khác của nhân vật dừng, script chứa lệnh này vẫn chạy\nother scripts in sprite dừng các script khác của nhân vật; script chứa lệnh stop vẫn tiếp tục.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Các lệnh dưới khối when I start as a clone được chạy khi nào?",
+   "o": [
+    "Khi nháy vào cờ xanh",
+    "Khi nhân vật bị xóa",
+    "Khi bản sao (clone) được tạo ra",
+    "Khi nhấn phím Space"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Khi bản sao (clone) được tạo ra\nwhen I start as a clone chạy khi nhân vật bản sao (phân thân) vừa được tạo.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Khối lệnh create clone of myself có tác dụng gì?",
+   "o": [
+    "Tạo một bản sao của chính nhân vật đang chạy lệnh",
+    "Xóa nhân vật hiện tại",
+    "Tạo một nhân vật hoàn toàn mới",
+    "Đổi tên nhân vật"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Tạo một bản sao của chính nhân vật đang chạy lệnh\nmyself (chính mình) tạo bản sao của chính nhân vật đang chạy lệnh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối lệnh delete this clone có tác dụng gì?",
+   "o": [
+    "Xóa nhân vật gốc",
+    "Xóa tất cả bản sao",
+    "Dừng toàn bộ chương trình",
+    "Xóa bản sao (clone) hiện tại"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Xóa bản sao (clone) hiện tại\ndelete this clone chỉ xóa đúng bản sao đang chạy lệnh, không xóa nhân vật gốc.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: [MẸO] Trong khối create clone of, ô thả xuống cho phép làm gì?",
+   "o": [
+    "Chỉ tạo bản sao của chính mình",
+    "Chọn tạo bản sao cho nhân vật khác trong danh sách",
+    "Chỉ tạo bản sao cho sân khấu",
+    "Chỉ dùng được cùng lệnh forever"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chọn tạo bản sao cho nhân vật khác trong danh sách\nÔ thả xuống có myself và các nhân vật khác: có thể tạo phân thân cho nhân vật khác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [ĐỐ VUI] Chạy: repeat 3 { wait 2 seconds }. Tổng thời gian chờ là bao nhiêu?",
+   "o": [
+    "2 giây",
+    "3 giây",
+    "5 giây",
+    "6 giây"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 6 giây\nLặp 3 lần, mỗi lần chờ 2 giây: 3 × 2 = 6 giây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [MẸO] Vì sao không gắn được thêm lệnh nào phía dưới khối forever?",
+   "o": [
+    "Vì forever lặp vô hạn nên không bao giờ chạy tới lệnh phía sau",
+    "Vì màn hình hết chỗ",
+    "Vì forever chỉ chạy 1 lần",
+    "Vì lệnh phía sau sẽ tự bị xóa"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vì forever lặp vô hạn nên không bao giờ chạy tới lệnh phía sau\nforever không có khớp nối phía dưới vì vòng lặp không bao giờ kết thúc.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

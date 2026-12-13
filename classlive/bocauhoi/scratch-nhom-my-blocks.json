@@ -1,0 +1,262 @@
+{
+ "title": "Scratch – My Blocks (Khối tự tạo)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – My Blocks (Khối tự tạo)",
+   "body": "18 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Nhóm lệnh My Blocks có màu gì?",
+   "o": [
+    "Xanh dương",
+    "Vàng",
+    "Hồng",
+    "Cam"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Hồng\nMy Blocks có màu hồng, nằm cuối bảng lệnh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Muốn tạo khối lệnh mới, em bấm nút nào?",
+   "o": [
+    "define",
+    "Add a label",
+    "Make a Block",
+    "Run without screen refresh"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Make a Block\nNút Make a Block dùng để tạo khối lệnh mới.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối lệnh tự tạo giúp em làm gì?",
+   "o": [
+    "Đổi màu sân khấu",
+    "Đặt tên cho một dãy lệnh để dùng lại nhiều lần",
+    "Xóa nhân vật",
+    "Làm máy tính chạy nhanh hơn"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đặt tên cho một dãy lệnh để dùng lại nhiều lần\nGom nhiều lệnh thành một khối có tên, cần dùng chỉ việc gọi tên.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Trong hộp thoại Make a Block, ô trắng đầu tiên dùng để làm gì?",
+   "o": [
+    "Nhập tên khối lệnh",
+    "Chọn màu khối lệnh",
+    "Chọn nhân vật",
+    "Chọn âm thanh"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Nhập tên khối lệnh\nÔ trắng ghi chữ block name là nơi gõ tên khối lệnh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Add an input number or text tạo ra ô nhập nào?",
+   "o": [
+    "Ô đúng hoặc sai",
+    "Nhãn chữ",
+    "Khối define",
+    "Ô số hoặc chữ (hình tròn)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Ô số hoặc chữ (hình tròn)\nÔ tròn nhận số hoặc chữ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Add an input boolean tạo ra ô nhập có hình dạng gì?",
+   "o": [
+    "Hình tròn",
+    "Hình vuông",
+    "Hình sáu cạnh",
+    "Hình tam giác"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Hình sáu cạnh\nBoolean là ô sáu cạnh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Ô nhập boolean nhận giá trị nào?",
+   "o": [
+    "Số bất kỳ",
+    "Chữ bất kỳ",
+    "Tên nhân vật",
+    "Đúng hoặc Sai"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Đúng hoặc Sai\nBoolean chỉ có hai giá trị: true (đúng) và false (sai).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Add a label dùng để làm gì?",
+   "o": [
+    "Thêm ô nhập số",
+    "Chạy nhanh hơn",
+    "Xóa khối lệnh",
+    "Thêm chữ giải thích vào khối lệnh"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Thêm chữ giải thích vào khối lệnh\nLabel là chữ cố định giúp đọc khối lệnh dễ hiểu, không nhập được.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Trong khối draw square (100) pixels, chữ “pixels” là gì?",
+   "o": [
+    "Ô nhập số",
+    "Label (nhãn chữ)",
+    "Ô boolean",
+    "Khối define"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Label (nhãn chữ)\npixels là nhãn chữ, em không gõ vào được; ô (100) mới là ô nhập số.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khi tick Run without screen refresh, khối lệnh sẽ thế nào?",
+   "o": [
+    "Bị khóa lại",
+    "Chạy nhanh, không vẽ lại màn hình từng bước",
+    "Nhân vật biến mất",
+    "Âm thanh to hơn"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chạy nhanh, không vẽ lại màn hình từng bước\nChỉ thấy kết quả cuối, không thấy từng bước.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối define có hình dáng thế nào?",
+   "o": [
+    "Khối sáu cạnh",
+    "Khối bầu dục",
+    "Khối chữ nhật không có rãnh",
+    "Khối “mũ” đầu cong"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Khối “mũ” đầu cong\ndefine là hat block, đầu cong.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Sau khi bấm OK, khối nào tự xuất hiện trong vùng lập trình?",
+   "o": [
+    "define",
+    "forever",
+    "when green flag clicked",
+    "stop all"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. define\nKhối define của khối lệnh vừa tạo xuất hiện sẵn; khối gọi nằm trong nhóm My Blocks.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khối define dùng để làm gì?",
+   "o": [
+    "Gọi khối lệnh chạy",
+    "Là nơi gắn các lệnh sẽ làm khi khối lệnh được gọi",
+    "Xóa khối lệnh",
+    "Đổi tên nhân vật"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Là nơi gắn các lệnh sẽ làm khi khối lệnh được gọi\nCác lệnh gắn dưới define chính là việc khối lệnh sẽ làm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Đố vui: Em tạo khối jump và gắn lệnh dưới define, nhưng chưa kéo khối jump ra dùng. Nhân vật có nhảy không?",
+   "o": [
+    "Không, vì chưa gọi khối jump",
+    "Có, nhảy ngay",
+    "Có, khi bấm OK",
+    "Có, khi xóa define"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Không, vì chưa gọi khối jump\nChỉ định nghĩa thôi chưa chạy; phải kéo khối gọi ra và chạy.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Có thể tạo một khối lệnh có cả ô số, ô boolean và nhãn chữ không?",
+   "o": [
+    "Không, chỉ được một ô",
+    "Có, thêm nhiều ô nhập và nhãn tùy ý",
+    "Chỉ được ô số",
+    "Chỉ khi tick Run without screen refresh"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Có, thêm nhiều ô nhập và nhãn tùy ý\nCó thể bấm nhiều lần các nút Add để thêm ô nhập và nhãn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Mẹo: Muốn dùng khối lệnh em vừa tạo ở nhiều chỗ, em làm gì?",
+   "o": [
+    "Kéo khối gọi ra dùng nhiều lần",
+    "Tạo lại khối define nhiều lần",
+    "Chỉ dùng được một lần",
+    "Sao chép nhân vật"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Kéo khối gọi ra dùng nhiều lần\nKhối lệnh tự tạo dùng lại bao nhiêu lần cũng được.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối define có thể gắn dưới lệnh nào?",
+   "o": [
+    "Không gắn dưới lệnh nào vì là khối mũ",
+    "when green flag clicked",
+    "forever",
+    "wait 1 seconds"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Không gắn dưới lệnh nào vì là khối mũ\nKhối mũ chỉ ở đầu, không gắn dưới khối khác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Khi gọi khối jump (10), ô “10” có hình dạng gì?",
+   "o": [
+    "Sáu cạnh",
+    "Chữ nhật nâu",
+    "Tròn, nền trắng",
+    "Không có hình"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tròn, nền trắng\nÔ số hoặc chữ là ô tròn nền trắng.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

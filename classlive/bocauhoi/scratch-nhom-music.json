@@ -1,0 +1,262 @@
+{
+ "title": "Scratch – Music (Âm nhạc)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Music (Âm nhạc)",
+   "body": "18 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối play drum (1) Snare Drum for 0.25 beats có tác dụng gì?",
+   "o": [
+    "Chơi một nốt nhạc",
+    "Đánh một tiếng trống trong 0.25 nhịp",
+    "Đổi nhạc cụ thành trống",
+    "Nghỉ 0.25 nhịp"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đánh một tiếng trống trong 0.25 nhịp\nplay drum đánh tiếng trống đã chọn trong ô thả xuống, kéo dài số nhịp ghi sau chữ for.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Ô thả xuống của khối play drum có bao nhiêu loại trống?",
+   "o": [
+    "12",
+    "15",
+    "18",
+    "21"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 18\nCó 18 loại trống, từ (1) Snare Drum đến (18) Cuica.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: [ĐỐ VUI] Trong ô thả xuống của play drum, (8) Hand Clap là tiếng gì?",
+   "o": [
+    "Vỗ tay",
+    "Đánh chũm chọe",
+    "Gõ mõ",
+    "Lắc chuông"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vỗ tay\nHand = tay, Clap = vỗ. Hand Clap là tiếng vỗ tay.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối rest for 0.25 beats có tác dụng gì?",
+   "o": [
+    "Phát tiếng trống nhỏ",
+    "Chơi một nốt nhạc nhỏ",
+    "Tạm nghỉ, không phát âm thanh trong 0.25 nhịp",
+    "Dừng cả chương trình"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tạm nghỉ, không phát âm thanh trong 0.25 nhịp\nrest for tương ứng nốt lặng: im lặng trong khoảng thời gian đã cho rồi chạy tiếp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: [MẸO] Muốn nhạc im lặng 2 nhịp rồi mới chơi tiếp, em dùng khối nào?",
+   "o": [
+    "rest for 2 beats",
+    "play note 2 for 1 beats",
+    "set tempo to 2",
+    "change tempo by 2"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. rest for 2 beats\nChỉ rest for dùng để nghỉ. Các khối còn lại phát nốt hoặc đổi tốc độ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Trong khối play note 60 for 0.25 beats, số 60 là nốt nào?",
+   "o": [
+    "Rê",
+    "Đô (C)",
+    "Mi",
+    "Si"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đô (C)\n60 = nốt C (Đô). Bảng nốt: 60 Đô, 62 Rê, 64 Mi, 65 Fa, 67 Sol, 69 La, 71 Si, 72 Đô cao.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Số trong khối play note càng lớn thì âm thanh càng thế nào?",
+   "o": [
+    "Càng thấp",
+    "Càng to",
+    "Càng lâu",
+    "Càng cao"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Càng cao\nSố nốt càng lớn thì âm càng cao. Độ to là việc của nhóm Sound, không phải số nốt.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: [ĐỐ VUI] Khối play note nào chơi nốt cao nhất?",
+   "o": [
+    "play note 65",
+    "play note 72",
+    "play note 62",
+    "play note 60"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. play note 72\n72 là số lớn nhất nên là nốt cao nhất (Đô cao).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Trong khối play note 60 for 0.25 beats, số 0.25 sau chữ for có nghĩa là gì?",
+   "o": [
+    "Độ to của âm thanh",
+    "Số hiệu của nhạc cụ",
+    "Số nốt nhạc được chơi",
+    "Nốt được chơi trong 0.25 nhịp"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nốt được chơi trong 0.25 nhịp\nSố sau for là thời gian (số nhịp) mà nốt nhạc kéo dài.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối set instrument to (1) Piano dùng để làm gì?",
+   "o": [
+    "Đổi nhạc cụ cho các nốt nhạc chơi sau đó",
+    "Đổi tốc độ bản nhạc",
+    "Đổi độ to âm thanh",
+    "Đánh một tiếng trống"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đổi nhạc cụ cho các nốt nhạc chơi sau đó\nset instrument to chọn nhạc cụ (đàn) để các khối play note chơi phía sau.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Ô thả xuống của khối set instrument to có bao nhiêu nhạc cụ?",
+   "o": [
+    "18",
+    "21",
+    "24",
+    "15"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 21\nCó 21 nhạc cụ, từ (1) Piano đến (21) Synth Pad.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: [MẸO] Muốn chơi nhạc bằng sáo (Flute), em chọn mục nào trong ô thả xuống?",
+   "o": [
+    "(10) Clarinet",
+    "(13) Wooden Flute",
+    "(12) Flute",
+    "(4) Guitar"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. (12) Flute\n(12) Flute là sáo. (13) Wooden Flute là sáo gỗ, (10) Clarinet là kèn clarinet.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Tempo trong Scratch là gì?",
+   "o": [
+    "Độ to của âm thanh",
+    "Số nhịp trong 1 phút",
+    "Số nốt nhạc trong bài",
+    "Độ cao của nốt nhạc"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Số nhịp trong 1 phút\nTempo là tốc độ bản nhạc, đo bằng số nhịp trong 1 phút.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khi tempo là 60 (mặc định), một nhịp kéo dài bao lâu?",
+   "o": [
+    "0,5 giây",
+    "2 giây",
+    "1 giây",
+    "60 giây"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 1 giây\nThời gian 1 nhịp = 60 ÷ tempo = 60 ÷ 60 = 1 giây.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ VUI] Tempo đang là 120. Khối rest for 1 beats nghỉ bao lâu?",
+   "o": [
+    "0,5 giây",
+    "1 giây",
+    "2 giây",
+    "120 giây"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 0,5 giây\n1 nhịp = 60 ÷ 120 = 0,5 giây. Tempo lớn thì nhịp ngắn, nhạc nhanh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Tempo đang là 60. Sau khi chạy khối change tempo by 20, tempo bằng bao nhiêu?",
+   "o": [
+    "20",
+    "40",
+    "80",
+    "60"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 80\nchange tempo by cộng thêm số đã cho: 60 + 20 = 80.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: [MẸO] Khác nhau giữa change tempo by và set tempo to là gì?",
+   "o": [
+    "change cộng thêm hoặc bớt, set đặt đúng bằng số đã cho",
+    "Hai khối giống hệt nhau",
+    "change đặt đúng bằng số, set cộng thêm",
+    "change dùng để chọn nhạc cụ"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. change cộng thêm hoặc bớt, set đặt đúng bằng số đã cho\nNhớ: change = thay đổi thêm bớt; set = đặt luôn thành số đó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Khối hình bầu dục tempo (có biểu tượng nốt nhạc) có tác dụng gì?",
+   "o": [
+    "Chơi một nốt nhạc",
+    "Đặt tempo bằng 60",
+    "Nghỉ một nhịp",
+    "Cho biết tempo hiện thời"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Cho biết tempo hiện thời\nKhối hình bầu dục là khối hàm, chỉ trả về giá trị: số nhịp trong 1 phút hiện thời.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

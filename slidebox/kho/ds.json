@@ -1,6 +1,6 @@
 {
  "_ghi": "Tự sinh bởi tools/build_slidebox.mjs – không sửa tay",
- "phienBan": "ec9cebe83f",
+ "phienBan": "ef4366ff9d",
  "nhom": [
   {
    "id": "tin3",
@@ -44,7 +44,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai3/",
       "phieu": 0,
-      "tro": 4,
+      "tro": 3,
       "cau": 13
      },
      "nguon": "bg"
@@ -57,7 +57,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai4/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 3,
       "cau": 10
      },
      "nguon": "bg"
@@ -70,7 +70,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai5/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 2,
       "cau": 12
      },
      "nguon": "bg"
@@ -83,7 +83,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai6/",
       "phieu": 2,
-      "tro": 2,
+      "tro": 3,
       "cau": 28
      },
      "nguon": "bg"
@@ -109,7 +109,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai8/",
       "phieu": 1,
-      "tro": 3,
+      "tro": 2,
       "cau": 24
      },
      "nguon": "bg"
@@ -122,7 +122,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin3/bai9/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 10
      },
      "nguon": "bg"
@@ -340,7 +340,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai9/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 10
      },
      "nguon": "bg"
@@ -353,7 +353,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai10/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 1,
       "cau": 10
      },
      "nguon": "bg"
@@ -366,7 +366,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai11/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 3,
       "cau": 10
      },
      "nguon": "bg"
@@ -392,7 +392,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai12b/",
       "phieu": 0,
-      "tro": 4,
+      "tro": 3,
       "cau": 10
      },
      "nguon": "bg"
@@ -405,7 +405,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin4/bai13/",
       "phieu": 0,
-      "tro": 1,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -841,7 +841,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai11/",
       "phieu": 0,
-      "tro": 1,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -867,7 +867,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai13/",
       "phieu": 0,
-      "tro": 4,
+      "tro": 3,
       "cau": 10
      },
      "nguon": "bg"
@@ -893,7 +893,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin6/bai15/",
       "phieu": 0,
-      "tro": 1,
+      "tro": 2,
       "cau": 10
      },
      "nguon": "bg"
@@ -1264,7 +1264,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai9a/",
       "phieu": 0,
-      "tro": 3,
+      "tro": 4,
       "cau": 22
      },
      "nguon": "bg"
@@ -1316,7 +1316,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/clicklearn-tin8/bai13/",
       "phieu": 0,
-      "tro": 2,
+      "tro": 1,
       "cau": 10
      },
      "nguon": "bg"
@@ -1648,7 +1648,7 @@
      "co": {
       "zoom": "https://ptn1095.github.io/PhieuTuongTac/baigiang/congnghevui/bai4/",
       "phieu": 1,
-      "tro": 1,
+      "tro": 2,
       "cau": 16
      },
      "nguon": "bg"
@@ -2267,6 +2267,230 @@
       "cau": 0
      },
      "nguon": "bg"
+    },
+    {
+     "id": "scratch-pp-dt23-01-motion-slide-scratch-motion",
+     "title": "Motion (Chuyển động) – Slide bài giảng",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-02-looks-looks-slide-huong-dan",
+     "title": "Looks (Hiển thị) – Slide bài giảng",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-03-events-slide-events",
+     "title": "Events (Sự kiện) – Slide bài giảng",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-04-control-slide-control",
+     "title": "Control (Điều khiển) – Slide bài giảng",
+     "so": 10,
+     "muc": 7,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-05-sensing-slide-sensing-1",
+     "title": "Sensing (Cảm biến) – Slide bài giảng",
+     "so": 10,
+     "muc": 7,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-06-pen-slide-pen",
+     "title": "Pen (Bút vẽ) – Slide bài giảng",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-07-variables-slide-list",
+     "title": "Variables (Biến, Danh sách) – Slide bài giảng List (Danh sách)",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-07-variables-slide-variables",
+     "title": "Variables (Biến, Danh sách) – Slide bài giảng Biến",
+     "so": 18,
+     "muc": 15,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-08-operators-slide-operators",
+     "title": "Operators (Phép toán) – Slide bài giảng",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-09-sound-slide-sound",
+     "title": "Sound (Âm thanh) – Slide bài giảng",
+     "so": 16,
+     "muc": 13,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-10-video-sensing-slide-video-sensing",
+     "title": "Video Sensing – Slide bài giảng",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-11-music-slide-music",
+     "title": "Music (Âm nhạc) – Slide bài giảng",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-12-my-blocks-slide-my-blocks",
+     "title": "My Blocks (Khối tự tạo) – Slide bài giảng",
+     "so": 15,
+     "muc": 12,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-cd2-du-an-20-10-mon-qua-tang-co-giao-scratch",
+     "title": "Tọa độ sân khấu – Dự án 20/10: Món quà tặng cô giáo",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-cd2-slide-toa-do-san-khau-2",
+     "title": "Tọa độ sân khấu – Slide bài giảng (bản 2)",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-pp-dt23-cd2-slide-toa-do-san-khau",
+     "title": "Tọa độ sân khấu – Slide bài giảng",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
     }
    ]
   },
@@ -2472,6 +2696,880 @@
       "cau": 0
      },
      "nguon": "bg"
+    }
+   ]
+  },
+  {
+   "id": "scratch-tht",
+   "ten": "Scratch – Tin học trẻ",
+   "tenCo": "Scratch – Tin học trẻ",
+   "mon": "Chuyên đề",
+   "khoi": 0,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "scratch-tht-pp-tht-cd01-nhap-xuat-bien-phep-toan",
+     "title": "CD01 – Nhập xuất, biến, phép toán",
+     "so": 8,
+     "muc": 5,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd02-chia-lay-thuong-chia-lay-du",
+     "title": "CD02 – Chia lấy thương, chia lấy dư",
+     "so": 9,
+     "muc": 6,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd03-chu-so-cua-mot-so",
+     "title": "CD03 – Chữ số của một số",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd04-re-nhanh-so-sanh",
+     "title": "CD04 – Rẽ nhánh, so sánh",
+     "so": 14,
+     "muc": 11,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd05-vong-lap-tong-dem-tim",
+     "title": "CD05 – Vòng lặp: tổng, đếm, tìm",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd06-chia-het-uoc-boi",
+     "title": "CD06 – Chia hết, ước, bội",
+     "so": 12,
+     "muc": 9,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd07-nguyen-to-chinh-phuong-uoc",
+     "title": "CD07 – Nguyên tố, chính phương, ước",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd08-day-so-co-quy-luat",
+     "title": "CD08 – Dãy số có quy luật",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd09-thoi-gian-lich-tien",
+     "title": "CD09 – Thời gian, lịch, tiền",
+     "so": 14,
+     "muc": 11,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd10-luoi-o-vuong-dem-hinh",
+     "title": "CD10 – Lưới ô vuông, đếm hình",
+     "so": 14,
+     "muc": 11,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd11-xau-ki-tu",
+     "title": "CD11 – Xâu kí tự",
+     "so": 16,
+     "muc": 13,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd12-danh-sach-list",
+     "title": "CD12 – Danh sách (List)",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd13-mo-phong-vong-tron",
+     "title": "CD13 – Mô phỏng vòng tròn",
+     "so": 10,
+     "muc": 7,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd14-vet-can-tham-lam",
+     "title": "CD14 – Vét cạn, tham lam",
+     "so": 14,
+     "muc": 11,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd15-dem-cach-to-hop",
+     "title": "CD15 – Đếm cách, tổ hợp",
+     "so": 10,
+     "muc": 7,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd16-toi-uu-gioi-han-scratch",
+     "title": "CD16 – Tối ưu, giới hạn Scratch",
+     "so": 10,
+     "muc": 7,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-cd17-manh-ghep-ve-hinh",
+     "title": "CD17 – Mảnh ghép vẽ hình",
+     "so": 11,
+     "muc": 8,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-vehinh-01-ve-hinh-co-ban",
+     "title": "Vẽ hình 01 – Vẽ hình cơ bản",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-vehinh-02-manh-ghep-duong-tron-cung-tron",
+     "title": "Vẽ hình 02 – Mảnh ghép, đường tròn, cung tròn",
+     "so": 16,
+     "muc": 13,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-tht-pp-tht-vehinh-03-nang-cao-to-mau-luoi-hinh-kho",
+     "title": "Vẽ hình 03 – Nâng cao: tô màu, lưới, hình khó",
+     "so": 19,
+     "muc": 16,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    }
+   ]
+  },
+  {
+   "id": "scratch-bvh",
+   "ten": "Scratch – Thiết kế phần mềm (Bùi Việt Hà)",
+   "tenCo": "Scratch – Bùi Việt Hà",
+   "mon": "Chuyên đề",
+   "khoi": 0,
+   "cap": "th",
+   "bai": [
+    {
+     "id": "scratch-bvh-pp-bvh-chude10-01-sokoban-editor-slide",
+     "title": "01. Sokoban – trình soạn màn – Slide hướng dẫn",
+     "so": 59,
+     "muc": 56,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude10-02-sokoban-player-slide",
+     "title": "02. Sokoban – người chơi – Slide hướng dẫn",
+     "so": 49,
+     "muc": 46,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude10-03-lines-slide",
+     "title": "03. Lines – Slide hướng dẫn",
+     "so": 66,
+     "muc": 63,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-01-but-ve-mau-slide",
+     "title": "01. Bút vẽ màu – Slide hướng dẫn",
+     "so": 21,
+     "muc": 18,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-02-tro-choi-ban-sung-slide",
+     "title": "02. Trò chơi bắn súng – Slide hướng dẫn",
+     "so": 25,
+     "muc": 22,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-03-flappy-bird-slide",
+     "title": "03. Flappy Bird – Slide hướng dẫn",
+     "so": 20,
+     "muc": 17,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-04-trinh-dien-bao-tang-slide",
+     "title": "04. Trình diễn bảo tàng – Slide hướng dẫn",
+     "so": 33,
+     "muc": 30,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-05-but-ve-nang-cao-slide",
+     "title": "05. Bút vẽ nâng cao – Slide hướng dẫn",
+     "so": 19,
+     "muc": 16,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-06-hangman-slide",
+     "title": "06. Hangman (đoán chữ) – Slide hướng dẫn",
+     "so": 23,
+     "muc": 20,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-07-mua-tu-slide",
+     "title": "07. Mưa từ – Slide hướng dẫn",
+     "so": 22,
+     "muc": 19,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-08-luyen-tri-nho-slide",
+     "title": "08. Luyện trí nhớ – Slide hướng dẫn",
+     "so": 34,
+     "muc": 31,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude4-09-o-chu-slide",
+     "title": "09. Ô chữ – Slide hướng dẫn",
+     "so": 36,
+     "muc": 33,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-01-thuat-toan-bien-doi-he-dem-slide",
+     "title": "01. Thuật toán biến đổi hệ đếm – Slide hướng dẫn",
+     "so": 19,
+     "muc": 16,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-02-phan-mem-bien-doi-he-dem-slide",
+     "title": "02. Phần mềm biến đổi hệ đếm – Slide hướng dẫn",
+     "so": 16,
+     "muc": 13,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-03-sap-xep-loai-1-slide",
+     "title": "03. Sắp xếp loại 1 – Slide hướng dẫn",
+     "so": 31,
+     "muc": 28,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-04-sap-xep-loai-2-slide",
+     "title": "04. Sắp xếp loại 2 – Slide hướng dẫn",
+     "so": 32,
+     "muc": 29,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-05-bieu-dien-nhi-phan-slide",
+     "title": "05. Biểu diễn nhị phân – Slide hướng dẫn",
+     "so": 24,
+     "muc": 21,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-06-sap-xep-loai-3-xoay-khung-slide",
+     "title": "06. Sắp xếp loại 3 (xoay khung) – Slide hướng dẫn",
+     "so": 38,
+     "muc": 35,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-07-sap-xep-loai-4-o-trong-slide",
+     "title": "07. Sắp xếp loại 4 (ô trống) – Slide hướng dẫn",
+     "so": 35,
+     "muc": 32,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-08-thap-ha-noi-slide",
+     "title": "08. Tháp Hà Nội – Slide hướng dẫn",
+     "so": 25,
+     "muc": 22,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude6-09-mo-phong-thuat-toan-sap-xep-slide",
+     "title": "09. Mô phỏng thuật toán sắp xếp – Slide hướng dẫn",
+     "so": 42,
+     "muc": 39,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude7-01-dien-so-vao-day-slide",
+     "title": "01. Điền số vào dãy – Slide hướng dẫn",
+     "so": 33,
+     "muc": 30,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude7-02-tro-choi-tim-so-slide",
+     "title": "02. Trò chơi tìm số – Slide hướng dẫn",
+     "so": 28,
+     "muc": 25,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude7-03-ban-sung-giai-toan-slide",
+     "title": "03. Bắn súng giải toán – Slide hướng dẫn",
+     "so": 26,
+     "muc": 23,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude7-04-dien-so-vao-bang-slide",
+     "title": "04. Điền số vào bảng – Slide hướng dẫn",
+     "so": 40,
+     "muc": 37,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-01-dong-ho-va-lich-slide",
+     "title": "01. Đồng hồ và lịch – Slide hướng dẫn",
+     "so": 29,
+     "muc": 26,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-02-cac-banh-xe-quay-slide",
+     "title": "02. Các bánh xe quay – Slide hướng dẫn",
+     "so": 13,
+     "muc": 10,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-03-banh-xe-lan-duong-thang-slide",
+     "title": "03. Bánh xe lăn đường thẳng – Slide hướng dẫn",
+     "so": 16,
+     "muc": 13,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-04-banh-xe-quay-trong-vong-tron-slide",
+     "title": "04. Bánh xe quay trong vòng tròn – Slide hướng dẫn",
+     "so": 18,
+     "muc": 15,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-05-banh-xe-lan-duong-cong-slide",
+     "title": "05. Bánh xe lăn đường cong – Slide hướng dẫn",
+     "so": 23,
+     "muc": 20,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-06-mo-phong-ban-sung-slide",
+     "title": "06. Mô phỏng bắn súng – Slide hướng dẫn",
+     "so": 28,
+     "muc": 25,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude8-07-mo-phong-bi-a-slide",
+     "title": "07. Mô phỏng bi-a – Slide hướng dẫn",
+     "so": 17,
+     "muc": 14,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-01-nhan-biet-mau-sac-slide",
+     "title": "01. Nhận biết màu sắc – Slide hướng dẫn",
+     "so": 26,
+     "muc": 23,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-02-nhan-biet-do-vat-slide",
+     "title": "02. Nhận biết đồ vật – Slide hướng dẫn",
+     "so": 19,
+     "muc": 16,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-03-phan-loai-chuc-nang-do-vat-slide",
+     "title": "03. Phân loại chức năng đồ vật – Slide hướng dẫn",
+     "so": 40,
+     "muc": 37,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-04-nhan-biet-con-vat-slide",
+     "title": "04. Nhận biết con vật – Slide hướng dẫn",
+     "so": 17,
+     "muc": 14,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-05-phan-loai-dong-vat-slide",
+     "title": "05. Phân loại động vật – Slide hướng dẫn",
+     "so": 20,
+     "muc": 17,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-06-con-gi-an-gi-slide",
+     "title": "06. Con gì ăn gì – Slide hướng dẫn",
+     "so": 35,
+     "muc": 32,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-07-rau-cu-qua-slide",
+     "title": "07. Rau củ quả – Slide hướng dẫn",
+     "so": 19,
+     "muc": 16,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-08-bang-chu-cai-tieng-viet-slide",
+     "title": "08. Bảng chữ cái tiếng Việt – Slide hướng dẫn",
+     "so": 14,
+     "muc": 11,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
+    },
+    {
+     "id": "scratch-bvh-pp-bvh-chude9-09-cap-do-vat-cung-chuc-nang-slide",
+     "title": "09. Cặp đồ vật cùng chức năng – Slide hướng dẫn",
+     "so": 26,
+     "muc": 23,
+     "co": {
+      "zoom": "",
+      "phieu": 0,
+      "tro": 0,
+      "cau": 0
+     },
+     "nguon": "pptx",
+     "pp": 1
     }
    ]
   },

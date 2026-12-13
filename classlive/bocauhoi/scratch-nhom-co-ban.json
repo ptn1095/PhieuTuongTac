@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Câu hỏi cơ bản (khung chương trình)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Câu hỏi cơ bản (khung chương trình)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Lệnh nào cho phép bạn chọn phông nền, nhân vật hoặc ngoại hình từ thư viện?",
+   "o": [
+    "Chọn từ thư viện",
+    "Vẽ mới",
+    "Tải từ máy tính",
+    "Ngẫu nhiên"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chọn từ thư viện",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Để tự vẽ và thiết kế đối tượng mới, bạn sử dụng công cụ nào?",
+   "o": [
+    "Vẽ mới",
+    "Tải từ máy tính",
+    "Ngẫu nhiên",
+    "Chụp ảnh"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vẽ mới",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Chọn lệnh nào để phần mềm tự động chọn ngẫu nhiên phông nền hoặc nhân vật?",
+   "o": [
+    "Chọn từ thư viện",
+    "Ngẫu nhiên",
+    "Vẽ mới",
+    "Chụp ảnh"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Ngẫu nhiên",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Lệnh nào giúp tải đối tượng từ máy tính?",
+   "o": [
+    "Vẽ mới",
+    "Tải từ máy tính",
+    "Chụp ảnh",
+    "Chọn từ thư viện"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Tải từ máy tính",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Để chụp và lưu làm đối tượng mới, bạn sử dụng lệnh nào?",
+   "o": [
+    "Chụp ảnh",
+    "Ngẫu nhiên",
+    "Tải từ máy tính",
+    "Vẽ mới"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chụp ảnh",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khi muốn xoá phông nền, bạn cần thực hiện thao tác nào?",
+   "o": [
+    "Xóa bằng phím Delete",
+    "Nháy chuột phải chọn Xóa",
+    "Chọn và nhấn Enter",
+    "Không thể xóa"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nháy chuột phải chọn Xóa",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Có bao nhiêu cách chính để thêm phông nền, nhân vật, ngoại hình?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 3",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Lệnh chọn phông nền từ thư viện nằm ở đâu?",
+   "o": [
+    "Ở menu chính",
+    "Ở phần cài đặt",
+    "Ở góc trái màn hình",
+    "Ở góc phải màn hình"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Ở menu chính",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khu vực thiết kế xuất hiện khi nào?",
+   "o": [
+    "Khi nhấn vào lệnh Vẽ mới",
+    "Khi chọn đối tượng từ thư viện",
+    "Khi chọn phông nền từ máy tính",
+    "Khi chọn thêm phông nền"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Khi nhấn vào lệnh Vẽ mới",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Lệnh ngẫu nhiên được sử dụng trong trường hợp nào?",
+   "o": [
+    "Khi muốn tự chọn phông nền",
+    "Khi muốn thêm nhân vật ngẫu nhiên",
+    "Khi không biết chọn phông nền nào",
+    "Khi không cần thiết thêm đối tượng"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khi muốn thêm nhân vật ngẫu nhiên",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Để mở thư viện nhân vật, cần nhấn biểu tượng nào?",
+   "o": [
+    "Ở phía dưới màn hình",
+    "Ở trên cùng màn hình",
+    "Ở phía dưới cửa sổ thiết kế",
+    "Không có biểu tượng nào"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Ở phía dưới màn hình",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Cách nào sau đây không phải là cách thêm ngoại hình nhân vật?",
+   "o": [
+    "Tải từ máy tính",
+    "Ngẫu nhiên",
+    "Chụp ảnh",
+    "Chọn từ thư viện"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Chọn từ thư viện",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Lệnh chụp ảnh làm đối tượng mới nằm ở menu nào?",
+   "o": [
+    "Ở menu Chỉnh sửa",
+    "Ở menu File",
+    "Ở menu Hiển thị",
+    "Không có trong tài liệu"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Ở menu Hiển thị",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Để xoá một đối tượng, bạn cần làm gì?",
+   "o": [
+    "Chọn đối tượng và nhấn Delete",
+    "Nháy chuột phải và chọn Xóa",
+    "Nhấn phím Backspace",
+    "Nháy nút phải chuột vào đối tượng và chọn Xóa"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nháy chuột phải và chọn Xóa",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Chọn phông nền có thể làm qua mấy cách?",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 4",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Phông nền có thể được tải từ đâu?",
+   "o": [
+    "Từ máy tính",
+    "Thư viện",
+    "Ngẫu nhiên",
+    "Chụp ảnh"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Từ máy tính",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Các công cụ tự thiết kế đối tượng nằm ở đâu?",
+   "o": [
+    "Ở bên phải màn hình",
+    "Khu vực thiết kế",
+    "Trong menu File",
+    "Ở phần dưới màn hình"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Trong menu File",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Lệnh tải đối tượng từ máy tính yêu cầu chọn tệp từ đâu?",
+   "o": [
+    "Trình duyệt tệp",
+    "Màn hình máy tính",
+    "Thư viện hình ảnh",
+    "Không thể tải từ máy tính"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Màn hình máy tính",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Khi muốn chọn phông nền theo ý thích, bạn chọn cách nào?",
+   "o": [
+    "Vẽ mới",
+    "Ngẫu nhiên",
+    "Tải từ máy tính",
+    "Chọn từ thư viện"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vẽ mới",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Thư viện phông nền bao gồm những gì?",
+   "o": [
+    "Chỉ phông nền đơn giản",
+    "Hình nền động",
+    "Hình nền và chủ đề",
+    "Nhiều thể loại và chủ đề"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nhiều thể loại và chủ đề",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

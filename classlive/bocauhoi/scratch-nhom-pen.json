@@ -1,0 +1,276 @@
+{
+ "title": "Scratch – Pen (Bút vẽ)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Pen (Bút vẽ)",
+   "body": "19 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh pen down có tác dụng gì?",
+   "o": [
+    "Nhấc bút lên",
+    "Hạ bút để bắt đầu vẽ theo nhân vật",
+    "Xóa tất cả nét vẽ",
+    "In hình nhân vật lên sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Hạ bút để bắt đầu vẽ theo nhân vật\npen down = hạ bút. Từ lúc này nhân vật đi đến đâu vẽ nét đến đó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối lệnh pen up có tác dụng gì?",
+   "o": [
+    "Hạ bút xuống để vẽ",
+    "Xóa nét vẽ",
+    "In hình nhân vật",
+    "Nhấc bút, nhân vật đi nhưng không vẽ nữa"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nhấc bút, nhân vật đi nhưng không vẽ nữa\npen up = nhấc bút lên, di chuyển không để lại nét.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối lệnh erase all có tác dụng gì?",
+   "o": [
+    "Xóa tất cả nét vẽ và hình in do bút tạo ra",
+    "Xóa nhân vật khỏi sân khấu",
+    "Nhấc bút lên",
+    "Đặt cỡ bút về 0"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Xóa tất cả nét vẽ và hình in do bút tạo ra\nerase all chỉ xóa nét vẽ/hình in, không xóa nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối lệnh stamp có tác dụng gì?",
+   "o": [
+    "Xóa nét vẽ",
+    "Nhấc bút lên",
+    "In hình nhân vật lên sân khấu",
+    "Đổi màu bút"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. In hình nhân vật lên sân khấu\nstamp in (đóng dấu) hình nhân vật; hình in không phải là nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: [ĐỐ VUI] Em đã dùng stamp in nhiều hình nhân vật. Muốn xóa sạch các hình in đó, em dùng khối nào?",
+   "o": [
+    "pen up",
+    "pen down",
+    "erase all",
+    "set pen size to 0"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. erase all\nHình in bằng stamp cũng là nét vẽ của bút nên xóa bằng erase all.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: [ĐỐ VUI] Nhân vật đi qua sân khấu mà không để lại nét vẽ nào. Nguyên nhân hợp lý nhất là gì?",
+   "o": [
+    "Chưa dùng pen down (hoặc đã dùng pen up)",
+    "Cỡ bút quá to",
+    "Đã dùng erase all trước đó",
+    "Đã dùng khối stamp"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chưa dùng pen down (hoặc đã dùng pen up)\nKhông hạ bút thì nhân vật đi mà không vẽ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối lệnh change pen size by 1 làm cỡ bút thế nào?",
+   "o": [
+    "Đặt cỡ bút bằng đúng 1",
+    "Giảm đi 1 point",
+    "Xóa nét vẽ",
+    "Tăng thêm 1 point"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Tăng thêm 1 point\nchange = thay đổi (cộng thêm). Số dương làm bút to hơn, số âm làm bút nhỏ lại.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối lệnh set pen size to 5 làm cỡ bút thế nào?",
+   "o": [
+    "Tăng thêm 5 point",
+    "Đặt cỡ bút bằng đúng 5 point",
+    "Giảm đi 5 point",
+    "Nhấc bút 5 lần"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đặt cỡ bút bằng đúng 5 point\nset = đặt luôn bằng số trong ô trắng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: [ĐỐ VUI] Cỡ bút đang là 4. Sau khi chạy khối change pen size by -1, cỡ bút bằng bao nhiêu?",
+   "o": [
+    "3",
+    "5",
+    "4",
+    "1"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 3\n4 + (-1) = 3.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: [ĐỐ VUI] Cỡ bút đang là 4. Sau khi chạy khối set pen size to 1, cỡ bút bằng bao nhiêu?",
+   "o": [
+    "5",
+    "3",
+    "0",
+    "1"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 1\nset đặt luôn bằng 1, không phụ thuộc cỡ bút cũ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối lệnh set pen color to (ô màu) dùng để làm gì?",
+   "o": [
+    "Đổi cỡ bút",
+    "Chọn màu cho bút bằng bảng màu",
+    "Hạ bút xuống",
+    "Xóa nét vẽ"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Chọn màu cho bút bằng bảng màu\nNháy chuột vào ô màu để chọn màu bút.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Bảng chọn màu của khối set pen color to có 3 thanh nào?",
+   "o": [
+    "Color, Size, Speed",
+    "Red, Green, Blue",
+    "Color, Saturation, Brightness",
+    "Up, Down, Left"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Color, Saturation, Brightness\nColor (màu), Saturation (độ bão hòa), Brightness (độ sáng tối), mỗi thanh từ 0 đến 100.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Ô thả xuống trong khối change pen [ ▼ ] by có mấy lựa chọn?",
+   "o": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 4\ncolor, saturation, brightness, transparency.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Muốn nét vẽ mờ dần, trong suốt hơn, em chọn mục nào trong ô thả xuống?",
+   "o": [
+    "color",
+    "saturation",
+    "brightness",
+    "transparency"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. transparency\ntransparency = độ trong suốt (0 rõ nét, 100 trong suốt hoàn toàn).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Muốn bút ngày càng tối hơn, em dùng change pen [ ▼ ] by -10 và chọn mục nào?",
+   "o": [
+    "color",
+    "transparency",
+    "brightness",
+    "saturation"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. brightness\nbrightness = độ sáng tối; giảm brightness thì bút tối dần.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: [ĐỐ VUI] Khối set pen [saturation ▼] to 0 làm bút trở thành thế nào?",
+   "o": [
+    "Màu đỏ",
+    "Mất màu (thành màu trắng)",
+    "Màu đen",
+    "Trong suốt hoàn toàn"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Mất màu (thành màu trắng)\nsaturation = 0 là không còn độ đậm của màu. Muốn màu đen thì dùng brightness = 0.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối set pen [color ▼] to 0 đặt bút thành màu nào?",
+   "o": [
+    "Màu đỏ",
+    "Màu xanh dương",
+    "Màu đen",
+    "Màu tím"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Màu đỏ\nTrên bảng màu, giá trị color = 0 là màu đỏ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: [ĐỐ VUI] Hai khối set pen [color] to 50 và change pen [color] by 50 khác nhau thế nào?",
+   "o": [
+    "Giống hệt nhau",
+    "set cộng thêm 50; change đặt luôn bằng 50",
+    "Cả hai đều xóa nét vẽ",
+    "set đặt luôn màu bằng 50; change cộng thêm 50 vào giá trị màu hiện tại"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. set đặt luôn màu bằng 50; change cộng thêm 50 vào giá trị màu hiện tại\nset = đặt luôn; change = cộng thêm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: [ĐỐ VUI] Thứ tự khối nào đúng để vẽ một đoạn thẳng rồi dừng vẽ?",
+   "o": [
+    "pen up → move 50 steps → pen down",
+    "pen down → move 50 steps → pen up",
+    "move 50 steps → pen up → pen down",
+    "pen up → pen up → move 50 steps"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. pen down → move 50 steps → pen up\nHạ bút trước, đi (vẽ), rồi nhấc bút.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

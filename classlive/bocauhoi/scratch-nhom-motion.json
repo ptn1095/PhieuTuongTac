@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Motion (Chuyển động)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Motion (Chuyển động)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối lệnh move 10 steps có tác dụng gì?",
+   "o": [
+    "Xoay nhân vật 10 độ",
+    "Di chuyển nhân vật 10 bước theo hướng đang nhìn",
+    "Đưa nhân vật đến vị trí x = 10",
+    "Làm nhân vật đi lên 10 bước"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Di chuyển nhân vật 10 bước theo hướng đang nhìn\nmove đi tới theo hướng đang nhìn; mỗi bước là 1 điểm (point).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối turn có mũi tên xoay sang phải (turn ↻ 15 degrees) xoay nhân vật như thế nào?",
+   "o": [
+    "Xoay 15 độ ngược chiều kim đồng hồ",
+    "Đi tới 15 bước",
+    "Xoay 15 độ theo chiều kim đồng hồ",
+    "Bật ngược lại 15 độ"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Xoay 15 độ theo chiều kim đồng hồ\nMũi tên xoay phải = cùng chiều kim đồng hồ; mũi tên xoay trái = ngược chiều kim đồng hồ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Nhân vật đang nhìn sang phải (90°). Sau khi chạy khối turn (mũi tên xoay trái) 90 degrees, nhân vật nhìn về hướng nào?",
+   "o": [
+    "Xuống dưới",
+    "Sang phải",
+    "Sang trái",
+    "Lên trên"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Lên trên\nXoay trái (ngược chiều kim đồng hồ) 90 độ từ hướng phải thì nhìn lên trên (90 - 90 = 0).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối point in direction 180 làm nhân vật nhìn về phía nào? (Gợi ý: Up 0°, Right 90°)",
+   "o": [
+    "Xuống dưới (Down)",
+    "Lên trên (Up)",
+    "Sang phải (Right)",
+    "Sang trái (Left)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Xuống dưới (Down)\nBốn hướng chính: Up 0°, Right 90°, Down 180°, Left -90°.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Muốn nhân vật nhìn thẳng lên trên, em điền số mấy vào khối point in direction?",
+   "o": [
+    "90",
+    "180",
+    "0",
+    "-90"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 0\nUp = 0. Mẹo nhớ: 0 là hướng lên, cộng dần theo chiều kim đồng hồ: 90 phải, 180 dưới, -90 (270) trái.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Khối point towards mouse-pointer ▼ làm nhân vật nhìn về đâu?",
+   "o": [
+    "Nhìn về con trỏ chuột",
+    "Nhìn về hướng 90 độ",
+    "Nhìn về một hướng ngẫu nhiên",
+    "Nhìn về cạnh sân khấu"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Nhìn về con trỏ chuột\nTrong danh sách ▼ có mouse-pointer (con trỏ chuột) và tên các nhân vật khác (ví dụ Sprite1).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối go to x: 0 y: 0 đưa nhân vật đến đâu?",
+   "o": [
+    "Góc trên bên trái",
+    "Giữa sân khấu",
+    "Góc dưới bên phải",
+    "Ra ngoài sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Giữa sân khấu\nĐiểm (0, 0) là tâm sân khấu, nơi hai trục x và y cắt nhau.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối go to random position ▼ làm nhân vật làm gì?",
+   "o": [
+    "Nhảy đến chỗ con trỏ chuột",
+    "Nhảy về giữa sân khấu",
+    "Đi tới 10 bước",
+    "Nhảy đến một vị trí bất kỳ trên sân khấu"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Nhảy đến một vị trí bất kỳ trên sân khấu\nrandom position là vị trí ngẫu nhiên; mỗi lần chạy có thể khác nhau.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Khối go to x: y: khác khối glide 1 secs to x: y: ở điểm nào?",
+   "o": [
+    "go to nhảy ngay, glide trượt trong thời gian cho trước",
+    "go to trượt, glide nhảy ngay",
+    "Hai khối giống hệt nhau",
+    "glide chỉ đổi tọa độ x"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. go to nhảy ngay, glide trượt trong thời gian cho trước\ngo to có tác dụng tức thì; glide di chuyển từ từ trong số giây ghi ở ô tròn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Trong khối glide 2 secs to x: 100 y: 0, số 2 có nghĩa là gì?",
+   "o": [
+    "Đi 2 bước",
+    "Đến vị trí x = 2",
+    "Thời gian trượt là 2 giây",
+    "Xoay 2 độ"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Thời gian trượt là 2 giây\nSố đầu tiên của glide là thời gian (giây), có thể là số thập phân như 1.5.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Muốn nhân vật trượt đến chỗ con trỏ chuột trong 1 giây, em chọn khối nào?",
+   "o": [
+    "go to mouse-pointer",
+    "glide 1 secs to mouse-pointer",
+    "point towards mouse-pointer",
+    "glide 1 secs to random position"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. glide 1 secs to mouse-pointer\nglide … secs to có danh sách ▼ chọn mouse-pointer; go to thì nhảy ngay còn point towards chỉ quay hướng nhìn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Khối change x by -10 làm nhân vật di chuyển thế nào?",
+   "o": [
+    "Sang phải 10 đơn vị",
+    "Lên trên 10 đơn vị",
+    "Xuống dưới 10 đơn vị",
+    "Sang trái 10 đơn vị"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Sang trái 10 đơn vị\nchange x: số dương sang phải, số âm sang trái.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Khối change y by 10 làm nhân vật di chuyển thế nào?",
+   "o": [
+    "Xuống dưới 10 đơn vị",
+    "Sang phải 10 đơn vị",
+    "Lên trên 10 đơn vị",
+    "Sang trái 10 đơn vị"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Lên trên 10 đơn vị\nchange y: số dương lên trên, số âm xuống dưới.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Nhân vật đang ở x = 50. Sau khi chạy khối set x to 10, x bằng bao nhiêu?",
+   "o": [
+    "10",
+    "60",
+    "40",
+    "50"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 10\nset x to là ĐẶT x bằng đúng số đã cho, còn change x by mới là cộng thêm (50 + 10 = 60).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Nhân vật đang ở y = 20. Sau khi chạy khối change y by -30, y bằng bao nhiêu?",
+   "o": [
+    "50",
+    "-30",
+    "20",
+    "-10"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. -10\n20 + (-30) = -10. Nhân vật đi xuống dưới 30 đơn vị.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Điểm nào KHÔNG nằm trong sân khấu? (x từ -240 đến 240, y từ -180 đến 180)",
+   "o": [
+    "x: 0, y: 0",
+    "x: 300, y: 0",
+    "x: 240, y: 180",
+    "x: -100, y: 150"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. x: 300, y: 0\nx = 300 vượt quá 240 nên nằm ngoài sân khấu. Điểm (240, 180) vẫn nằm đúng ở góc trên bên phải.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối if on edge, bounce giúp nhân vật làm gì?",
+   "o": [
+    "Dừng hẳn khi chạm cạnh",
+    "Biến mất khi chạm cạnh",
+    "Đổi màu khi chạm cạnh",
+    "Bật ngược lại khi chạm cạnh sân khấu"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Bật ngược lại khi chạm cạnh sân khấu\nThường dùng cùng khối move để nhân vật chạy qua lại không bị kẹt ở cạnh.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Trong khối set rotation style ▼, lựa chọn don't rotate có nghĩa là gì?",
+   "o": [
+    "Không quay, hình nhân vật giữ nguyên",
+    "Quay tròn theo mọi hướng",
+    "Chỉ lật trái - phải",
+    "Nhân vật đứng yên không đi được"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Không quay, hình nhân vật giữ nguyên\n3 kiểu quay: left-right (chỉ lật trái - phải), don't rotate (không quay), all around (quay tròn).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Để nhân vật không bị lộn ngược (đầu chúc xuống) khi đi sang trái, em chọn kiểu quay nào trong set rotation style?",
+   "o": [
+    "all around",
+    "don't rotate",
+    "left-right",
+    "point in direction"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. left-right\nleft-right chỉ lật hình sang trái hoặc phải nên hình luôn đứng thẳng. (don't rotate cũng không lộn ngược nhưng hình không đổi chiều.)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Các khối hình bầu dục x position, y position, direction khác các khối khác ở điểm nào?",
+   "o": [
+    "Làm nhân vật đi tới 10 bước",
+    "Cho biết giá trị của nhân vật và được kéo vào ô tròn của khối khác",
+    "Chạy một mình để đổi hướng nhìn",
+    "Chỉ dùng khi nhân vật đứng yên"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Cho biết giá trị của nhân vật và được kéo vào ô tròn của khối khác\nĐây là khối báo giá trị: x position (tọa độ x), y position (tọa độ y), direction (hướng nhìn từ -180° đến 180°).",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

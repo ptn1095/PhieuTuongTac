@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Video Sensing (Camera)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Video Sensing (Camera)",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Nhóm lệnh Video Sensing giúp Scratch làm việc gì?",
+   "o": [
+    "Vẽ hình trên sân khấu",
+    "Phát âm thanh",
+    "Nhìn qua camera và nhận biết chuyển động",
+    "Tạo biến mới"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Nhìn qua camera và nhận biết chuyển động\nVideo Sensing dùng camera để đo chuyển động.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Video Sensing được thêm vào Scratch bằng cách nào?",
+   "o": [
+    "Kéo từ nhóm Motion",
+    "Nháy nút Add Extension, chọn Video Sensing",
+    "Vẽ nhân vật mới",
+    "Đổi nền sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Nháy nút Add Extension, chọn Video Sensing\nĐây là extension (phần mở rộng).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối turn video on có tác dụng gì?",
+   "o": [
+    "Bật camera, hình hiện trên sân khấu",
+    "Tắt âm thanh",
+    "Xoay nhân vật",
+    "Xóa sân khấu"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Bật camera, hình hiện trên sân khấu\nBật camera.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Ô thả xuống của khối turn video có mấy lựa chọn?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 3\noff, on, on flipped.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Muốn hình camera lật như soi gương, chọn gì?",
+   "o": [
+    "on",
+    "off",
+    "on flipped",
+    "mirror"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. on flipped\non flipped = bật và lật trái phải.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Muốn tắt camera, chọn gì ở khối turn video?",
+   "o": [
+    "on",
+    "on flipped",
+    "stop",
+    "off"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. off\noff tắt camera.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Khối set video transparency to 0 làm hình camera thế nào?",
+   "o": [
+    "Biến mất hoàn toàn",
+    "Rõ nhất",
+    "Mờ một nửa",
+    "Bị lật ngược"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Rõ nhất\n0 = không trong suốt, rõ nhất.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối set video transparency to 100 làm hình camera thế nào?",
+   "o": [
+    "Rõ nhất",
+    "Mờ một nửa",
+    "Camera bị tắt",
+    "Trong suốt hoàn toàn, không nhìn thấy"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Trong suốt hoàn toàn, không nhìn thấy\n100 = trong suốt hoàn toàn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Đố mẹo: đặt transparency bằng 100 thì camera có bị tắt không?",
+   "o": [
+    "Có, camera tắt ngay",
+    "Không, camera vẫn chạy chỉ là hình trong suốt",
+    "Chỉ tắt khi có nhân vật",
+    "Tắt sau 10 giây"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Không, camera vẫn chạy chỉ là hình trong suốt\nMuốn tắt phải dùng turn video off.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Khối set video transparency to nhận giá trị trong khoảng nào?",
+   "o": [
+    "0 đến 10",
+    "0 đến 100",
+    "-100 đến 100",
+    "-180 đến 180"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 0 đến 100\nTừ 0 đến 100.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối when video motion > 10 thuộc loại khối nào?",
+   "o": [
+    "Khối thường",
+    "Khối mũ (sự kiện)",
+    "Khối bầu dục",
+    "Khối lục giác"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khối mũ (sự kiện)\nKhối mũ đặt ở đầu chương trình.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Khi nào các lệnh dưới when video motion > 10 chạy?",
+   "o": [
+    "Khi bấm phím Space",
+    "Khi chuyển động trong video vượt quá 10",
+    "Khi nháy chuột vào nhân vật",
+    "Khi đổi nền sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khi chuyển động trong video vượt quá 10\nChuyển động lớn hơn số trong ô.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Đố mẹo: muốn when video motion > ... chạy dễ hơn (nhạy hơn), nên đổi 10 thành?",
+   "o": [
+    "Số nhỏ hơn, ví dụ 2",
+    "Số lớn hơn, ví dụ 80",
+    "Số âm",
+    "Không đổi được"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Số nhỏ hơn, ví dụ 2\nSố nhỏ hơn thì chỉ cần vẫy nhẹ là chạy.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khối video motion on sprite có hình dạng nào?",
+   "o": [
+    "Khối mũ",
+    "Hình lục giác",
+    "Hình bầu dục",
+    "Khối thường có khuyết"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Hình bầu dục\nKhối giá trị hình bầu dục.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Muốn biết hướng chuyển động, chọn gì ở ô thả xuống thứ nhất?",
+   "o": [
+    "motion",
+    "direction",
+    "sprite",
+    "stage"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. direction\ndirection cho biết hướng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Giá trị direction nằm trong khoảng nào?",
+   "o": [
+    "0 đến 100",
+    "-100 đến 100",
+    "-180 đến 180",
+    "0 đến 360"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. -180 đến 180\nTừ -180 đến 180.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Chọn stage ở ô thả xuống thứ hai nghĩa là đo chuyển động ở đâu?",
+   "o": [
+    "Chỉ ngay dưới nhân vật",
+    "Toàn bộ sân khấu",
+    "Chỉ ở góc trái",
+    "Ngoài sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Toàn bộ sân khấu\nstage = toàn bộ sân khấu; sprite = dưới nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Khối video motion on sprite chỉ hoạt động đúng khi nào?",
+   "o": [
+    "Đã bật camera bằng turn video on",
+    "Đã tắt camera",
+    "Luôn hoạt động",
+    "Có thêm khối Pen"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đã bật camera bằng turn video on\nCần bật camera trước.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Đố mẹo: muốn vẫy tay để nhân vật nói nhưng không muốn thấy hình mình, cần những khối nào?",
+   "o": [
+    "turn video on, transparency 0",
+    "turn video on, transparency 100, when video motion >",
+    "turn video off, when video motion >",
+    "Chỉ cần when video motion >"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. turn video on, transparency 100, when video motion >\nPhải bật camera, đặt trong suốt 100 để ẩn hình.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Khối nào KHÔNG thuộc nhóm Video Sensing?",
+   "o": [
+    "turn video",
+    "set video transparency to",
+    "when video motion >",
+    "when space key pressed"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. when space key pressed\nwhen space key pressed thuộc nhóm Event.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

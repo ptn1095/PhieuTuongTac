@@ -1,0 +1,290 @@
+{
+ "title": "Scratch – Tọa độ, kích thước sân khấu",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Tọa độ, kích thước sân khấu",
+   "body": "20 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Sân khấu Scratch rộng bao nhiêu điểm?",
+   "o": [
+    "360",
+    "480",
+    "240",
+    "180"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 480",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Sân khấu Scratch cao bao nhiêu điểm?",
+   "o": [
+    "480",
+    "240",
+    "180",
+    "360"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. 360",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Tọa độ x của sân khấu chạy từ đâu đến đâu?",
+   "o": [
+    "-240 đến 240",
+    "-180 đến 180",
+    "0 đến 240",
+    "-360 đến 360"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. -240 đến 240",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Tọa độ y của sân khấu chạy từ đâu đến đâu?",
+   "o": [
+    "-240 đến 240",
+    "0 đến 180",
+    "-180 đến 180",
+    "-360 đến 360"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. -180 đến 180",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Tâm sân khấu có tọa độ nào?",
+   "o": [
+    "(240; 180)",
+    "(-240; -180)",
+    "(0; 0)",
+    "(180; 240)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. (0; 0)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Tọa độ x cho biết vị trí của nhân vật theo hướng nào?",
+   "o": [
+    "Trái - phải",
+    "Lên - xuống",
+    "Trước - sau",
+    "Xoay tròn"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Trái - phải",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Tọa độ y cho biết vị trí của nhân vật theo hướng nào?",
+   "o": [
+    "Trái - phải",
+    "Trước - sau",
+    "Xoay tròn",
+    "Lên - xuống"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Lên - xuống",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khi viết tọa độ (x; y), số nào được viết trước?",
+   "o": [
+    "Số y, rồi đến số x",
+    "Số x, rồi đến số y",
+    "Viết số nào trước cũng được",
+    "Chỉ cần viết số x"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Số x, rồi đến số y",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Trong cặp tọa độ (50; -80), tọa độ x bằng bao nhiêu?",
+   "o": [
+    "50",
+    "-80",
+    "80",
+    "-50"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 50",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Trong cặp tọa độ (-120; 70), tọa độ y bằng bao nhiêu?",
+   "o": [
+    "-120",
+    "120",
+    "70",
+    "-70"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 70",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Nhân vật có x = -100 thì nằm ở vị trí nào?",
+   "o": [
+    "Bên phải trục y (trục dọc)",
+    "Bên trái trục y (trục dọc)",
+    "Phía trên trục x (trục ngang)",
+    "Đúng tâm sân khấu"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Bên trái trục y (trục dọc)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Nhân vật có y = 90 thì nằm ở vị trí nào?",
+   "o": [
+    "Phía dưới trục x (trục ngang)",
+    "Bên trái trục y (trục dọc)",
+    "Đúng tâm sân khấu",
+    "Phía trên trục x (trục ngang)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Phía trên trục x (trục ngang)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Điểm sát mép phải, ở giữa sân khấu có tọa độ nào?",
+   "o": [
+    "(-240; 0)",
+    "(0; 240)",
+    "(0; 180)",
+    "(240; 0)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. (240; 0)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Điểm sát mép trên, ở giữa sân khấu có tọa độ nào?",
+   "o": [
+    "(180; 0)",
+    "(0; 180)",
+    "(0; -180)",
+    "(240; 0)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. (0; 180)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Góc trên bên trái của sân khấu có tọa độ nào?",
+   "o": [
+    "(240; 180)",
+    "(-240; -180)",
+    "(-240; 180)",
+    "(240; -180)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. (-240; 180)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Lệnh nào làm nhân vật nhảy ngay đến điểm (100; 50)?",
+   "o": [
+    "đi tới x: 100 y: 50",
+    "đi tới x: 50 y: 100",
+    "thay đổi x một lượng 100",
+    "đặt y bằng 100"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. đi tới x: 100 y: 50",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Nhân vật ở (0; 0). Sau lệnh thay đổi x một lượng 30, nhân vật ở đâu?",
+   "o": [
+    "(30; 0)",
+    "(0; 30)",
+    "(-30; 0)",
+    "(30; 30)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. (30; 0)",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: Muốn nhân vật đi lên trên, em dùng lệnh nào?",
+   "o": [
+    "thay đổi y một lượng -50",
+    "thay đổi x một lượng 50",
+    "thay đổi y một lượng 50",
+    "thay đổi x một lượng -50"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. thay đổi y một lượng 50",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Lệnh lướt 2 giây tới x: 0 y: 0 làm nhân vật làm gì?",
+   "o": [
+    "Nhảy ngay về tâm sân khấu",
+    "Đi lên trên 2 bước",
+    "Quay 2 vòng",
+    "Trượt về tâm sân khấu trong 2 giây"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Trượt về tâm sân khấu trong 2 giây",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: Nhân vật ở (-50; 40). Sau lệnh đặt y bằng 100, nhân vật ở đâu?",
+   "o": [
+    "(100; 40)",
+    "(-50; 100)",
+    "(-50; 40)",
+    "(-100; 50)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. (-50; 100)",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}

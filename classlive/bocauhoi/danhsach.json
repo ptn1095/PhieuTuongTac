@@ -16,5 +16,95 @@
   "title": "Scratch – Dự án môn học ĐT K23 (Tiết 1)",
   "mota": "Màn hình chờ và menu chọn môn • 10 câu",
   "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-motion.json",
+  "title": "Scratch – Motion (Chuyển động)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-looks.json",
+  "title": "Scratch – Looks (Hiển thị)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-events.json",
+  "title": "Scratch – Events (Sự kiện)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-control.json",
+  "title": "Scratch – Control (Điều khiển)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-sensing.json",
+  "title": "Scratch – Sensing (Cảm biến)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-pen.json",
+  "title": "Scratch – Pen (Bút vẽ)",
+  "mota": "Chuyên đề Scratch • 19 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-bien.json",
+  "title": "Scratch – Variables – Biến nhớ",
+  "mota": "Chuyên đề Scratch • 15 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-list.json",
+  "title": "Scratch – Variables – Danh sách (List)",
+  "mota": "Chuyên đề Scratch • 25 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-operators.json",
+  "title": "Scratch – Operators (Phép toán)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-sound.json",
+  "title": "Scratch – Sound (Âm thanh)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-video-sensing.json",
+  "title": "Scratch – Video Sensing (Camera)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-music.json",
+  "title": "Scratch – Music (Âm nhạc)",
+  "mota": "Chuyên đề Scratch • 18 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-my-blocks.json",
+  "title": "Scratch – My Blocks (Khối tự tạo)",
+  "mota": "Chuyên đề Scratch • 18 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-toa-do.json",
+  "title": "Scratch – Tọa độ, kích thước sân khấu",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-nhom-co-ban.json",
+  "title": "Scratch – Câu hỏi cơ bản (khung chương trình)",
+  "mota": "Chuyên đề Scratch • 20 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
  }
 ]

@@ -1,0 +1,360 @@
+{
+ "title": "Scratch – Variables – Danh sách (List)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Variables – Danh sách (List)",
+   "body": "25 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Trên sân khấu, ô hiển thị biến nhớ trông như thế nào?",
+   "o": [
+    "Một bảng nhiều dòng đánh số thứ tự",
+    "Có tên biến và một ô màu cam chứa giá trị",
+    "Chỉ có hình nhân vật",
+    "Một nút bấm màu xanh"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Có tên biến và một ô màu cam chứa giá trị\nBiến hiển thị dạng: tên + ô cam chứa giá trị (khác danh sách có nhiều dòng).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối change m by -2 làm giá trị của m:",
+   "o": [
+    "Tăng thêm 2",
+    "Đặt m bằng 2",
+    "Đặt m bằng -2",
+    "Giảm đi 2"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Giảm đi 2\nCộng với số âm nghĩa là giảm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: [ĐỐ VUI] m = 10. Chạy set m to 4 rồi change m by 4. Giá trị m là:",
+   "o": [
+    "8",
+    "18",
+    "14",
+    "4"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 8\nset m to 4 → m = 4; change m by 4 → 4 + 4 = 8.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: [ĐỐ MẸO] m = 0. Khối change m by 5 được chạy 3 lần. Giá trị m là:",
+   "o": [
+    "5",
+    "8",
+    "15",
+    "0"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 15\nMỗi lần cộng 5: 5, 10, 15.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: [Ô THẢ XUỐNG] Dòng Rename variable trong ô thả xuống ▾ dùng để làm gì?",
+   "o": [
+    "Xóa biến",
+    "Đổi tên biến",
+    "Hiện biến",
+    "Gán giá trị cho biến"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đổi tên biến\nRename = đổi tên.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: [Ô THẢ XUỐNG] Dòng Delete the \"m\" variable trong ô thả xuống ▾ dùng để làm gì?",
+   "o": [
+    "Ẩn biến m",
+    "Đặt m về 0",
+    "Tạo biến m",
+    "Xóa hẳn biến m"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Xóa hẳn biến m\nDelete = xóa biến; khác với hide chỉ ẩn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: [ĐỐ MẸO] Em dùng hide variable m (ẩn biến) rồi chạy set m to 7. Điều gì đúng?",
+   "o": [
+    "Biến m vẫn dùng được, m = 7, chỉ là không hiện trên sân khấu",
+    "Biến m mất nên báo lỗi",
+    "Phải tạo lại biến m",
+    "m vẫn bằng 0"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Biến m vẫn dùng được, m = 7, chỉ là không hiện trên sân khấu\nhide chỉ ẩn ô hiển thị, biến vẫn hoạt động bình thường.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: [ĐỐ VUI] Em muốn gán chữ \"hello\" cho biến m. Khối nào làm được?",
+   "o": [
+    "change m by hello",
+    "Không khối nào làm được",
+    "set m to hello",
+    "Chỉ show variable làm được"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. set m to hello\nset cho nhập số hoặc chữ; change chỉ nhận số.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Các khối set, change, show variable, hide variable có hình dạng nào?",
+   "o": [
+    "Hình bầu dục",
+    "Khối xếp chồng (có rãnh phía trên, khớp phía dưới)",
+    "Hình lục giác",
+    "Khối mũ không nối được phía trên"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Khối xếp chồng (có rãnh phía trên, khớp phía dưới)\nChúng là khối lệnh xếp chồng; khối bầu dục m là hàm trả giá trị.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: [ĐỐ MẸO] Khối bầu dục m (trả giá trị của biến) có thể đặt vào đâu?",
+   "o": [
+    "Vào ô nhập của khối khác, ví dụ move m steps",
+    "Xếp chồng dưới khối set",
+    "Chỉ đặt vào ô chọn ▾",
+    "Không đặt vào đâu được"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vào ô nhập của khối khác, ví dụ move m steps\nKhối hàm bầu dục lắp vừa ô tròn nhập số/chữ của khối khác.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Khối lệnh Make a List dùng để làm gì?",
+   "o": [
+    "Tạo một biến mới",
+    "Xóa danh sách",
+    "Tạo một danh sách (mảng) giá trị mới",
+    "Hiện danh sách"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Tạo một danh sách (mảng) giá trị mới\nDanh sách chứa nhiều giá trị xếp thành hàng, đánh số 1, 2, 3...; biến chỉ chứa 1 giá trị.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Muốn ẨN danh sách A khỏi sân khấu em dùng khối nào?",
+   "o": [
+    "hide list A",
+    "show list A",
+    "delete all of A",
+    "Make a List"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. hide list A\nhide list = ẩn; show list = hiện.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: [Ô THẢ XUỐNG] Có hai danh sách A và B. Khối add apple to B ▾ thêm apple vào đâu?",
+   "o": [
+    "Danh sách A",
+    "Cả hai danh sách",
+    "Không thêm vào đâu",
+    "Danh sách B"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Danh sách B\nÔ thả xuống ▾ chọn danh sách; ở đây đang chọn B.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Khối add thing to A thêm giá trị vào vị trí nào của danh sách?",
+   "o": [
+    "Đầu danh sách",
+    "Cuối danh sách",
+    "Giữa danh sách",
+    "Vị trí số 0"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Cuối danh sách\nadd luôn thêm vào CUỐI danh sách.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: [ĐỐ MẸO] A = [a, b, c]. Chạy delete 1 of A. Khi đó item 1 of A là:",
+   "o": [
+    "b",
+    "a",
+    "c",
+    "0"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. b\nXóa phần tử thứ 1 (a) nên b lên đứng đầu.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Khối delete all of A có tác dụng gì?",
+   "o": [
+    "Xóa hẳn danh sách A khỏi dự án",
+    "Chỉ ẩn danh sách A",
+    "Xóa tất cả phần tử, danh sách A vẫn còn (trống)",
+    "Xóa phần tử thứ 1"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Xóa tất cả phần tử, danh sách A vẫn còn (trống)\ndelete all chỉ làm trống danh sách, không xóa danh sách.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 17: Khối insert thing at 1 of A làm gì?",
+   "o": [
+    "Thay phần tử thứ 1 bằng thing",
+    "Xóa phần tử thứ 1",
+    "Thêm thing vào cuối",
+    "Chèn thing vào trước phần tử thứ 1, danh sách dài thêm 1"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Chèn thing vào trước phần tử thứ 1, danh sách dài thêm 1\ninsert = chèn thêm nên số phần tử tăng 1.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 18: [ĐỐ VUI] A = [a, b, c]. Chạy insert x at 2 of A. Danh sách A là:",
+   "o": [
+    "a, b, x, c",
+    "a, x, b, c",
+    "x, a, b, c",
+    "a, b, c, x"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. a, x, b, c\nx chèn vào TRƯỚC phần tử thứ 2 (b).",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 19: Khối replace item 1 of A with thing làm gì?",
+   "o": [
+    "Thay phần tử thứ 1 bằng thing, số phần tử không đổi",
+    "Chèn thing thêm vào đầu",
+    "Xóa phần tử thứ 1",
+    "Thêm thing vào cuối"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Thay phần tử thứ 1 bằng thing, số phần tử không đổi\nreplace = thay thế nên danh sách không dài thêm.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 20: [ĐỐ MẸO] A = [a, b, c]. Chạy replace item 2 of A with z. length of A bằng:",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "z"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. 3\nThay thế không đổi số phần tử: [a, z, c] → length = 3.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 21: Khối item 2 of A trả về gì?",
+   "o": [
+    "Số phần tử của A",
+    "Vị trí của số 2 trong A",
+    "Xóa phần tử thứ 2",
+    "Giá trị của phần tử thứ 2 trong danh sách A"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Giá trị của phần tử thứ 2 trong danh sách A\nitem (hàm) cho biết giá trị tại một vị trí.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 22: [ĐỐ MẸO] A = [apple, orange, grape]. item # of lemon in A trả về:",
+   "o": [
+    "-1",
+    "0",
+    "1",
+    "lemon"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. 0\nKhông tìm thấy thì trả về 0.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 23: [ĐỐ VUI] Danh sách A đang trống. Chạy add kiwi to A hai lần. length of A bằng:",
+   "o": [
+    "2",
+    "0",
+    "1",
+    "kiwi"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. 2\nMỗi lần add thêm 1 phần tử: 1, rồi 2.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 24: Khối A ▾ contains thing ? (hình lục giác) trả về giá trị gì?",
+   "o": [
+    "Vị trí của thing",
+    "Số phần tử của A",
+    "Đúng hoặc sai (true/false)",
+    "Giá trị phần tử thứ 1"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Đúng hoặc sai (true/false)\nKhối lục giác là hàm logic: chỉ cho đáp án đúng hoặc sai.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 25: [ĐỐ MẸO] Muốn biết danh sách A có bao nhiêu phần tử, em dùng khối nào?",
+   "o": [
+    "item # of A",
+    "A contains thing ?",
+    "show list A",
+    "length of A"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. length of A\nlength of A trả về số phần tử hiện có.",
+   "points": 10,
+   "time": 30
+  }
+ ]
+}
