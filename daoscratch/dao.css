@@ -18,6 +18,7 @@ main{max-width:1280px;margin:0 auto;padding:18px}
 .nut:hover{filter:brightness(1.07)}.nut:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dam)}
 .nut.phu{background:#fff;color:var(--dam);box-shadow:0 3px 0 var(--vien);border:1.5px solid var(--vien)}
 .nut.cam{background:var(--cam);box-shadow:0 3px 0 #C9661A}
+.nut.tim{background:#7C3AED;box-shadow:0 3px 0 #5B21B6}
 .nut.do{background:#D92D20;box-shadow:0 3px 0 #9B1C14}
 .nut:disabled{opacity:.5;cursor:wait}
 .hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
