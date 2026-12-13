@@ -106,5 +106,35 @@
   "title": "Scratch – Câu hỏi cơ bản (khung chương trình)",
   "mota": "Chuyên đề Scratch • 20 câu",
   "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-dtk23-tiet2.json",
+  "title": "Scratch – Dự án môn học ĐT K23 (Tiết 2)",
+  "mota": "Trò chơi Toán • 10 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-dtk23-tiet3.json",
+  "title": "Scratch – Dự án môn học ĐT K23 (Tiết 3)",
+  "mota": "Trò chơi Tiếng Việt • 10 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-dtk23-tiet4.json",
+  "title": "Scratch – Dự án môn học ĐT K23 (Tiết 4)",
+  "mota": "Trò chơi Tiếng Anh • 10 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-dtk23-tiet5.json",
+  "title": "Scratch – Dự án môn học ĐT K23 (Tiết 5)",
+  "mota": "Trò chơi Tin học • 10 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
+ },
+ {
+  "file": "scratch-dtk23-tiet6.json",
+  "title": "Scratch – Dự án môn học ĐT K23 (Tiết 6)",
+  "mota": "Hoàn thiện và trình bày • 10 câu",
+  "khoi": "Tin học – Scratch (chuyên đề)"
  }
 ]

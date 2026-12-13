@@ -1407,6 +1407,54 @@
   "ngay": "2026-12-13"
  },
  {
+  "file": "du-an-dt-k23-tiet-1-man-hinh-cho-menu.sb3",
+  "ten": "Tiết 1 – Màn hình chờ và menu",
+  "mota": "File mẫu sau tiết 1: màn hình chờ, menu 4 môn, nút Về menu (thông điệp broadcast).",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 14,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "du-an-dt-k23-tiet-2-tro-choi-toan.sb3",
+  "ten": "Tiết 2 – Trò chơi Toán “Đố phép tính”",
+  "mota": "Thêm trò chơi Toán: Bạn Toán đố 5 phép cộng, biến Điểm, số ngẫu nhiên, if else.",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 193,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "du-an-dt-k23-tiet-3-tro-choi-tieng-viet.sb3",
+  "ten": "Tiết 3 – Trò chơi Tiếng Việt “Hứng từ đúng”",
+  "mota": "Thêm trò chơi Tiếng Việt: giỏ hứng từ viết đúng chính tả, phím mũi tên, timer, touching.",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 199,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "du-an-dt-k23-tiet-4-tro-choi-tieng-anh.sb3",
+  "ten": "Tiết 4 – Trò chơi Tiếng Anh “Nghe và chọn hình”",
+  "mota": "Thêm trò chơi Tiếng Anh: danh sách Từ vựng, bấm đúng hình cat, dog, apple, ball.",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 203,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "du-an-dt-k23-tiet-5-tro-choi-tin-hoc.sb3",
+  "ten": "Tiết 5 – Trò chơi Tin học “Kéo thả ghép đôi”",
+  "mota": "Thêm trò chơi Tin học 2 màn: kéo thả tên bộ phận máy tính và ý nghĩa khối lệnh.",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 247,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "du-an-dt-k23-tiet-6-hoan-thien.sb3",
+  "ten": "Tiết 6 – Game hoàn chỉnh “Bé vui học 4 môn”",
+  "mota": "Game hoàn chỉnh: Tổng sao 4 môn, nhạc nền, nút Kết thúc và màn hình Hoàn thành.",
+  "thumuc": "Dự án môn học ĐT K23",
+  "kb": 248,
+  "ngay": "2026-12-13"
+ },
+ {
   "file": "sp-tim-hieu-hanh-tinh.sb3",
   "ten": "Tìm hiểu hành tinh",
   "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",

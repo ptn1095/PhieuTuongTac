@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 5)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 5",
+   "body": "Trò chơi Tin học \"Kéo thả ghép đôi\"\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối nào cho phép kéo thả nhân vật khi chơi toàn màn hình?",
+   "o": [
+    "go to (random position)",
+    "set drag mode [draggable]",
+    "show",
+    "next costume"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. set drag mode [draggable]\nset drag mode draggable cho phép kéo.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối <mouse down?> cho biết điều gì?",
+   "o": [
+    "Chuột đang chạm nhân vật",
+    "Chuột ở góc trái",
+    "Đã bấm lá cờ",
+    "Chuột đang được bấm"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Chuột đang được bấm\nmouse down? đúng khi đang giữ nút chuột.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối next costume làm gì?",
+   "o": [
+    "Chuyển nhân vật sang trang phục tiếp theo",
+    "Đổi phông nền",
+    "Phát thông điệp",
+    "Ẩn nhân vật"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Chuyển nhân vật sang trang phục tiếp theo\nnext costume đổi sang trang phục kế tiếp.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối go to (Đích 1) làm gì?",
+   "o": [
+    "Đổi tên thành Đích 1",
+    "Đưa nhân vật tới chỗ của Đích 1",
+    "Xoá Đích 1",
+    "Ẩn Đích 1"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đưa nhân vật tới chỗ của Đích 1\ngo to (nhân vật) đi tới vị trí nhân vật đó.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Làm sao biết em vừa thả thẻ xuống?",
+   "o": [
+    "Đợi chuột bấm trên thẻ, rồi đợi đến khi không còn bấm chuột",
+    "Khi thẻ đổi màu",
+    "Đợi 2 giây",
+    "Bấm lá cờ"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đợi chuột bấm trên thẻ, rồi đợi đến khi không còn bấm chuột\nThả chuột tức là not mouse down.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Thả thẻ sai ô thì thẻ làm gì?",
+   "o": [
+    "Biến mất",
+    "Được 1 điểm",
+    "Đổi trang phục",
+    "Phát tiếng Sai và về chỗ cũ"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Phát tiếng Sai và về chỗ cũ\nThẻ quay về chỗ ban đầu để thử lại.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Vì sao sau khi thả đúng, thẻ chạy stop [this script]?",
+   "o": [
+    "Để sang màn 2 ngay",
+    "Để dừng cả trò chơi",
+    "Để thẻ nằm yên trong ô, không kéo nữa",
+    "Để ẩn thẻ"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Để thẻ nằm yên trong ô, không kéo nữa\nDừng vòng lặp kéo thả của thẻ đó.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Bạn Tin biết xong màn 1 nhờ khối nào?",
+   "o": [
+    "wait (4) seconds",
+    "next costume",
+    "wait until <(Điểm) = [4]>",
+    "repeat (4)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. wait until <(Điểm) = [4]>\nĐủ 4 thẻ đúng thì Điểm = 4.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Thả Thẻ 2 đúng ô mà vẫn về chỗ cũ. Lỗi có thể là gì?",
+   "o": [
+    "Thiếu khối show ở Bạn Tin",
+    "Điểm chưa đặt về 0",
+    "Thiếu nhạc nền",
+    "Thẻ 2 vẫn kiểm tra touching (Đích 1)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Thẻ 2 vẫn kiểm tra touching (Đích 1)\nNhân bản xong phải sửa tên Đích.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Sang màn 2 mà thẻ vẫn ghi chữ màn 1. Thiếu gì?",
+   "o": [
+    "stop this script",
+    "reset timer",
+    "when I receive [màn 2] → next costume",
+    "set drag mode"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. when I receive [màn 2] → next costume\nThẻ phải đổi trang phục khi nhận màn 2.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

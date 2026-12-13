@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 3)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 3",
+   "body": "Trò chơi Tiếng Việt \"Hứng từ đúng\"\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Muốn giỏ đi sang trái khi bấm phím mũi tên trái, em dùng khối nào?",
+   "o": [
+    "turn 20 degrees",
+    "change x by (20)",
+    "change y by (-20)",
+    "change x by (-20)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. change x by (-20)\nx giảm thì nhân vật sang trái.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối nào làm từ rơi xuống từng chút?",
+   "o": [
+    "go to x: 0 y: 120",
+    "change y by (3)",
+    "change y by (-3)",
+    "change x by (-3)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. change y by (-3)\ny giảm thì nhân vật đi xuống.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối touching (Giỏ)? thuộc nhóm lệnh nào?",
+   "o": [
+    "Sensing (Cảm biến)",
+    "Looks (Hiển thị)",
+    "Motion (Chuyển động)",
+    "Events (Sự kiện)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Sensing (Cảm biến)\ntouching nằm trong nhóm Sensing màu xanh nhạt.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối nào đặt đồng hồ bấm giờ về 0?",
+   "o": [
+    "timer",
+    "reset timer",
+    "stop all",
+    "wait (0) seconds"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. reset timer\nreset timer đưa đồng hồ về 0.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Khối repeat until <(y position) < (-160)> lặp đến khi nào?",
+   "o": [
+    "Lặp đúng 160 lần",
+    "Đến khi từ xuống gần đáy sân khấu",
+    "Lặp mãi mãi",
+    "Đến khi từ lên tới đỉnh"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đến khi từ xuống gần đáy sân khấu\nDừng khi y nhỏ hơn -160, tức là gần đáy.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Vì sao mỗi lần rơi từ xuất hiện ở chỗ khác nhau?",
+   "o": [
+    "Vì x được chọn bằng pick random -200 đến 200",
+    "Vì có khối forever",
+    "Vì có timer",
+    "Vì giỏ di chuyển"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Vì x được chọn bằng pick random -200 đến 200\nVị trí x ngẫu nhiên.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Sau khi chạm giỏ, vì sao từ đi tới y = -170?",
+   "o": [
+    "Để từ biến mất mãi mãi",
+    "Để giỏ di chuyển",
+    "Để cộng thêm điểm",
+    "Để thoát vòng lặp rơi và rơi từ mới"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Để thoát vòng lặp rơi và rơi từ mới\ny = -170 < -160 nên vòng repeat until dừng, forever đưa từ lên lại.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Giỏ dùng khối nào để đợi đủ 30 giây?",
+   "o": [
+    "forever",
+    "wait until <(timer) > (30)>",
+    "repeat (30)",
+    "wait (3) seconds"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. wait until <(timer) > (30)>\nĐợi đến khi đồng hồ lớn hơn 30.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Hứng một từ mà được rất nhiều điểm. Bạn quên khối nào?",
+   "o": [
+    "show",
+    "go to x: (0) y: (-170) sau khi cộng điểm",
+    "reset timer",
+    "change y by (-3)"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. go to x: (0) y: (-170) sau khi cộng điểm\nKhông đưa từ xuống thì nó còn chạm giỏ nhiều lần.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Hết giờ mà từ vẫn rơi. Bạn còn thiếu gì?",
+   "o": [
+    "Khối reset timer ở Từ đúng",
+    "Khối show ở Giỏ",
+    "Âm thanh Đúng",
+    "Kịch bản when I receive [hết giờ] → stop other scripts, hide ở Từ đúng/Từ sai"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Kịch bản when I receive [hết giờ] → stop other scripts, hide ở Từ đúng/Từ sai\nTừ cần nhận thông điệp hết giờ để dừng.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

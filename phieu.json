@@ -167,6 +167,81 @@
   {
     "khoi": "doi-tuyen",
     "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 6: Hoàn thiện và trình bày",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 25,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t6-hoan-thien/",
+    "ma": "DT K23 - Du an Tiet 6",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 5: Trò chơi Tin học",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 25,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t5-tro-choi-tin-hoc/",
+    "ma": "DT K23 - Du an Tiet 5",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 4: Trò chơi Tiếng Anh",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 25,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t4-tro-choi-tieng-anh/",
+    "ma": "DT K23 - Du an Tiet 4",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 3: Trò chơi Tiếng Việt",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 26,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t3-tro-choi-tieng-viet/",
+    "ma": "DT K23 - Du an Tiet 3",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
+    "ten": "Dự án môn học ĐT K23 – Tiết 2: Trò chơi Toán",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 26,
+    "phut": 15,
+    "link": "phieu/scratch-dt-k23-t2-tro-choi-toan/",
+    "ma": "DT K23 - Du an Tiet 2",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Scratch – Dự án môn học ĐT K23",
     "ten": "Dự án môn học ĐT K23 – Tiết 1: Màn hình chờ và menu",
     "lop": [
       "ĐT Tin - K2",

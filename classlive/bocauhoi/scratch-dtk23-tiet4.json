@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 4)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 4",
+   "body": "Trò chơi Tiếng Anh \"Nghe và chọn hình\"\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Danh sách (list) trong Scratch dùng để làm gì?",
+   "o": [
+    "Đổi phông nền",
+    "Phát nhạc",
+    "Di chuyển nhân vật",
+    "Cất nhiều mục, mỗi mục có số thứ tự"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Cất nhiều mục, mỗi mục có số thứ tự\nList cất nhiều giá trị theo thứ tự.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối nào lấy mục thứ mấy trong danh sách Từ vựng?",
+   "o": [
+    "set [từ cần tìm] to ( )",
+    "join",
+    "item ( ) of [Từ vựng]",
+    "add [ ] to [Từ vựng]"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. item ( ) of [Từ vựng]\nitem … of lấy mục theo số thứ tự.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Khối and cho kết quả Đúng khi nào?",
+   "o": [
+    "Khi một điều kiện đúng",
+    "Khi cả hai cùng sai",
+    "Luôn luôn đúng",
+    "Khi cả hai điều kiện cùng đúng"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Khi cả hai điều kiện cùng đúng\nand: cả hai phải đúng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối when this sprite clicked chạy khi nào?",
+   "o": [
+    "Khi bấm lá cờ",
+    "Khi nhận thông điệp",
+    "Khi bấm phím cách",
+    "Khi em bấm vào nhân vật đó"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Khi em bấm vào nhân vật đó\nSự kiện bấm vào nhân vật.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Danh sách Từ vựng có 4 mục. Muốn lấy ngẫu nhiên một từ, ô số trong item nên đặt gì?",
+   "o": [
+    "0",
+    "4",
+    "pick random (1) to (4)",
+    "pick random (1) to (10)"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. pick random (1) to (4)\nChọn ngẫu nhiên từ 1 đến 4.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Biến “đã đúng” dùng để làm gì?",
+   "o": [
+    "Làm cờ báo cho Bạn Anh biết đã có thẻ đúng được bấm",
+    "Đếm số lần bấm sai",
+    "Đổi phông nền",
+    "Đếm thời gian"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Làm cờ báo cho Bạn Anh biết đã có thẻ đúng được bấm\nThẻ đúng đặt đã đúng = 1, Bạn Anh đợi cờ này.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Bạn Anh dùng khối nào để đợi em bấm đúng hình?",
+   "o": [
+    "wait (1) seconds",
+    "wait until <(đã đúng) = [1]>",
+    "repeat (1)",
+    "forever"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. wait until <(đã đúng) = [1]>\nĐợi đến khi cờ đã đúng bằng 1.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Vì sao thẻ chỉ cộng điểm khi đã đúng = 0?",
+   "o": [
+    "Để Bạn Anh nói to hơn",
+    "Để bấm đúng 2 lần trong một lượt cũng chỉ được 1 điểm",
+    "Để thẻ đổi hình",
+    "Để hết giờ"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Để bấm đúng 2 lần trong một lượt cũng chỉ được 1 điểm\nTránh cộng điểm nhiều lần.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Bấm hình con chó khi Bạn Anh nói “Click the dog” mà vẫn báo sai. Lỗi có thể là gì?",
+   "o": [
+    "Danh sách có 4 mục",
+    "Bạn Anh quên khối show",
+    "Thiếu nhạc nền",
+    "Thẻ dog vẫn so sánh với chữ cat"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Thẻ dog vẫn so sánh với chữ cat\nNhân bản xong phải sửa chữ trong khối =.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Bạn Anh nói “Click the ” mà không có từ. Lỗi có thể là gì?",
+   "o": [
+    "Thiếu khối say",
+    "Thiếu âm thanh",
+    "Thẻ chưa hiện",
+    "Danh sách Từ vựng đang rỗng"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Danh sách Từ vựng đang rỗng\nitem của danh sách rỗng cho kết quả trống.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

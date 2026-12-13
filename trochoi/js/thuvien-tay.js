@@ -113,7 +113,44 @@ when this sprite clicked | Khi bấm vào nhân vật
 show | Hiện nhân vật
 hide | Ẩn nhân vật
 go to x: y: | Đi tới vị trí x, y
-start sound | Phát âm thanh`) } }
+start sound | Phát âm thanh`) } },
+    { id: 'tv-latthe-scratch-dtk23-t2', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 2: Khởi động', nd: { cap: cap(`
+ask and wait | Hỏi và đợi trả lời
+answer | Câu trả lời
+pick random | Chọn số ngẫu nhiên
+set … to | Đặt biến bằng
+change … by | Thay đổi biến thêm
+repeat | Lặp lại`) } },
+    { id: 'tv-latthe-scratch-dtk23-t3', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 3: Khởi động', nd: { cap: cap(`
+when key pressed | Khi bấm phím
+change x by | Di chuyển ngang
+change y by | Di chuyển dọc
+forever | Lặp mãi mãi
+repeat until | Lặp cho đến khi
+touching | Chạm vào
+timer | Đồng hồ bấm giờ`) } },
+    { id: 'tv-latthe-scratch-dtk23-t4', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 4: Khởi động', nd: { cap: cap(`
+list | Danh sách
+add … to | Thêm vào danh sách
+item … of | Lấy mục thứ … của danh sách
+and | Và (cả hai cùng đúng)
+when this sprite clicked | Khi bấm vào nhân vật
+wait until | Đợi cho đến khi`) } },
+    { id: 'tv-latthe-scratch-dtk23-t5', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 5: Khởi động', nd: { cap: cap(`
+set drag mode draggable | Cho phép kéo thả
+mouse down | Chuột đang được bấm
+touching mouse-pointer | Chạm con trỏ chuột
+not | Không
+go to (nhân vật) | Đi tới nhân vật
+next costume | Trang phục tiếp theo
+broadcast and wait | Phát thông điệp và đợi`) } },
+    { id: 'tv-latthe-scratch-dtk23-t6', nhom: ['scratch'], ten: 'Dự án ĐT K23 – Tiết 6: Khởi động', nd: { cap: cap(`
+change Tổng sao by Điểm | Cộng điểm vào tổng sao
+play sound until done | Phát hết bài nhạc
+set volume | Chỉnh âm lượng
+forever | Lặp mãi mãi
+switch backdrop | Đổi phông nền
+broadcast | Phát thông điệp`) } }
   ],
   sapxep: [
     { id: 'tv-sapxep-cn3', nhom: ['cn3'], ten: 'Sử dụng đồ dùng điện', nd: { bai: [

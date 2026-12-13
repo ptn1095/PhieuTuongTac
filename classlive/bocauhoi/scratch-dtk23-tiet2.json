@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 2)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 2",
+   "body": "Trò chơi Toán \"Đố phép tính\"\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối nào dùng để chọn một số ngẫu nhiên từ 1 đến 50?",
+   "o": [
+    "set [a] to (50)",
+    "repeat (50)",
+    "pick random (1) to (50)",
+    "wait (50) seconds"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. pick random (1) to (50)\npick random (nhóm Operators) cho một số ngẫu nhiên.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Câu trả lời em gõ sau khối ask được cất vào khối nào?",
+   "o": [
+    "answer",
+    "join",
+    "Điểm",
+    "timer"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. answer\nKhối answer (nhóm Sensing) chứa câu trả lời vừa gõ.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Muốn tăng biến Điểm thêm 1, em dùng khối nào?",
+   "o": [
+    "show variable [Điểm]",
+    "say (Điểm)",
+    "set [Điểm] to (1)",
+    "change [Điểm] by (1)"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. change [Điểm] by (1)\nchange … by 1 cộng thêm 1 vào biến.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Biến giống với vật nào dưới đây?",
+   "o": [
+    "Bức tranh nền",
+    "Cái loa phát nhạc",
+    "Cái hộp có tên, cất một con số",
+    "Nút bấm"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Cái hộp có tên, cất một con số\nBiến là chiếc hộp có tên để cất giá trị.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Vì sao đầu trò chơi phải có khối set [Điểm] to (0)?",
+   "o": [
+    "Để phát tiếng Đúng",
+    "Để Bạn Toán hiện ra",
+    "Để hỏi câu đầu tiên",
+    "Để chơi lại thì điểm bắt đầu từ 0"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Để chơi lại thì điểm bắt đầu từ 0\nNếu không đặt lại, điểm lần chơi trước còn giữ nguyên.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Vì sao mỗi lần chơi Bạn Toán hỏi phép tính khác nhau?",
+   "o": [
+    "Vì có khối say",
+    "Vì a và b được chọn bằng pick random",
+    "Vì em bấm lá cờ",
+    "Vì có khối repeat"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Vì a và b được chọn bằng pick random\nSố ngẫu nhiên thay đổi mỗi lần chạy.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Điều kiện nào kiểm tra em trả lời đúng phép cộng?",
+   "o": [
+    "(answer) = ((a) + (b))",
+    "(a) = (b)",
+    "(Điểm) = (5)",
+    "(answer) = (a)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. (answer) = ((a) + (b))\nSo sánh câu trả lời với tổng a + b.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Khối repeat (5) trong kịch bản Bạn Toán có tác dụng gì?",
+   "o": [
+    "Chọn số 5",
+    "Hỏi 5 câu",
+    "Cộng 5 điểm",
+    "Đợi 5 giây"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Hỏi 5 câu\nLặp lại 5 lần phần hỏi và chấm.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Bạn Bình thấy máy hỏi đúng chữ “a + b = ?”. Bạn Bình đã làm sai gì?",
+   "o": [
+    "Gõ chữ a, b vào ô thay vì kéo khối biến",
+    "Quên âm thanh",
+    "Quên khối show",
+    "Quên khối repeat"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Gõ chữ a, b vào ô thay vì kéo khối biến\nPhải kéo khối biến a, b (hình tròn cam) vào khối join.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Bấm Về menu giữa chừng mà Bạn Toán vẫn hỏi. Cần thêm khối nào khi nhận “vào menu”?",
+   "o": [
+    "change [Điểm] by (1)",
+    "reset timer",
+    "stop [other scripts in sprite]",
+    "show"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. stop [other scripts in sprite]\nDừng các kịch bản khác của Bạn Toán rồi ẩn.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}

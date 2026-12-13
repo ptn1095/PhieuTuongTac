@@ -94,3 +94,463 @@ Câu 18 (Điền từ) [Biết]: Khối …… dùng để phát thông điệp,
 Đáp án: broadcast; when I receive
 Câu 19 (Điền từ) [Hiểu]: Màn hình môn học hiện ra khi sân khấu nhận thông điệp “môn Toán” và đổi …… sang Toán.
 Đáp án: phông nền | phong nen | backdrop
+Câu 20 (Trắc nghiệm) [Biết]: Khối nào dùng để chọn một số ngẫu nhiên từ 1 đến 50?
+A. wait (50) seconds
+*B. pick random (1) to (50)
+C. repeat (50)
+D. set [a] to (50)
+Giải thích: pick random (nhóm Operators) cho một số ngẫu nhiên.
+Câu 21 (Trắc nghiệm) [Biết]: Câu trả lời em gõ sau khối ask được cất vào khối nào?
+*A. answer
+B. timer
+C. Điểm
+D. join
+Giải thích: Khối answer (nhóm Sensing) chứa câu trả lời vừa gõ.
+Câu 22 (Trắc nghiệm) [Biết]: Muốn tăng biến Điểm thêm 1, em dùng khối nào?
+A. set [Điểm] to (1)
+*B. change [Điểm] by (1)
+C. show variable [Điểm]
+D. say (Điểm)
+Giải thích: change … by 1 cộng thêm 1 vào biến.
+Câu 23 (Trắc nghiệm) [Biết]: Biến giống với vật nào dưới đây?
+A. Nút bấm
+*B. Cái hộp có tên, cất một con số
+C. Bức tranh nền
+D. Cái loa phát nhạc
+Giải thích: Biến là chiếc hộp có tên để cất giá trị.
+Câu 24 (Trắc nghiệm) [Hiểu]: Vì sao đầu trò chơi phải có khối set [Điểm] to (0)?
+A. Để phát tiếng Đúng
+*B. Để chơi lại thì điểm bắt đầu từ 0
+C. Để Bạn Toán hiện ra
+D. Để hỏi câu đầu tiên
+Giải thích: Nếu không đặt lại, điểm lần chơi trước còn giữ nguyên.
+Câu 25 (Trắc nghiệm) [Hiểu]: Vì sao mỗi lần chơi Bạn Toán hỏi phép tính khác nhau?
+*A. Vì a và b được chọn bằng pick random
+B. Vì em bấm lá cờ
+C. Vì có khối repeat
+D. Vì có khối say
+Giải thích: Số ngẫu nhiên thay đổi mỗi lần chạy.
+Câu 26 (Trắc nghiệm) [Hiểu]: Điều kiện nào kiểm tra em trả lời đúng phép cộng?
+A. (answer) = (a)
+B. (a) = (b)
+*C. (answer) = ((a) + (b))
+D. (Điểm) = (5)
+Giải thích: So sánh câu trả lời với tổng a + b.
+Câu 27 (Trắc nghiệm) [Hiểu]: Khối repeat (5) trong kịch bản Bạn Toán có tác dụng gì?
+A. Đợi 5 giây
+B. Chọn số 5
+*C. Hỏi 5 câu
+D. Cộng 5 điểm
+Giải thích: Lặp lại 5 lần phần hỏi và chấm.
+Câu 28 (Trắc nghiệm) [Vận dụng]: Bạn Bình thấy máy hỏi đúng chữ “a + b = ?”. Bạn Bình đã làm sai gì?
+*A. Gõ chữ a, b vào ô thay vì kéo khối biến
+B. Quên âm thanh
+C. Quên khối show
+D. Quên khối repeat
+Giải thích: Phải kéo khối biến a, b (hình tròn cam) vào khối join.
+Câu 29 (Trắc nghiệm) [Vận dụng]: Bấm Về menu giữa chừng mà Bạn Toán vẫn hỏi. Cần thêm khối nào khi nhận “vào menu”?
+A. change [Điểm] by (1)
+B. show
+*C. stop [other scripts in sprite]
+D. reset timer
+Giải thích: Dừng các kịch bản khác của Bạn Toán rồi ẩn.
+Câu 30 (Trắc nghiệm) [Vận dụng]: Muốn đổi thành phép trừ không ra số âm, em chọn a và b thế nào?
+*A. a từ 20 đến 50, b từ 1 đến 20
+B. a từ 1 đến 50, b từ 1 đến 50
+C. a từ 1 đến 20, b từ 20 đến 50
+D. a và b đều bằng 0
+Giải thích: a luôn lớn hơn hoặc bằng b thì a – b không âm.
+Câu 31 (Trắc nghiệm) [Biết]: Khối if … then … else thuộc nhóm lệnh nào?
+A. Looks (Hiển thị)
+*B. Control (Điều khiển)
+C. Sound (Âm thanh)
+D. Motion (Chuyển động)
+Giải thích: if else nằm trong nhóm Control màu vàng cam.
+Câu 32 (Đúng/Sai) [Hiểu]: Biến Điểm nên tạo “For all sprites” để các môn khác dùng chung.
+Đáp án: Đúng
+Câu 33 (Đúng/Sai) [Hiểu]: Khối answer có hình lục giác.
+Đáp án: Sai
+Câu 34 (Đúng/Sai) [Hiểu]: Khối join dùng để nối hai đoạn chữ với nhau.
+Đáp án: Đúng
+Câu 35 (Đúng/Sai) [Hiểu]: Cho các nhận định về trò chơi Toán:
+a) Bạn Toán hỏi 5 phép cộng. (Đ)
+b) Số a, b được chọn từ 1 đến 50. (Đ)
+c) Trả lời sai thì điểm bị trừ 1. (S)
+d) Hết 5 câu Bạn Toán báo số điểm. (Đ)
+Câu 36 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+pick random = Chọn số ngẫu nhiên
+ask and wait = Hỏi và đợi trả lời
+set … to = Đặt biến bằng một giá trị
+change … by = Thay đổi biến thêm một lượng
+Câu 37 (Điền từ) [Biết]: Khối …… cất một con số có tên, khối …… dùng để hỏi và đợi em trả lời.
+Đáp án: biến | bien | variable; ask | ask and wait
+Câu 38 (Điền từ) [Biết]: Câu trả lời em gõ được cất trong khối ……
+Đáp án: answer
+Câu 39 (Trắc nghiệm) [Biết]: Muốn giỏ đi sang trái khi bấm phím mũi tên trái, em dùng khối nào?
+A. turn 20 degrees
+B. change x by (20)
+*C. change x by (-20)
+D. change y by (-20)
+Giải thích: x giảm thì nhân vật sang trái.
+Câu 40 (Trắc nghiệm) [Biết]: Khối nào làm từ rơi xuống từng chút?
+A. change y by (3)
+B. change x by (-3)
+*C. change y by (-3)
+D. go to x: 0 y: 120
+Giải thích: y giảm thì nhân vật đi xuống.
+Câu 41 (Trắc nghiệm) [Biết]: Khối touching (Giỏ)? thuộc nhóm lệnh nào?
+A. Looks (Hiển thị)
+B. Events (Sự kiện)
+C. Motion (Chuyển động)
+*D. Sensing (Cảm biến)
+Giải thích: touching nằm trong nhóm Sensing màu xanh nhạt.
+Câu 42 (Trắc nghiệm) [Biết]: Khối nào đặt đồng hồ bấm giờ về 0?
+*A. reset timer
+B. stop all
+C. wait (0) seconds
+D. timer
+Giải thích: reset timer đưa đồng hồ về 0.
+Câu 43 (Trắc nghiệm) [Hiểu]: Khối repeat until <(y position) < (-160)> lặp đến khi nào?
+*A. Đến khi từ xuống gần đáy sân khấu
+B. Đến khi từ lên tới đỉnh
+C. Lặp mãi mãi
+D. Lặp đúng 160 lần
+Giải thích: Dừng khi y nhỏ hơn -160, tức là gần đáy.
+Câu 44 (Trắc nghiệm) [Hiểu]: Vì sao mỗi lần rơi từ xuất hiện ở chỗ khác nhau?
+*A. Vì x được chọn bằng pick random -200 đến 200
+B. Vì có timer
+C. Vì giỏ di chuyển
+D. Vì có khối forever
+Giải thích: Vị trí x ngẫu nhiên.
+Câu 45 (Trắc nghiệm) [Hiểu]: Sau khi chạm giỏ, vì sao từ đi tới y = -170?
+*A. Để thoát vòng lặp rơi và rơi từ mới
+B. Để giỏ di chuyển
+C. Để cộng thêm điểm
+D. Để từ biến mất mãi mãi
+Giải thích: y = -170 < -160 nên vòng repeat until dừng, forever đưa từ lên lại.
+Câu 46 (Trắc nghiệm) [Hiểu]: Giỏ dùng khối nào để đợi đủ 30 giây?
+A. repeat (30)
+B. forever
+C. wait (3) seconds
+*D. wait until <(timer) > (30)>
+Giải thích: Đợi đến khi đồng hồ lớn hơn 30.
+Câu 47 (Trắc nghiệm) [Vận dụng]: Hứng một từ mà được rất nhiều điểm. Bạn quên khối nào?
+*A. go to x: (0) y: (-170) sau khi cộng điểm
+B. show
+C. reset timer
+D. change y by (-3)
+Giải thích: Không đưa từ xuống thì nó còn chạm giỏ nhiều lần.
+Câu 48 (Trắc nghiệm) [Vận dụng]: Hết giờ mà từ vẫn rơi. Bạn còn thiếu gì?
+A. Khối reset timer ở Từ đúng
+B. Âm thanh Đúng
+C. Khối show ở Giỏ
+*D. Kịch bản when I receive [hết giờ] → stop other scripts, hide ở Từ đúng/Từ sai
+Giải thích: Từ cần nhận thông điệp hết giờ để dừng.
+Câu 49 (Trắc nghiệm) [Vận dụng]: Vì sao Từ sai cần khối if <(Điểm) > (0)> trước khi trừ điểm?
+A. Để từ rơi nhanh hơn
+B. Để giỏ đi nhanh
+C. Để từ đổi trang phục
+*D. Để điểm không bị âm
+Giải thích: Chỉ trừ khi còn điểm.
+Câu 50 (Trắc nghiệm) [Biết]: Trên sân khấu Scratch, đáy sân khấu có y bằng bao nhiêu?
+A. -240
+*B. -180
+C. 180
+D. 0
+Giải thích: Sân khấu có y từ -180 (đáy) đến 180 (đỉnh).
+Câu 51 (Đúng/Sai) [Hiểu]: change x by 20 làm nhân vật đi sang phải.
+Đáp án: Đúng
+Câu 52 (Đúng/Sai) [Hiểu]: Khối forever chỉ lặp đúng 10 lần.
+Đáp án: Sai
+Câu 53 (Đúng/Sai) [Hiểu]: Khối timer tự đếm số giây từ lúc đặt lại.
+Đáp án: Đúng
+Câu 54 (Đúng/Sai) [Hiểu]: Cho các nhận định về trò chơi Tiếng Việt:
+a) Hứng từ đúng được cộng 1 điểm. (Đ)
+b) Hứng từ sai được cộng 2 điểm. (S)
+c) Trò chơi dừng sau 30 giây. (Đ)
+d) Giỏ điều khiển bằng phím mũi tên lên, xuống. (S)
+Câu 55 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+change x by = Di chuyển ngang
+change y by = Di chuyển dọc
+repeat until = Lặp cho đến khi
+touching = Chạm vào
+Câu 56 (Điền từ) [Biết]: Muốn nhân vật đi xuống, em dùng khối change …… by -3.
+Đáp án: y
+Câu 57 (Điền từ) [Biết]: Khối …… đặt đồng hồ bấm giờ về 0.
+Đáp án: reset timer
+Câu 58 (Trắc nghiệm) [Biết]: Danh sách (list) trong Scratch dùng để làm gì?
+A. Phát nhạc
+*B. Cất nhiều mục, mỗi mục có số thứ tự
+C. Di chuyển nhân vật
+D. Đổi phông nền
+Giải thích: List cất nhiều giá trị theo thứ tự.
+Câu 59 (Trắc nghiệm) [Biết]: Khối nào lấy mục thứ mấy trong danh sách Từ vựng?
+A. join
+*B. item ( ) of [Từ vựng]
+C. add [ ] to [Từ vựng]
+D. set [từ cần tìm] to ( )
+Giải thích: item … of lấy mục theo số thứ tự.
+Câu 60 (Trắc nghiệm) [Biết]: Khối and cho kết quả Đúng khi nào?
+A. Khi cả hai cùng sai
+*B. Khi cả hai điều kiện cùng đúng
+C. Khi một điều kiện đúng
+D. Luôn luôn đúng
+Giải thích: and: cả hai phải đúng.
+Câu 61 (Trắc nghiệm) [Biết]: Khối when this sprite clicked chạy khi nào?
+A. Khi bấm lá cờ
+B. Khi bấm phím cách
+*C. Khi em bấm vào nhân vật đó
+D. Khi nhận thông điệp
+Giải thích: Sự kiện bấm vào nhân vật.
+Câu 62 (Trắc nghiệm) [Hiểu]: Danh sách Từ vựng có 4 mục. Muốn lấy ngẫu nhiên một từ, ô số trong item nên đặt gì?
+A. pick random (1) to (10)
+B. 4
+C. 0
+*D. pick random (1) to (4)
+Giải thích: Chọn ngẫu nhiên từ 1 đến 4.
+Câu 63 (Trắc nghiệm) [Hiểu]: Biến “đã đúng” dùng để làm gì?
+*A. Làm cờ báo cho Bạn Anh biết đã có thẻ đúng được bấm
+B. Đổi phông nền
+C. Đếm thời gian
+D. Đếm số lần bấm sai
+Giải thích: Thẻ đúng đặt đã đúng = 1, Bạn Anh đợi cờ này.
+Câu 64 (Trắc nghiệm) [Hiểu]: Bạn Anh dùng khối nào để đợi em bấm đúng hình?
+A. forever
+B. wait (1) seconds
+*C. wait until <(đã đúng) = [1]>
+D. repeat (1)
+Giải thích: Đợi đến khi cờ đã đúng bằng 1.
+Câu 65 (Trắc nghiệm) [Hiểu]: Vì sao thẻ chỉ cộng điểm khi đã đúng = 0?
+A. Để hết giờ
+B. Để Bạn Anh nói to hơn
+*C. Để bấm đúng 2 lần trong một lượt cũng chỉ được 1 điểm
+D. Để thẻ đổi hình
+Giải thích: Tránh cộng điểm nhiều lần.
+Câu 66 (Trắc nghiệm) [Vận dụng]: Bấm hình con chó khi Bạn Anh nói “Click the dog” mà vẫn báo sai. Lỗi có thể là gì?
+*A. Thẻ dog vẫn so sánh với chữ cat
+B. Bạn Anh quên khối show
+C. Thiếu nhạc nền
+D. Danh sách có 4 mục
+Giải thích: Nhân bản xong phải sửa chữ trong khối =.
+Câu 67 (Trắc nghiệm) [Vận dụng]: Bạn Anh nói “Click the ” mà không có từ. Lỗi có thể là gì?
+A. Thiếu âm thanh
+B. Thẻ chưa hiện
+*C. Danh sách Từ vựng đang rỗng
+D. Thiếu khối say
+Giải thích: item của danh sách rỗng cho kết quả trống.
+Câu 68 (Trắc nghiệm) [Vận dụng]: Muốn thêm từ “fish” vào trò chơi, em cần làm gì?
+A. Xoá Bạn Anh
+*B. Thêm mục fish vào danh sách, thêm Thẻ fish, sửa pick random 1 to 5
+C. Chỉ thêm âm thanh
+D. Chỉ đổi phông nền
+Giải thích: Cần thêm cả mục, thẻ và sửa số ngẫu nhiên.
+Câu 69 (Trắc nghiệm) [Biết]: Khối danh sách có màu gì?
+A. Vàng
+B. Tím
+C. Xanh dương
+*D. Đỏ cam đậm (cuối nhóm Variables)
+Giải thích: Khối list có màu đỏ cam đậm.
+Câu 70 (Đúng/Sai) [Hiểu]: Mỗi mục trong danh sách có một số thứ tự.
+Đáp án: Đúng
+Câu 71 (Đúng/Sai) [Hiểu]: Khối and đúng khi chỉ một điều kiện đúng.
+Đáp án: Sai
+Câu 72 (Đúng/Sai) [Hiểu]: Một nhân vật có thể đổi biến để nhân vật khác biết.
+Đáp án: Đúng
+Câu 73 (Đúng/Sai) [Hiểu]: Cho các nhận định về trò chơi Tiếng Anh:
+a) Bạn Anh nói 5 lượt. (Đ)
+b) Từ cần tìm lấy ngẫu nhiên trong danh sách. (Đ)
+c) Bấm sai hình thì được 1 điểm. (S)
+d) Hết 5 lượt Bạn Anh báo điểm. (Đ)
+Câu 74 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+item … of = Lấy mục trong danh sách
+add … to = Thêm mục vào danh sách
+and = Cả hai cùng đúng
+when this sprite clicked = Khi bấm vào nhân vật
+Câu 75 (Điền từ) [Biết]: Khối …… dùng để lấy một mục trong danh sách.
+Đáp án: item | item of
+Câu 76 (Điền từ) [Biết]: Điều kiện …… chỉ đúng khi cả hai điều kiện cùng đúng.
+Đáp án: and | và
+Câu 77 (Trắc nghiệm) [Biết]: Khối nào cho phép kéo thả nhân vật khi chơi toàn màn hình?
+A. go to (random position)
+*B. set drag mode [draggable]
+C. show
+D. next costume
+Giải thích: set drag mode draggable cho phép kéo.
+Câu 78 (Trắc nghiệm) [Biết]: Khối <mouse down?> cho biết điều gì?
+*A. Chuột đang được bấm
+B. Đã bấm lá cờ
+C. Chuột ở góc trái
+D. Chuột đang chạm nhân vật
+Giải thích: mouse down? đúng khi đang giữ nút chuột.
+Câu 79 (Trắc nghiệm) [Biết]: Khối next costume làm gì?
+A. Phát thông điệp
+B. Đổi phông nền
+*C. Chuyển nhân vật sang trang phục tiếp theo
+D. Ẩn nhân vật
+Giải thích: next costume đổi sang trang phục kế tiếp.
+Câu 80 (Trắc nghiệm) [Biết]: Khối go to (Đích 1) làm gì?
+A. Ẩn Đích 1
+B. Xoá Đích 1
+C. Đổi tên thành Đích 1
+*D. Đưa nhân vật tới chỗ của Đích 1
+Giải thích: go to (nhân vật) đi tới vị trí nhân vật đó.
+Câu 81 (Trắc nghiệm) [Hiểu]: Làm sao biết em vừa thả thẻ xuống?
+*A. Đợi chuột bấm trên thẻ, rồi đợi đến khi không còn bấm chuột
+B. Đợi 2 giây
+C. Bấm lá cờ
+D. Khi thẻ đổi màu
+Giải thích: Thả chuột tức là not mouse down.
+Câu 82 (Trắc nghiệm) [Hiểu]: Thả thẻ sai ô thì thẻ làm gì?
+*A. Phát tiếng Sai và về chỗ cũ
+B. Biến mất
+C. Được 1 điểm
+D. Đổi trang phục
+Giải thích: Thẻ quay về chỗ ban đầu để thử lại.
+Câu 83 (Trắc nghiệm) [Hiểu]: Vì sao sau khi thả đúng, thẻ chạy stop [this script]?
+A. Để ẩn thẻ
+B. Để dừng cả trò chơi
+C. Để sang màn 2 ngay
+*D. Để thẻ nằm yên trong ô, không kéo nữa
+Giải thích: Dừng vòng lặp kéo thả của thẻ đó.
+Câu 84 (Trắc nghiệm) [Hiểu]: Bạn Tin biết xong màn 1 nhờ khối nào?
+*A. wait until <(Điểm) = [4]>
+B. next costume
+C. wait (4) seconds
+D. repeat (4)
+Giải thích: Đủ 4 thẻ đúng thì Điểm = 4.
+Câu 85 (Trắc nghiệm) [Vận dụng]: Thả Thẻ 2 đúng ô mà vẫn về chỗ cũ. Lỗi có thể là gì?
+A. Thiếu khối show ở Bạn Tin
+B. Điểm chưa đặt về 0
+*C. Thẻ 2 vẫn kiểm tra touching (Đích 1)
+D. Thiếu nhạc nền
+Giải thích: Nhân bản xong phải sửa tên Đích.
+Câu 86 (Trắc nghiệm) [Vận dụng]: Sang màn 2 mà thẻ vẫn ghi chữ màn 1. Thiếu gì?
+A. stop this script
+*B. when I receive [màn 2] → next costume
+C. set drag mode
+D. reset timer
+Giải thích: Thẻ phải đổi trang phục khi nhận màn 2.
+Câu 87 (Trắc nghiệm) [Vận dụng]: Ở màn 2, thẻ “Phát thông điệp” phải thả vào ô dưới khối lệnh nào?
+A. switch backdrop to
+B. hide
+*C. broadcast
+D. when flag clicked
+Giải thích: broadcast = phát thông điệp.
+Câu 88 (Trắc nghiệm) [Biết]: Khối <not < >> cho kết quả gì?
+*A. Đảo ngược điều kiện: đúng thành sai, sai thành đúng
+B. Cộng hai số
+C. Nối chữ
+D. Luôn đúng
+Giải thích: not đảo điều kiện.
+Câu 89 (Đúng/Sai) [Hiểu]: Một nhân vật có thể có nhiều trang phục.
+Đáp án: Đúng
+Câu 90 (Đúng/Sai) [Hiểu]: Khối broadcast and wait đợi các nhân vật nhận thông điệp làm xong.
+Đáp án: Đúng
+Câu 91 (Đúng/Sai) [Hiểu]: Thẻ 1 ở màn 2 là một nhân vật mới.
+Đáp án: Sai
+Câu 92 (Đúng/Sai) [Hiểu]: Cho các nhận định về trò chơi Tin học:
+a) Màn 1 ghép tên bộ phận máy tính. (Đ)
+b) Màn 2 ghép ý nghĩa với khối lệnh. (Đ)
+c) Thả sai ô vẫn được cộng điểm. (S)
+d) Đủ 8 điểm thì Bạn Tin báo điểm. (Đ)
+Câu 93 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+broadcast = Phát thông điệp
+when flag clicked = Khi bấm lá cờ xanh
+hide = Ẩn nhân vật
+switch backdrop to = Đổi phông nền
+Câu 94 (Điền từ) [Biết]: Khối …… chuyển nhân vật sang trang phục tiếp theo.
+Đáp án: next costume
+Câu 95 (Điền từ) [Biết]: Khối set drag mode …… cho phép kéo thả nhân vật.
+Đáp án: draggable
+Câu 96 (Trắc nghiệm) [Biết]: Khối nào cộng điểm của môn vừa chơi vào Tổng sao?
+*A. change [Tổng sao] by (Điểm)
+B. show variable [Tổng sao]
+C. set [Tổng sao] to (Điểm)
+D. set [Điểm] to (0)
+Giải thích: change … by Điểm cộng dồn.
+Câu 97 (Trắc nghiệm) [Biết]: Khối nào phát hết bài nhạc rồi mới chạy khối tiếp theo?
+A. set volume to 40 %
+B. start sound (Nhạc nền)
+*C. play sound (Nhạc nền) until done
+D. stop all sounds
+Giải thích: until done đợi phát xong.
+Câu 98 (Trắc nghiệm) [Biết]: Muốn nhạc nền lặp lại mãi, em đặt khối phát nhạc vào khối nào?
+A. wait until
+*B. forever
+C. repeat (1)
+D. if then
+Giải thích: forever lặp mãi mãi.
+Câu 99 (Trắc nghiệm) [Biết]: Khối set volume to (40) % làm gì?
+A. Đợi 40 giây
+*B. Đặt âm lượng bằng 40%
+C. Cộng 40 điểm
+D. Phát 40 bài nhạc
+Giải thích: Chỉnh âm lượng.
+Câu 100 (Trắc nghiệm) [Hiểu]: Biến Điểm và Tổng sao khác nhau thế nào?
+A. Tổng sao chỉ của môn Toán
+B. Hai biến giống hệt nhau
+C. Điểm cộng dồn, Tổng sao đặt về 0 mỗi môn
+*D. Điểm của từng môn, Tổng sao cộng dồn cả 4 môn
+Giải thích: Điểm đặt lại mỗi môn; Tổng sao chỉ đặt lại khi bấm lá cờ.
+Câu 101 (Trắc nghiệm) [Hiểu]: Tổng sao được đặt về 0 khi nào?
+A. Khi chọn môn
+B. Khi trả lời sai
+C. Khi về menu
+*D. Khi bấm lá cờ xanh
+Giải thích: Linh vật đặt Tổng sao = 0 khi bấm lá cờ.
+Câu 102 (Trắc nghiệm) [Hiểu]: Nút Kết thúc phát thông điệp “chọn môn” trước để làm gì?
+*A. Để các nút và linh vật ẩn, nút Về menu hiện
+B. Để phát nhạc
+C. Để đổi phông Toán
+D. Để cộng điểm
+Giải thích: Dùng lại thông điệp chọn môn như các nút môn.
+Câu 103 (Trắc nghiệm) [Hiểu]: Vì sao linh vật cần wait 0.2 seconds khi nhận “kết thúc”?
+*A. Đợi linh vật ẩn xong (do chọn môn) rồi mới hiện lại
+B. Để đổi phông
+C. Để nhạc to hơn
+D. Để cộng điểm
+Giải thích: Tránh bị khối hide làm ẩn lại.
+Câu 104 (Trắc nghiệm) [Vận dụng]: Chơi xong Toán mà Tổng sao không tăng. Lỗi có thể là gì?
+A. Quên nhạc nền
+B. Quên nút Kết thúc
+*C. Quên thêm change [Tổng sao] by (Điểm) vào cuối kịch bản Bạn Toán
+D. Quên phông Kết thúc
+Giải thích: Mỗi trò chơi cần cộng điểm vào Tổng sao.
+Câu 105 (Trắc nghiệm) [Vận dụng]: Nhạc nền bị chồng lên nhau rất ồn. Bạn đã dùng sai khối nào?
+A. Dùng forever
+*B. Dùng start sound thay cho play sound until done trong forever
+C. Dùng switch backdrop
+D. Dùng set volume
+Giải thích: start sound không đợi nên phát chồng.
+Câu 106 (Trắc nghiệm) [Vận dụng]: Câu linh vật nói ở màn Hoàn thành ghép bằng khối nào?
+A. touching
+B. item of
+*C. join
+D. pick random
+Giải thích: join nối chữ với biến Tổng sao.
+Câu 107 (Trắc nghiệm) [Biết]: Một game hoàn chỉnh thường có những phần nào?
+A. Chỉ có một nhân vật
+*B. Màn chờ, menu, trò chơi, điểm, âm thanh, kết thúc
+C. Chỉ có nhạc
+D. Chỉ có phông nền
+Giải thích: Đó là các phần của game Bé vui học 4 môn.
+Câu 108 (Đúng/Sai) [Hiểu]: Tổng sao nên tạo “For all sprites”.
+Đáp án: Đúng
+Câu 109 (Đúng/Sai) [Hiểu]: play sound until done phát xong mới chạy tiếp.
+Đáp án: Đúng
+Câu 110 (Đúng/Sai) [Hiểu]: Nút Kết thúc hiện ở màn hình chờ.
+Đáp án: Sai
+Câu 111 (Đúng/Sai) [Hiểu]: Cho các nhận định về game hoàn chỉnh:
+a) Nhạc nền phát ở Sân khấu. (Đ)
+b) Nút Kết thúc phát thông điệp kết thúc. (Đ)
+c) Tổng sao hiện khi đang chơi môn Toán. (S)
+d) Linh vật báo số sao ở màn Hoàn thành. (Đ)
+Câu 112 (Ghép cặp) [Biết]: Ghép mỗi khối lệnh với tác dụng của nó.
+change [Tổng sao] by (Điểm) = Cộng điểm vào Tổng sao
+play sound until done = Phát hết bài nhạc
+set volume to = Chỉnh âm lượng
+switch backdrop to [Kết thúc] = Đổi phông Kết thúc
+Câu 113 (Điền từ) [Biết]: Biến …… cộng dồn điểm của cả 4 môn.
+Đáp án: Tổng sao | tong sao
+Câu 114 (Điền từ) [Biết]: Nhạc nền dùng khối play sound …… trong forever.
+Đáp án: until done

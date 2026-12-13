@@ -1,0 +1,150 @@
+{
+ "title": "Scratch – Dự án môn học ĐT K23 (Tiết 6)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Dự án môn học ĐT K23 – Tiết 6",
+   "body": "Hoàn thiện game và trình bày sản phẩm\n10 câu trắc nghiệm"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Khối nào cộng điểm của môn vừa chơi vào Tổng sao?",
+   "o": [
+    "change [Tổng sao] by (Điểm)",
+    "set [Điểm] to (0)",
+    "show variable [Tổng sao]",
+    "set [Tổng sao] to (Điểm)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. change [Tổng sao] by (Điểm)\nchange … by Điểm cộng dồn.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Khối nào phát hết bài nhạc rồi mới chạy khối tiếp theo?",
+   "o": [
+    "play sound (Nhạc nền) until done",
+    "set volume to 40 %",
+    "stop all sounds",
+    "start sound (Nhạc nền)"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. play sound (Nhạc nền) until done\nuntil done đợi phát xong.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Muốn nhạc nền lặp lại mãi, em đặt khối phát nhạc vào khối nào?",
+   "o": [
+    "forever",
+    "repeat (1)",
+    "if then",
+    "wait until"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. forever\nforever lặp mãi mãi.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Khối set volume to (40) % làm gì?",
+   "o": [
+    "Đặt âm lượng bằng 40%",
+    "Cộng 40 điểm",
+    "Đợi 40 giây",
+    "Phát 40 bài nhạc"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Đặt âm lượng bằng 40%\nChỉnh âm lượng.",
+   "points": 10,
+   "time": 30
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Biến Điểm và Tổng sao khác nhau thế nào?",
+   "o": [
+    "Điểm của từng môn, Tổng sao cộng dồn cả 4 môn",
+    "Điểm cộng dồn, Tổng sao đặt về 0 mỗi môn",
+    "Tổng sao chỉ của môn Toán",
+    "Hai biến giống hệt nhau"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Điểm của từng môn, Tổng sao cộng dồn cả 4 môn\nĐiểm đặt lại mỗi môn; Tổng sao chỉ đặt lại khi bấm lá cờ.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Tổng sao được đặt về 0 khi nào?",
+   "o": [
+    "Khi bấm lá cờ xanh",
+    "Khi chọn môn",
+    "Khi về menu",
+    "Khi trả lời sai"
+   ],
+   "a": 0,
+   "why": "Đáp án đúng: A. Khi bấm lá cờ xanh\nLinh vật đặt Tổng sao = 0 khi bấm lá cờ.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Nút Kết thúc phát thông điệp “chọn môn” trước để làm gì?",
+   "o": [
+    "Để phát nhạc",
+    "Để cộng điểm",
+    "Để các nút và linh vật ẩn, nút Về menu hiện",
+    "Để đổi phông Toán"
+   ],
+   "a": 2,
+   "why": "Đáp án đúng: C. Để các nút và linh vật ẩn, nút Về menu hiện\nDùng lại thông điệp chọn môn như các nút môn.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Vì sao linh vật cần wait 0.2 seconds khi nhận “kết thúc”?",
+   "o": [
+    "Để nhạc to hơn",
+    "Đợi linh vật ẩn xong (do chọn môn) rồi mới hiện lại",
+    "Để đổi phông",
+    "Để cộng điểm"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Đợi linh vật ẩn xong (do chọn môn) rồi mới hiện lại\nTránh bị khối hide làm ẩn lại.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Chơi xong Toán mà Tổng sao không tăng. Lỗi có thể là gì?",
+   "o": [
+    "Quên phông Kết thúc",
+    "Quên nhạc nền",
+    "Quên nút Kết thúc",
+    "Quên thêm change [Tổng sao] by (Điểm) vào cuối kịch bản Bạn Toán"
+   ],
+   "a": 3,
+   "why": "Đáp án đúng: D. Quên thêm change [Tổng sao] by (Điểm) vào cuối kịch bản Bạn Toán\nMỗi trò chơi cần cộng điểm vào Tổng sao.",
+   "points": 10,
+   "time": 45
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Nhạc nền bị chồng lên nhau rất ồn. Bạn đã dùng sai khối nào?",
+   "o": [
+    "Dùng set volume",
+    "Dùng start sound thay cho play sound until done trong forever",
+    "Dùng forever",
+    "Dùng switch backdrop"
+   ],
+   "a": 1,
+   "why": "Đáp án đúng: B. Dùng start sound thay cho play sound until done trong forever\nstart sound không đợi nên phát chồng.",
+   "points": 10,
+   "time": 45
+  }
+ ]
+}
