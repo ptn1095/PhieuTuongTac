@@ -1,6 +1,171 @@
 [
   {
     "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Tọa độ sân khấu và lệnh chuyển động",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 58,
+    "phut": 30,
+    "link": "phieu/scratch-toa-do-san-khau-phieu/",
+    "ma": "Tin - Tọa độ sân khấu và lệnh chuyển động",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Video Sensing (Cảm biến video)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 33,
+    "phut": 20,
+    "link": "phieu/scratch-nhom-lenh-video-sensing-phieu/",
+    "ma": "Tin - Nhóm lệnh Video Sensing (Cảm biến video)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Sound (Âm thanh)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 35,
+    "phut": 20,
+    "link": "phieu/scratch-nhom-lenh-sound-phieu/",
+    "ma": "Tin - Nhóm lệnh Sound (Âm thanh)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Sensing (Cảm biến)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 27,
+    "phut": 15,
+    "link": "phieu/scratch-nhom-lenh-sensing-phieu/",
+    "ma": "Tin - Nhóm lệnh Sensing (Cảm biến)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Operators (Phép toán)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 45,
+    "phut": 25,
+    "link": "phieu/scratch-nhom-lenh-operators-phieu/",
+    "ma": "Tin - Nhóm lệnh Operators (Phép toán)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh My Blocks (Khối tự tạo)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 28,
+    "phut": 15,
+    "link": "phieu/scratch-nhom-lenh-my-blocks-phieu/",
+    "ma": "Tin - Nhóm lệnh My Blocks (Khối tự tạo)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Music (Âm nhạc)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 43,
+    "phut": 25,
+    "link": "phieu/scratch-nhom-lenh-music-phieu/",
+    "ma": "Tin - Nhóm lệnh Music (Âm nhạc)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Motion (Chuyển động)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 51,
+    "phut": 30,
+    "link": "phieu/scratch-nhom-lenh-motion-phieu/",
+    "ma": "Tin - Nhóm lệnh Motion (Chuyển động)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Looks (Hiển thị)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 43,
+    "phut": 25,
+    "link": "phieu/scratch-nhom-lenh-looks-phieu/",
+    "ma": "Tin - Nhóm lệnh Looks (Hiển thị)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Events (Sự kiện)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 28,
+    "phut": 15,
+    "link": "phieu/scratch-nhom-lenh-events-phieu/",
+    "ma": "Tin - Nhóm lệnh Events (Sự kiện)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
+    "ten": "Nhóm lệnh Control (Điều khiển)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-13",
+    "soCau": 28,
+    "phut": 15,
+    "link": "phieu/scratch-nhom-lenh-control-phieu/",
+    "ma": "Tin - Nhóm lệnh Control (Điều khiển)",
+    "chuaGiao": true
+  },
+  {
+    "khoi": "doi-tuyen",
     "mon": "Scratch – Dự án môn học ĐT K23",
     "ten": "Dự án môn học ĐT K23 – Tiết 1: Màn hình chờ và menu",
     "lop": [

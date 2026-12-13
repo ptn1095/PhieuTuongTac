@@ -114,6 +114,17 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTo
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
 |---|---|---|---|---|---|---|
+| Đội tuyển Tin học | Tin học – Scratch | Tọa độ sân khấu và lệnh chuyển động | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-toa-do-san-khau-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Video Sensing (Cảm biến video) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-video-sensing-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Sound (Âm thanh) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-sound-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Sensing (Cảm biến) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-sensing-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Operators (Phép toán) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-operators-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh My Blocks (Khối tự tạo) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-my-blocks-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Music (Âm nhạc) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-music-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Motion (Chuyển động) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-motion-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Looks (Hiển thị) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-looks-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Events (Sự kiện) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-events-phieu/) |
+| Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Control (Điều khiển) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-control-phieu/) |
 | Đội tuyển Tin học | Scratch – Dự án môn học ĐT K23 | Dự án môn học ĐT K23 – Tiết 1: Màn hình chờ và menu | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-dt-k23-t1-man-hinh-cho/) |
 | Khối 3 | Công nghệ 3 | Kiểm tra cuối học kì I | 3A1, 3A2, 3A3, 3A4, 3A5, 3A6 | 10/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn3-kiem-tra-cuoi-hk1/) |
 | Khối 4 | Công nghệ 4 | Kiểm tra cuối học kì I | 4A1, 4A2, 4A3, 4A4, 4A5, 4A6 | 10/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/cn4-kiem-tra-cuoi-hk1/) |
