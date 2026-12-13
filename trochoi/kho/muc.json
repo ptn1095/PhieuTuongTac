@@ -67,7 +67,7 @@
    "cn4": 7,
    "cn5": 7,
    "tin3": 18,
-   "scratch": 39,
+   "scratch": 48,
    "tin4": 17,
    "tin5": 20,
    "tin6": 17,
@@ -81,7 +81,7 @@
    "cn4": 1,
    "cn5": 1,
    "tin3": 6,
-   "scratch": 10,
+   "scratch": 14,
    "tin4": 4,
    "tin5": 4,
    "tin6": 4,
@@ -95,7 +95,7 @@
    "cn4": 2,
    "cn5": 2,
    "tin3": 9,
-   "scratch": 15,
+   "scratch": 22,
    "tin4": 8,
    "tin5": 7,
    "tin6": 5,
@@ -115,21 +115,21 @@
    "tin7": 1,
    "tin8": 1,
    "tin9": 5,
-   "scratch": 3
+   "scratch": 5
   },
   "ochu": {
    "cn3": 2,
    "cn4": 1,
    "cn5": 1,
    "tin3": 6,
-   "scratch": 8,
+   "scratch": 16,
    "tin4": 6,
    "tin5": 6,
-   "tin6": 5,
-   "tin7": 6,
+   "tin6": 4,
+   "tin7": 4,
    "tin8": 4,
    "tin9": 2,
-   "minecraft": 3
+   "minecraft": 4
   },
   "sapxep": {
    "cn3": 1,
