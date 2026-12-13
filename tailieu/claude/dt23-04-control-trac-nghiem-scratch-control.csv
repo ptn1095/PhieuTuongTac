@@ -1,0 +1,21 @@
+﻿STT,Câu hỏi,Đáp án 1,Đáp án 2,Đáp án 3,Đáp án 4,Thời gian (giây),Đáp án đúng
+1,Khối lệnh wait 1 seconds có tác dụng gì?,Chương trình tạm dừng 1 giây,Nhân vật đi tới 1 bước,Lặp lại nhóm lệnh 1 lần,Nhân vật nói trong 1 giây,30,1
+2,Khối lệnh repeat 10 có tác dụng gì?,Chờ 10 giây,Nhân vật đi tới 10 bước,Lặp lại nhóm lệnh trong khung 10 lần,Lặp lại nhóm lệnh mãi mãi,30,3
+3,Khối lệnh forever lặp lại nhóm lệnh trong khung bao nhiêu lần?,1 lần,100 lần,Chờ mãi không chạy,Vô hạn lần,30,4
+4,"Theo tài liệu, muốn dừng vòng lặp forever, ta chỉ có thể dùng lệnh nào?",wait 1 seconds,stop this script,repeat 10,if … then,30,2
+5,"Với khối lệnh if … then, khi điều kiện là Đúng thì chuyện gì xảy ra?",Nhóm lệnh trong khung được chạy,Nhóm lệnh trong khung không chạy,Chương trình dừng hẳn,Nhóm lệnh được lặp mãi mãi,30,1
+6,"Với khối lệnh if … then … else, khi điều kiện là Sai thì chạy khung nào?",Khung trên (then),Không chạy khung nào,Khung dưới (else),Chạy cả hai khung,30,3
+7,"Mỗi lần chạy lệnh if … then … else, có bao nhiêu khung được chạy?",Cả hai khung,Chỉ một trong hai khung,Không có khung nào,Luôn luôn là khung trên,30,2
+8,Khối lệnh wait until <điều kiện> có tác dụng gì?,Chờ đúng 1 giây,Lặp lại cho đến khi hết giờ,Dừng hẳn chương trình,Tạm dừng cho đến khi điều kiện Đúng,30,4
+9,Khối lệnh repeat until <điều kiện> có tác dụng gì?,Lặp lại nhóm lệnh cho đến khi điều kiện Đúng thì dừng lặp,Chỉ lặp đúng 1 lần,"Lặp mãi mãi, không bao giờ dừng",Chờ đến khi điều kiện Đúng rồi chạy 1 lần,30,1
+10,"Trong vòng lặp repeat until, nếu điều kiện đang là Sai thì chuyện gì xảy ra?",Dừng lặp ngay,Không chạy lệnh nào cả,Vẫn tiếp tục lặp,"Chờ mãi, đứng yên",30,3
+11,Khối lệnh nào dưới đây KHÔNG phải là vòng lặp?,repeat 10,wait until,forever,repeat until,30,2
+12,Khối lệnh stop có ô thả xuống. Khi chọn all thì chuyện gì xảy ra?,Dừng toàn bộ chương trình Scratch,Chỉ dừng script chứa lệnh này,Dừng các script khác của nhân vật,Chỉ dừng nhân vật đang chọn,30,1
+13,"Khối lệnh stop, khi chọn this script từ danh sách thả xuống thì:",Dừng toàn bộ chương trình,Chỉ dừng script (chương trình) chứa lệnh này,Dừng tất cả script khác,Xóa nhân vật khỏi sân khấu,30,2
+14,Khối lệnh stop chọn other scripts in sprite: điều gì xảy ra?,Chỉ script này dừng,"Tất cả đều dừng, kể cả script này",Không có script nào dừng,"Các script khác của nhân vật dừng, script chứa lệnh này vẫn chạy",30,4
+15,Các lệnh dưới khối when I start as a clone được chạy khi nào?,Khi nháy vào cờ xanh,Khi nhân vật bị xóa,Khi bản sao (clone) được tạo ra,Khi nhấn phím Space,30,3
+16,Khối lệnh create clone of myself có tác dụng gì?,Tạo một bản sao của chính nhân vật đang chạy lệnh,Xóa nhân vật hiện tại,Tạo một nhân vật hoàn toàn mới,Đổi tên nhân vật,30,1
+17,Khối lệnh delete this clone có tác dụng gì?,Xóa nhân vật gốc,Xóa tất cả bản sao,Dừng toàn bộ chương trình,Xóa bản sao (clone) hiện tại,30,4
+18,"Trong khối create clone of, ô thả xuống cho phép làm gì?",Chỉ tạo bản sao của chính mình,Chọn tạo bản sao cho nhân vật khác trong danh sách,Chỉ tạo bản sao cho sân khấu,Chỉ dùng được cùng lệnh forever,30,2
+19,Chạy: repeat 3 { wait 2 seconds }. Tổng thời gian chờ là bao nhiêu?,2 giây,3 giây,5 giây,6 giây,30,4
+20,Vì sao không gắn được thêm lệnh nào phía dưới khối forever?,Vì forever lặp vô hạn nên không bao giờ chạy tới lệnh phía sau,Vì màn hình hết chỗ,Vì forever chỉ chạy 1 lần,Vì lệnh phía sau sẽ tự bị xóa,30,1

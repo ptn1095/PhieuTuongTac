@@ -1,0 +1,16 @@
+﻿STT,Câu hỏi,Đáp án 1,Đáp án 2,Đáp án 3,Đáp án 4,Thời gian (giây),Đáp án đúng
+1,Khối lệnh Make a Variable dùng để làm gì?,Xóa một biến,Hiện biến lên sân khấu,Tạo một biến nhớ mới,Gán giá trị cho biến,30,3
+2,Biến nhớ giống vật nào nhất?,"Chiếc hộp có dán nhãn tên, bên trong đựng một giá trị",Chiếc bút luôn viết một màu,Cánh cửa chỉ mở một lần,Cuốn sách nhiều trang,30,1
+3,"Khối bầu dục màu cam ghi tên m (không có chữ set, change) có tác dụng gì?",Gán giá trị cho biến m,Xóa biến m,Tạo biến m mới,Trả lại giá trị hiện tại của biến m,30,4
+4,Ô tích ☑ nằm cạnh khối biến m có tác dụng gì?,Xóa biến m,Đổi tên biến m,Bật/tắt hiển thị giá trị biến m trên sân khấu,Cộng thêm 1 vào m,30,3
+5,Khối set m to 0 làm gì?,Gán giá trị 0 cho biến m,Cộng thêm 0 vào m,Ẩn biến m,Xóa biến m,30,1
+6,Khối change m by 1 làm gì?,Gán m bằng 1,Cộng thêm 1 vào giá trị hiện tại của m,Đổi tên m thành 1,Xóa m sau 1 giây,30,2
+7,[ĐỐ VUI] Ban đầu m = 5. Chạy khối set m to 2. Giá trị m bây giờ là:,7,2,3,5,30,2
+8,[ĐỐ VUI] Ban đầu m = 0. Chạy change m by 3 rồi change m by -1. Giá trị m là:,1,3,2,4,30,3
+9,Khối lệnh show variable m có tác dụng gì?,Hiện số 1 trên sân khấu,Hiện tên nhân vật,Xóa biến m,Hiện giá trị biến m trên sân khấu,30,4
+10,Khối lệnh hide variable m có tác dụng gì?,Xóa biến m vĩnh viễn,"Ẩn ô giá trị biến m khỏi sân khấu, biến vẫn còn",Đặt m bằng 0,Hiện danh sách,30,2
+11,"[Ô THẢ XUỐNG] Khối set m ▾ to 0, muốn gán cho biến khác tên score thì em làm gì?",Nhấn mũi tên ▾ trong khối và chọn score,Gõ chữ score lên sân khấu,Kéo thêm một khối Make a Variable,Xóa biến m,30,1
+12,[ĐỐ MẸO] Có hai biến m và score. Khối nào làm score tăng thêm 1?,change m by 1,show variable score,change score by 1,hide variable score,30,3
+13,"[ĐỐ MẸO] Đầu trò chơi, muốn đưa biến score về 0 thì dùng khối nào?",change score by 0,hide variable score,show variable score,set score to 0,30,4
+14,[ĐỐ MẸO] Khối nào BẮT BUỘC nhập số (không nhập chữ)?,set m to,change m by,show variable m,hide variable m,30,2
+15,[ĐỐ VUI] Biến nhớ m có thể chứa loại giá trị nào?,Số hoặc chữ,Chỉ số,Chỉ chữ,Chỉ màu sắc,30,1

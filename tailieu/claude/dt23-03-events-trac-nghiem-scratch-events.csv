@@ -1,0 +1,21 @@
+﻿STT,Câu hỏi,Đáp án 1,Đáp án 2,Đáp án 3,Đáp án 4,Thời gian (giây),Đáp án đúng
+1,Khối when [lá cờ xanh] clicked có tác dụng gì?,Dừng chương trình,Bắt đầu chạy nhóm lệnh khi nháy vào lá cờ xanh,Gửi một thông điệp,Đổi nền sân khấu,30,2
+2,"Các khối bắt đầu bằng chữ when có hình dạng ""chiếc mũ"". Khối hình mũ thường đặt ở đâu trong nhóm lệnh?",Ở cuối nhóm lệnh,Ở giữa nhóm lệnh,Ở đầu nhóm lệnh,Đặt ở đâu cũng được,30,3
+3,Khối when [space] key pressed là sự kiện của thiết bị nào?,Chuột,Micro,Bàn phím,Loa,30,3
+4,Khối when this sprite clicked chạy khi em làm gì?,Nháy chuột lên chính nhân vật,Bấm phím Space,Nháy vào lá cờ xanh,Nói to vào micro,30,1
+5,Ô thả xuống của khối when [space] key pressed dùng để làm gì?,Chọn nhân vật,Chọn nền sân khấu,Chọn phím cần bấm,Chọn tên thông điệp,30,3
+6,Ô thả xuống của khối when [loudness] > 10 có những lựa chọn nào?,loudness và timer,"loudness, timer và space",space và any,message1 và backdrop1,30,1
+7,Khối when [loudness] > 10 phản ứng với điều gì?,Độ to của nhân vật,Màu sắc của nền,Tốc độ của nhân vật,Độ ồn (âm lượng) từ micro,30,4
+8,Ô thả xuống của khối when backdrop switches to [backdrop1] chứa danh sách gì?,Các nền sân khấu của dự án,Các phím trên bàn phím,Các nhân vật,Các thông điệp,30,1
+9,Khối when backdrop switches to [backdrop1] chạy khi nào?,Khi nháy chuột lên nền,Khi nền sân khấu chuyển sang nền đã chọn,Khi nháy lá cờ xanh,Khi nhân vật chạm vào nền,30,2
+10,Khối broadcast [message1] có tác dụng gì?,Nhận thông điệp,"Gửi thông điệp, các lệnh sau vẫn chạy tiếp",Gửi thông điệp rồi dừng hẳn chương trình,Xóa thông điệp,30,2
+11,Khối when I receive [message1] dùng để làm gì?,Gửi thông điệp đi,Đổi phím bấm,Chạy nhóm lệnh khi nhận được thông điệp đã chọn,Tạo nhân vật mới,30,3
+12,"Muốn tạo một thông điệp mới trong ô thả xuống của khối broadcast, em chọn mục nào?",Add message,Make a message,Create new,New message,30,4
+13,broadcast [message1] khác broadcast [message1] and wait ở điểm nào?,Giống hệt nhau,"""and wait"" chờ các nhóm nhận chạy xong rồi mới chạy lệnh tiếp","broadcast chờ, ""and wait"" không chờ","""and wait"" không gửi thông điệp",30,2
+14,Có khối broadcast [meo meo] nhưng KHÔNG có khối when I receive [meo meo] nào. Điều gì xảy ra?,Scratch báo lỗi,Nhân vật kêu meo meo,Thông điệp được gửi nhưng không nhóm lệnh nào chạy,Chương trình dừng lại,30,3
+15,Nhóm 1: when [space] key pressed → broadcast [meo meo] and wait → hide. Nhóm 2: when I receive [meo meo] → say [Meo meo] for 2 seconds. Nhân vật ẩn (hide) vào lúc nào?,Ngay khi bấm Space,Trước khi nói Meo meo,Sau khi nói xong (hết 2 giây),Không bao giờ ẩn,30,3
+16,"Ở ví dụ trên, nếu thay broadcast [meo meo] and wait bằng broadcast [meo meo] thì hide chạy lúc nào?","Gần như ngay lập tức, không chờ nhóm 2 nói xong",Sau khi nói xong 2 giây,Không chạy,Chỉ chạy khi bấm lá cờ xanh,30,1
+17,"Em muốn khi nháy chuột lên con mèo thì mèo nói ""Chào"". Khối say nên gắn dưới khối nào?",when backdrop switches to [backdrop1],when [loudness] > 10,when I receive [message1],when this sprite clicked,30,4
+18,Khối nào KHÔNG phải khối hình mũ (không dùng để bắt đầu nhóm lệnh)?,when I receive [message1],when this sprite clicked,when [space] key pressed,broadcast [message1],30,4
+19,Khi chọn any trong ô thả xuống của khối when [any] key pressed thì nhóm lệnh chạy khi nào?,Chỉ khi bấm phím Space,Chỉ khi bấm phím mũi tên,Khi bấm bất kỳ phím nào,Khi không bấm phím nào,30,3
+20,Khối nào dưới đây KHÔNG có ô thả xuống?,when this sprite clicked,when [space] key pressed,when I receive [message1],broadcast [message1],30,1

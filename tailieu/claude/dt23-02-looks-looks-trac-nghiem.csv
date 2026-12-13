@@ -1,0 +1,21 @@
+﻿STT,Câu hỏi,Đáp án 1,Đáp án 2,Đáp án 3,Đáp án 4,Thời gian (giây),Đáp án đúng
+1,Khối say Hello! (không có for … seconds) hoạt động thế nào?,Hiện lời nói 2 giây rồi tắt,"Hiện lời nói và chương trình chạy tiếp ngay, không chờ",Dừng chương trình mãi mãi,Hiện lời nói rồi xóa nhân vật,30,2
+2,Khối say Hello! for 2 seconds có tác dụng gì?,Nói Hello! 2 lần,Nói Hello! và đi 2 bước,Nói Hello! trong 2 giây rồi mới chạy lệnh tiếp,Nói Hello! sau khi chờ 2 giây,30,3
+3,Khối think Hmm... khác khối say Hello! ở điểm nào?,"Think hiện bong bóng suy nghĩ, say hiện bong bóng lời nói",Think làm nhân vật dừng lại,Think làm lời nói to hơn,Hai khối hoàn toàn giống nhau,30,1
+4, Chạy say Hello! for 2 seconds rồi think Hmm... for 2 seconds. Tổng thời gian hai khối chạy là bao lâu?,2 giây,3 giây,6 giây,4 giây,30,4
+5,Khối hide có tác dụng gì?,Xóa nhân vật khỏi dự án mãi mãi,"Ẩn nhân vật, không nhìn thấy trên sân khấu",Thu nhỏ nhân vật,Đổi sang trang phục khác,30,2
+6," Nhân vật đang bị ẩn bằng khối hide. Muốn nhìn thấy lại, em dùng khối nào?",next costume,switch costume to,show,set size to 100 %,30,3
+7,Ô danh sách thả xuống ▾ của khối switch costume to costume1 dùng để làm gì?,Chọn trang phục muốn đổi sang,Nhập số giây,Chọn màu hiệu ứng,Chọn phông nền,30,1
+8,Khối costume [number ▾] là khối tròn. Chọn number thì khối trả về điều gì?,Tên của trang phục,Kích thước nhân vật,Tổng số trang phục,Số thứ tự của trang phục hiện tại,30,4
+9,Khối switch backdrop to backdrop1 ▾ dùng để đổi cái gì?,Trang phục của nhân vật,Phông nền của sân khấu,Kích thước nhân vật,Màu của nhân vật,30,2
+10,Khối switch backdrop to … and wait khác khối không có and wait ở điểm nào?,Đổi nền 2 lần,Đổi nền sau khi chờ 1 giây,Đổi nền và chờ các lệnh when backdrop switches to chạy xong,Không có gì khác,30,3
+11," Trong 4 khối sau, khối nào KHÔNG có ô thả xuống?",next backdrop,switch costume to,change color effect by 25,go to front layer,30,1
+12," Trong ô thả xuống của change color effect by 25, lựa chọn nào KHÔNG phải là hiệu ứng?",fisheye,whirl,mosaic,rotate,30,4
+13," Muốn nhân vật mờ dần như bóng ma, em chọn hiệu ứng nào trong ô thả xuống?",brightness,ghost,whirl,fisheye,30,2
+14," Hiệu ứng color đang là 50. Chạy khối set color effect to 10, hiệu ứng color bằng bao nhiêu?",60,40,10,25,30,3
+15," Hiệu ứng color đang là 0. Chạy change color effect by 25 hai lần liên tiếp, hiệu ứng color bằng bao nhiêu?",50,25,75,0,30,1
+16,Khối clear graphic effects có tác dụng gì?,Xóa nhân vật,Xóa phông nền,"Hủy tất cả hiệu ứng, nhân vật trở về trạng thái ban đầu",Làm nhân vật nhỏ lại,30,3
+17, Nhân vật có kích thước 100%. Chạy change size by 10 rồi set size to 50 %. Kích thước cuối cùng là bao nhiêu?,110%,50%,60%,150%,30,2
+18,"Trong khối go forward ▾ 1 layers, nếu chọn backward thì nhân vật làm gì?",Đi lùi 1 bước,Lên trên 1 lớp,Nằm dưới cùng tất cả,Xuống dưới 1 lớp,30,4
+19," Muốn nhân vật nằm TRÊN CÙNG (che các nhân vật khác), em chọn gì trong ô thả xuống của khối go to ▾ layer?",front,back,forward,backward,30,1
+,,,,,,30,4

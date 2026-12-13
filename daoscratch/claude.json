@@ -1,9 +1,1833 @@
 [
  {
+  "file": "sp-3t-duong-dua-ky-thu.sb3",
+  "ten": "[3T] Đường đua kỳ thú",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 330,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-01-but-ve-mau.sb3",
+  "ten": "01. Bút vẽ màu",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 39,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-01-dien-so-vao-day.sb3",
+  "ten": "01. Điền số vào dãy",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 7 – Hỗ trợ học Toán.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 53,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-01-dong-ho-va-lich.sb3",
+  "ten": "01. Đồng hồ và lịch",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 54,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-01-nhan-biet-mau-sac-kichban1.sb3",
+  "ten": "01. Nhận biết màu sắc (kịch bản 1)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-01-nhan-biet-mau-sac-kichban2.sb3",
+  "ten": "01. Nhận biết màu sắc (kịch bản 2)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 51,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-01-sokoban-editor.sb3",
+  "ten": "01. Sokoban – trình soạn màn",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 10 – Thiết kế game tương tác.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-01-thuat-toan-bien-doi-he-dem.sb3",
+  "ten": "01. Thuật toán biến đổi hệ đếm",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 16,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-02-cac-banh-xe-quay.sb3",
+  "ten": "02. Các bánh xe quay",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 24,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-02-nhan-biet-do-vat-kichban1.sb3",
+  "ten": "02. Nhận biết đồ vật (kịch bản 1)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 143,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-02-nhan-biet-do-vat-kichban2.sb3",
+  "ten": "02. Nhận biết đồ vật (kịch bản 2)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 158,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-02-phan-mem-bien-doi-he-dem.sb3",
+  "ten": "02. Phần mềm biến đổi hệ đếm",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 39,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-02-sokoban-player.sb3",
+  "ten": "02. Sokoban – người chơi",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 10 – Thiết kế game tương tác.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 42,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-02-tro-choi-ban-sung.sb3",
+  "ten": "02. Trò chơi bắn súng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 78,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-02-tro-choi-tim-so.sb3",
+  "ten": "02. Trò chơi tìm số",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 7 – Hỗ trợ học Toán.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-03-banh-xe-lan-duong-thang.sb3",
+  "ten": "03. Bánh xe lăn đường thẳng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 25,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-03-ban-sung-giai-toan.sb3",
+  "ten": "03. Bắn súng giải toán",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 7 – Hỗ trợ học Toán.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 44,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-03-flappy-bird.sb3",
+  "ten": "03. Flappy Bird",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 81,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-03-lines.sb3",
+  "ten": "03. Lines",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 10 – Thiết kế game tương tác.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 63,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-03-phan-loai-chuc-nang-do-vat-kichban1.sb3",
+  "ten": "03. Phân loại chức năng đồ vật (kịch bản 1)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 151,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-03-phan-loai-chuc-nang-do-vat-kichban2.sb3",
+  "ten": "03. Phân loại chức năng đồ vật (kịch bản 2)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 159,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-03-phan-loai-chuc-nang-do-vat-kichban3.sb3",
+  "ten": "03. Phân loại chức năng đồ vật (kịch bản 3)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 159,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-03-sap-xep-loai-1.sb3",
+  "ten": "03. Sắp xếp loại 1",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 67,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-04-banh-xe-quay-trong-vong-tron.sb3",
+  "ten": "04. Bánh xe quay trong vòng tròn",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 26,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-04-dien-so-vao-bang.sb3",
+  "ten": "04. Điền số vào bảng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 7 – Hỗ trợ học Toán.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 57,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-04-nhan-biet-con-vat.sb3",
+  "ten": "04. Nhận biết con vật",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 153,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-04-sap-xep-loai-2.sb3",
+  "ten": "04. Sắp xếp loại 2",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 65,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-04-trinh-dien-bao-tang.sb3",
+  "ten": "04. Trình diễn bảo tàng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 192,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-05-banh-xe-lan-duong-cong.sb3",
+  "ten": "05. Bánh xe lăn đường cong",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 29,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-05-bieu-dien-nhi-phan.sb3",
+  "ten": "05. Biểu diễn nhị phân",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 67,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-05-but-ve-nang-cao.sb3",
+  "ten": "05. Bút vẽ nâng cao",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 100,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-05-phan-loai-dong-vat.sb3",
+  "ten": "05. Phân loại động vật",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 251,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-06-con-gi-an-gi.sb3",
+  "ten": "06. Con gì ăn gì",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 171,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-06-hangman.sb3",
+  "ten": "06. Hangman (đoán chữ)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 101,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-06-mo-phong-ban-sung.sb3",
+  "ten": "06. Mô phỏng bắn súng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 71,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-06-sap-xep-loai-3-xoay-khung.sb3",
+  "ten": "06. Sắp xếp loại 3 (xoay khung)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 40,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-07-mo-phong-bi-a.sb3",
+  "ten": "07. Mô phỏng bi-a",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 8 – Hỗ trợ học Khoa học.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-07-mua-tu.sb3",
+  "ten": "07. Mưa từ",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 39,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-07-rau-cu-qua.sb3",
+  "ten": "07. Rau củ quả",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 106,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-07-sap-xep-loai-4-o-trong.sb3",
+  "ten": "07. Sắp xếp loại 4 (ô trống)",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 29,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-08-bang-chu-cai-tieng-viet.sb3",
+  "ten": "08. Bảng chữ cái tiếng Việt",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 117,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-08-luyen-tri-nho.sb3",
+  "ten": "08. Luyện trí nhớ",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 253,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-08-thap-ha-noi.sb3",
+  "ten": "08. Tháp Hà Nội",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 27,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-09-cap-do-vat-cung-chuc-nang.sb3",
+  "ten": "09. Cặp đồ vật cùng chức năng",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 9 – Phần mềm mầm non.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 120,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-09-mo-phong-thuat-toan-sap-xep.sb3",
+  "ten": "09. Mô phỏng thuật toán sắp xếp",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 6 – Hỗ trợ học Khoa học máy tính.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 21,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-09-o-chu.sb3",
+  "ten": "09. Ô chữ",
+  "mota": "File Scratch kèm sách Thiết kế phần mềm giáo dục (Bùi Việt Hà), Chủ đề 4 – Phần mềm quen thuộc.",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 120,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-1-tro-choi-tinh-ban.sb2",
+  "ten": "1. Trò chơi Tình bạn",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 1137,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-2-tro-choi-tim-vat.sb2",
+  "ten": "2. Trò chơi Tìm vật",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 2079,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-3-tro-choi-xay-dung-thap-dinh-duong.sb2",
+  "ten": "3. Trò chơi Xây dựng tháp dinh dưỡng",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 3995,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-4-tro-choi-tim-dap-an-dung.sb2",
+  "ten": "4. Trò chơi Tìm đáp án đúng",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 320,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-5-tro-choi-giup-nuoc-ve-nha.sb2",
+  "ten": "5. Trò chơi Giúp Nước về nhà",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 2757,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-an-uong-khi-bi-benh.sb2",
+  "ten": "Ăn uống khi bị bệnh",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 310,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b10-hoat-dong-bai-tiet-nuoc-tieu-ghep-chu-vao-hinh.sb2",
+  "ten": "B10. Hoạt động bài tiết nước tiểu. Ghép chữ vào hình",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 157,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b17-18-on-tap-con-nguoi-va-suc-khoe-chon-dap-an-dung.sb2",
+  "ten": "B17-18. Ôn tập con người và sức khỏe. Chọn đáp án đúng",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 18,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-b2-hung-trai-cay.sb3",
+  "ten": "B2. Hứng trái cây",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 1190,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b21-22-th-phan-tich-va-ve-so-do-moi-quan-he-ho-hang-toi-la.sb2",
+  "ten": "B21-22. TH Phân tích và vẽ sơ đồ mối quan hệ họ hàng. Tôi là",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 1431,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b23-phong-chay-khi-o-nha-tim-do-de-gay-chay-no.sb2",
+  "ten": "B23. Phòng cháy khi ở nhà. Tìm đồ dễ gây cháy nổ",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 818,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b43-re-cay-toi-la-re-gi.sb2",
+  "ten": "B43. Rễ cây. Tôi là rễ gì",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 1608,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b48-qua-khi-an-qua.sb2",
+  "ten": "B48. Quả. Khỉ ăn quả",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 379,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b49-dong-vat-cau-do-ve-cac-con-vat.sb2",
+  "ten": "B49. Động vật. Câu đố về các con vật",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 246,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-b60-su-chyen-dong-cua-trai-dat.sb2",
+  "ten": "B60. Sự chyển động của Trái Đất",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 366,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-bai-tim-min-max.sb3",
+  "ten": "Bài tìm min-max",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-bao-ve-bien-dao.sb3",
+  "ten": "Bảo vệ biển đảo",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 189,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-bon-mui-ten-di-chuyen-bon-goc-hs.sb3",
+  "ten": "Bốn mũi tên di chuyển bốn góc HS",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 170,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-bon-mui-ten-di-chuyen-bon-goc-hs-v2.sb3",
+  "ten": "Bốn mũi tên di chuyển bốn góc HS v2",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 175,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-bt-list-day-so-co-ban.sb3",
+  "ten": "BT List - Dãy số cơ bản",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 47,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-ca-lon-nuot-ca-be.sb2",
+  "ten": "Cá lớn nuốt cá bé",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 1481,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-cau-hoi-ic3-list.sb3",
+  "ten": "Câu hỏi IC3 - List",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 9236,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd01-01-bong-den.sb3",
+  "ten": "CD01 · 01. Bóng đèn",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 01: Nhập xuất, biến, phép toán.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD01 – Nhập xuất, biến, phép toán",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd01-02-ho-ca-sau.sb3",
+  "ten": "CD01 · 02. Hồ cá sấu",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 01: Nhập xuất, biến, phép toán.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD01 – Nhập xuất, biến, phép toán",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd01-03-xep-gach.sb3",
+  "ten": "CD01 · 03. Xếp gạch",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 01: Nhập xuất, biến, phép toán.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD01 – Nhập xuất, biến, phép toán",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd01-04-hoi-cho-xuan.sb3",
+  "ten": "CD01 · 04. Hội chợ xuân",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 01: Nhập xuất, biến, phép toán.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD01 – Nhập xuất, biến, phép toán",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-01-trong-cay.sb3",
+  "ten": "CD02 · 01. Trồng cây",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD02 – Chia lấy thương, chia lấy dư",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-02-chia-banh.sb3",
+  "ten": "CD02 · 02. Chia bánh",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD02 – Chia lấy thương, chia lấy dư",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-03-chuan-bi-ban.sb3",
+  "ten": "CD02 · 03. Chuẩn bị bàn",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD02 – Chia lấy thương, chia lấy dư",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-04-chia-qua.sb3",
+  "ten": "CD02 · 04. Chia quà",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD02 – Chia lấy thương, chia lấy dư",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-05-chia-keo-vong-tron.sb3",
+  "ten": "CD02 · 05. Chia kẹo vòng tròn",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD02 – Chia lấy thương, chia lấy dư",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-01-tong-chu-so-cua-tich.sb3",
+  "ten": "CD03 · 01. Tổng chữ số của tích",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD03 – Chữ số của một số",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-02-so-co-tong-chu-so-bang-10.sb3",
+  "ten": "CD03 · 02. Số có tổng chữ số bằng 10",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD03 – Chữ số của một số",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-03-so-dep.sb3",
+  "ten": "CD03 · 03. Số đẹp",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD03 – Chữ số của một số",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-04-so-doi-xung.sb3",
+  "ten": "CD03 · 04. Số đối xứng",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD03 – Chữ số của một số",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-05-tim-chu-so.sb3",
+  "ten": "CD03 · 05. Tìm chữ số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD03 – Chữ số của một số",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-01-canh-hinh-chu-nhat.sb3",
+  "ten": "CD04 · 01. Cạnh hình chữ nhật",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-02-tong-lon-nhat-nho-nhat.sb3",
+  "ten": "CD04 · 02. Tổng lớn nhất, nhỏ nhất",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-03-so-lon-so-be.sb3",
+  "ten": "CD04 · 03. Số lớn số bé",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-04-tinh-tich-lon-nhat.sb3",
+  "ten": "CD04 · 04. Tính tích lớn nhất",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-05-cau-thang-mario.sb3",
+  "ten": "CD04 · 05. Cầu thang Mario",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-06-ghep-so.sb3",
+  "ten": "CD04 · 06. Ghép số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD04 – Rẽ nhánh, so sánh",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-01-so-tu-nhien-a-b.sb3",
+  "ten": "CD05 · 01. Số tự nhiên A, B",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD05 – Vòng lặp: tổng, đếm, tìm",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-02-tinh-tong-co-dieu-kien.sb3",
+  "ten": "CD05 · 02. Tính tổng có điều kiện",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD05 – Vòng lặp: tổng, đếm, tìm",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-03-xoa-boi-cua-3-va-5.sb3",
+  "ten": "CD05 · 03. Xoá bội của 3 và 5",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD05 – Vòng lặp: tổng, đếm, tìm",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-04-tong-day-3-4-6-7-9.sb3",
+  "ten": "CD05 · 04. Tổng dãy 3, 4, 6, 7, 9…",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD05 – Vòng lặp: tổng, đếm, tìm",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-05-day-fibonacci.sb3",
+  "ten": "CD05 · 05. Dãy Fibonacci",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD05 – Vòng lặp: tổng, đếm, tìm",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-01-to-mau-bong.sb3",
+  "ten": "CD06 · 01. Tô màu bóng",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD06 – Chia hết, ước, bội",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-02-tong-cac-boi-cua-k.sb3",
+  "ten": "CD06 · 02. Tổng các bội của k",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD06 – Chia hết, ước, bội",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-03-dem-so-y.sb3",
+  "ten": "CD06 · 03. Đếm số Y",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD06 – Chia hết, ước, bội",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-04-dem-so-a.sb3",
+  "ten": "CD06 · 04. Đếm số A",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD06 – Chia hết, ước, bội",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-05-chia-het-2.sb3",
+  "ten": "CD06 · 05. Chia hết 2",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD06 – Chia hết, ước, bội",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-01-kiem-tra-so-nguyen-to.sb3",
+  "ten": "CD07 · 01. Kiểm tra số nguyên tố",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD07 – Nguyên tố, chính phương, ước",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-02-dem-so-nguyen-to.sb3",
+  "ten": "CD07 · 02. Đếm số nguyên tố",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD07 – Nguyên tố, chính phương, ước",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-03-so-chinh-phuong.sb3",
+  "ten": "CD07 · 03. Số chính phương",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD07 – Nguyên tố, chính phương, ước",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-04-dem-uoc.sb3",
+  "ten": "CD07 · 04. Đếm ước",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD07 – Nguyên tố, chính phương, ước",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-05-phan-so-nho-nhat.sb3",
+  "ten": "CD07 · 05. Phân số nhỏ nhất",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD07 – Nguyên tố, chính phương, ước",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-01-tam-giac-so.sb3",
+  "ten": "CD08 · 01. Tam giác số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-02-day-1-3-6-8-11-13.sb3",
+  "ten": "CD08 · 02. Dãy 1, 3, 6, 8, 11, 13…",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-03-tong-3k.sb3",
+  "ten": "CD08 · 03. Tổng 3K",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-04-day-2-3-7-16-32-57.sb3",
+  "ten": "CD08 · 04. Dãy 2, 3, 7, 16, 32, 57…",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-05-tong-day-so.sb3",
+  "ten": "CD08 · 05. Tổng dãy số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-06-day-so-con-lac.sb3",
+  "ten": "CD08 · 06. Dãy số con lắc",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD08 – Dãy số có quy luật",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-01-nam-nhuan.sb3",
+  "ten": "CD09 · 01. Năm nhuận",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-02-dem-ngay-nam.sb3",
+  "ten": "CD09 · 02. Đếm ngày trong năm",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-03-dem-ngay-tap.sb3",
+  "ten": "CD09 · 03. Đếm ngày tập",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-04-dong-ho.sb3",
+  "ten": "CD09 · 04. Đồng hồ",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-05-doi-thoi-gian.sb3",
+  "ten": "CD09 · 05. Đổi thời gian",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-06-doi-tien.sb3",
+  "ten": "CD09 · 06. Đổi tiền",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD09 – Thời gian, lịch, tiền",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-01-dem-o-mau.sb3",
+  "ten": "CD10 · 01. Đếm ô màu",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-02-ban-co-k-mau.sb3",
+  "ten": "CD10 · 02. Bàn cờ K màu",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-03-dem-o-den-o-trang.sb3",
+  "ten": "CD10 · 03. Đếm ô đen ô trắng",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-04-ghep-hinh-vuong.sb3",
+  "ten": "CD10 · 04. Ghép hình vuông",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-05-dem-hinh-vuong-canh-le.sb3",
+  "ten": "CD10 · 05. Đếm hình vuông cạnh lẻ",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-06-tinh-tong-cot.sb3",
+  "ten": "CD10 · 06. Tính tổng cột",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD10 – Lưới ô vuông, đếm hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-01-xau-ki-tu.sb3",
+  "ten": "CD11 · 01. Xâu kí tự",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-02-xau-nhi-phan.sb3",
+  "ten": "CD11 · 02. Xâu nhị phân",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-03-rut-gon-xau.sb3",
+  "ten": "CD11 · 03. Rút gọn xâu",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-04-mau-chu.sb3",
+  "ten": "CD11 · 04. Màu chữ",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-05-dem-so-ki-tu.sb3",
+  "ten": "CD11 · 05. Đếm số kí tự",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-06-bien-doi-chuoi.sb3",
+  "ten": "CD11 · 06. Biến đổi chuỗi",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD11 – Xâu kí tự",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-01-nhap-den-khi-gap-0.sb3",
+  "ten": "CD12 · 01. Nhập đến khi gặp 0",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List).",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD12 – Danh sách (List)",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-02-tong-lon-nhat-dem-lon-nhat.sb3",
+  "ten": "CD12 · 02. Tổng lớn nhất, đếm lớn nhất",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List).",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD12 – Danh sách (List)",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-03-day-so-ha-my.sb3",
+  "ten": "CD12 · 03. Dãy số của Hà My",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List).",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD12 – Danh sách (List)",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-04-day-so-cua-lan.sb3",
+  "ten": "CD12 · 04. Dãy số của Lan",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List).",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD12 – Danh sách (List)",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-05-sap-xep-le-truoc-chan-sau.sb3",
+  "ten": "CD12 · 05. Sắp xếp lẻ trước chẵn sau",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List).",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD12 – Danh sách (List)",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd13-01-chia-keo-mo-phong.sb3",
+  "ten": "CD13 · 01. Chia kẹo (mô phỏng)",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 13: Mô phỏng vòng tròn.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD13 – Mô phỏng vòng tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd13-02-xoa-so.sb3",
+  "ten": "CD13 · 02. Xoá số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 13: Mô phỏng vòng tròn.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD13 – Mô phỏng vòng tròn",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd13-03-nguoi-cuoi-cung-josephus.sb3",
+  "ten": "CD13 · 03. Người cuối cùng (Josephus)",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 13: Mô phỏng vòng tròn.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD13 – Mô phỏng vòng tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd13-04-nguoi-ngoi-doi-dien.sb3",
+  "ten": "CD13 · 04. Người ngồi đối diện",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 13: Mô phỏng vòng tròn.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD13 – Mô phỏng vòng tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-01-xep-hinh-vuong.sb3",
+  "ten": "CD14 · 01. Xếp hình vuông",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD14 – Vét cạn, tham lam",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-02-dien-tich-hinh-vuong.sb3",
+  "ten": "CD14 · 02. Diện tích hình vuông",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD14 – Vét cạn, tham lam",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-03-dao-doan.sb3",
+  "ten": "CD14 · 03. Đảo đoạn",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD14 – Vét cạn, tham lam",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-04-chia-het-cho-3.sb3",
+  "ten": "CD14 · 04. Chia hết cho 3",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD14 – Vét cạn, tham lam",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-05-thay-chu-so.sb3",
+  "ten": "CD14 · 05. Thay chữ số",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD14 – Vét cạn, tham lam",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd15-01-ket-noi.sb3",
+  "ten": "CD15 · 01. Kết nối",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 15: Đếm cách, tổ hợp.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD15 – Đếm cách, tổ hợp",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd15-02-dem-hinh-chu-nhat.sb3",
+  "ten": "CD15 · 02. Đếm hình chữ nhật",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 15: Đếm cách, tổ hợp.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD15 – Đếm cách, tổ hợp",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd15-03-to-mau-5.sb3",
+  "ten": "CD15 · 03. Tô màu 5",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 15: Đếm cách, tổ hợp.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD15 – Đếm cách, tổ hợp",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd15-04-xau-dep.sb3",
+  "ten": "CD15 · 04. Xâu đẹp",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 15: Đếm cách, tổ hợp.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD15 – Đếm cách, tổ hợp",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd16-01-tong-1-2-n.sb3",
+  "ten": "CD16 · 01. Tổng 1 + 2 + … + N",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 16: Tối ưu, giới hạn Scratch.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD16 – Tối ưu, giới hạn Scratch",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd16-02-tong-day-so-cach-lap.sb3",
+  "ten": "CD16 · 02. Tổng dãy số (cách lặp)",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 16: Tối ưu, giới hạn Scratch.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD16 – Tối ưu, giới hạn Scratch",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd16-03-gioi-han-so-cua-scratch.sb3",
+  "ten": "CD16 · 03. Giới hạn số của Scratch",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 16: Tối ưu, giới hạn Scratch.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD16 – Tối ưu, giới hạn Scratch",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd16-04-cong-hai-so-rat-lon.sb3",
+  "ten": "CD16 · 04. Cộng hai số rất lớn",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 16: Tối ưu, giới hạn Scratch.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD16 – Tối ưu, giới hạn Scratch",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd17-01-bcnn-bang-manh-ghep.sb3",
+  "ten": "CD17 · 01. BCNN bằng mảnh ghép",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 17: Mảnh ghép vẽ hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD17 – Mảnh ghép vẽ hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd17-02-loc-day-vao-danh-sach.sb3",
+  "ten": "CD17 · 02. Lọc dãy vào danh sách",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 17: Mảnh ghép vẽ hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD17 – Mảnh ghép vẽ hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd17-03-bong-den-ve-minh-hoa.sb3",
+  "ten": "CD17 · 03. Bóng đèn (vẽ minh hoạ)",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 17: Mảnh ghép vẽ hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD17 – Mảnh ghép vẽ hình",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd17-04-ve-ban-co-den-trang.sb3",
+  "ten": "CD17 · 04. Vẽ bàn cờ đen trắng",
+  "mota": "Bài mẫu ôn thi Tin học trẻ bảng A, chuyên đề 17: Mảnh ghép vẽ hình.",
+  "thumuc": "Tin học trẻ bảng A/Ôn thi 17 chuyên đề/CD17 – Mảnh ghép vẽ hình",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-chem-hoa-qua-2-che-do.sb3",
+  "ten": "Chém hoa quả (2 chế độ)",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 1212,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-chuyen-dong-glide-don-gian.sb3",
+  "ten": "Chuyển động Glide đơn giản",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 56,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-dt-20-dich-van-ban.sb3",
+  "ten": "DT 20 - Dich van ban",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 433,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-dt4-5-vehinh3.sb3",
+  "ten": "DT4-5-VEHINH3",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 399,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-em-yeu-khoa-hoc.sb3",
+  "ten": "Em yêu khoa học",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 8536,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-funny-fruit-mini-game.sb3",
+  "ten": "Funny Fruit - Mini Game",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 6223,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-game-lam-banh.sb3",
+  "ten": "Game làm bánh",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 3985,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-giai-phong-dan-toc.sb3",
+  "ten": "Giải phóng dân tộc",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 5484,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-giai-phong-non-song-bai-1.sb3",
+  "ten": "Giải phóng non sông (bài 1)",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 10562,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-giai-phong-non-song-bai-2.sb3",
+  "ten": "Giải phóng non sông (bài 2)",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 905,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-he-mat-troi-hs.sb3",
+  "ten": "Hệ mặt trời - HS",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 7536,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-hoan-thanh-thap-dinh-duong.sb2",
+  "ten": "hoàn thành tháp dinh dưỡng",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 303,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-hoc-tap-thong-qua-tro-choi.sb3",
+  "ten": "Học tập thông qua trò chơi",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 45998,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-hoc-tieng-anh-tham-khao.sb3",
+  "ten": "Học tiếng anh - Tham khảo",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 23123,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-hung-tia-nang.sb3",
+  "ten": "Hứng tia nắng",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 14,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-k5-list.sb3",
+  "ten": "K5 – List (Danh sách)",
+  "mota": "File Scratch mẫu dùng với phiếu Nhóm lệnh Variables: Danh sách.",
+  "thumuc": "Chuyên đề các nhóm lệnh",
+  "kb": 42,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-newshydog.sb3",
+  "ten": "NewShyDog",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 44,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-ngon-ngu-ki-hieu.sb3",
+  "ten": "Ngôn ngữ kí hiệu",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 6985,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khoahoc-on-tap.sb2",
+  "ten": "Ôn tập",
+  "mota": "Trò chơi Scratch (bản cũ .sb2) tích hợp môn Khoa học. Bấm Chạy thử để mở trên web.",
+  "thumuc": "Tích hợp môn Khoa học",
+  "kb": 117,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-ping-pong-game-don-gian.sb3",
+  "ten": "Ping pong game đơn giản",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 15,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-pong-game.sb3",
+  "ten": "Pong game",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 5,
+  "ngay": "2026-12-13"
+ },
+ {
   "file": "robot-bit-chao-co.sb3",
   "ten": "Robot Bít chào cô",
   "mota": "File mẫu: bấm lá cờ xanh, Bít chào rồi đi qua lại trên đảo.",
   "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-the-gioi-dai-duong.sb3",
+  "ten": "Thế giới đại dương",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 270,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-tim-hieu-hanh-tinh.sb3",
+  "ten": "Tìm hiểu hành tinh",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 7536,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-tong-day-so.sb3",
+  "ten": "Tổng dãy số",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-01-doan-thang-goc-quay-va-lenh-lap.sb3",
+  "ten": "Vẽ hình 01 · 01. Đoạn thẳng, góc quay và lệnh lặp",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-02-da-giac-deu-goc-quay-360-so-canh.sb3",
+  "ten": "Vẽ hình 01 · 02. Đa giác đều: góc quay 360/số cạnh",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-03-hinh-tron-da-giac-co-rat-nhieu-canh.sb3",
+  "ten": "Vẽ hình 01 · 03. Hình tròn – đa giác có rất nhiều cạnh",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-04-ngoi-sao-quay-goc-lon-hon-90.sb3",
+  "ten": "Vẽ hình 01 · 04. Ngôi sao: quay góc lớn hơn 90°",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-05-xoay-mot-hinh-quanh-mot-diem.sb3",
+  "ten": "Vẽ hình 01 · 05. Xoay một hình quanh một điểm",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-06-hoi-tra-loi-va-doi-mau-but.sb3",
+  "ten": "Vẽ hình 01 · 06. Hỏi – trả lời và đổi màu bút",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-07-nhac-but-ve-cac-hinh-roi-nhau.sb3",
+  "ten": "Vẽ hình 01 · 07. Nhấc bút vẽ các hình rời nhau",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-08-moi-phim-bam-mot-hinh.sb3",
+  "ten": "Vẽ hình 01 · 08. Mỗi phím bấm một hình",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-09-thu-thach-vong-ngu-giac-quanh-bat-giac.sb3",
+  "ten": "Vẽ hình 01 · 09. Thử thách: vòng ngũ giác quanh bát giác",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-10-bai-tap-a.sb3",
+  "ten": "Vẽ hình 01 · 10. Bài tập A",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-11-bai-tap-b.sb3",
+  "ten": "Vẽ hình 01 · 11. Bài tập B",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-12-bai-tap-c.sb3",
+  "ten": "Vẽ hình 01 · 12. Bài tập C",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-13-bai-tap-d.sb3",
+  "ten": "Vẽ hình 01 · 13. Bài tập D",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-14-bai-tap-e.sb3",
+  "ten": "Vẽ hình 01 · 14. Bài tập E",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-15-bai-tap-f.sb3",
+  "ten": "Vẽ hình 01 · 15. Bài tập F",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/01 – Vẽ hình cơ bản",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-01-tao-manh-ghep-co-tham-so.sb3",
+  "ten": "Vẽ hình 02 · 01. Tạo mảnh ghép có tham số",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-02-manh-ghep-nhanh-la-co-xoay-vong.sb3",
+  "ten": "Vẽ hình 02 · 02. Mảnh ghép nhánh lá cờ xoay vòng",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-03-nhanh-mui-ten-hoa-tuyet-don-gian.sb3",
+  "ten": "Vẽ hình 02 · 03. Nhánh mũi tên – hoa tuyết đơn giản",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-04-chong-chong-va-hoa-tuyet.sb3",
+  "ten": "Vẽ hình 02 · 04. Chong chóng và hoa tuyết",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-05-hai-manh-ghep-duong-tron.sb3",
+  "ten": "Vẽ hình 02 · 05. Hai mảnh ghép đường tròn",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-06-hoa-tu-cac-duong-tron.sb3",
+  "ten": "Vẽ hình 02 · 06. Hoa từ các đường tròn",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-07-duong-tron-quanh-mot-tam.sb3",
+  "ten": "Vẽ hình 02 · 07. Đường tròn quanh một tâm",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-08-logo-olympic-5-vong-tron-co-vi-tri.sb3",
+  "ten": "Vẽ hình 02 · 08. Logo Olympic 5 vòng tròn (có vị trí)",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-09-manh-ghep-cung-tron-so-do-r.sb3",
+  "ten": "Vẽ hình 02 · 09. Mảnh ghép cung tròn – sơ đồ R",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-10-canh-hoa-2-cung-90.sb3",
+  "ten": "Vẽ hình 02 · 10. Cánh hoa 2 cung 90°",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-11-ghep-cung-tron-trong-hinh-vuong.sb3",
+  "ten": "Vẽ hình 02 · 11. Ghép cung tròn trong hình vuông",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-12-cau-vong-7-nua-duong-tron.sb3",
+  "ten": "Vẽ hình 02 · 12. Cầu vồng 7 nửa đường tròn",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-13-canh-cung-xoay.sb3",
+  "ten": "Vẽ hình 02 · 13. Cánh cung xoay",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-14-bong-hoa-so-canh-va-ban-kinh-nhap-vao.sb3",
+  "ten": "Vẽ hình 02 · 14. Bông hoa: số cánh và bán kính nhập vào",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/02 – Mảnh ghép, đường tròn, cung tròn",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-01-bien-so-canh-dai-dan-xoan-oc.sb3",
+  "ten": "Vẽ hình 03 · 01. Biến số cạnh dài dần – xoắn ốc",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-02-xoan-oc-nghe-thuat-lap-den-khi.sb3",
+  "ten": "Vẽ hình 03 · 02. Xoắn ốc nghệ thuật (lặp đến khi)",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-03-to-mau-da-giac-ve-nho-dan.sb3",
+  "ten": "Vẽ hình 03 · 03. Tô màu đa giác vẽ nhỏ dần",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-04-to-mau-bang-tia-tu-tam-hinh-tron-cay-quat.sb3",
+  "ten": "Vẽ hình 03 · 04. Tô màu bằng tia từ tâm (hình tròn, cây quạt)",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-05-chia-hinh-tron-thanh-n-phan-mau.sb3",
+  "ten": "Vẽ hình 03 · 05. Chia hình tròn thành n phần màu",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-06-to-chong-lop-hinh-tron-khuyet-bien-cam.sb3",
+  "ten": "Vẽ hình 03 · 06. Tô chồng lớp hình tròn khuyết (biến cam)",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-07-to-mau-ngoi-sao-co-tam-co-dinh.sb3",
+  "ten": "Vẽ hình 03 · 07. Tô màu ngôi sao có tâm cố định",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-08-thu-thach-la-co-do-sao-vang.sb3",
+  "ten": "Vẽ hình 03 · 08. Thử thách: lá cờ đỏ sao vàng",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-09-hoa-hinh-thoi-hai-lop.sb3",
+  "ten": "Vẽ hình 03 · 09. Hoa hình thoi hai lớp",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-10-luoi-o-vuong-n-n-hai-vong-lap-long-nhau.sb3",
+  "ten": "Vẽ hình 03 · 10. Lưới ô vuông n×n (hai vòng lặp lồng nhau)",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-11-bac-thang-o-vuong.sb3",
+  "ten": "Vẽ hình 03 · 11. Bậc thang ô vuông",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 2,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-12-lien-he-tin-hoc-tre-ve-ban-co-k-mau.sb3",
+  "ten": "Vẽ hình 03 · 12. Liên hệ đề Tin học trẻ: Bàn cờ K màu",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-13-tam-giac-nhieu-tang.sb3",
+  "ten": "Vẽ hình 03 · 13. Tam giác nhiều tầng",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-14-ngoi-sao-6-canh-ghep-tu-tam-giac.sb3",
+  "ten": "Vẽ hình 03 · 14. Ngôi sao 6 cánh ghép từ tam giác",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-15-hinh-kho-6-vong-tron-va-2-tam-giac.sb3",
+  "ten": "Vẽ hình 03 · 15. Hình khó: 6 vòng tròn và 2 tam giác",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-16-hinh-kho-vong-tron-quanh-luc-giac.sb3",
+  "ten": "Vẽ hình 03 · 16. Hình khó: vòng tròn quanh lục giác",
+  "mota": "Bài mẫu chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "Tin học trẻ bảng A/Vẽ hình/03 – Nâng cao: tô màu, lưới, hình khó",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-ve-hinh-nen-dien-bien-phu.sb3",
+  "ten": "Vẽ hình nền Điện Biên Phủ",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 30,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-ve-hinh-ngu-giac.sb3",
+  "ten": "Vẽ hình ngũ giác",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 43,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "sp-vi-du-ve-hinh-xu-ly-so-k7.sb3",
+  "ten": "Ví dụ vẽ hình - Xử lý số K7",
+  "mota": "Sản phẩm, bài mẫu Scratch tham khảo.",
+  "thumuc": "Sản phẩm Scratch",
+  "kb": 40,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-vol1-bai7-luyen-tap-chuot.sb3",
+  "ten": "Vol1 – Bài 7: Luyện tập chuột",
+  "mota": "Trò chơi luyện tập dùng chuột (sách Bùi Việt Hà, tập 1).",
+  "thumuc": "Bùi Việt Hà – Thiết kế phần mềm giáo dục",
+  "kb": 37,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-vua-hung-danh-bai-rong.sb3",
+  "ten": "Vua Hùng đánh bại rồng",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 1366,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "duong-dua-vua-hung-vuong-ngo-quyen.sb3",
+  "ten": "Vương Ngô Quyền",
+  "mota": "Sản phẩm học sinh, cuộc thi Đường đua lập trình (chủ đề vua Hùng).",
+  "thumuc": "Sản phẩm Scratch/Đường đua lập trình vua Hùng (HS)",
+  "kb": 13325,
   "ngay": "2026-12-13"
  }
 ]

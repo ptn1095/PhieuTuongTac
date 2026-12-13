@@ -33,27 +33,42 @@
   // ---------- danh sách gộp (file cô + file Claude làm) ----------
   function tatCa() {
     const a = CH.tep.map(t => ({ ...t, cl: false }));
-    CLAUDE.forEach(c => { const x = CH.claude[c.file] || {}; if (!x.an) a.push({ id: 'cl:' + c.file, file: c.file, ten: x.ten || c.ten, mota: c.mota || '', kb: c.kb, ngay: c.ngay, tm: x.tm || '', url: new URL('claude/' + c.file, location.href).href, cl: true }); });
+    CLAUDE.forEach(c => { const x = CH.claude[c.file] || {}; if (!x.an) a.push({ id: 'cl:' + c.file, file: c.file, ten: x.ten || c.ten, mota: c.mota || '', kb: c.kb, ngay: c.ngay, nhom: c.thumuc || '', tm: x.tm || '', url: new URL('claude/' + c.file, location.href).href, cl: true }); });
     return a;
   }
   const tenTM = id => (CH.thuMuc.find(f => f.id === id) || {}).ten;
 
+  // thư mục con của 📚 Tham khảo (trường "thumuc" trong claude.json, vd "TL tham khảo scratch/Tin học trẻ")
+  const laTK = v => typeof v === 'string' && v.startsWith('claude:');
+  const trongNhom = (x, p) => x.nhom === p || (x.nhom || '').startsWith(p + '/');
+  function veNhom(a) {
+    const cl = a.filter(x => x.cl && x.nhom), ds = new Set();
+    cl.forEach(x => { const p = x.nhom.split('/'); p.forEach((_, i) => ds.add(p.slice(0, i + 1).join('/'))); });
+    if (!ds.size) return '';
+    const chon = laTK(TMC) ? TMC.slice(7) : '', mo = p => { const cha = p.split('/').slice(0, -1).join('/'); return !cha || chon === cha || chon.startsWith(cha + '/'); };
+    return '<div class="tm-con">' + [...ds].filter(mo).sort((u, v) => u.localeCompare(v, 'vi', { numeric: true })).map(p => {
+      const sau = p.split('/').length - 1, id = 'claude:' + p;
+      return `<button type="button" class="tm claude con${TMC === id ? ' chon' : ''}" style="margin-left:${sau * 18}px" data-xem="${esc(id)}">${sau ? '↳ ' : ''}${chon === p || chon.startsWith(p + '/') ? '📂' : '📁'} ${esc(p.split('/').pop())}<i>${cl.filter(x => trongNhom(x, p)).length}</i></button>`;
+    }).join('') + '</div>';
+  }
+
   function veThuMuc() {
     const a = tatCa(), dem = f => a.filter(f).length;
-    if (TMC && !['chua', 'claude'].includes(TMC) && !tenTM(TMC)) TMC = '';
+    if (TMC && !['chua', 'claude'].includes(TMC) && !laTK(TMC) && !tenTM(TMC)) TMC = '';
     const chip = (id, nhan, n, cls) => `<button type="button" class="tm ${cls || ''}${TMC === id ? ' chon' : ''}" data-tm="${id}">${nhan}<i>${n}</i></button>`;
     const f = tenTM(TMC);
-    $('thuMuc').innerHTML = chip('', '🏝️ Tất cả', a.length) + chip('chua', '📄 Chưa xếp', dem(x => !x.tm || !tenTM(x.tm)))
+    $('thuMuc').innerHTML = chip('', '🏝️ Tất cả', a.length) + chip('chua', '📄 Chưa xếp', dem(x => !x.cl && (!x.tm || !tenTM(x.tm))))
       + CH.thuMuc.map(t => chip(t.id, '📁 ' + esc(t.ten), dem(x => x.tm === t.id))).join('')
       + `<button type="button" class="tm moi" data-moi="1">＋ Thư mục mới</button>`
-      + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' ? ' chon' : ''}" data-xem="claude">📚 Tham khảo<i>${dem(x => x.cl)}</i></button>` : '')
+      + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' || laTK(TMC) ? ' chon' : ''}" data-xem="claude">📚 Tham khảo<i>${dem(x => x.cl)}</i></button>` : '')
+      + (TMC === 'claude' || laTK(TMC) ? veNhom(a) : '')
       + (f ? `<span class="tm-sua"><button type="button" data-doiten="1">✏️ Đổi tên thư mục</button><button type="button" data-xoatm="1">✖ Xoá thư mục</button></span>` : '');
   }
 
   function ve() {
     veThuMuc();
     const q = $('tim').value.trim().toLowerCase();
-    let a = tatCa().filter(x => TMC === '' ? true : TMC === 'chua' ? !x.tm || !tenTM(x.tm) : TMC === 'claude' ? x.cl : x.tm === TMC);
+    let a = tatCa().filter(x => TMC === '' ? true : TMC === 'chua' ? !x.cl && (!x.tm || !tenTM(x.tm)) : TMC === 'claude' ? x.cl : laTK(TMC) ? x.cl && trongNhom(x, TMC.slice(7)) : x.tm === TMC);
     if (q) a = a.filter(x => (x.ten + ' ' + (x.mota || '')).toLowerCase().includes(q));
     a.sort($('sapXep').value === 'ten' ? (x, y) => x.ten.localeCompare(y.ten, 'vi') : (x, y) => String(y.ngay).localeCompare(String(x.ngay)));
     $('goiY').textContent = USER ? 'Kéo thẻ file thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ). Kéo file .sb3 từ máy thả vào trang để tải lên.' : '';
@@ -69,7 +84,7 @@
         <div class="dau-the"><div class="ic">${x.cl ? "📚" : "🐱"}</div><div><b>${esc(x.ten)}</b>${x.mota ? `<div class="nho">${esc(x.mota)}</div>` : ''}</div></div>
         <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
-          <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.sb3" title="Tải file .sb3 về máy, mở bằng Scratch">⬇ Tải về</a>
+          <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.${x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3'}" title="Tải file về máy, mở bằng Scratch">⬇ Tải về</a>
           <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>
           <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
           <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
@@ -149,7 +164,7 @@
         xong++; await luu(true);
       } catch (e) { bao('Chưa tải lên được ' + f.name + ': ' + e.message, 7000); }
     }
-    dangLam(''); if (TMC === 'claude') TMC = ''; ve();
+    dangLam(''); if (TMC === 'claude' || laTK(TMC)) TMC = ''; ve();
     if (xong) bao('Đã cất ' + xong + ' file lên đảo' + (tm ? ' (📁 ' + tenTM(tm) + ')' : '') + '.');
   }
   function moMenu(id, nut) {

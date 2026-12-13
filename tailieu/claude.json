@@ -1,9 +1,1457 @@
 [
  {
+  "file": "bvh-chude4-01-but-ve-mau-phieu.docx",
+  "ten": "01. Bút vẽ màu – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bút vẽ màu, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 156,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-01-but-ve-mau-slide.pptx",
+  "ten": "01. Bút vẽ màu – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bút vẽ màu, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1057,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-01-dien-so-vao-day-phieu.docx",
+  "ten": "01. Điền số vào dãy – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Điền số vào dãy, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 208,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-01-dien-so-vao-day-slide.pptx",
+  "ten": "01. Điền số vào dãy – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Điền số vào dãy, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 1970,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-01-dong-ho-va-lich-phieu.docx",
+  "ten": "01. Đồng hồ và lịch – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Đồng hồ và lịch, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 250,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-01-dong-ho-va-lich-slide.pptx",
+  "ten": "01. Đồng hồ và lịch – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Đồng hồ và lịch, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 1999,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-trac-nghiem-scratch-motion-b.csv",
+  "ten": "01. Motion (Chuyển động) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-trac-nghiem-scratch-motion.xlsx",
+  "ten": "01. Motion (Chuyển động) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 15,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-dap-an-phieu-bai-tap-scratch-motion.docx",
+  "ten": "01. Motion (Chuyển động) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 919,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-1-phieu-bai-tap-scratch-motion.docx",
+  "ten": "01. Motion (Chuyển động) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 848,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-short-phieu-bai-tap-scratch-motion.docx",
+  "ten": "01. Motion (Chuyển động) – Phiếu bài tập (bản rút gọn)",
+  "mota": "Phiếu bài tập (bản rút gọn), chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 423,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-phieu-bai-tap-scratch-motion.pdf",
+  "ten": "01. Motion (Chuyển động) – Phiếu bài tập (PDF)",
+  "mota": "Phiếu bài tập (PDF), chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 892,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-01-motion-slide-scratch-motion.pptx",
+  "ten": "01. Motion (Chuyển động) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Motion (Chuyển động).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 160,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-01-nhan-biet-mau-sac-phieu.docx",
+  "ten": "01. Nhận biết màu sắc – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Nhận biết màu sắc, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 197,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-01-nhan-biet-mau-sac-slide.pptx",
+  "ten": "01. Nhận biết màu sắc – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Nhận biết màu sắc, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1727,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-01-sokoban-editor-phieu.docx",
+  "ten": "01. Sokoban – trình soạn màn – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sokoban – trình soạn màn, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 225,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-01-sokoban-editor-slide.pptx",
+  "ten": "01. Sokoban – trình soạn màn – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sokoban – trình soạn màn, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 5042,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-01-thuat-toan-bien-doi-he-dem-phieu.docx",
+  "ten": "01. Thuật toán biến đổi hệ đếm – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Thuật toán biến đổi hệ đếm, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 221,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-01-thuat-toan-bien-doi-he-dem-slide.pptx",
+  "ten": "01. Thuật toán biến đổi hệ đếm – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Thuật toán biến đổi hệ đếm, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 1295,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-02-cac-banh-xe-quay-phieu.docx",
+  "ten": "02. Các bánh xe quay – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Các bánh xe quay, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 112,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-02-cac-banh-xe-quay-slide.pptx",
+  "ten": "02. Các bánh xe quay – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Các bánh xe quay, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 354,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-02-looks-looks-trac-nghiem.csv",
+  "ten": "02. Looks (Hiển thị) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Looks (Hiển thị).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-02-looks-looks-trac-nghiem.xlsx",
+  "ten": "02. Looks (Hiển thị) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Looks (Hiển thị).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-02-looks-looks-phieu-dap-an.docx",
+  "ten": "02. Looks (Hiển thị) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Looks (Hiển thị).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 223,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-02-looks-2-looks-phieu-bai-tap.docx",
+  "ten": "02. Looks (Hiển thị) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Looks (Hiển thị).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 228,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-02-looks-looks-slide-huong-dan.pptx",
+  "ten": "02. Looks (Hiển thị) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Looks (Hiển thị).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 50,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-02-nhan-biet-do-vat-phieu.docx",
+  "ten": "02. Nhận biết đồ vật – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Nhận biết đồ vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 214,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-02-nhan-biet-do-vat-slide.pptx",
+  "ten": "02. Nhận biết đồ vật – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Nhận biết đồ vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1205,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-02-phan-mem-bien-doi-he-dem-phieu.docx",
+  "ten": "02. Phần mềm biến đổi hệ đếm – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Phần mềm biến đổi hệ đếm, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 211,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-02-phan-mem-bien-doi-he-dem-slide.pptx",
+  "ten": "02. Phần mềm biến đổi hệ đếm – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Phần mềm biến đổi hệ đếm, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 729,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-02-sokoban-player-phieu.docx",
+  "ten": "02. Sokoban – người chơi – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sokoban – người chơi, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 197,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-02-sokoban-player-slide.pptx",
+  "ten": "02. Sokoban – người chơi – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sokoban – người chơi, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 4486,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-02-tro-choi-ban-sung-phieu.docx",
+  "ten": "02. Trò chơi bắn súng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Trò chơi bắn súng, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 207,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-02-tro-choi-ban-sung-slide.pptx",
+  "ten": "02. Trò chơi bắn súng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Trò chơi bắn súng, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1512,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-02-tro-choi-tim-so-phieu.docx",
+  "ten": "02. Trò chơi tìm số – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Trò chơi tìm số, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 197,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-02-tro-choi-tim-so-slide.pptx",
+  "ten": "02. Trò chơi tìm số – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Trò chơi tìm số, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 1641,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-03-banh-xe-lan-duong-thang-phieu.docx",
+  "ten": "03. Bánh xe lăn đường thẳng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bánh xe lăn đường thẳng, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 170,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-03-banh-xe-lan-duong-thang-slide.pptx",
+  "ten": "03. Bánh xe lăn đường thẳng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bánh xe lăn đường thẳng, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 719,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-03-ban-sung-giai-toan-phieu.docx",
+  "ten": "03. Bắn súng giải toán – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bắn súng giải toán, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 225,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-03-ban-sung-giai-toan-slide.pptx",
+  "ten": "03. Bắn súng giải toán – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bắn súng giải toán, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 1480,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-trac-nghiem-scratch-events.csv",
+  "ten": "03. Events (Sự kiện) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-trac-nghiem-scratch-events.xlsx",
+  "ten": "03. Events (Sự kiện) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-phieu-dap-an-events.docx",
+  "ten": "03. Events (Sự kiện) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 133,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-3-phieu-bai-tap-events.docx",
+  "ten": "03. Events (Sự kiện) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 137,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-slide-events.pptx",
+  "ten": "03. Events (Sự kiện) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 51,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-03-events-slide-events.pdf",
+  "ten": "03. Events (Sự kiện) – Slide bài giảng (PDF)",
+  "mota": "Slide bài giảng (PDF), chuyên đề nhóm lệnh Events (Sự kiện).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 149,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-03-flappy-bird-phieu.docx",
+  "ten": "03. Flappy Bird – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Flappy Bird, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 200,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-03-flappy-bird-slide.pptx",
+  "ten": "03. Flappy Bird – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Flappy Bird, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 966,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-03-lines-phieu.docx",
+  "ten": "03. Lines – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Lines, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 257,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude10-03-lines-slide.pptx",
+  "ten": "03. Lines – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Lines, Chủ đề 10 – Thiết kế game tương tác (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 10 – Thiết kế game tương tác",
+  "kb": 5714,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-03-phan-loai-chuc-nang-do-vat-phieu.docx",
+  "ten": "03. Phân loại chức năng đồ vật – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Phân loại chức năng đồ vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 225,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-03-phan-loai-chuc-nang-do-vat-slide.pptx",
+  "ten": "03. Phân loại chức năng đồ vật – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Phân loại chức năng đồ vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 2989,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-03-sap-xep-loai-1-phieu.docx",
+  "ten": "03. Sắp xếp loại 1 – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sắp xếp loại 1, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 197,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-03-sap-xep-loai-1-slide.pptx",
+  "ten": "03. Sắp xếp loại 1 – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sắp xếp loại 1, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 2233,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-04-banh-xe-quay-trong-vong-tron-phieu.docx",
+  "ten": "04. Bánh xe quay trong vòng tròn – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bánh xe quay trong vòng tròn, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 163,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-04-banh-xe-quay-trong-vong-tron-slide.pptx",
+  "ten": "04. Bánh xe quay trong vòng tròn – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bánh xe quay trong vòng tròn, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 1116,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-trac-nghiem-scratch-control.csv",
+  "ten": "04. Control (Điều khiển) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-trac-nghiem-scratch-control.xlsx",
+  "ten": "04. Control (Điều khiển) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-dap-an-control.docx",
+  "ten": "04. Control (Điều khiển) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 95,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-4-phieu-bai-tap-control.docx",
+  "ten": "04. Control (Điều khiển) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 86,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-slide-control.pptx",
+  "ten": "04. Control (Điều khiển) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 189,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-04-control-slide-control.pdf",
+  "ten": "04. Control (Điều khiển) – Slide bài giảng (PDF)",
+  "mota": "Slide bài giảng (PDF), chuyên đề nhóm lệnh Control (Điều khiển).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4038,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-04-dien-so-vao-bang-phieu.docx",
+  "ten": "04. Điền số vào bảng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Điền số vào bảng, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 179,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude7-04-dien-so-vao-bang-slide.pptx",
+  "ten": "04. Điền số vào bảng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Điền số vào bảng, Chủ đề 7 – Hỗ trợ học Toán (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 7 – Hỗ trợ học Toán",
+  "kb": 3222,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-04-nhan-biet-con-vat-phieu.docx",
+  "ten": "04. Nhận biết con vật – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Nhận biết con vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 171,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-04-nhan-biet-con-vat-slide.pptx",
+  "ten": "04. Nhận biết con vật – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Nhận biết con vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1015,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-04-sap-xep-loai-2-phieu.docx",
+  "ten": "04. Sắp xếp loại 2 – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sắp xếp loại 2, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 177,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-04-sap-xep-loai-2-slide.pptx",
+  "ten": "04. Sắp xếp loại 2 – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sắp xếp loại 2, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 2219,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-04-trinh-dien-bao-tang-phieu.docx",
+  "ten": "04. Trình diễn bảo tàng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Trình diễn bảo tàng, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 177,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-04-trinh-dien-bao-tang-slide.pptx",
+  "ten": "04. Trình diễn bảo tàng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Trình diễn bảo tàng, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1908,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-05-banh-xe-lan-duong-cong-phieu.docx",
+  "ten": "05. Bánh xe lăn đường cong – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bánh xe lăn đường cong, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 211,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-05-banh-xe-lan-duong-cong-slide.pptx",
+  "ten": "05. Bánh xe lăn đường cong – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bánh xe lăn đường cong, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 1745,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-05-bieu-dien-nhi-phan-phieu.docx",
+  "ten": "05. Biểu diễn nhị phân – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Biểu diễn nhị phân, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 266,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-05-bieu-dien-nhi-phan-slide.pptx",
+  "ten": "05. Biểu diễn nhị phân – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Biểu diễn nhị phân, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 1367,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-05-but-ve-nang-cao-phieu.docx",
+  "ten": "05. Bút vẽ nâng cao – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bút vẽ nâng cao, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 240,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-05-but-ve-nang-cao-slide.pptx",
+  "ten": "05. Bút vẽ nâng cao – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bút vẽ nâng cao, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1039,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-05-phan-loai-dong-vat-phieu.docx",
+  "ten": "05. Phân loại động vật – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Phân loại động vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 169,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-05-phan-loai-dong-vat-slide.pptx",
+  "ten": "05. Phân loại động vật – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Phân loại động vật, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1275,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-05-sensing-trac-nghiem-scratch-sensing.csv",
+  "ten": "05. Sensing (Cảm biến) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Sensing (Cảm biến).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-05-sensing-trac-nghiem-scratch-sensing.xlsx",
+  "ten": "05. Sensing (Cảm biến) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Sensing (Cảm biến).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-05-sensing-phieu-dap-an-sensing.docx",
+  "ten": "05. Sensing (Cảm biến) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Sensing (Cảm biến).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 314,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-05-sensing-5-phieu-bai-tap-sensing.docx",
+  "ten": "05. Sensing (Cảm biến) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Sensing (Cảm biến).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 379,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-05-sensing-slide-sensing-1.pptx",
+  "ten": "05. Sensing (Cảm biến) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Sensing (Cảm biến).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 460,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-06-con-gi-an-gi-phieu.docx",
+  "ten": "06. Con gì ăn gì – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Con gì ăn gì, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 249,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-06-con-gi-an-gi-slide.pptx",
+  "ten": "06. Con gì ăn gì – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Con gì ăn gì, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 2808,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-06-hangman-phieu.docx",
+  "ten": "06. Hangman (đoán chữ) – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Hangman (đoán chữ), Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 233,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-06-hangman-slide.pptx",
+  "ten": "06. Hangman (đoán chữ) – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Hangman (đoán chữ), Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1988,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-06-mo-phong-ban-sung-phieu.docx",
+  "ten": "06. Mô phỏng bắn súng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Mô phỏng bắn súng, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 374,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-06-mo-phong-ban-sung-slide.pptx",
+  "ten": "06. Mô phỏng bắn súng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Mô phỏng bắn súng, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 1937,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-06-pen-trac-nghiem-scratch-pen.csv",
+  "ten": "06. Pen (Bút vẽ) – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm (CSV), chuyên đề nhóm lệnh Pen (Bút vẽ).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-06-pen-trac-nghiem-scratch-pen.xlsx",
+  "ten": "06. Pen (Bút vẽ) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Pen (Bút vẽ).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 11,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-06-pen-phieu-dap-an-pen.docx",
+  "ten": "06. Pen (Bút vẽ) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Pen (Bút vẽ).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 316,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-06-pen-slide-pen.pptx",
+  "ten": "06. Pen (Bút vẽ) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Pen (Bút vẽ).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 357,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-06-sap-xep-loai-3-xoay-khung-phieu.docx",
+  "ten": "06. Sắp xếp loại 3 (xoay khung) – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sắp xếp loại 3 (xoay khung), Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 204,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-06-sap-xep-loai-3-xoay-khung-slide.pptx",
+  "ten": "06. Sắp xếp loại 3 (xoay khung) – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sắp xếp loại 3 (xoay khung), Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 2947,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-07-mo-phong-bi-a-phieu.docx",
+  "ten": "07. Mô phỏng bi-a – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Mô phỏng bi-a, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 192,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude8-07-mo-phong-bi-a-slide.pptx",
+  "ten": "07. Mô phỏng bi-a – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Mô phỏng bi-a, Chủ đề 8 – Hỗ trợ học Khoa học (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 8 – Hỗ trợ học Khoa học",
+  "kb": 1339,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-07-mua-tu-phieu.docx",
+  "ten": "07. Mưa từ – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Mưa từ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 205,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-07-mua-tu-slide.pptx",
+  "ten": "07. Mưa từ – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Mưa từ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 1253,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-07-rau-cu-qua-phieu.docx",
+  "ten": "07. Rau củ quả – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Rau củ quả, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 250,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-07-rau-cu-qua-slide.pptx",
+  "ten": "07. Rau củ quả – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Rau củ quả, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1184,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-07-sap-xep-loai-4-o-trong-phieu.docx",
+  "ten": "07. Sắp xếp loại 4 (ô trống) – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Sắp xếp loại 4 (ô trống), Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 349,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-07-sap-xep-loai-4-o-trong-slide.pptx",
+  "ten": "07. Sắp xếp loại 4 (ô trống) – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Sắp xếp loại 4 (ô trống), Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 2862,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-trac-nghiem-scratch-variables-bien.csv",
+  "ten": "07. Variables (Biến, Danh sách) – Câu hỏi trắc nghiệm Biến (CSV)",
+  "mota": "Câu hỏi trắc nghiệm Biến (CSV), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-trac-nghiem-scratch-variables-bien.xlsx",
+  "ten": "07. Variables (Biến, Danh sách) – Câu hỏi trắc nghiệm Biến (Excel)",
+  "mota": "Câu hỏi trắc nghiệm Biến (Excel), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 11,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-trac-nghiem-scratch-variables-list.csv",
+  "ten": "07. Variables (Biến, Danh sách) – Câu hỏi trắc nghiệm List (CSV)",
+  "mota": "Câu hỏi trắc nghiệm List (CSV), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 4,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-trac-nghiem-scratch-variables-list.xlsx",
+  "ten": "07. Variables (Biến, Danh sách) – Câu hỏi trắc nghiệm List (Excel)",
+  "mota": "Câu hỏi trắc nghiệm List (Excel), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-phieu-bt-1-variables-bien-dap-an.docx",
+  "ten": "07. Variables (Biến, Danh sách) – Đáp án phiếu Biến",
+  "mota": "Đáp án phiếu Biến, chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 168,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-phieu-bt-2-list-danhsach-dap-an.docx",
+  "ten": "07. Variables (Biến, Danh sách) – Đáp án phiếu Danh sách (List)",
+  "mota": "Đáp án phiếu Danh sách (List), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 263,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-slide-variables.pptx",
+  "ten": "07. Variables (Biến, Danh sách) – Slide bài giảng Biến",
+  "mota": "Slide bài giảng Biến, chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 565,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-07-variables-slide-list.pptx",
+  "ten": "07. Variables (Biến, Danh sách) – Slide bài giảng List (Danh sách)",
+  "mota": "Slide bài giảng List (Danh sách), chuyên đề nhóm lệnh Variables (Biến, Danh sách).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 429,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-08-bang-chu-cai-tieng-viet-phieu.docx",
+  "ten": "08. Bảng chữ cái tiếng Việt – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Bảng chữ cái tiếng Việt, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 260,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-08-bang-chu-cai-tieng-viet-slide.pptx",
+  "ten": "08. Bảng chữ cái tiếng Việt – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Bảng chữ cái tiếng Việt, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 723,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-08-luyen-tri-nho-phieu.docx",
+  "ten": "08. Luyện trí nhớ – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Luyện trí nhớ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 286,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-08-luyen-tri-nho-slide.pptx",
+  "ten": "08. Luyện trí nhớ – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Luyện trí nhớ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 2866,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-08-operators-trac-nghiem-scratch-operators.xlsx",
+  "ten": "08. Operators (Phép toán) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Operators (Phép toán).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 13,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-08-operators-phieu-dap-an-operators.docx",
+  "ten": "08. Operators (Phép toán) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Operators (Phép toán).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 437,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-08-operators-8-phieu-bai-tap-operators.docx",
+  "ten": "08. Operators (Phép toán) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Operators (Phép toán).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 431,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-08-operators-slide-operators.pptx",
+  "ten": "08. Operators (Phép toán) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Operators (Phép toán).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 51,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-08-thap-ha-noi-phieu.docx",
+  "ten": "08. Tháp Hà Nội – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Tháp Hà Nội, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 217,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-08-thap-ha-noi-slide.pptx",
+  "ten": "08. Tháp Hà Nội – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Tháp Hà Nội, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 1428,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-09-cap-do-vat-cung-chuc-nang-phieu.docx",
+  "ten": "09. Cặp đồ vật cùng chức năng – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Cặp đồ vật cùng chức năng, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 232,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude9-09-cap-do-vat-cung-chuc-nang-slide.pptx",
+  "ten": "09. Cặp đồ vật cùng chức năng – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Cặp đồ vật cùng chức năng, Chủ đề 9 – Phần mềm mầm non (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 9 – Phần mềm mầm non",
+  "kb": 1997,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-09-mo-phong-thuat-toan-sap-xep-phieu.docx",
+  "ten": "09. Mô phỏng thuật toán sắp xếp – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Mô phỏng thuật toán sắp xếp, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 275,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude6-09-mo-phong-thuat-toan-sap-xep-slide.pptx",
+  "ten": "09. Mô phỏng thuật toán sắp xếp – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Mô phỏng thuật toán sắp xếp, Chủ đề 6 – Hỗ trợ học Khoa học máy tính (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 6 – Hỗ trợ học Khoa học máy tính",
+  "kb": 2828,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-09-o-chu-phieu.docx",
+  "ten": "09. Ô chữ – Phiếu bài tập",
+  "mota": "Phiếu bài tập bài Ô chữ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 201,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "bvh-chude4-09-o-chu-slide.pptx",
+  "ten": "09. Ô chữ – Slide hướng dẫn",
+  "mota": "Slide hướng dẫn bài Ô chữ, Chủ đề 4 – Phần mềm quen thuộc (theo sách Thiết kế phần mềm giáo dục, Bùi Việt Hà).",
+  "thumuc": "TL tham khảo scratch/Thiết kế phần mềm giáo dục (Bùi Việt Hà)/Chủ đề 4 – Phần mềm quen thuộc",
+  "kb": 3295,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-09-sound-trac-nghiem-scratch-sound.xlsx",
+  "ten": "09. Sound (Âm thanh) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Sound (Âm thanh).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-09-sound-phieu-dap-an-sound.docx",
+  "ten": "09. Sound (Âm thanh) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Sound (Âm thanh).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 311,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-09-sound-9-phieu-bai-tap-sound.docx",
+  "ten": "09. Sound (Âm thanh) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Sound (Âm thanh).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 288,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-09-sound-slide-sound.pptx",
+  "ten": "09. Sound (Âm thanh) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Sound (Âm thanh).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 679,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-10-video-sensing-trac-nghiem-scratch-video-sensing.xlsx",
+  "ten": "10. Video Sensing – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Video Sensing.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 11,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-10-video-sensing-phieu-dap-an-video-sensing.docx",
+  "ten": "10. Video Sensing – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Video Sensing.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 104,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-10-video-sensing-10-phieu-bai-tap-video-sensing.docx",
+  "ten": "10. Video Sensing – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Video Sensing.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 118,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-10-video-sensing-slide-video-sensing.pptx",
+  "ten": "10. Video Sensing – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Video Sensing.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 532,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-11-music-trac-nghiem-scratch-music.xlsx",
+  "ten": "11. Music (Âm nhạc) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh Music (Âm nhạc).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 11,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-11-music-dap-an-phieu-music.docx",
+  "ten": "11. Music (Âm nhạc) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh Music (Âm nhạc).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 392,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-11-music-11-phieu-bai-tap-music.docx",
+  "ten": "11. Music (Âm nhạc) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh Music (Âm nhạc).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 434,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-11-music-slide-music.pptx",
+  "ten": "11. Music (Âm nhạc) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh Music (Âm nhạc).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 558,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-12-my-blocks-trac-nghiem-scratch-my-blocks.xlsx",
+  "ten": "12. My Blocks (Khối tự tạo) – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm (Excel), chuyên đề nhóm lệnh My Blocks (Khối tự tạo).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 11,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-12-my-blocks-dap-an-phieu-bai-tap-my-blocks.docx",
+  "ten": "12. My Blocks (Khối tự tạo) – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu bài tập, chuyên đề nhóm lệnh My Blocks (Khối tự tạo).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 154,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-12-my-blocks-phieu-bai-tap-my-blocks.docx",
+  "ten": "12. My Blocks (Khối tự tạo) – Phiếu bài tập",
+  "mota": "Phiếu bài tập, chuyên đề nhóm lệnh My Blocks (Khối tự tạo).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 154,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-12-my-blocks-slide-my-blocks.pptx",
+  "ten": "12. My Blocks (Khối tự tạo) – Slide bài giảng",
+  "mota": "Slide bài giảng, chuyên đề nhóm lệnh My Blocks (Khối tự tạo).",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 700,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-bo-thuc-hanh-events-motion-looks-control.docx",
+  "ten": "Bộ thực hành Events, Motion, Looks, Control",
+  "mota": "Bộ bài thực hành tổng hợp 4 nhóm lệnh Events, Motion, Looks, Control.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề các nhóm lệnh",
+  "kb": 982,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khung-cau-hoi-trac-nghiem-scratch.xlsx",
+  "ten": "Câu hỏi trắc nghiệm Scratch",
+  "mota": "Khung chương trình Scratch tham khảo.",
+  "thumuc": "TL tham khảo scratch/Khung chương trình",
+  "kb": 10,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd01-nhap-xuat-bien-phep-toan.pptx",
+  "ten": "CD01 – Nhập xuất, biến, phép toán (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 01: Nhập xuất, biến, phép toán. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 468,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd02-chia-lay-thuong-chia-lay-du.pptx",
+  "ten": "CD02 – Chia lấy thương, chia lấy dư (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 02: Chia lấy thương, chia lấy dư. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 500,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd03-chu-so-cua-mot-so.pptx",
+  "ten": "CD03 – Chữ số của một số (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 03: Chữ số của một số. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 902,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd04-re-nhanh-so-sanh.pptx",
+  "ten": "CD04 – Rẽ nhánh, so sánh (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 04: Rẽ nhánh, so sánh. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1014,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd05-vong-lap-tong-dem-tim.pptx",
+  "ten": "CD05 – Vòng lặp: tổng, đếm, tìm (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 05: Vòng lặp: tổng, đếm, tìm. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 817,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd06-chia-het-uoc-boi.pptx",
+  "ten": "CD06 – Chia hết, ước, bội (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 06: Chia hết, ước, bội. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 988,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd07-nguyen-to-chinh-phuong-uoc.pptx",
+  "ten": "CD07 – Nguyên tố, chính phương, ước (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 07: Nguyên tố, chính phương, ước. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1044,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd08-day-so-co-quy-luat.pptx",
+  "ten": "CD08 – Dãy số có quy luật (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 08: Dãy số có quy luật. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1077,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd09-thoi-gian-lich-tien.pptx",
+  "ten": "CD09 – Thời gian, lịch, tiền (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 09: Thời gian, lịch, tiền. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1065,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd10-luoi-o-vuong-dem-hinh.pptx",
+  "ten": "CD10 – Lưới ô vuông, đếm hình (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 10: Lưới ô vuông, đếm hình. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1108,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd11-xau-ki-tu.pptx",
+  "ten": "CD11 – Xâu kí tự (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 11: Xâu kí tự. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1348,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd12-danh-sach-list.pptx",
+  "ten": "CD12 – Danh sách (List) (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 12: Danh sách (List). File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1257,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd13-mo-phong-vong-tron.pptx",
+  "ten": "CD13 – Mô phỏng vòng tròn (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 13: Mô phỏng vòng tròn. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 802,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd14-vet-can-tham-lam.pptx",
+  "ten": "CD14 – Vét cạn, tham lam (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 14: Vét cạn, tham lam. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 1407,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd15-dem-cach-to-hop.pptx",
+  "ten": "CD15 – Đếm cách, tổ hợp (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 15: Đếm cách, tổ hợp. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 702,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd16-toi-uu-gioi-han-scratch.pptx",
+  "ten": "CD16 – Tối ưu, giới hạn Scratch (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 16: Tối ưu, giới hạn Scratch. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 798,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-cd17-manh-ghep-ve-hinh.pptx",
+  "ten": "CD17 – Mảnh ghép vẽ hình (slide)",
+  "mota": "Slide ôn thi Tin học trẻ bảng A, chuyên đề 17: Mảnh ghép vẽ hình. File Scratch mẫu ở Đảo file Scratch.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Slide 17 chuyên đề",
+  "kb": 868,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-chu-de-ve-hinh-scratch.pdf",
+  "ten": "Chủ đề vẽ hình Scratch (PDF)",
+  "mota": "Tài liệu chủ đề vẽ hình bằng Scratch, dùng ôn Tin học trẻ.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A",
+  "kb": 1844,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "scratch-ai-chuan-bi-tiet-day-game-hung-hoa-qua.docx",
+  "ten": "Chuẩn bị tiết dạy: Game Hứng hoa quả (Scratch và AI)",
+  "mota": "Nội dung chuẩn bị tiết dạy game Hứng hoa quả có dùng AI.",
+  "thumuc": "TL tham khảo scratch/Scratch và AI",
+  "kb": 37,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-chuyen-de-on-thi-bang-a.docx",
+  "ten": "Chuyên đề ôn thi Tin học trẻ bảng A (Scratch)",
+  "mota": "Danh sách các chuyên đề ôn thi Tin học trẻ bảng A.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A",
+  "kb": 9,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "khung-khung-chuong-trinh-be-lap-trinh-scratch.xlsx",
+  "ten": "Khung chương trình Bé lập trình Scratch",
+  "mota": "Khung chương trình Scratch tham khảo.",
+  "thumuc": "TL tham khảo scratch/Khung chương trình",
+  "kb": 12,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "list-cac-dang-bai-tap-co-ban.docx",
+  "ten": "List – Các dạng bài tập cơ bản",
+  "mota": "Tài liệu dạy biến và danh sách trong Scratch.",
+  "thumuc": "TL tham khảo scratch/Biến và danh sách",
+  "kb": 981,
+  "ngay": "2026-12-13"
+ },
+ {
   "file": "quy-tac-an-toan-phong-may.pdf",
   "ten": "Quy tắc an toàn trong phòng máy",
   "mota": "Tài liệu mẫu (PDF 1 trang): việc nên làm trước, trong và sau giờ học ở phòng máy, khi dùng Internet và khi có sự cố.",
   "kb": 48,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "scratch-bien.docx",
+  "ten": "Scratch – Biến",
+  "mota": "Tài liệu dạy biến và danh sách trong Scratch.",
+  "thumuc": "TL tham khảo scratch/Biến và danh sách",
+  "kb": 810,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "scratch-danh-sach-list.docx",
+  "ten": "Scratch – Danh sách (List)",
+  "mota": "Tài liệu dạy biến và danh sách trong Scratch.",
+  "thumuc": "TL tham khảo scratch/Biến và danh sách",
+  "kb": 1030,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "en-variablelist-cards.pdf",
+  "ten": "Thẻ Variables & Lists (tiếng Anh)",
+  "mota": "Tài liệu tiếng Anh về biến và danh sách trong Scratch (Scratch Foundation).",
+  "thumuc": "TL tham khảo scratch/Biến và danh sách",
+  "kb": 3589,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-trac-nghiem-toa-do-san-khau.csv",
+  "ten": "Tọa độ sân khấu – Câu hỏi trắc nghiệm (CSV)",
+  "mota": "Câu hỏi trắc nghiệm tọa độ sân khấu.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 3,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-trac-nghiem-toa-do-san-khau.xlsx",
+  "ten": "Tọa độ sân khấu – Câu hỏi trắc nghiệm (Excel)",
+  "mota": "Câu hỏi trắc nghiệm tọa độ sân khấu.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 8,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-du-an-20-10-mon-qua-tang-co-giao-scratch.pptx",
+  "ten": "Tọa độ sân khấu – Dự án 20/10: Món quà tặng cô giáo (slide)",
+  "mota": "Slide dự án Scratch 20/10 làm món quà tặng cô giáo.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 909,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-phieu-dap-an-toa-do-san-khau.docx",
+  "ten": "Tọa độ sân khấu – Đáp án phiếu bài tập",
+  "mota": "Đáp án phiếu tọa độ, kích thước sân khấu.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 138,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-phieu-bai-tap-toa-do-san-khau.docx",
+  "ten": "Tọa độ sân khấu – Phiếu bài tập",
+  "mota": "Phiếu bài tập tọa độ, kích thước sân khấu.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 91,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-slide-toa-do-san-khau.pptx",
+  "ten": "Tọa độ sân khấu – Slide bài giảng",
+  "mota": "Slide tọa độ, kích thước sân khấu.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 36,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "dt23-cd2-slide-toa-do-san-khau-2.pptx",
+  "ten": "Tọa độ sân khấu – Slide bài giảng (bản 2)",
+  "mota": "Slide tọa độ, kích thước sân khấu, bản 2.",
+  "thumuc": "TL tham khảo scratch/Chuyên đề tọa độ, kích thước sân khấu",
+  "kb": 311,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "en-scratchlearningresource-variablesandlists.pdf",
+  "ten": "Variables and Lists (tiếng Anh)",
+  "mota": "Tài liệu tiếng Anh về biến và danh sách trong Scratch (Scratch Foundation).",
+  "thumuc": "TL tham khảo scratch/Biến và danh sách",
+  "kb": 2905,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-01-ve-hinh-co-ban.pptx",
+  "ten": "Vẽ hình 01 – Vẽ hình cơ bản (slide)",
+  "mota": "Slide chuyên đề vẽ hình Tin học trẻ bảng A, phần Vẽ hình cơ bản.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Chuyên đề vẽ hình",
+  "kb": 3596,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-02-manh-ghep-duong-tron-cung-tron.pptx",
+  "ten": "Vẽ hình 02 – Mảnh ghép, đường tròn, cung tròn (slide)",
+  "mota": "Slide chuyên đề vẽ hình Tin học trẻ bảng A, phần Mảnh ghép, đường tròn, cung tròn.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Chuyên đề vẽ hình",
+  "kb": 5175,
+  "ngay": "2026-12-13"
+ },
+ {
+  "file": "tht-vehinh-03-nang-cao-to-mau-luoi-hinh-kho.pptx",
+  "ten": "Vẽ hình 03 – Nâng cao: tô màu, lưới, hình khó (slide)",
+  "mota": "Slide chuyên đề vẽ hình Tin học trẻ bảng A, phần Nâng cao: tô màu, lưới, hình khó.",
+  "thumuc": "TL tham khảo scratch/Tin học trẻ bảng A/Chuyên đề vẽ hình",
+  "kb": 8032,
   "ngay": "2026-12-13"
  }
 ]

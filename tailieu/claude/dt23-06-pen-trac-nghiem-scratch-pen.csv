@@ -1,0 +1,20 @@
+﻿STT,Câu hỏi,Đáp án 1,Đáp án 2,Đáp án 3,Đáp án 4,Thời gian (giây),Đáp án đúng
+1,Khối lệnh pen down có tác dụng gì?,Nhấc bút lên,Hạ bút để bắt đầu vẽ theo nhân vật,Xóa tất cả nét vẽ,In hình nhân vật lên sân khấu,30,2
+2,Khối lệnh pen up có tác dụng gì?,Hạ bút xuống để vẽ,Xóa nét vẽ,In hình nhân vật,"Nhấc bút, nhân vật đi nhưng không vẽ nữa",30,4
+3,Khối lệnh erase all có tác dụng gì?,Xóa tất cả nét vẽ và hình in do bút tạo ra,Xóa nhân vật khỏi sân khấu,Nhấc bút lên,Đặt cỡ bút về 0,30,1
+4,Khối lệnh stamp có tác dụng gì?,Xóa nét vẽ,Nhấc bút lên,In hình nhân vật lên sân khấu,Đổi màu bút,30,3
+5,"Em đã dùng stamp in nhiều hình nhân vật. Muốn xóa sạch các hình in đó, em dùng khối nào?",pen up,pen down,erase all,set pen size to 0,30,3
+6,Nhân vật đi qua sân khấu mà không để lại nét vẽ nào. Nguyên nhân hợp lý nhất là gì?,Chưa dùng pen down (hoặc đã dùng pen up),Cỡ bút quá to,Đã dùng erase all trước đó,Đã dùng khối stamp,30,1
+7,Khối lệnh change pen size by 1 làm cỡ bút thế nào?,Đặt cỡ bút bằng đúng 1,Giảm đi 1 point,Xóa nét vẽ,Tăng thêm 1 point,30,4
+8,Khối lệnh set pen size to 5 làm cỡ bút thế nào?,Tăng thêm 5 point,Đặt cỡ bút bằng đúng 5 point,Giảm đi 5 point,Nhấc bút 5 lần,30,2
+9,"Cỡ bút đang là 4. Sau khi chạy khối change pen size by -1, cỡ bút bằng bao nhiêu?",3,5,4,1,30,1
+10,"Cỡ bút đang là 4. Sau khi chạy khối set pen size to 1, cỡ bút bằng bao nhiêu?",5,3,0,1,30,4
+11,Khối lệnh set pen color to (ô màu) dùng để làm gì?,Đổi cỡ bút,Chọn màu cho bút bằng bảng màu,Hạ bút xuống,Xóa nét vẽ,30,2
+12,Bảng chọn màu của khối set pen color to có 3 thanh nào?,"Color, Size, Speed","Red, Green, Blue","Color, Saturation, Brightness","Up, Down, Left",30,3
+13,Ô thả xuống trong khối change pen [ ▼ ] by có mấy lựa chọn?,4,2,3,5,30,1
+14,"Muốn nét vẽ mờ dần, trong suốt hơn, em chọn mục nào trong ô thả xuống?",color,saturation,brightness,transparency,30,4
+15,"Muốn bút ngày càng tối hơn, em dùng change pen [ ▼ ] by -10 và chọn mục nào?",color,transparency,brightness,saturation,30,3
+16,Khối set pen [saturation ▼] to 0 làm bút trở thành thế nào?,Màu đỏ,Mất màu (thành màu trắng),Màu đen,Trong suốt hoàn toàn,30,2
+17,Khối set pen [color ▼] to 0 đặt bút thành màu nào?,Màu đỏ,Màu xanh dương,Màu đen,Màu tím,30,1
+18,Hai khối set pen [color] to 50 và change pen [color] by 50 khác nhau thế nào?,Giống hệt nhau,set cộng thêm 50; change đặt luôn bằng 50,Cả hai đều xóa nét vẽ,set đặt luôn màu bằng 50; change cộng thêm 50 vào giá trị màu hiện tại,30,4
+19,Thứ tự khối nào đúng để vẽ một đoạn thẳng rồi dừng vẽ?,pen up → move 50 steps → pen down,pen down → move 50 steps → pen up,move 50 steps → pen up → pen down,pen up → pen up → move 50 steps,30,2
