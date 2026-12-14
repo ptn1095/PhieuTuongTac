@@ -40,6 +40,7 @@ nacthang/             Nấc thang Python: cất file .py (tải lên/về, thư 
   claude/             File .py mẫu Claude làm (+ _ten.json: tên, mô tả, nấc) → node tools/build_nacthang.mjs
 tailieu/              Tài liệu đọc tham khảo: cất PDF, Word, PowerPoint, Excel, ảnh… (tải lên/về, đọc trên web, thư mục kéo thả, đổi tên, xoá)
   claude/             Tài liệu mẫu Claude làm (+ _ten.json: tên, mô tả) → node tools/build_tailieu.mjs
+sanpham/              Sản phẩm học sinh: học sinh nộp .sb3 không đăng nhập (nop.html), cô xem theo lớp, thư mục, tự sửa tên (cơ sở dữ liệu: sanpham/supabase.sql)
 ```
 
 ## Thêm hoặc sửa phiếu

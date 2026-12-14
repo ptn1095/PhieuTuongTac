@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach, hopqua (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -127,6 +127,16 @@
    "link": "../tailieu/",
    "dungcu": "sach",
    "loi": "Mở sách đọc nào!"
+  },
+  {
+   "ten": "Sản phẩm học sinh",
+   "mota": "Học sinh nộp bài Scratch (.sb3) không cần đăng nhập: chọn lớp, ghi tên, chọn file là xong. Bài chia theo lớp, tự sửa tên theo danh sách lớp; cô tạo thư mục, kéo thả để xếp, chạy thử, tải về; đóng/mở nhận bài, mã QR cho lớp.",
+   "icon": "🎁",
+   "mau": "#FF7EB6",
+   "nhom": "day",
+   "link": "../sanpham/",
+   "dungcu": "hopqua",
+   "loi": "Mở hộp xem bài các em!"
   },
   {
    "ten": "Phiếu tương tác – Giáo viên",

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF8FB8">
+<title>Nộp sản phẩm Scratch – Cô Thùy Tin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
+<link rel="stylesheet" href="sp.css">
+</head>
+<body class="hs">
+<header class="dau"><div class="trong">
+  <span class="linh-vat" data-hop></span>
+  <h1>Hộp sản phẩm của lớp<small>Nộp bài Scratch (.sb3) cho cô Thùy Tin · Không cần đăng nhập</small></h1>
+</div></header>
+
+<main>
+  <div id="dangTai" class="o" style="text-align:center">⏳ Đang mở hộp…</div>
+  <div id="dong" class="o hidden" style="text-align:center"><span data-hop style="display:block;width:110px;margin:0 auto"></span><h2>Hộp đang đóng</h2><p>Cô chưa mở hộp nhận bài. Em chờ cô mở rồi tải lại trang nhé!</p></div>
+
+  <form id="fNop" class="o hidden" novalidate>
+    <div class="khoi">
+      <div class="buoc"><span class="so">1</span><h2>Em học lớp nào?</h2></div>
+      <div class="chon-lop" id="chonLop" role="group" aria-label="Chọn lớp"></div>
+    </div>
+    <div class="khoi">
+      <div class="buoc"><span class="so">2</span><h2>Họ và tên của em</h2></div>
+      <input id="ten" class="o-ten" type="text" maxlength="50" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh An" aria-describedby="nhacTen">
+      <div id="nhacTen" class="nhac nho">Viết đầy đủ họ và tên, có dấu. Không dùng số hay kí hiệu (! @ # . _ …).</div>
+    </div>
+    <div class="khoi">
+      <div class="buoc"><span class="so">3</span><h2>Chọn file Scratch</h2></div>
+      <label class="vung-file" id="vungFile" for="file">
+        <span class="to">🐱</span>
+        <b id="tenFile">Bấm vào đây để chọn file .sb3</b>
+        <span class="nho" id="moTaFile">hoặc kéo file thả vào ô này · tối đa 20 MB</span>
+      </label>
+      <input id="file" type="file" accept=".sb3" hidden>
+      <div id="nhacFile" class="nhac"></div>
+    </div>
+    <button class="nut nut-nop" id="nutNop" type="submit">🎁 Nộp bài cho cô</button>
+    <div class="thanh hidden" id="thanh"><i></i></div>
+    <div id="kq"></div>
+  </form>
+
+  <section id="xong" class="o xong hidden">
+    <span data-hop></span>
+    <h2>Nộp bài thành công!</h2>
+    <p id="xongChu"></p>
+    <div class="hang" style="justify-content:center"><button class="nut" id="nopTiep" type="button">＋ Nộp thêm bài</button></div>
+  </section>
+
+  <section id="khuDs" class="o hidden" style="margin-top:18px">
+    <div class="buoc"><span class="so">📋</span><h2 id="tdDs">Bài đã nộp</h2></div>
+    <p class="nho">Các bạn chỉ xem được, không sửa hay xoá được bài. Muốn sửa bài thì em nộp lại bản mới.</p>
+    <ul class="da-nop" id="ds"></ul>
+  </section>
+</main>
+<div id="bao" class="hidden" role="status"></div>
+
+<script src="../classlive/cauhinh.js"></script>
+<script src="chung.js"></script>
+<script src="nop.js"></script>
+</body>
+</html>

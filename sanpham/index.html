@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF8FB8">
+<title>Sản phẩm học sinh – Cô Thùy Tin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
+<link rel="stylesheet" href="sp.css">
+</head>
+<body>
+<header class="dau"><div class="trong">
+  <span class="linh-vat" data-hop></span>
+  <h1>Sản phẩm học sinh<small>Học sinh nộp bài Scratch không cần đăng nhập · Chia theo lớp · Tạo thư mục, kéo thả để xếp · Chạy thử, tải về</small></h1>
+  <span id="taiKhoan" class="tk"></span>
+  <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
+</div></header>
+
+<main>
+  <section id="oDN" class="o dn hidden">
+    <span class="bieu" data-hop></span>
+    <div>
+      <h2>Cô đăng nhập để mở hộp sản phẩm</h2>
+      <p class="nho">Dùng tài khoản ClassLive (cùng tài khoản SlideBox, Đảo file Scratch).</p>
+      <form id="fDN" class="hang">
+        <input id="dnEmail" type="email" placeholder="Email ClassLive" autocomplete="username" required>
+        <input id="dnMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+        <button class="nut" type="submit">Đăng nhập</button>
+      </form>
+      <div id="dnKq"></div>
+    </div>
+  </section>
+
+  <section id="khuCo" class="hidden">
+    <div class="o hopnhan">
+      <div class="trai">
+        <button type="button" class="cong" id="nutMo" aria-pressed="false" title="Đóng / mở nhận bài"></button>
+        <div>
+          <div class="tt" id="ttHop"></div>
+          <div class="lop-nhan" id="lopNhan"></div>
+        </div>
+      </div>
+      <div>
+        <div class="nho" style="margin-bottom:4px">Đường link cho học sinh nộp bài:</div>
+        <div class="lk"><code id="lkHS"></code><button class="nut phu" type="button" id="chepLk">📋 Chép</button><button class="nut tim" type="button" id="nutQR">🔳 Mã QR</button><a class="nut phu" id="moLk" target="_blank" rel="noopener">👀 Xem thử</a></div>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="chips" id="locLop"></div>
+      <input id="tim" type="search" placeholder="🔎 Tìm tên học sinh…" autocomplete="off">
+      <select id="sapXep" title="Sắp xếp"><option value="moi">Mới nộp trước</option><option value="ten">Theo tên A → Z</option></select>
+      <button class="nut phu" type="button" id="taiLai" title="Xem bài mới nộp">🔄 Tải lại</button>
+    </div>
+    <div class="thu-muc chips" id="thuMuc"></div>
+    <div id="canhBao"></div>
+    <p class="nho goi-y" id="goiY">Kéo thẻ bài thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ).</p>
+    <div class="ds" id="ds"></div>
+  </section>
+</main>
+
+<div id="menu" class="menu hidden"></div>
+<div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
+<div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
+<div id="bao" class="hidden" role="status"></div>
+
+<script src="../classlive/cauhinh.js"></script>
+<script src="../taoslide/js/kho.js"></script>
+<script src="../assets/js/dslop.js"></script>
+<script src="../assets/js/khopten.js"></script>
+<script src="../assets/js/qrcode.js"></script>
+<script src="chung.js"></script>
+<script src="sp.js"></script>
+</body>
+</html>
