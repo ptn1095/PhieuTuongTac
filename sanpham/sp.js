@@ -1,6 +1,6 @@
 // SẢN PHẨM HỌC SINH (trang cô): xem bài học sinh nộp (sp_bai), chia theo lớp, thư mục, chạy thử, tải về, sửa tên, xoá.
 // Học sinh nộp ở nop.html (không đăng nhập). Cơ sở dữ liệu: sanpham/supabase.sql.
-// Tên học sinh tự sửa theo danh sách lớp trên máy cô (Vườn lớp học, chỉ lưu trong trình duyệt) bằng khopTen.
+// Tên học sinh tự sửa theo danh sách lớp trên máy cô (Khu vườn lớp học, chỉ lưu trong trình duyệt) bằng khopTen.
 (function () {
   'use strict';
   const CFG = window.CLASSLIVE || {}, KHO = window.TS_KHO, $ = id => document.getElementById(id), { esc } = SP;
@@ -101,7 +101,7 @@
     veLoc();
     const bang = CD === 'lop';
     ['thuMuc', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
-    $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
+    $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Khu vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
     $('taiNhieu').classList.toggle('hidden', bang);
     if (bang) return veBangLop();
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);

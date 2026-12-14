@@ -1,4 +1,4 @@
-/* Vườn lớp học – Quản lí học sinh & giáo viên.
+/* Khu vườn lớp học – Quản lí học sinh & giáo viên.
    BÍ MẬT: danh sách chỉ lưu trong bộ nhớ trình duyệt của máy cô (xem assets/js/dslop.js),
    không gửi lên mạng, không nằm trong kho GitHub. Nút "Xoá dữ liệu trên máy này" xoá sạch.
    Chỉ đọc các cột cần thiết; các trang tính và cột khác bị bỏ qua. */
