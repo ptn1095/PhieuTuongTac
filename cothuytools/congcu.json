@@ -130,7 +130,7 @@
   },
   {
    "ten": "Sản phẩm học sinh",
-   "mota": "Học sinh nộp bài Scratch (.sb3) không cần đăng nhập: chọn lớp, ghi tên, chọn file là xong. Bài chia theo lớp, tự sửa tên theo danh sách lớp; cô tạo thư mục, kéo thả để xếp, chạy thử, tải về; đóng/mở nhận bài, mã QR cho lớp.",
+   "mota": "5 hộp sản phẩm: Scratch, Word, Excel, link Canva, PDF. Học sinh nộp không cần đăng nhập: chọn lớp, chọn bài, ghi tên, chọn file hoặc dán link. Cô lọc theo hộp, bài, lớp, học sinh; bảng lớp có sao ai nộp rồi; tự sửa tên theo danh sách lớp; thư mục, xem, tải về.",
    "icon": "🎁",
    "mau": "#FF7EB6",
    "nhom": "day",
