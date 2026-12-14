@@ -24,7 +24,7 @@ let DS = [], anhHong = 0, DA_TAO = [], SLUG_KHO = new Set();
 function dauTrang() {
   return `<header class="dau"><div class="thanh clay">
     <a class="logo" href="./"><div class="bieu emo">📝</div><div><h1>Tạo phiếu <span>mới</span></h1><p>Phiếu bài tập tương tác • tự chấm điểm • gửi điểm về cho cô</p></div></a>
-    <div class="dk"><a class="nut nho" href="../">← Kho phiếu</a><a class="nut nho" href="../giaovien/">📊 Tổng hợp điểm</a>
+    <div class="dk"><a class="nut nho" href="../cothuytools/">🧰 CoThuyTools</a><a class="nut nho" href="../">← Kho phiếu</a><a class="nut nho" href="../giaovien/">📊 Tổng hợp điểm</a>
       ${GV && GV.mk ? '<button class="nut nho" id="dx">✅ Cô đã đăng nhập</button>' : ''}</div></div></header>`;
 }
 function ve() {
