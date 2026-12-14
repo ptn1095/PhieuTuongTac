@@ -3,7 +3,9 @@
 (function () {
   'use strict';
   const CFG = window.CLASSLIVE || {}, $ = id => document.getElementById(id), { esc } = SP;
-  const MAX = 20 * 1024 * 1024;
+  // dung lượng: đến 50 MB bình thường · 50–100 MB vẫn nhận nhưng cảnh báo · trên 100 MB từ chối
+  const MB = 1024 * 1024, NEN = 50 * MB, MAX = 100 * MB;
+  const coMB = n => n < MB ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / MB).toFixed(1) + ' MB';
   const MA = (new URLSearchParams(location.search).get('ma') || '').trim();
   let sb = null, HOP = null, LOP = localStorage.getItem('sp_lop') || '', BAI = localStorage.getItem('sp_bai') || '', FILE = null;
 
@@ -11,7 +13,7 @@
   const loiDep = e => {
     const m = (e && (e.message || e.error || e.msg)) || String(e);
     if (/đóng hộp|row-level|security|policy|403|Unauthorized/i.test(m)) return 'Cô đang đóng hộp nộp bài, em chờ cô mở nhé.';
-    if (/exceed|too large|size|413/i.test(m)) return 'File quá lớn (tối đa 20 MB).';
+    if (/exceed|too large|size|413/i.test(m)) return 'File vượt quá dung lượng máy chủ đang cho phép. Em báo cô nhé.';
     if (/fetch|network|Failed/i.test(m)) return 'Mạng đang chập chờn, em bấm Nộp lại nhé.';
     return m;
   };
@@ -56,16 +58,17 @@
   // ---------- file ----------
   async function chonFile(f) {
     $('nhacFile').textContent = ''; $('nhacFile').className = 'nhac';
-    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file .sb3'; $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa 20 MB';
+    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file .sb3'; $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa 100 MB';
     if (!f) return;
     const sai = t => { $('nhacFile').textContent = '⚠ ' + t; $('nhacFile').className = 'nhac sai'; };
     if (!/\.sb3$/i.test(f.name)) return sai('Cô chỉ nhận file Scratch đuôi .sb3. Trong Scratch em bấm Tệp → Lưu về máy tính.');
-    if (f.size > MAX) return sai('File quá lớn (' + (f.size / 1048576).toFixed(1) + ' MB). Cô chỉ nhận tối đa 20 MB.');
+    if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa 100 MB. Em xoá bớt hình, âm thanh không dùng trong bài rồi lưu lại nhé.');
     if (f.size < 100) return sai('File trống, em lưu lại bài trong Scratch rồi chọn lại nhé.');
     const dau = new Uint8Array(await f.slice(0, 2).arrayBuffer());
     if (dau[0] !== 0x50 || dau[1] !== 0x4B) return sai('File này không phải bài Scratch. Em lưu lại bài trong Scratch rồi chọn lại nhé.');
     FILE = f; $('vungFile').classList.add('co');
-    $('tenFile').textContent = '✅ ' + f.name; $('moTaFile').textContent = (f.size / 1024 < 1024 ? Math.round(f.size / 1024) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + ' · bấm để chọn file khác';
+    $('tenFile').textContent = '✅ ' + f.name; $('moTaFile').textContent = coMB(f.size) + ' · bấm để chọn file khác';
+    if (f.size > NEN) { $('nhacFile').textContent = '⚠ File có dung lượng lớn, vui lòng kiểm tra trước khi tải lên. (' + coMB(f.size) + ' – tải lên sẽ lâu hơn bình thường)'; $('nhacFile').className = 'nhac canh'; }
   }
   $('file').onchange = () => chonFile($('file').files[0]);
   const vf = $('vungFile');
@@ -83,11 +86,10 @@
     const ten = SP.chuanTen($('ten').value); $('ten').value = ten; localStorage.setItem('sp_ten', ten);
     const path = `${HOP.hop}/${SP.slug(LOP)}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}-${SP.slug(ten)}.sb3`;
     const nut = $('nutNop'); nut.disabled = true; nut.textContent = '⏳ Đang gửi bài…';
-    const th = $('thanh'); th.classList.remove('hidden'); th.firstChild.style.width = '15%';
-    const chay = setInterval(() => { const w = parseFloat(th.firstChild.style.width); if (w < 85) th.firstChild.style.width = (w + 5) + '%'; }, 400);
+    const th = $('thanh'); th.classList.remove('hidden'); th.firstChild.style.width = '2%';
+    const tienDo = (da, tong) => { th.firstChild.style.width = Math.max(2, Math.round(da / tong * 95)) + '%'; nut.textContent = '⏳ Đang gửi bài… ' + Math.round(da / tong * 100) + '%'; };
     try {
-      const up = await sb.storage.from('sanpham').upload(path, FILE, { contentType: 'application/x.scratch.sb3', upsert: false, cacheControl: '3600' });
-      if (up.error) throw up.error;
+      await taiLen(path, FILE, tienDo);
       const r = await sb.rpc('sp_nop', { p_ma: HOP.ma, p_lop: LOP, p_ten: ten, p_path: path, p_kb: Math.max(1, Math.round(FILE.size / 1024)), p_bai: coBai() ? BAI : null });
       if (r.error) throw r.error;
       th.firstChild.style.width = '100%';
@@ -96,8 +98,36 @@
       const rc = $('xong').getBoundingClientRect(); SP.phao(rc.left + rc.width / 2, rc.top + 90);
       chonFile(null); $('file').value = ''; taiDs();
     } catch (er) { $('kq').innerHTML = `<div class="loi">Chưa nộp được: ${esc(loiDep(er))}</div>`; }
-    clearInterval(chay); nut.disabled = false; nut.textContent = '🎁 Nộp bài cho cô'; setTimeout(() => { th.classList.add('hidden'); th.firstChild.style.width = '0'; }, 600);
+    nut.disabled = false; nut.textContent = '🎁 Nộp bài cho cô'; setTimeout(() => { th.classList.add('hidden'); th.firstChild.style.width = '0'; }, 600);
   };
+  // Tải file lên kho đối tượng (Supabase Storage), không qua cơ sở dữ liệu.
+  // Dùng cách tải từng phần 6 MB (resumable/TUS): có % thật, mạng chập chờn thì tự gửi tiếp phần còn lại,
+  // trình duyệt không bị treo với file lớn. File giữ nguyên, không nén, không sửa.
+  let tusMod = null;
+  async function taiLen(path, file, tienDo) {
+    try {
+      tusMod = tusMod || await import('https://cdn.jsdelivr.net/npm/tus-js-client@4/+esm');
+      const Upload = tusMod.Upload || (tusMod.default && tusMod.default.Upload);
+      const goc = CFG.url.replace('.supabase.co', '.storage.supabase.co');
+      await new Promise((ok, loi) => {
+        const u = new Upload(file, {
+          endpoint: goc + '/storage/v1/upload/resumable',
+          retryDelays: [0, 1000, 3000, 5000, 10000, 20000],
+          headers: { authorization: 'Bearer ' + CFG.anonKey, apikey: CFG.anonKey, 'x-upsert': 'false' },
+          uploadDataDuringCreation: true, removeFingerprintOnSuccess: true, chunkSize: 6 * MB,
+          metadata: { bucketName: 'sanpham', objectName: path, contentType: 'application/x.scratch.sb3', cacheControl: '3600' },
+          onProgress: tienDo, onSuccess: ok, onError: loi
+        });
+        u.findPreviousUploads().then(p => { if (p.length) u.resumeFromPreviousUpload(p[0]); u.start(); });
+      });
+    } catch (e) {
+      // dự phòng: tải một lần (đủ cho file vừa và nhỏ) nếu cách tải từng phần không dùng được
+      if (file.size > NEN) throw e;
+      const up = await sb.storage.from('sanpham').upload(path, file, { contentType: 'application/x.scratch.sb3', upsert: false, cacheControl: '3600' });
+      if (up.error) throw up.error;
+    }
+    tienDo(1, 1);
+  }
   $('nopTiep').onclick = () => { $('xong').classList.add('hidden'); $('fNop').classList.remove('hidden'); $('kq').innerHTML = ''; scrollTo({ top: 0, behavior: 'smooth' }); };
 
   // ---------- các bạn đã nộp (chỉ tên + sao, không xem / tải được bài) ----------

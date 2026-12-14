@@ -26,7 +26,13 @@
     HOP = h;
   }
   async function taiBai() {
-    BAI = ok(await sb.from('sp_bai').select('*').eq('owner', USER.id).order('created_at', { ascending: false }).limit(3000));
+    // máy chủ trả tối đa 1000 dòng mỗi lần → đọc từng trang để quản lý được hàng nghìn bài
+    const tat = [];
+    for (let tu = 0; tu < 50000; tu += 1000) {
+      const t = ok(await sb.from('sp_bai').select('*').eq('owner', USER.id).order('created_at', { ascending: false }).range(tu, tu + 999));
+      tat.push(...t); if (t.length < 1000) break;
+    }
+    BAI = tat;
     await suaTen();
   }
   // tự sửa tên theo danh sách lớp của cô (nếu máy có danh sách)

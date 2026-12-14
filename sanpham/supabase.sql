@@ -4,7 +4,7 @@
 -- Chạy lại nhiều lần không sao.
 --
 -- Học sinh (khách, không đăng nhập) CHỈ được:
---   • tải file .sb3 (tối đa 20 MB) vào thư mục của hộp đang MỞ nhận bài,
+--   • tải file .sb3 (tối đa 100 MB; gói Supabase miễn phí chỉ cho tối đa 50 MB/file) vào thư mục của hộp đang MỞ nhận bài,
 --   • ghi tên + lớp qua hàm sp_nop (kiểm tra lớp, tên chỉ có chữ cái),
 --   • xem TÊN các bạn đã nộp của lớp (sp_ds) – không thấy file, không xem/tải được.
 -- Không sửa, không xoá được gì. Cô (đăng nhập) xem, sửa tên, xếp thư mục, xoá.
@@ -97,7 +97,7 @@ begin
   else p_bai := null; end if;
   if p_path !~ ('^' || h.owner::text || '/[A-Za-z0-9-]+/[A-Za-z0-9-]+\.sb3$') then raise exception 'Đường dẫn file không hợp lệ'; end if;
   if not exists (select 1 from storage.objects o where o.bucket_id = 'sanpham' and o.name = p_path) then raise exception 'Chưa thấy file đã tải lên'; end if;
-  insert into public.sp_bai (owner, lop, ten, path, kb, bai_id) values (h.owner, p_lop, t, p_path, greatest(0, least(coalesce(p_kb, 0), 100000)), p_bai)
+  insert into public.sp_bai (owner, lop, ten, path, kb, bai_id) values (h.owner, p_lop, t, p_path, greatest(0, least(coalesce(p_kb, 0), 110000)), p_bai)
   returning id into r;
   return r;
 end $$;
@@ -117,8 +117,8 @@ grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), pu
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin
   if exists (select 1 from information_schema.schemata where schema_name = 'storage') then
-    insert into storage.buckets (id, name, public, file_size_limit) values ('sanpham', 'sanpham', true, 20971520)
-      on conflict (id) do update set public = true, file_size_limit = 20971520;
+    insert into storage.buckets (id, name, public, file_size_limit) values ('sanpham', 'sanpham', true, 104857600)
+      on conflict (id) do update set public = true, file_size_limit = 104857600;
     -- khách chỉ được THÊM file .sb3 vào thư mục của hộp đang mở (không ghi đè, không xoá)
     drop policy if exists sp_hs_nop on storage.objects;
     create policy sp_hs_nop on storage.objects for insert to anon, authenticated
