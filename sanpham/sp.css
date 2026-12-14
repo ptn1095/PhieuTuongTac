@@ -133,6 +133,20 @@ select{padding:9px 12px;border:2px solid var(--vien);border-radius:999px;backgro
 .xong{text-align:center;padding:26px 16px}
 .xong svg{width:150px;animation:nhun 2s ease-in-out infinite}
 .xong h2{font-size:30px;margin:6px 0;color:var(--hongdam)}
+/* chọn bài */
+.chon-bai{display:flex;flex-direction:column;gap:10px}
+.chon-bai button{border:3px solid transparent;background:#fff;border-radius:16px;padding:13px 16px;text-align:left;font-weight:800;font-size:17px;cursor:pointer;color:#6E3FD0;box-shadow:0 5px 0 #E6DAFF}
+.chon-bai button[aria-pressed=true]{background:var(--tim);color:#fff;box-shadow:0 5px 0 #6E3FD0}
+/* bảng sao của lớp (học sinh) */
+.sao-lop{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.sao-lop li{display:flex;align-items:center;gap:8px;background:#FFF8E1;border:2px solid #FFE6A3;border-radius:14px;padding:9px 11px;animation:hien .4s ease-out both}
+.sao-lop li b{flex:1;font-size:14.5px;line-height:1.25}
+.sao-lop li i{font-style:normal;font-size:11.5px;color:#8A5300;background:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.sao-lop li .sao{font-size:20px;animation:lap 2.4s ease-in-out infinite}
+.sao-lop li.cua-em{background:#FFE7F1;border-color:var(--hong)}
+.sao-lop li.trong{grid-column:1/-1;background:var(--nen);border-color:var(--vien)}
+@keyframes hien{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes lap{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(12deg)}}
 .da-nop{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .da-nop li{display:flex;align-items:center;gap:10px;background:var(--nen);border-radius:14px;padding:9px 12px}
 .da-nop li b{flex:1}
@@ -142,3 +156,25 @@ select{padding:9px 12px;border:2px solid var(--vien);border-radius:999px;backgro
 .phao{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:95}
 @media (max-width:600px){.dau h1{font-size:25px}.dau .linh-vat{width:62px;height:62px}.chon-lop button{font-size:22px}}
 .the .tac button.nut{padding:6px 8px}
+
+/* bài cô giao, cách xem, bảng lớp */
+.bai-giao .nhan{color:var(--tim);margin-right:2px}
+.chip.giao.chon{background:var(--tim);box-shadow:0 3px 0 #6E3FD0}.chip.giao.chon i{color:#6E3FD0}
+.chip.giao.dong{opacity:.7}
+.che-do{display:inline-flex;gap:6px;background:#fff;border:2px solid var(--vien);border-radius:999px;padding:4px;margin:4px 0}
+.che-do .chip{box-shadow:none;padding:6px 14px}
+.huy span.giao{background:#F1EAFF;color:#6E3FD0}
+.bang{margin-bottom:16px}
+.bang h3{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bang .dem{font-family:'Be Vietnam Pro',sans-serif;font-size:13.5px;background:#FFF0C2;color:#8A5300;border-radius:999px;padding:3px 11px}
+.thanh-lop{height:10px;border-radius:999px;background:#F7E2EC;overflow:hidden;margin-bottom:12px}
+.thanh-lop i{display:block;height:100%;background:linear-gradient(90deg,var(--vang),var(--hong))}
+.luoi-hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.o-hs{display:flex;align-items:center;gap:7px;border:2px solid #EEE6F2;background:#FAF7FC;border-radius:14px;padding:8px 10px;text-align:left;cursor:default;color:#9A90A4}
+.o-hs b{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.o-hs .sao{font-size:18px;color:#D2C8DA}
+.o-hs i{font-style:normal;font-size:11px;background:#fff;border-radius:999px;padding:1px 7px;color:#8A5300;white-space:nowrap}
+.o-hs i.la{color:#B42318}
+.o-hs.co{background:#FFF8E1;border-color:#FFD166;color:var(--chu);cursor:pointer}
+.o-hs.co b{font-weight:800}
+.o-hs.co:hover{transform:translateY(-2px)}

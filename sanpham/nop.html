@@ -27,13 +27,17 @@
       <div class="buoc"><span class="so">1</span><h2>Em học lớp nào?</h2></div>
       <div class="chon-lop" id="chonLop" role="group" aria-label="Chọn lớp"></div>
     </div>
+    <div class="khoi hidden" id="khoiBai">
+      <div class="buoc"><span class="so">2</span><h2>Em nộp bài nào?</h2></div>
+      <div class="chon-bai" id="chonBai" role="group" aria-label="Chọn bài"></div>
+    </div>
     <div class="khoi">
-      <div class="buoc"><span class="so">2</span><h2>Họ và tên của em</h2></div>
+      <div class="buoc"><span class="so" data-so>2</span><h2>Họ và tên của em</h2></div>
       <input id="ten" class="o-ten" type="text" maxlength="50" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh An" aria-describedby="nhacTen">
       <div id="nhacTen" class="nhac nho">Viết đầy đủ họ và tên, có dấu. Không dùng số hay kí hiệu (! @ # . _ …).</div>
     </div>
     <div class="khoi">
-      <div class="buoc"><span class="so">3</span><h2>Chọn file Scratch</h2></div>
+      <div class="buoc"><span class="so" data-so>3</span><h2>Chọn file Scratch</h2></div>
       <label class="vung-file" id="vungFile" for="file">
         <span class="to">🐱</span>
         <b id="tenFile">Bấm vào đây để chọn file .sb3</b>
@@ -55,9 +59,9 @@
   </section>
 
   <section id="khuDs" class="o hidden" style="margin-top:18px">
-    <div class="buoc"><span class="so">📋</span><h2 id="tdDs">Bài đã nộp</h2></div>
-    <p class="nho">Các bạn chỉ xem được, không sửa hay xoá được bài. Muốn sửa bài thì em nộp lại bản mới.</p>
-    <ul class="da-nop" id="ds"></ul>
+    <div class="buoc"><span class="so">⭐</span><h2 id="tdDs">Các bạn đã nộp</h2></div>
+    <p class="nho" id="demDs"></p>
+    <ul class="sao-lop" id="ds"></ul>
   </section>
 </main>
 <div id="bao" class="hidden" role="status"></div>
