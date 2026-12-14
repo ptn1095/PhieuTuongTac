@@ -4,7 +4,9 @@
   'use strict';
   const CFG = window.CLASSLIVE || {}, $ = id => document.getElementById(id), { esc } = SP;
   // dung lượng: đến 50 MB bình thường · 50–100 MB vẫn nhận nhưng cảnh báo · trên 100 MB từ chối
-  const MB = 1024 * 1024, NEN = 50 * MB, MAX = 100 * MB;
+  const MB = 1024 * 1024, NEN = 50 * MB;
+  // Gói Supabase miễn phí chỉ nhận tối đa 50 MB/file. Nếu cô nâng gói Pro: đổi GOI_PRO = true là nhận tới 100 MB (50–100 MB có cảnh báo).
+  const GOI_PRO = false, MAX = (GOI_PRO ? 100 : 50) * MB;
   const coMB = n => n < MB ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / MB).toFixed(1) + ' MB';
   const MA = (new URLSearchParams(location.search).get('ma') || '').trim();
   let sb = null, HOP = null, LOP = localStorage.getItem('sp_lop') || '', BAI = localStorage.getItem('sp_bai') || '', FILE = null;
@@ -58,11 +60,11 @@
   // ---------- file ----------
   async function chonFile(f) {
     $('nhacFile').textContent = ''; $('nhacFile').className = 'nhac';
-    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file .sb3'; $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa 100 MB';
+    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file .sb3'; $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa ' + (MAX / MB) + ' MB';
     if (!f) return;
     const sai = t => { $('nhacFile').textContent = '⚠ ' + t; $('nhacFile').className = 'nhac sai'; };
     if (!/\.sb3$/i.test(f.name)) return sai('Cô chỉ nhận file Scratch đuôi .sb3. Trong Scratch em bấm Tệp → Lưu về máy tính.');
-    if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa 100 MB. Em xoá bớt hình, âm thanh không dùng trong bài rồi lưu lại nhé.');
+    if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa ' + (MAX / MB) + ' MB. Em xoá bớt hình, âm thanh không dùng trong bài rồi lưu lại nhé.');
     if (f.size < 100) return sai('File trống, em lưu lại bài trong Scratch rồi chọn lại nhé.');
     const dau = new Uint8Array(await f.slice(0, 2).arrayBuffer());
     if (dau[0] !== 0x50 || dau[1] !== 0x4B) return sai('File này không phải bài Scratch. Em lưu lại bài trong Scratch rồi chọn lại nhé.');
