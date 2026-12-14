@@ -1,4 +1,4 @@
-// ĐẢO FILE SCRATCH: cất file .sb3 trên mạng (kho tệp Supabase của tài khoản ClassLive), thư mục, kéo thả, xoá.
+// ĐẢO SCRATCH: cất file .sb3 trên mạng (kho tệp Supabase của tài khoản ClassLive), thư mục, kéo thả, xoá.
 // Danh sách thư mục + file nằm trong dòng cấu hình của cô (TS_KHO.luuCauHinh('daoscratch', …)).
 // File Claude làm: nằm trong kho GitHub daoscratch/claude/, danh sách claude.json (node tools/build_daoscratch.mjs).
 (function () {

@@ -1,4 +1,4 @@
-// Đảo file Scratch: lập danh sách file .sb3/.sb2 Claude làm → daoscratch/claude.json
+// Đảo Scratch: lập danh sách file .sb3/.sb2 Claude làm → daoscratch/claude.json
 // Cách dùng: chép file vào daoscratch/claude/ (tên không dấu, nối bằng gạch ngang),
 // ghi tên đẹp + mô tả vào daoscratch/claude/_ten.json  { "ten-file.sb3": { "ten": "...", "mota": "...", "thumuc": "Tin học trẻ/Vẽ hình" } } (thumuc: tuỳ chọn, thư mục con trong 📚 Tham khảo),
 // rồi chạy: node tools/build_daoscratch.mjs
@@ -16,4 +16,4 @@ const ds = fs.readdirSync(TM).filter(f => /\.sb[23]$/i.test(f)).map(f => {
     kb: Math.max(1, Math.round(b.length / 1024)), ngay: (cu[f] && cu[f].ngay) || homNay };
 }).sort((a, b) => b.ngay.localeCompare(a.ngay) || a.ten.localeCompare(b.ten, 'vi'));
 fs.writeFileSync(RA, JSON.stringify(ds, null, 1) + '\n');
-console.log('Đảo file Scratch: ' + ds.length + ' file Claude làm → daoscratch/claude.json');
+console.log('Đảo Scratch: ' + ds.length + ' file Claude làm → daoscratch/claude.json');
