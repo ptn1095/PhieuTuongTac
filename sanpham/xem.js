@@ -8,7 +8,7 @@
 
   function ve(d) {
     document.title = 'Sản phẩm của ' + d.ten + ' – Cô Thùy Tin';
-    $('tieuDe').innerHTML = 'Sản phẩm của ' + esc(d.ten) + '<small>Lớp ' + esc(d.lop) + ' · Trang chỉ để xem · Cô Thùy Tin</small>';
+    $('tieuDe').innerHTML = 'Sản phẩm của ' + esc(d.ten) + '<small>Lớp ' + esc(d.lop) + '</small>';
     // gộp các file của cùng một lần nộp
     const nhom = []; const theo = {};
     d.bai.forEach(b => { if (!theo[b.nhom]) { theo[b.nhom] = { bai: b.bai, luc: b.created_at, muc: null, nx: null, ds: [] }; nhom.push(theo[b.nhom]); } const g = theo[b.nhom]; g.ds.push(b); g.muc = g.muc || b.muc; g.nx = g.nx || b.nhan_xet; });
@@ -39,12 +39,11 @@
   const hoTen = t => t.split(' ').pop();
   function veChon(d) {
     document.title = 'Sản phẩm lớp ' + d.lop + ' – Cô Thùy Tin';
-    $('tieuDe').innerHTML = 'Sản phẩm học sinh lớp ' + esc(d.lop) + '<small>Trang chỉ để xem · Cô Thùy Tin</small>';
+    $('tieuDe').innerHTML = 'Sản phẩm học sinh lớp ' + esc(d.lop);
     const ds = d.ds.slice().sort((a, b) => hoTen(a).localeCompare(hoTen(b), 'vi') || a.localeCompare(b, 'vi'));
     $('tom').innerHTML = '<b style="font-size:17px">👪 Phụ huynh chọn tên con để xem sản phẩm</b>';
     $('nutIn').parentNode.classList.add('hidden'); document.querySelectorAll('.quay').forEach(x => x.remove());
-    $('ds').innerHTML = ds.length ? `<div class="o"><div class="chon-ten">${ds.map(t => `<button type="button" class="nut phu" data-ten="${esc(t)}">⭐ ${esc(t)}</button>`).join('')}</div>
-      <p class="nho" style="margin-top:10px">Không thấy tên con? Có thể con chưa nộp bài, phụ huynh hỏi cô giáo nhé.</p></div>` : '<div class="o" style="text-align:center">Lớp chưa có bạn nào nộp sản phẩm.</div>';
+    $('ds').innerHTML = ds.length ? `<div class="o"><div class="chon-ten">${ds.map(t => `<button type="button" class="nut phu" data-ten="${esc(t)}">⭐ ${esc(t)}</button>`).join('')}</div></div>` : '<div class="o" style="text-align:center">Lớp chưa có bạn nào nộp sản phẩm.</div>';
     $('ds').onclick = e => { const b = e.target.closest('[data-ten]'); if (b) moTen(b.dataset.ten, d); };
   }
   async function moTen(ten, dLop) {

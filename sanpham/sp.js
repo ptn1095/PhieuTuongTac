@@ -98,8 +98,7 @@
   function ve() {
     veLoc();
     const bang = CD === 'lop';
-    ['thuMuc', 'goiY', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
-    $('goiY').textContent = CD === 'cham' ? '✍️ Các lượt nộp chưa chấm. Bấm mức đánh giá, thêm 💬 nhận xét nếu cần. Chấm xong bài sẽ rời khỏi danh sách khi cô bấm 🔄 Tải lại.' : 'Kéo thẻ bài thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ).';
+    ['thuMuc', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
     $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
     if (bang) return veBangLop();
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
@@ -110,8 +109,8 @@
     BAI.slice().sort((x, y) => x.created_at.localeCompare(y.created_at)).forEach(b => { const n = b.nhom || b.id; if (lanNhom[n] == null) { lan[k(b)] = (lan[k(b)] || 0) + 1; lanNhom[n] = lan[k(b)]; } b._lan = lanNhom[n]; });
     a.sort($('sapXep').value === 'ten' ? (x, y) => tenHien(x).split(' ').pop().localeCompare(tenHien(y).split(' ').pop(), 'vi') || tenHien(x).localeCompare(tenHien(y), 'vi') || y.created_at.localeCompare(x.created_at) : (x, y) => y.created_at.localeCompare(x.created_at));
     if (!a.length) {
-      if (CD === 'cham' && BAI.length) { $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>🎉 Cô đã chấm hết rồi!</h3><p class="nho">Không còn lượt nộp nào chưa chấm${LOPC ? ' ở lớp ' + esc(LOPC) : ''}. Cô nghỉ ngơi nhé!</p></div>`; return; }
-      $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>${BAI.length ? 'Không có bài nào ở đây.' : 'Hộp còn trống.'}</h3><p class="nho">${BAI.length ? 'Cô chọn lớp / thư mục khác nhé.' : 'Cô gửi đường link (hoặc mã QR) ở trên cho học sinh để các em nộp bài.'}</p></div>`;
+      if (CD === 'cham' && BAI.length) { $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>🎉 Cô đã chấm hết rồi!</h3></div>`; return; }
+      $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>${BAI.length ? 'Không có bài nào ở đây.' : 'Hộp còn trống.'}</h3></div>`;
       return;
     }
     $('ds').innerHTML = a.map(b => {
@@ -141,7 +140,8 @@
 
   // ---------- bảng lớp: ai nộp rồi có sao ----------
   function veBangLop() {
-    const a = locBai(), lops = LOPC ? [LOPC] : [...new Set([...HOP.lop, ...a.map(b => b.lop)])];
+    const gc = dsGiao().find(x => x.id === BGC), lopBai = gc && gc.lop && gc.lop.length ? gc.lop : null;
+    const a = locBai(), lops = (LOPC ? [LOPC] : [...new Set([...HOP.lop, ...a.map(b => b.lop)])]).filter(l => !lopBai || lopBai.includes(l) || a.some(b => b.lop === l));
     const tb = BGC === 'khong' ? 'Chưa gắn bài' : tenGiao(BGC);
     $('bangLop').innerHTML = lops.map(l => {
       const nop = {}; a.filter(b => b.lop === l).forEach(b => { const k = chuan(tenHien(b)); (nop[k] = nop[k] || { ten: tenHien(b), ds: [] }).ds.push(b); });
@@ -157,15 +157,15 @@
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span><button type="button" class="nut phu nut-phlop" data-phlop="${esc(l)}" title="Một link cho phụ huynh cả lớp: chọn tên con để xem sản phẩm">👪 Link phụ huynh lớp ${esc(l)}</button></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
         ${ten.length ? `<div class="luoi-hs">${o}</div>` : '<p class="nho">Chưa có bạn nào nộp.</p>'}</section>`;
-    }).join('') + (DSHS.length ? '<p class="nho">⭐ đã nộp · ☆ chưa nộp · T/H/C: mức cô đã chấm (bài mới nhất) · ✍️ chưa chấm. Bấm tên bạn có ⭐ để xem, chấm bài của bạn ấy.</p>' : '');
+    }).join('');
   }
   function taoGiao() {
     const k0 = LOAIC || 'scratch';
     $('hopTrong').innerHTML = `<h2>＋ Tạo bài mới</h2>
       <input id="oGiao" class="o-ten" style="font-size:17px" maxlength="80" placeholder="Tên bài (ví dụ: Bài 5 – Mèo đuổi chuột)">
-      <p class="nho" style="margin:12px 0 6px">Học sinh nộp loại gì? Tích một hoặc nhiều hộp – mỗi hộp là một ô đính kèm, học sinh bấm Nộp một lần.</p>
+      <p style="margin:12px 0 6px;font-weight:700">Hộp nộp:</p>
       <div class="chon-hop">${Object.entries(SP.LOAI).map(([k, l]) => `<label style="--m:${l.mau}"><input type="checkbox" name="loaiGiao" value="${k}"${k === k0 ? ' checked' : ''}><span>${l.icon}</span><b>${esc(l.hop)}</b><small>${l.link ? 'đường link' : Object.keys(l.duoi).map(d => '.' + d).join(' ')}</small></label>`).join('')}</div>
-      <p class="nho" style="margin:14px 0 6px">Giao cho lớp nào? (học sinh chọn lớp nào thì chỉ thấy bài của lớp đó)</p>
+      <p style="margin:14px 0 6px;font-weight:700">Giao cho lớp:</p>
       <div class="chon-lop-giao">${HOP.lop.map(l => `<label><input type="checkbox" name="lopGiao" value="${esc(l)}"${!LOPC || LOPC === l ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div>
       <div class="hang"><button class="nut" data-x="tao">Tạo bài</button><button class="nut phu" data-x="">Thôi</button></div>`;
     $('hop').classList.remove('hidden'); $('oGiao').focus();
@@ -250,8 +250,6 @@
     let qr = '';
     if (window.qrcode) { const m = qrcode(0, 'M'); m.addData(lk); m.make(); qr = m.createSvgTag({ cellSize: 5, margin: 1, scalable: true }); }
     $('hopTrong').innerHTML = `<h2>👪 Link phụ huynh lớp ${esc(lop)}</h2>
-      <p class="nho">Cô gửi <b>một link này</b> vào nhóm phụ huynh lớp ${esc(lop)}. Phụ huynh bấm vào, chọn tên con là xem được sản phẩm con đã nộp.<br>
-      Chỉ xem: không sửa, không xoá, không tải về. <b>Không hiện mức chấm và nhận xét</b> của cô.</p>
       <div class="ph-lk"><div class="qr nho-qr">${qr}</div><div style="flex:1;min-width:0"><code class="lk-ph">${esc(lk)}</code></div></div>
       <div class="hang"><button class="nut" data-x="chep">📋 Chép link</button><a class="nut tim" href="${esc(lk)}" target="_blank" rel="noopener">👀 Mở xem</a><button class="nut phu" data-x="tat" title="Link cũ sẽ không mở được nữa">🚫 Tắt link</button><button class="nut phu" data-x="">Đóng</button></div>`;
     $('hop').classList.remove('hidden');
@@ -281,7 +279,6 @@
     if (window.qrcode) { const m = qrcode(0, 'M'); m.addData(lk); m.make(); qr = m.createSvgTag({ cellSize: 5, margin: 1, scalable: true }); }
     $('hopTrong').innerHTML = `<h2>👪 Xem cho phụ huynh</h2>
       <p><b>${esc(ten)}</b> · lớp ${esc(lop)} · ${n} lượt nộp</p>
-      <p class="nho">Phụ huynh mở link này chỉ <b>xem</b> được sản phẩm của con: không sửa, không xoá, không tải, không thấy bài của bạn khác.</p>
       <div class="ph-lk"><div class="qr nho-qr">${qr}</div><div style="flex:1;min-width:0"><code class="lk-ph">${esc(lk)}</code>
         <label class="nho" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="phCham"${x.hien_cham ? ' checked' : ''}> Cho phụ huynh xem mức đánh giá và nhận xét của cô</label></div></div>
       <div class="hang"><button class="nut" data-x="chep">📋 Chép link</button><a class="nut tim" href="${esc(lk)}" target="_blank" rel="noopener">👀 Mở xem</a><button class="nut phu" data-x="tat" title="Link cũ sẽ không mở được nữa">🚫 Tắt link</button><button class="nut phu" data-x="">Đóng</button></div>`;
@@ -308,7 +305,6 @@
       <p class="nho">Em gõ: “${esc(b.ten)}”</p>
       <input id="oTen" class="o-ten" style="font-size:17px" list="dsTen" value="${esc(tenHien(b))}" maxlength="60">
       <datalist id="dsTen">${ds.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
-      ${ds.length ? '<p class="nho">Gõ vài chữ để chọn tên trong danh sách lớp.</p>' : ''}
       <div class="hang"><button class="nut" data-x="luu">Lưu tên</button>${b.ten_sua ? '<button class="nut phu" data-x="goc">Dùng lại tên em gõ</button>' : ''}<button class="nut phu" data-x="">Thôi</button></div>`;
     $('hop').classList.remove('hidden'); $('oTen').focus(); $('oTen').select();
     $('hopTrong').onclick = e => {

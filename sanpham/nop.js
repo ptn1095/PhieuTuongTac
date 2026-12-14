@@ -54,7 +54,7 @@
   function kiemTen(hien) {
     const v = $('ten').value, ok = SP.tenHopLe(v), trong = !v.trim();
     const coSo = /\d/.test(v), coKiHieu = /[^\p{L}\p{M}\s]/u.test(v);
-    let nhac = 'Viết đầy đủ họ và tên, có dấu hay không dấu đều được. Không dùng số hay kí hiệu (! @ # . _ …).', sai = false;
+    let nhac = '', sai = false;
     if (!trong && !ok) { sai = true; nhac = coSo ? '⚠ Tên không có chữ số. Em xoá số đi nhé.' : coKiHieu ? '⚠ Tên chỉ có chữ cái và dấu cách, em xoá kí hiệu lạ đi nhé.' : '⚠ Tên phải có ít nhất 2 chữ cái.'; }
     else if (!trong && v.trim().split(/\s+/).length < 2) nhac = 'Em viết cả họ và tên nhé.';
     if (hien || sai) { $('nhacTen').textContent = nhac; $('nhacTen').className = 'nhac ' + (sai ? 'sai' : 'nho'); }
@@ -217,6 +217,6 @@
       $('ten').value = localStorage.getItem('sp_ten') || '';
       veBai(); veLoai();
       veLop(); $('fNop').classList.remove('hidden'); taiDs();
-    } catch (e) { $('dangTai').innerHTML = '😕 Chưa mở được hộp: ' + esc(loiDep(e)) + '<br><span class="nho">Em tải lại trang sau ít phút nhé.</span>'; }
+    } catch (e) { $('dangTai').innerHTML = '😕 Chưa mở được hộp: ' + esc(loiDep(e)) + ''; }
   })();
 })();

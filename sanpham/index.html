@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
-<link rel="stylesheet" href="sp.css?v=11">
+<link rel="stylesheet" href="sp.css?v=12">
 </head>
 <body>
 <header class="dau"><div class="trong">
   <span class="linh-vat" data-hop></span>
-  <h1>Sản phẩm học sinh<small>5 hộp: Scratch · Word · Excel · link Canva · PDF · Học sinh nộp không cần đăng nhập · Lọc theo hộp, bài, lớp, học sinh</small></h1>
+  <h1>Sản phẩm học sinh</h1>
   <span id="taiKhoan" class="tk"></span>
   <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
 </div></header>
@@ -25,7 +25,6 @@
     <span class="bieu" data-hop></span>
     <div>
       <h2>Cô đăng nhập để mở hộp sản phẩm</h2>
-      <p class="nho">Dùng tài khoản ClassLive (cùng tài khoản SlideBox, Đảo file Scratch).</p>
       <form id="fDN" class="hang">
         <input id="dnEmail" type="email" placeholder="Email ClassLive" autocomplete="username" required>
         <input id="dnMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
@@ -63,7 +62,7 @@
     <div class="che-do" role="group" aria-label="Cách xem"><button type="button" class="chip" data-cd="lop">⭐ Bảng lớp</button><button type="button" class="chip" data-cd="the">🗂 Thẻ bài</button><button type="button" class="chip" data-cd="cham">✍️ Chấm bài <i id="soChuaCham" class="so-cham hidden"></i></button></div>
     <div class="thu-muc chips" id="thuMuc"></div>
     <div id="canhBao"></div>
-    <p class="nho goi-y" id="goiY">Kéo thẻ bài thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ).</p>
+    <p class="hidden" id="goiY"></p>
     <div class="ds" id="ds"></div>
     <div id="bangLop"></div>
   </section>
@@ -79,7 +78,7 @@
 <script src="../assets/js/dslop.js"></script>
 <script src="../assets/js/khopten.js"></script>
 <script src="../assets/js/qrcode.js"></script>
-<script src="chung.js?v=11"></script>
-<script src="sp.js?v=11"></script>
+<script src="chung.js?v=12"></script>
+<script src="sp.js?v=12"></script>
 </body>
 </html>
