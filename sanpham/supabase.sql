@@ -1,5 +1,5 @@
 -- =====================================================================
--- SẢN PHẨM HỌC SINH – học sinh nộp file Scratch (.sb3) không cần đăng nhập
+-- SẢN PHẨM HỌC SINH – học sinh nộp Scratch, Word, Excel, PDF, link Canva không cần đăng nhập
 -- Cách dùng: Supabase → SQL Editor → New query → dán toàn bộ tệp này → Run.
 -- Chạy lại nhiều lần không sao.
 --
@@ -36,6 +36,10 @@ create table if not exists public.sp_bai (
 -- nộp theo từng bài: danh sách bài cô giao [{id, ten, mo}] và bài em chọn khi nộp
 alter table public.sp_hop add column if not exists bai jsonb not null default '[]'::jsonb;
 alter table public.sp_bai add column if not exists bai_id text;
+-- 5 hộp sản phẩm: scratch (.sb3) · word (.docx/.doc) · excel (.xlsx/.xls) · pdf (.pdf) · canva (đường link)
+alter table public.sp_bai add column if not exists loai text not null default 'scratch';
+alter table public.sp_bai add column if not exists link text;
+alter table public.sp_bai alter column path drop not null;
 create index if not exists sp_bai_owner_idx on public.sp_bai (owner, created_at desc);
 
 alter table public.sp_hop enable row level security;
@@ -69,7 +73,7 @@ begin
   h := public.sp_tim_hop(p_ma);
   if h.owner is null then return null; end if;
   return json_build_object('hop', h.owner, 'ma', h.ma, 'mo', h.mo, 'lop', h.lop,
-    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten')) from jsonb_array_elements(h.bai) x
+    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten', 'loai', coalesce(x->>'loai', 'scratch'))) from jsonb_array_elements(h.bai) x
                      where coalesce((x->>'mo')::boolean, true)), '[]'::json));
 end $$;
 
@@ -80,9 +84,10 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 drop function if exists public.sp_nop(text, text, text, text, int);
-create or replace function public.sp_nop(p_ma text, p_lop text, p_ten text, p_path text, p_kb int, p_bai text default null) returns uuid
+drop function if exists public.sp_nop(text, text, text, text, int, text);
+create or replace function public.sp_nop(p_ma text, p_lop text, p_ten text, p_path text, p_kb int, p_bai text default null, p_link text default null) returns uuid
 language plpgsql volatile security definer set search_path = public as $$
-declare h public.sp_hop; t text; r uuid;
+declare h public.sp_hop; t text; r uuid; lo text := 'scratch'; duoi text;
 begin
   h := public.sp_tim_hop(p_ma);
   if h.owner is null then raise exception 'Không tìm thấy hộp nộp bài'; end if;
@@ -90,14 +95,21 @@ begin
   if not (p_lop = any(h.lop)) then raise exception 'Lớp không có trong danh sách'; end if;
   t := regexp_replace(trim(coalesce(p_ten, '')), '\s+', ' ', 'g');
   if length(t) < 2 or length(t) > 50 or t ~ '[\x01-\x1F!-@\[-`{-\x7F]' then raise exception 'Tên chỉ được có chữ cái và dấu cách'; end if;
-  -- cô có giao bài đang mở thì em phải chọn đúng một bài đang mở
+  -- cô có giao bài đang mở thì em phải chọn đúng một bài đang mở; loại sản phẩm theo bài
   if exists (select 1 from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true)) then
-    if not exists (select 1 from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true) and x->>'id' = p_bai) then
-      raise exception 'Em chọn bài cần nộp nhé'; end if;
-  else p_bai := null; end if;
-  if p_path !~ ('^' || h.owner::text || '/[A-Za-z0-9-]+/[A-Za-z0-9-]+\.sb3$') then raise exception 'Đường dẫn file không hợp lệ'; end if;
+    select coalesce(x->>'loai', 'scratch') into lo from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true) and x->>'id' = p_bai;
+    if lo is null then raise exception 'Em chọn bài cần nộp nhé'; end if;
+  else p_bai := null; lo := 'scratch'; end if;
+  if lo = 'canva' then
+    p_link := trim(coalesce(p_link, ''));
+    if p_link !~ '^https://([A-Za-z0-9-]+\.)?canva\.(com|link)/[^\s<>"'']{3,}$' or length(p_link) > 500 then raise exception 'Đường link Canva chưa đúng'; end if;
+    insert into public.sp_bai (owner, lop, ten, path, kb, bai_id, loai, link) values (h.owner, p_lop, t, null, 0, p_bai, lo, p_link) returning id into r;
+    return r;
+  end if;
+  duoi := case lo when 'word' then '(docx|doc)' when 'excel' then '(xlsx|xls)' when 'pdf' then 'pdf' else 'sb3' end;
+  if p_path !~ ('^' || h.owner::text || '/[A-Za-z0-9-]+/[A-Za-z0-9-]+\.' || duoi || '$') then raise exception 'File không đúng loại cô yêu cầu'; end if;
   if not exists (select 1 from storage.objects o where o.bucket_id = 'sanpham' and o.name = p_path) then raise exception 'Chưa thấy file đã tải lên'; end if;
-  insert into public.sp_bai (owner, lop, ten, path, kb, bai_id) values (h.owner, p_lop, t, p_path, greatest(0, least(coalesce(p_kb, 0), 110000)), p_bai)
+  insert into public.sp_bai (owner, lop, ten, path, kb, bai_id, loai) values (h.owner, p_lop, t, p_path, greatest(0, least(coalesce(p_kb, 0), 110000)), p_bai, lo)
   returning id into r;
   return r;
 end $$;
@@ -112,17 +124,17 @@ language sql stable security definer set search_path = public as $$
   group by 1 order by 3 desc limit 400
 $$;
 
-grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text), public.sp_ds(text, text, text) to anon, authenticated;
+grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text, text), public.sp_ds(text, text, text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin
   if exists (select 1 from information_schema.schemata where schema_name = 'storage') then
     insert into storage.buckets (id, name, public, file_size_limit) values ('sanpham', 'sanpham', true, 104857600)
       on conflict (id) do update set public = true, file_size_limit = 104857600;
-    -- khách chỉ được THÊM file .sb3 vào thư mục của hộp đang mở (không ghi đè, không xoá)
+    -- khách chỉ được THÊM file (.sb3 .docx .doc .xlsx .xls .pdf) vào thư mục của hộp đang mở (không ghi đè, không xoá)
     drop policy if exists sp_hs_nop on storage.objects;
     create policy sp_hs_nop on storage.objects for insert to anon, authenticated
-      with check (bucket_id = 'sanpham' and storage.extension(name) = 'sb3' and public.sp_dang_mo((storage.foldername(name))[1]));
+      with check (bucket_id = 'sanpham' and lower(storage.extension(name)) in ('sb3','docx','doc','xlsx','xls','pdf') and public.sp_dang_mo((storage.foldername(name))[1]));
     drop policy if exists sp_co_xoa on storage.objects;
     create policy sp_co_xoa on storage.objects for delete to authenticated
       using (bucket_id = 'sanpham' and (storage.foldername(name))[1] = auth.uid()::text);

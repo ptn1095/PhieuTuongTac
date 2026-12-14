@@ -137,6 +137,7 @@ select{padding:9px 12px;border:2px solid var(--vien);border-radius:999px;backgro
 /* chọn bài */
 .chon-bai{display:flex;flex-direction:column;gap:10px}
 .chon-bai button{border:3px solid transparent;background:#fff;border-radius:16px;padding:13px 16px;text-align:left;font-weight:800;font-size:17px;cursor:pointer;color:#6E3FD0;box-shadow:0 5px 0 #E6DAFF}
+.chon-bai button small{display:block;font-size:12.5px;font-weight:600;opacity:.8;margin-top:2px}
 .chon-bai button[aria-pressed=true]{background:var(--tim);color:#fff;box-shadow:0 5px 0 #6E3FD0}
 /* bảng sao của lớp (học sinh) */
 .sao-lop{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -179,3 +180,14 @@ select{padding:9px 12px;border:2px solid var(--vien);border-radius:999px;backgro
 .o-hs.co{background:#FFF8E1;border-color:#FFD166;color:var(--chu);cursor:pointer}
 .o-hs.co b{font-weight:800}
 .o-hs.co:hover{transform:translateY(-2px)}
+
+.o-ten.sai{border-color:#E5484D}
+
+/* 5 hộp */
+.chip.hop-loai.chon{background:var(--m,var(--hong));box-shadow:0 3px 0 rgba(0,0,0,.18);color:#fff}.chip.hop-loai.chon i{color:var(--m,var(--hongdam));background:#fff}
+.chip.hop-loai:not([data-loai=""]).chon{background:var(--m)}
+.chon-hop{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.chon-hop label{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid #EEE6F2;border-radius:16px;padding:10px 6px;cursor:pointer;text-align:center;background:#fff}
+.chon-hop label span{font-size:30px}.chon-hop label b{font-size:13.5px}.chon-hop label small{font-size:12px;color:var(--phu)}
+.chon-hop input{position:absolute;opacity:0;pointer-events:none}
+.chon-hop label:has(input:checked){border-color:var(--m);background:color-mix(in srgb,var(--m) 12%,#fff)}

@@ -40,6 +40,17 @@
       d.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(g) * v}px,${Math.sin(g) * v + 40}px) rotate(${360 * Math.random()}deg)`, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => d.remove();
     }
   }
-  window.SP = { HOP, chuanTen, tenHopLe, khongDau, slug, esc, urlFile, gio, phao };
+  // 5 hộp sản phẩm. ma: dấu hiệu đầu file (PK = zip: sb3/docx/xlsx; D0CF = Word/Excel cũ; %PDF)
+  const LOAI = {
+    scratch: { ten: 'Scratch', hop: 'Hộp sản phẩm Scratch', icon: '🐱', mau: '#FF8FB8', duoi: { sb3: 'PK' }, mime: 'application/x.scratch.sb3', app: 'Scratch', luu: 'Trong Scratch em bấm Tệp → Lưu về máy tính.', mota: 'Học sinh tải file từ trang Scratch về, sau đó nộp file lập trình cho cô giáo' },
+    word:    { ten: 'Word', hop: 'Hộp sản phẩm Word', icon: '📝', mau: '#4A8BF5', duoi: { docx: 'PK', doc: 'D0CF' }, app: 'Word', luu: 'Trong Word em bấm Tệp → Lưu thành, chọn kiểu Word (.docx).', mota: 'Học sinh làm bài trên Word, lưu file rồi nộp cho cô giáo' },
+    excel:   { ten: 'Excel', hop: 'Hộp sản phẩm Excel', icon: '📊', mau: '#2FB37A', duoi: { xlsx: 'PK', xls: 'D0CF' }, app: 'Excel', luu: 'Trong Excel em bấm Tệp → Lưu thành, chọn kiểu Excel (.xlsx).', mota: 'Học sinh làm bài trên Excel, lưu file rồi nộp cho cô giáo' },
+    canva:   { ten: 'Canva', hop: 'Hộp sản phẩm link Canva', icon: '🎨', mau: '#8B5CF6', link: true, app: 'Canva', mota: 'Học sinh làm bài trên Canva, chép đường link rồi nộp cho cô giáo' },
+    pdf:     { ten: 'PDF', hop: 'Hộp sản phẩm PDF', icon: '📕', mau: '#E5484D', duoi: { pdf: '%PDF' }, mime: 'application/pdf', app: 'PDF', luu: 'Em mở bài rồi chọn Tệp → Lưu thành (hoặc In) → PDF.', mota: 'Học sinh lưu bài thành file PDF rồi nộp cho cô giáo' }
+  };
+  const MIME = { sb3: 'application/x.scratch.sb3', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', pdf: 'application/pdf' };
+  const laLinkCanva = s => /^https:\/\/([A-Za-z0-9-]+\.)?canva\.(com|link)\/[^\s<>"']{3,}$/.test(String(s || '').trim()) && String(s).trim().length <= 500;
+  window.SP = { LOAI, MIME, laLinkCanva, HOP, chuanTen, tenHopLe, khongDau, slug, esc, urlFile, gio, phao };
   document.querySelectorAll('[data-hop]').forEach(e => { e.innerHTML = HOP; });
 })();

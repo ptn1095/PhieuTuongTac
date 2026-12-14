@@ -1,4 +1,4 @@
-// TRANG HỌC SINH NỘP BÀI: chọn lớp, gõ tên, chọn file .sb3, bấm Nộp. Không cần đăng nhập.
+// TRANG HỌC SINH NỘP BÀI: chọn lớp, chọn bài, gõ tên, chọn file (Scratch/Word/Excel/PDF) hoặc dán link Canva, bấm Nộp. Không cần đăng nhập.
 // Học sinh chỉ thêm được bài mới và xem danh sách lớp mình; không sửa, không xoá được.
 (function () {
   'use strict';
@@ -32,11 +32,11 @@
     document.querySelectorAll('[data-so]').forEach((e, i) => { e.textContent = (coBai() ? 3 : 2) + i; });
     if (!coBai()) return;
     if (HOP.bai.length === 1) BAI = HOP.bai[0].id;
-    $('chonBai').innerHTML = HOP.bai.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">📝 ${esc(b.ten)}</button>`).join('');
+    $('chonBai').innerHTML = HOP.bai.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">${(SP.LOAI[b.loai] || SP.LOAI.scratch).icon} ${esc(b.ten)}<small>${esc((SP.LOAI[b.loai] || SP.LOAI.scratch).hop)}</small></button>`).join('');
   }
   $('chonBai').onclick = e => {
     const b = e.target.closest('[data-bai]'); if (!b) return;
-    BAI = b.dataset.bai; localStorage.setItem('sp_bai', BAI); veBai(); taiDs();
+    BAI = b.dataset.bai; localStorage.setItem('sp_bai', BAI); veBai(); veLoai(); taiDs();
   };
   $('chonLop').onclick = e => {
     const b = e.target.closest('[data-lop]'); if (!b) return;
@@ -57,17 +57,35 @@
   $('ten').oninput = () => kiemTen(true);
   $('ten').onblur = () => { if (SP.tenHopLe($('ten').value)) $('ten').value = SP.chuanTen($('ten').value); kiemTen(true); };
 
+  // ---------- loại sản phẩm theo bài (Scratch / Word / Excel / PDF / link Canva) ----------
+  const loai = () => (coBai() && (HOP.bai.find(b => b.id === BAI) || {}).loai) || 'scratch';
+  const L = () => SP.LOAI[loai()] || SP.LOAI.scratch;
+  const duoiFile = n => (String(n).match(/\.([A-Za-z0-9]+)$/) || [])[1]?.toLowerCase() || '';
+  const dsDuoi = () => Object.keys(L().duoi || {}).map(d => '.' + d).join(', ');
+  function veLoai() {
+    const l = L(), lk = !!l.link;
+    $('moTaHop').textContent = l.mota;
+    $('tdFile').textContent = lk ? 'Dán đường link Canva' : 'Chọn file ' + l.ten;
+    $('oLink').classList.toggle('hidden', !lk); $('vungFile').classList.toggle('hidden', lk);
+    $('iconFile').textContent = l.icon; $('file').accept = dsDuoi();
+    if (FILE && !(duoiFile(FILE.name) in (l.duoi || {}))) chonFile(null); else if (!FILE) chonFile(null);
+  }
+  const GOI_LINK = $('nhacLink').innerHTML;
+  $('link').oninput = () => { const v = $('link').value.trim(), ok = !v || SP.laLinkCanva(v); $('link').classList.toggle('sai', !ok);
+    $('nhacLink').className = 'nhac ' + (ok ? 'nho' : 'sai'); if (ok) $('nhacLink').innerHTML = GOI_LINK; else $('nhacLink').textContent = '⚠ Đây chưa phải đường link Canva. Link đúng bắt đầu bằng https://www.canva.com/… hoặc https://canva.link/…'; };
+
   // ---------- file ----------
   async function chonFile(f) {
     $('nhacFile').textContent = ''; $('nhacFile').className = 'nhac';
-    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file .sb3'; $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa ' + (MAX / MB) + ' MB';
+    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file ' + dsDuoi(); $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa ' + (MAX / MB) + ' MB';
     if (!f) return;
-    const sai = t => { $('nhacFile').textContent = '⚠ ' + t; $('nhacFile').className = 'nhac sai'; };
-    if (!/\.sb3$/i.test(f.name)) return sai('Cô chỉ nhận file Scratch đuôi .sb3. Trong Scratch em bấm Tệp → Lưu về máy tính.');
-    if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa ' + (MAX / MB) + ' MB. Em xoá bớt hình, âm thanh không dùng trong bài rồi lưu lại nhé.');
-    if (f.size < 100) return sai('File trống, em lưu lại bài trong Scratch rồi chọn lại nhé.');
-    const dau = new Uint8Array(await f.slice(0, 2).arrayBuffer());
-    if (dau[0] !== 0x50 || dau[1] !== 0x4B) return sai('File này không phải bài Scratch. Em lưu lại bài trong Scratch rồi chọn lại nhé.');
+    const l = L(), d = duoiFile(f.name), sai = t => { $('nhacFile').textContent = '⚠ ' + t; $('nhacFile').className = 'nhac sai'; };
+    if (!(d in (l.duoi || {}))) return sai('Bài này cô chỉ nhận file ' + l.ten + ' (' + dsDuoi() + '). ' + (l.luu || ''));
+    if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa ' + (MAX / MB) + ' MB. Em xoá bớt hình, âm thanh, video không dùng trong bài rồi lưu lại nhé.');
+    if (f.size < 100) return sai('File trống, em lưu lại bài rồi chọn lại nhé.');
+    const dau = [...new Uint8Array(await f.slice(0, 4).arrayBuffer())], ma = l.duoi[d];
+    const dung = ma === 'PK' ? dau[0] === 0x50 && dau[1] === 0x4B : ma === 'D0CF' ? dau[0] === 0xD0 && dau[1] === 0xCF : String.fromCharCode(...dau) === '%PDF';
+    if (!dung) return sai('File này không phải file ' + l.ten + ' thật (có thể chỉ bị đổi đuôi). ' + (l.luu || ''));
     FILE = f; $('vungFile').classList.add('co');
     $('tenFile').textContent = '✅ ' + f.name; $('moTaFile').textContent = coMB(f.size) + ' · bấm để chọn file khác';
     if (f.size > NEN) { $('nhacFile').textContent = '⚠ File có dung lượng lớn, vui lòng kiểm tra trước khi tải lên. (' + coMB(f.size) + ' – tải lên sẽ lâu hơn bình thường)'; $('nhacFile').className = 'nhac canh'; }
@@ -84,21 +102,24 @@
     if (!LOP) { bao('Em chọn lớp của mình trước nhé.'); $('chonLop').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (coBai() && !tenBai()) { bao('Em chọn bài cần nộp nhé.'); $('chonBai').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!kiemTen(true)) { $('ten').focus(); return bao('Em kiểm tra lại họ tên nhé.'); }
-    if (!FILE) { $('nhacFile').textContent = '⚠ Em chưa chọn file .sb3.'; $('nhacFile').className = 'nhac sai'; return; }
+    const lk = !!L().link, link = $('link').value.trim();
+    if (lk && !SP.laLinkCanva(link)) { $('link').focus(); $('link').oninput(); return bao(link ? 'Đường link Canva chưa đúng.' : 'Em dán đường link Canva vào ô nhé.'); }
+    if (!lk && !FILE) { $('nhacFile').textContent = '⚠ Em chưa chọn file ' + dsDuoi() + '.'; $('nhacFile').className = 'nhac sai'; return; }
     const ten = SP.chuanTen($('ten').value); $('ten').value = ten; localStorage.setItem('sp_ten', ten);
-    const path = `${HOP.hop}/${SP.slug(LOP)}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}-${SP.slug(ten)}.sb3`;
+    const duoi = lk ? '' : duoiFile(FILE.name);
+    const path = lk ? null : `${HOP.hop}/${SP.slug(LOP)}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}-${SP.slug(ten)}.${duoi}`;
     const nut = $('nutNop'); nut.disabled = true; nut.textContent = '⏳ Đang gửi bài…';
     const th = $('thanh'); th.classList.remove('hidden'); th.firstChild.style.width = '2%';
     const tienDo = (da, tong) => { th.firstChild.style.width = Math.max(2, Math.round(da / tong * 95)) + '%'; nut.textContent = '⏳ Đang gửi bài… ' + Math.round(da / tong * 100) + '%'; };
     try {
-      await taiLen(path, FILE, tienDo);
-      const r = await sb.rpc('sp_nop', { p_ma: HOP.ma, p_lop: LOP, p_ten: ten, p_path: path, p_kb: Math.max(1, Math.round(FILE.size / 1024)), p_bai: coBai() ? BAI : null });
+      if (!lk) await taiLen(path, FILE, tienDo, SP.MIME[duoi]);
+      const r = await sb.rpc('sp_nop', { p_ma: HOP.ma, p_lop: LOP, p_ten: ten, p_path: path, p_kb: lk ? 0 : Math.max(1, Math.round(FILE.size / 1024)), p_bai: coBai() ? BAI : null, p_link: lk ? link : null });
       if (r.error) throw r.error;
       th.firstChild.style.width = '100%';
-      $('xongChu').innerHTML = `Cô đã nhận bài <b>${esc(FILE.name)}</b> của <b>${esc(ten)}</b> – lớp <b>${esc(LOP)}</b>${tenBai() ? ' · ' + esc(tenBai()) : ''}.`;
+      $('xongChu').innerHTML = `Cô đã nhận ${lk ? '<b>link Canva</b>' : 'bài <b>' + esc(FILE.name) + '</b>'} của <b>${esc(ten)}</b> – lớp <b>${esc(LOP)}</b>${tenBai() ? ' · ' + esc(tenBai()) : ''}.`;
       $('fNop').classList.add('hidden'); $('xong').classList.remove('hidden');
       const rc = $('xong').getBoundingClientRect(); SP.phao(rc.left + rc.width / 2, rc.top + 90);
-      chonFile(null); $('file').value = ''; taiDs();
+      chonFile(null); $('file').value = ''; $('link').value = ''; taiDs();
     } catch (er) { $('kq').innerHTML = `<div class="loi">Chưa nộp được: ${esc(loiDep(er))}</div>`; }
     nut.disabled = false; nut.textContent = '🎁 Nộp bài cho cô'; setTimeout(() => { th.classList.add('hidden'); th.firstChild.style.width = '0'; }, 600);
   };
@@ -106,7 +127,7 @@
   // Dùng cách tải từng phần 6 MB (resumable/TUS): có % thật, mạng chập chờn thì tự gửi tiếp phần còn lại,
   // trình duyệt không bị treo với file lớn. File giữ nguyên, không nén, không sửa.
   let tusMod = null;
-  async function taiLen(path, file, tienDo) {
+  async function taiLen(path, file, tienDo, mime) {
     try {
       tusMod = tusMod || await import('https://cdn.jsdelivr.net/npm/tus-js-client@4/+esm');
       const Upload = tusMod.Upload || (tusMod.default && tusMod.default.Upload);
@@ -117,7 +138,7 @@
           retryDelays: [0, 1000, 3000, 5000, 10000, 20000],
           headers: { authorization: 'Bearer ' + CFG.anonKey, apikey: CFG.anonKey, 'x-upsert': 'false' },
           uploadDataDuringCreation: true, removeFingerprintOnSuccess: true, chunkSize: 6 * MB,
-          metadata: { bucketName: 'sanpham', objectName: path, contentType: 'application/x.scratch.sb3', cacheControl: '3600' },
+          metadata: { bucketName: 'sanpham', objectName: path, contentType: mime || 'application/octet-stream', cacheControl: '3600' },
           onProgress: tienDo, onSuccess: ok, onError: loi
         });
         u.findPreviousUploads().then(p => { if (p.length) u.resumeFromPreviousUpload(p[0]); u.start(); });
@@ -125,7 +146,7 @@
     } catch (e) {
       // dự phòng: tải một lần (đủ cho file vừa và nhỏ) nếu cách tải từng phần không dùng được
       if (file.size > NEN) throw e;
-      const up = await sb.storage.from('sanpham').upload(path, file, { contentType: 'application/x.scratch.sb3', upsert: false, cacheControl: '3600' });
+      const up = await sb.storage.from('sanpham').upload(path, file, { contentType: mime || 'application/octet-stream', upsert: false, cacheControl: '3600' });
       if (up.error) throw up.error;
     }
     tienDo(1, 1);
@@ -161,7 +182,7 @@
       if (!HOP.mo) { $('dong').classList.remove('hidden'); return; }
       if (!HOP.lop.includes(LOP)) LOP = '';
       $('ten').value = localStorage.getItem('sp_ten') || '';
-      if (!coBai() || !HOP.bai.some(b => b.id === BAI)) BAI = ''; veBai();
+      if (!coBai() || !HOP.bai.some(b => b.id === BAI)) BAI = ''; veBai(); veLoai();
       veLop(); $('fNop').classList.remove('hidden'); taiDs();
     } catch (e) { $('dangTai').innerHTML = '😕 Chưa mở được hộp: ' + esc(loiDep(e)) + '<br><span class="nho">Em tải lại trang sau ít phút nhé.</span>'; }
   })();

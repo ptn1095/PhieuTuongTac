@@ -5,7 +5,7 @@
   'use strict';
   const CFG = window.CLASSLIVE || {}, KHO = window.TS_KHO, $ = id => document.getElementById(id), { esc } = SP;
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  let sb = null, USER = null, HOP = null, BAI = [], LOPC = localStorage.getItem('sp_loc_lop') || '', TMC = localStorage.getItem('sp_loc_tm') || '', BGC = localStorage.getItem('sp_loc_bai') || '', CD = localStorage.getItem('sp_cd') || 'lop', keo = null;
+  let sb = null, USER = null, HOP = null, BAI = [], LOPC = localStorage.getItem('sp_loc_lop') || '', TMC = localStorage.getItem('sp_loc_tm') || '', BGC = localStorage.getItem('sp_loc_bai') || '', LOAIC = localStorage.getItem('sp_loc_loai') || '', CD = localStorage.getItem('sp_cd') || 'lop', keo = null;
   const DSHS = (() => { try { const d = window.DSLop && DSLop.tai(); return d && d.hs ? d.hs.map(h => [h.lop, h.ten]) : []; } catch (e) { return []; } })();
 
   function bao(t, ms) { const b = $('bao'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(bao.t); bao.t = setTimeout(() => b.classList.add('hidden'), ms || 3500); }
@@ -17,6 +17,8 @@
   const tenHien = b => b.ten_sua || b.ten;
   const dsGiao = () => (HOP && HOP.bai) || [];
   const tenGiao = id => (dsGiao().find(g => g.id === id) || {}).ten;
+  const loaiCua = b => SP.LOAI[b.loai] ? b.loai : 'scratch', LB = b => SP.LOAI[loaiCua(b)];
+  const LG = g => SP.LOAI[g.loai] || SP.LOAI.scratch;
   const chuan = s => SP.khongDau(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
   // ---------- tải dữ liệu ----------
@@ -60,18 +62,20 @@
   }
   function locBai() {
     const q = SP.khongDau($('tim').value.trim()).toLowerCase();
-    return BAI.filter(b => (!LOPC || b.lop === LOPC) && (!BGC || (BGC === 'khong' ? !tenGiao(b.bai_id) : b.bai_id === BGC)) && (q ? SP.khongDau(tenHien(b) + ' ' + b.ten).toLowerCase().includes(q) : true));
+    return BAI.filter(b => (!LOPC || b.lop === LOPC) && (!LOAIC || loaiCua(b) === LOAIC) && (!BGC || (BGC === 'khong' ? !tenGiao(b.bai_id) : b.bai_id === BGC)) && (q ? SP.khongDau(tenHien(b) + ' ' + b.ten).toLowerCase().includes(q) : true));
   }
   function veLoc() {
     const lops = [...new Set([...HOP.lop, ...BAI.map(b => b.lop)])];
     if (LOPC && !lops.includes(LOPC)) LOPC = '';
     const chip = (v, nhan, n) => `<button type="button" class="chip lop${LOPC === v ? ' chon' : ''}" data-lop="${esc(v)}">${nhan}<i>${n}</i></button>`;
     $('locLop').innerHTML = chip('', '🎒 Tất cả lớp', BAI.length) + lops.map(l => chip(l, esc(l), BAI.filter(b => b.lop === l).length)).join('');
+    const c0 = (k, nhan, n) => `<button type="button" class="chip hop-loai${LOAIC === k ? ' chon' : ''}" data-loai="${k}" ${k ? `style="--m:${SP.LOAI[k].mau}"` : ''}>${nhan}<i>${n}</i></button>`;
+    $('locHop').innerHTML = '<b class="nhan">🎁 Hộp:</b>' + c0('', 'Tất cả hộp', BAI.length) + Object.entries(SP.LOAI).map(([k, l]) => c0(k, l.icon + ' ' + l.ten, BAI.filter(b => loaiCua(b) === k).length)).join('');
     const g = dsGiao(); if (BGC && BGC !== 'khong' && !tenGiao(BGC)) BGC = '';
-    const tatCaLop = BAI.filter(b => !LOPC || b.lop === LOPC), c3 = (id, nhan, n, dong) => `<button type="button" class="chip giao${BGC === id ? ' chon' : ''}${dong ? ' dong' : ''}" data-giao="${esc(id)}">${nhan}<i>${n}</i></button>`;
+    const tatCaLop = BAI.filter(b => (!LOPC || b.lop === LOPC) && (!LOAIC || loaiCua(b) === LOAIC)), c3 = (id, nhan, n, dong) => `<button type="button" class="chip giao${BGC === id ? ' chon' : ''}${dong ? ' dong' : ''}" data-giao="${esc(id)}">${nhan}<i>${n}</i></button>`;
     const gc = g.find(x => x.id === BGC);
     $('baiGiao').innerHTML = '<b class="nhan">📝 Bài:</b>' + c3('', 'Tất cả bài', tatCaLop.length)
-      + g.map(x => c3(x.id, (x.mo === false ? '🔒 ' : '') + esc(x.ten), tatCaLop.filter(b => b.bai_id === x.id).length, x.mo === false)).join('')
+      + g.filter(x => !LOAIC || (x.loai || 'scratch') === LOAIC).map(x => c3(x.id, (x.mo === false ? '🔒 ' : '') + LG(x).icon + ' ' + esc(x.ten), tatCaLop.filter(b => b.bai_id === x.id).length, x.mo === false)).join('')
       + (tatCaLop.some(b => !tenGiao(b.bai_id)) && g.length ? c3('khong', 'Chưa gắn bài', tatCaLop.filter(b => !tenGiao(b.bai_id)).length) : '')
       + `<button type="button" class="chip moi" data-taobai="1">＋ Tạo bài mới</button>`
       + (gc ? `<span class="tm-sua"><button type="button" data-mobai="1">${gc.mo === false ? '🔓 Mở nhận bài này' : '🔒 Đóng nhận bài này'}</button><button type="button" data-doibai="1">✏️ Đổi tên</button><button type="button" data-xoabai="1">✖ Xoá bài</button></span>` : '');
@@ -100,16 +104,20 @@
       return;
     }
     $('ds').innerHTML = a.map(b => {
-      const url = SP.urlFile(CFG, b.path), tenF = (tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')).replace(/[\\/:*?"<>|]/g, '');
+      const l = LB(b), url = b.path ? SP.urlFile(CFG, b.path) : '', tenF = (tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')).replace(/[\\/:*?"<>|]/g, '');
+      const duoi = b.path ? b.path.split('.').pop() : '', tai = url ? `<a class="nut phu" href="${esc(url + '?download=' + encodeURIComponent(tenF + '.' + duoi))}" download="${esc(tenF)}.${duoi}" title="Tải file về máy">⬇ Tải về</a>` : '';
+      const mo = loaiCua(b) === 'scratch' ? `<a class="nut tim" href="https://turbowarp.org/?project_url=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>`
+        : loaiCua(b) === 'canva' ? `<a class="nut tim" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" title="Mở bài trên Canva">🎨 Mở Canva</a>`
+        : loaiCua(b) === 'pdf' ? `<a class="nut tim" href="${esc(url)}" target="_blank" rel="noopener" title="Đọc ngay trên web">👀 Xem</a>`
+        : `<a class="nut tim" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Xem ngay trên web">👀 Xem</a>`;
       const goiY = !b.ten_sua && b._goiY && b._goiY.length ? `<div class="goi-ten">🤔 Có phải là: ${b._goiY.map(t => `<button type="button" data-chon="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
         : !b.ten_sua && DSHS.length && b._khong ? '<div class="goi-ten">🤔 Không thấy tên này trong danh sách lớp. Bấm ✏️ để chọn đúng tên.</div>' : '';
       return `<div class="the" draggable="true" data-id="${b.id}">
-        <div class="dau-the"><div class="ic">🐱</div><div><div class="ten">${esc(tenHien(b))}</div>${b.ten_sua && b.ten_sua !== b.ten ? `<div class="goc">Em gõ: “${esc(b.ten)}”${b._tuSua ? ' · đã tự sửa' : ''}</div>` : ''}</div></div>
-        <div class="huy"><span class="lop">${esc(b.lop)}</span>${tenGiao(b.bai_id) ? `<span class="giao">📝 ${esc(tenGiao(b.bai_id))}</span>` : ''}${b._lan > 1 ? `<span class="lan">Lần ${b._lan}</span>` : ''}${tenTM(b.thu_muc) ? `<span class="tm">📁 ${esc(tenTM(b.thu_muc))}</span>` : ''}<span>${SP.gio(b.created_at)}</span><span>${b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + ' MB' : b.kb + ' KB'}</span></div>
+        <div class="dau-the"><div class="ic" style="background:${l.mau}">${l.icon}</div><div><div class="ten">${esc(tenHien(b))}</div>${b.ten_sua && b.ten_sua !== b.ten ? `<div class="goc">Em gõ: “${esc(b.ten)}”${b._tuSua ? ' · đã tự sửa' : ''}</div>` : ''}</div></div>
+        <div class="huy"><span class="lop">${esc(b.lop)}</span><span style="background:${l.mau}22;color:${l.mau}">${l.icon} ${l.ten}</span>${tenGiao(b.bai_id) ? `<span class="giao">📝 ${esc(tenGiao(b.bai_id))}</span>` : ''}${b._lan > 1 ? `<span class="lan">Lần ${b._lan}</span>` : ''}${tenTM(b.thu_muc) ? `<span class="tm">📁 ${esc(tenTM(b.thu_muc))}</span>` : ''}<span>${SP.gio(b.created_at)}</span>${b.path ? `<span>${b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + ' MB' : b.kb + ' KB'}</span>` : ''}</div>
         ${goiY}
         <div class="tac">
-          <a class="nut tim" href="https://turbowarp.org/?project_url=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>
-          <a class="nut phu" href="${esc(url + '?download=' + encodeURIComponent(tenF + '.sb3'))}" download="${esc(tenF)}.sb3" title="Tải file về máy">⬇ Tải về</a>
+          ${mo}${tai}
           <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
           <button type="button" class="nut phu" data-tac="ten" title="Sửa tên học sinh">✏️</button>
           <button type="button" class="nut phu" data-tac="xoa" title="Xoá bài">🗑</button>
@@ -137,12 +145,26 @@
         ${ten.length ? `<div class="luoi-hs">${o}</div>` : '<p class="nho">Chưa có bạn nào nộp.</p>'}</section>`;
     }).join('') + (DSHS.length ? '<p class="nho">⭐ đã nộp · ☆ chưa nộp. Bấm tên bạn có ⭐ để xem bài của bạn ấy.</p>' : '');
   }
-  async function taoGiao() {
-    const ten = (prompt('Tên bài cô giao (ví dụ: Bài 5 – Mèo đuổi chuột):') || '').trim().slice(0, 80); if (!ten) return;
-    const g = { id: uid(), ten, mo: true };
-    try { await luuHop({ bai: [...dsGiao(), g] }); BGC = g.id; localStorage.setItem('sp_loc_bai', BGC); ve(); bao('Đã tạo 📝 ' + ten + '. Học sinh sẽ chọn bài này khi nộp.'); }
-    catch (e) { bao('Chưa tạo được: ' + e.message, 6000); }
+  function taoGiao() {
+    const k0 = LOAIC || 'scratch';
+    $('hopTrong').innerHTML = `<h2>＋ Tạo bài mới</h2>
+      <input id="oGiao" class="o-ten" style="font-size:17px" maxlength="80" placeholder="Tên bài (ví dụ: Bài 5 – Mèo đuổi chuột)">
+      <p class="nho" style="margin:12px 0 6px">Học sinh nộp loại gì? (tích một hộp)</p>
+      <div class="chon-hop">${Object.entries(SP.LOAI).map(([k, l]) => `<label style="--m:${l.mau}"><input type="radio" name="loaiGiao" value="${k}"${k === k0 ? ' checked' : ''}><span>${l.icon}</span><b>${esc(l.hop)}</b><small>${l.link ? 'đường link' : Object.keys(l.duoi).map(d => '.' + d).join(' ')}</small></label>`).join('')}</div>
+      <div class="hang"><button class="nut" data-x="tao">Tạo bài</button><button class="nut phu" data-x="">Thôi</button></div>`;
+    $('hop').classList.remove('hidden'); $('oGiao').focus();
+    const tao = async () => {
+      const ten = $('oGiao').value.trim().slice(0, 80), loai = ($('hopTrong').querySelector('[name=loaiGiao]:checked') || {}).value || 'scratch';
+      if (!ten) { $('oGiao').focus(); return bao('Cô gõ tên bài nhé.'); }
+      $('hop').classList.add('hidden');
+      const g = { id: uid(), ten, loai, mo: true };
+      try { await luuHop({ bai: [...dsGiao(), g] }); BGC = g.id; localStorage.setItem('sp_loc_bai', BGC); ve(); bao('Đã tạo ' + SP.LOAI[loai].icon + ' ' + ten + ' (' + SP.LOAI[loai].hop + '). Học sinh chọn bài này khi nộp.'); }
+      catch (e) { bao('Chưa tạo được: ' + e.message, 6000); }
+    };
+    $('hopTrong').onclick = e => { const x = e.target.closest('[data-x]'); if (!x) return; if (x.dataset.x === 'tao') tao(); else $('hop').classList.add('hidden'); };
+    $('oGiao').onkeydown = e => { if (e.key === 'Enter') tao(); };
   }
+
 
   // ---------- thao tác ----------
   const timB = id => BAI.find(b => b.id === id);
@@ -180,7 +202,7 @@
     const ds = ids.map(timB).filter(Boolean); if (!ds.length) return;
     dangLam('Đang xoá…');
     try {
-      const r = await sb.storage.from('sanpham').remove(ds.map(b => b.path)); if (r.error) throw r.error;
+      const ps = ds.map(b => b.path).filter(Boolean); if (ps.length) { const r = await sb.storage.from('sanpham').remove(ps); if (r.error) throw r.error; }
       ok(await sb.from('sp_bai').delete().in('id', ds.map(b => b.id)));
       BAI = BAI.filter(b => !ids.includes(b.id));
     } catch (e) { bao('Chưa xoá được: ' + e.message, 6000); }
@@ -250,6 +272,7 @@
     const b = e.target.closest('.o-hs.co'); if (!b) return;
     CD = 'the'; LOPC = b.dataset.l; TMC = ''; $('tim').value = b.dataset.hs; ve(); scrollTo({ top: $('ds').offsetTop - 120, behavior: 'smooth' });
   };
+  $('locHop').onclick = e => { const b = e.target.closest('[data-loai]'); if (!b) return; LOAIC = b.dataset.loai; localStorage.setItem('sp_loc_loai', LOAIC); ve(); };
   $('locLop').onclick = e => { const b = e.target.closest('[data-lop]'); if (!b) return; LOPC = b.dataset.lop; localStorage.setItem('sp_loc_lop', LOPC); ve(); };
   $('thuMuc').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
