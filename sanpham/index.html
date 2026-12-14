@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
-<link rel="stylesheet" href="sp.css?v=9">
+<link rel="stylesheet" href="sp.css?v=10">
 </head>
 <body>
 <header class="dau"><div class="trong">
@@ -50,6 +50,8 @@
       </div>
     </div>
 
+    <div id="lichCham" class="lich-cham"></div>
+
     <div class="loc">
       <div class="chips" id="locLop"></div>
       <input id="tim" type="search" placeholder="🔎 Tìm tên học sinh…" autocomplete="off">
@@ -58,7 +60,7 @@
     </div>
     <div class="thu-muc chips bai-giao" id="locHop"></div>
     <div class="thu-muc chips bai-giao" id="baiGiao"></div>
-    <div class="che-do" role="group" aria-label="Cách xem"><button type="button" class="chip" data-cd="lop">⭐ Bảng lớp</button><button type="button" class="chip" data-cd="the">🗂 Thẻ bài</button></div>
+    <div class="che-do" role="group" aria-label="Cách xem"><button type="button" class="chip" data-cd="lop">⭐ Bảng lớp</button><button type="button" class="chip" data-cd="the">🗂 Thẻ bài</button><button type="button" class="chip" data-cd="cham">✍️ Chấm bài <i id="soChuaCham" class="so-cham hidden"></i></button></div>
     <div class="thu-muc chips" id="thuMuc"></div>
     <div id="canhBao"></div>
     <p class="nho goi-y" id="goiY">Kéo thẻ bài thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ).</p>
@@ -77,7 +79,7 @@
 <script src="../assets/js/dslop.js"></script>
 <script src="../assets/js/khopten.js"></script>
 <script src="../assets/js/qrcode.js"></script>
-<script src="chung.js?v=9"></script>
-<script src="sp.js?v=9"></script>
+<script src="chung.js?v=10"></script>
+<script src="sp.js?v=10"></script>
 </body>
 </html>

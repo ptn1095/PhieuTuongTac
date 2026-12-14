@@ -42,6 +42,12 @@ alter table public.sp_bai add column if not exists link text;
 alter table public.sp_bai alter column path drop not null;
 -- một lần nộp có thể gồm nhiều file khác loại (mỗi loại một ô đính kèm): các dòng cùng một 'nhom'
 alter table public.sp_bai add column if not exists nhom uuid;
+-- chấm điểm thường xuyên (Tiểu học): T = Hoàn thành tốt · H = Hoàn thành · C = Chưa hoàn thành, kèm nhận xét của cô
+alter table public.sp_bai add column if not exists muc text;
+alter table public.sp_bai add column if not exists nhan_xet text;
+alter table public.sp_bai add column if not exists cham_luc timestamptz;
+alter table public.sp_bai drop constraint if exists sp_bai_muc_ck;
+alter table public.sp_bai add constraint sp_bai_muc_ck check (muc is null or muc in ('T','H','C'));
 create index if not exists sp_bai_owner_idx on public.sp_bai (owner, created_at desc);
 
 alter table public.sp_hop enable row level security;
@@ -53,9 +59,25 @@ drop policy if exists sp_bai_cua_co on public.sp_bai;
 create policy sp_bai_cua_co on public.sp_bai for all to authenticated
   using (owner = auth.uid()) with check (owner = auth.uid());
 
+-- trang XEM cho phụ huynh: mỗi học sinh một đường link bí mật, chỉ xem sản phẩm của em đó (không sửa, không xoá, không thấy bạn khác)
+create table if not exists public.sp_xem (
+  token      text primary key default encode(gen_random_bytes(12), 'hex'),
+  owner      uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  lop        text not null,
+  ten        text not null,                     -- tên học sinh (theo danh sách lớp)
+  ten_ds     text[] not null default '{}',      -- các cách em đã gõ tên khi nộp
+  hien_cham  boolean not null default true,     -- phụ huynh thấy mức đánh giá + nhận xét của cô
+  created_at timestamptz not null default now(),
+  unique (owner, lop, ten)
+);
+alter table public.sp_xem enable row level security;
+drop policy if exists sp_xem_cua_co on public.sp_xem;
+create policy sp_xem_cua_co on public.sp_xem for all to authenticated
+  using (owner = auth.uid()) with check (owner = auth.uid());
+
 grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on public.sp_hop, public.sp_bai to authenticated;
-revoke all on public.sp_hop, public.sp_bai from anon;
+grant select, insert, update, delete on public.sp_hop, public.sp_bai, public.sp_xem to authenticated;
+revoke all on public.sp_hop, public.sp_bai, public.sp_xem from anon;
 
 -- ---------- hàm cho học sinh (chạy với quyền máy chủ, chỉ làm đúng việc) ----------
 -- tìm hộp: theo mã; không có mã thì lấy hộp duy nhất (nếu chỉ có một cô dùng)
@@ -138,6 +160,25 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text, text, text, uuid), public.sp_ds(text, text, text) to anon, authenticated;
+
+-- phụ huynh mở link: chỉ đọc sản phẩm của đúng một em
+create or replace function public.sp_xem_hs(p_t text) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare x public.sp_xem;
+begin
+  select * into x from public.sp_xem where token = p_t;
+  if x.token is null or length(coalesce(p_t, '')) < 16 then return null; end if;
+  return json_build_object('ten', x.ten, 'lop', x.lop, 'hien_cham', x.hien_cham,
+    'bai', coalesce((select json_agg(r order by r.created_at desc) from (
+      select coalesce((select y->>'ten' from public.sp_hop h, jsonb_array_elements(h.bai) y where h.owner = x.owner and y->>'id' = b.bai_id limit 1), '') as bai,
+             b.loai, b.path, b.link, b.kb, b.created_at, coalesce(b.nhom, b.id) as nhom,
+             case when x.hien_cham then b.muc end as muc, case when x.hien_cham then b.nhan_xet end as nhan_xet
+      from public.sp_bai b
+      where b.owner = x.owner and b.lop = x.lop
+        and (coalesce(b.ten_sua, b.ten) = any(x.ten_ds) or lower(coalesce(b.ten_sua, b.ten)) = lower(x.ten))
+      order by b.created_at desc limit 300) r), '[]'::json));
+end $$;
+grant execute on function public.sp_xem_hs(text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin

@@ -21,6 +21,10 @@
   const LGs = g => (g.loais && g.loais.length ? g.loais : [g.loai || 'scratch']).filter(k => SP.LOAI[k]);
   const LG = g => ({ icon: LGs(g).map(k => SP.LOAI[k].icon).join('') });
   const chuan = s => SP.khongDau(s).toLowerCase().replace(/\s+/g, ' ').trim();
+  // chấm theo từng lần nộp (một lần nộp nhiều file = một 'nhóm' → chấm một lần cho cả nhóm)
+  const nhomCua = b => b.nhom || b.id, cungNhom = b => BAI.filter(x => nhomCua(x) === nhomCua(b));
+  const DA_CHAM = new Set();   // bài vừa chấm trong buổi này: vẫn hiện ở mục Chấm bài để cô thêm nhận xét
+  const chuaCham = ds => new Set(ds.filter(b => !b.muc).map(nhomCua)).size;
 
   // ---------- tải dữ liệu ----------
   async function taiHop() {
@@ -81,6 +85,8 @@
       + `<button type="button" class="chip moi" data-taobai="1">＋ Tạo bài mới</button>`
       + (gc ? `<span class="tm-sua"><button type="button" data-mobai="1">${gc.mo === false ? '🔓 Mở nhận bài này' : '🔒 Đóng nhận bài này'}</button><button type="button" data-lopbai="1">🎒 Lớp giao: ${esc(gc.lop && gc.lop.length ? gc.lop.join(', ') : 'tất cả')}</button><button type="button" data-doibai="1">✏️ Đổi tên</button><button type="button" data-xoabai="1">✖ Xoá bài</button></span>` : '');
     document.querySelectorAll('[data-cd]').forEach(b => b.classList.toggle('chon', b.dataset.cd === CD));
+    const nc = chuaCham(locBai()); $('soChuaCham').textContent = nc; $('soChuaCham').classList.toggle('hidden', !nc);
+    veLich();
     const a = locBai(), tm = HOP.thu_muc || [];
     if (TMC && TMC !== 'chua' && !tenTM(TMC)) TMC = '';
     const c2 = (id, nhan, n) => `<button type="button" class="chip${TMC === id ? ' chon' : ''}" data-tm="${id}">${nhan}<i>${n}</i></button>`;
@@ -93,15 +99,18 @@
     veLoc();
     const bang = CD === 'lop';
     ['thuMuc', 'goiY', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
+    $('goiY').textContent = CD === 'cham' ? '✍️ Các lượt nộp chưa chấm. Bấm mức đánh giá, thêm 💬 nhận xét nếu cần. Chấm xong bài sẽ rời khỏi danh sách khi cô bấm 🔄 Tải lại.' : 'Kéo thẻ bài thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ).';
     $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
     if (bang) return veBangLop();
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
+    if (CD === 'cham') a = a.filter(b => !b.muc || DA_CHAM.has(nhomCua(b)));
     // lần nộp thứ mấy của mỗi em (theo lớp + tên)
     const lan = {}, k = b => b.lop + '|' + (b.bai_id || '') + '|' + chuan(tenHien(b));
     const lanNhom = {};
     BAI.slice().sort((x, y) => x.created_at.localeCompare(y.created_at)).forEach(b => { const n = b.nhom || b.id; if (lanNhom[n] == null) { lan[k(b)] = (lan[k(b)] || 0) + 1; lanNhom[n] = lan[k(b)]; } b._lan = lanNhom[n]; });
     a.sort($('sapXep').value === 'ten' ? (x, y) => tenHien(x).split(' ').pop().localeCompare(tenHien(y).split(' ').pop(), 'vi') || tenHien(x).localeCompare(tenHien(y), 'vi') || y.created_at.localeCompare(x.created_at) : (x, y) => y.created_at.localeCompare(x.created_at));
     if (!a.length) {
+      if (CD === 'cham' && BAI.length) { $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>🎉 Cô đã chấm hết rồi!</h3><p class="nho">Không còn lượt nộp nào chưa chấm${LOPC ? ' ở lớp ' + esc(LOPC) : ''}. Cô nghỉ ngơi nhé!</p></div>`; return; }
       $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>${BAI.length ? 'Không có bài nào ở đây.' : 'Hộp còn trống.'}</h3><p class="nho">${BAI.length ? 'Cô chọn lớp / thư mục khác nhé.' : 'Cô gửi đường link (hoặc mã QR) ở trên cho học sinh để các em nộp bài.'}</p></div>`;
       return;
     }
@@ -118,8 +127,11 @@
         <div class="dau-the"><div class="ic" style="background:${l.mau}">${l.icon}</div><div><div class="ten">${esc(tenHien(b))}</div>${b.ten_sua && b.ten_sua !== b.ten ? `<div class="goc">Em gõ: “${esc(b.ten)}”${b._tuSua ? ' · đã tự sửa' : ''}</div>` : ''}</div></div>
         <div class="huy"><span class="lop">${esc(b.lop)}</span><span style="background:${l.mau}22;color:${l.mau}">${l.icon} ${l.ten}</span>${tenGiao(b.bai_id) ? `<span class="giao">📝 ${esc(tenGiao(b.bai_id))}</span>` : ''}${b._lan > 1 ? `<span class="lan">Lần ${b._lan}</span>` : ''}${tenTM(b.thu_muc) ? `<span class="tm">📁 ${esc(tenTM(b.thu_muc))}</span>` : ''}<span>${SP.gio(b.created_at)}</span>${b.path ? `<span>${b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + ' MB' : b.kb + ' KB'}</span>` : ''}</div>
         ${goiY}
+        <div class="cham">${Object.entries(SP.MUC).map(([k, m]) => `<button type="button" class="m m-${k}${b.muc === k ? ' chon' : ''}" data-muc="${k}" title="${m.ten}">${m.ic} ${m.ten}</button>`).join('')}<button type="button" class="m nx" data-nx="1" title="Viết nhận xét">💬 Nhận xét</button></div>
+        ${b.nhan_xet ? `<div class="nx-co">💬 ${esc(b.nhan_xet)}</div>` : ''}
         <div class="tac">
           ${mo}${tai}
+          <button type="button" class="nut phu" data-tac="ph" title="Trang xem cho phụ huynh (chỉ xem)">👪</button>
           <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
           <button type="button" class="nut phu" data-tac="ten" title="Sửa tên học sinh">✏️</button>
           <button type="button" class="nut phu" data-tac="xoa" title="Xoá bài">🗑</button>
@@ -140,12 +152,12 @@
       const o = ten.map(t => {
         const x = nop[chuan(t)], la = x && !ds.some(d => chuan(d) === chuan(t)) && ds.length;
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
-          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
+          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${(() => { const m = x && x.ds.slice().sort((p, q) => q.created_at.localeCompare(p.created_at)).find(b => b.muc); return m ? `<i class="muc" style="background:${SP.MUC[m.muc].mau}" title="${SP.MUC[m.muc].ten}">${m.muc}</i>` : x ? '<i class="muc chua" title="Chưa chấm">✍️</i>' : ''; })()}${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
       }).join('');
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
         ${ten.length ? `<div class="luoi-hs">${o}</div>` : '<p class="nho">Chưa có bạn nào nộp.</p>'}</section>`;
-    }).join('') + (DSHS.length ? '<p class="nho">⭐ đã nộp · ☆ chưa nộp. Bấm tên bạn có ⭐ để xem bài của bạn ấy.</p>' : '');
+    }).join('') + (DSHS.length ? '<p class="nho">⭐ đã nộp · ☆ chưa nộp · T/H/C: mức cô đã chấm (bài mới nhất) · ✍️ chưa chấm. Bấm tên bạn có ⭐ để xem, chấm bài của bạn ấy.</p>' : '');
   }
   function taoGiao() {
     const k0 = LOAIC || 'scratch';
@@ -172,6 +184,91 @@
     $('oGiao').onkeydown = e => { if (e.key === 'Enter') tao(); };
   }
 
+
+  // ---------- chấm bài (điểm thường xuyên Tiểu học) ----------
+  async function cham(b, gt) {
+    const ds = cungNhom(b), ids = ds.map(x => x.id);
+    if ('muc' in gt) gt.cham_luc = gt.muc ? new Date().toISOString() : null;
+    try {
+      ok(await sb.from('sp_bai').update(gt).in('id', ids));
+      ds.forEach(x => Object.assign(x, gt)); DA_CHAM.add(nhomCua(b)); ve();
+      if ('muc' in gt) bao(gt.muc ? SP.MUC[gt.muc].ic + ' ' + tenHien(b) + ': ' + SP.MUC[gt.muc].ten : 'Đã bỏ mức đánh giá của ' + tenHien(b) + '.');
+      else bao('Đã lưu nhận xét cho ' + tenHien(b) + '.');
+    } catch (e) { bao('Chưa lưu được: ' + e.message, 6000); }
+  }
+  const NX_MAU = ['Sản phẩm của em rất sáng tạo, cô khen!', 'Em hoàn thành đúng yêu cầu của bài.', 'Chương trình chạy đúng, em trình bày đẹp.', 'Em cần hoàn thiện thêm phần còn thiếu nhé.', 'Em chú ý làm đúng theo các bước cô hướng dẫn.', 'Em cố gắng hơn ở bài sau nhé!'];
+  function vietNX(b) {
+    $('hopTrong').innerHTML = `<h2>💬 Nhận xét – ${esc(tenHien(b))} (${esc(b.lop)})</h2>
+      ${tenGiao(b.bai_id) ? `<p class="nho">📝 ${esc(tenGiao(b.bai_id))}</p>` : ''}
+      <textarea id="oNX" class="o-ten" rows="3" maxlength="300" style="font-size:16px;width:100%;resize:vertical">${esc(b.nhan_xet || '')}</textarea>
+      <div class="goi-nx">${NX_MAU.map(t => `<button type="button" data-g="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="hang"><button class="nut" data-x="luu">Lưu nhận xét</button>${b.nhan_xet ? '<button class="nut phu" data-x="xoa">Xoá nhận xét</button>' : ''}<button class="nut phu" data-x="">Thôi</button></div>`;
+    $('hop').classList.remove('hidden'); $('oNX').focus();
+    $('hopTrong').onclick = e => {
+      const g = e.target.closest('[data-g]'); if (g) { const o = $('oNX'); o.value = (o.value.trim() ? o.value.trim() + ' ' : '') + g.dataset.g; o.focus(); return; }
+      const x = e.target.closest('[data-x]'); if (!x) return; $('hop').classList.add('hidden');
+      if (x.dataset.x === 'luu') cham(b, { nhan_xet: $('oNX').value.trim().slice(0, 300) || null }); else if (x.dataset.x === 'xoa') cham(b, { nhan_xet: null });
+    };
+  }
+  // lịch chấm: tối thứ Tư hằng tuần
+  const GIO = () => (localStorage.getItem('sp_gio_cham') || '20:00').split(':').map(Number);
+  function thuTuToi() {
+    const [h, m] = GIO(), d = new Date(); d.setHours(h, m, 0, 0);
+    let them = (3 - d.getDay() + 7) % 7; if (them === 0 && Date.now() > d.getTime() + 2 * 3600e3) them = 7;
+    d.setDate(d.getDate() + them); return d;
+  }
+  const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  function veLich() {
+    const n = chuaCham(BAI), now = new Date(), [h, m] = GIO(), gio = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    const toiNay = now.getDay() === 3 && now.getHours() >= Math.max(0, h - 3), d = thuTuToi();
+    $('lichCham').className = 'lich-cham' + (toiNay ? ' toi-nay' : '');
+    $('lichCham').innerHTML = (toiNay
+      ? `<b>🌙 Tối thứ Tư rồi – giờ chấm bài của cô!</b> <span>${n ? 'Còn <b>' + n + '</b> lượt nộp chưa chấm.' : 'Cô đã chấm hết rồi 🎉'}</span>`
+      : `<b>📅 Lịch chấm: ${gio} tối thứ Tư hằng tuần</b> <span>Lần tới: thứ Tư ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })} · ${n ? 'còn <b>' + n + '</b> lượt nộp chưa chấm' : 'chưa có bài chờ chấm'}</span>`)
+      + `<span class="lich-nut">${n ? '<button type="button" class="nut" data-lich="cham">✍️ Chấm ngay</button>' : ''}<button type="button" class="nut phu" data-lich="gg" title="Thêm lịch nhắc vào Google Lịch">📅 Google Lịch</button><button type="button" class="nut phu" data-lich="ics" title="Tải file lịch cho điện thoại / Outlook">📲 Lịch điện thoại</button><button type="button" class="nut phu" data-lich="gio" title="Đổi giờ chấm">🕗 ${gio}</button></span>`;
+  }
+  function suKienLich(k) {
+    const d = thuTuToi(), c = new Date(d.getTime() + 90 * 60e3), tieuDe = '✍️ Chấm sản phẩm học sinh (điểm thường xuyên)', url = location.href.split('?')[0];
+    const moTa = 'Mở trang Sản phẩm học sinh → ✍️ Chấm bài: ' + url;
+    if (k === 'gg') return open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(tieuDe) + '&dates=' + z(d) + '/' + z(c) + '&recur=' + encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=WE') + '&details=' + encodeURIComponent(moTa), '_blank', 'noopener');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Co Thuy Tin//San pham hoc sinh//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:cham-sanpham-' + USER.id + '@cothuytin', 'DTSTAMP:' + z(new Date()),
+      'DTSTART:' + z(d), 'DTEND:' + z(c), 'RRULE:FREQ=WEEKLY;BYDAY=WE', 'SUMMARY:' + tieuDe, 'DESCRIPTION:' + moTa, 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + tieuDe, 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'lich-cham-san-pham.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    bao('Đã tải file lịch. Cô mở file để thêm vào lịch điện thoại / Outlook (nhắc trước 10 phút).', 6000);
+  }
+  // ---------- trang xem cho phụ huynh (chỉ xem) ----------
+  async function moPH(lop, ten) {
+    dangLam('Đang mở trang phụ huynh…');
+    let x;
+    try {
+      const ds = BAI.filter(b => b.lop === lop && chuan(tenHien(b)) === chuan(ten));
+      const ten_ds = [...new Set(ds.flatMap(b => [tenHien(b), b.ten]))].slice(0, 40);
+      x = ok(await sb.from('sp_xem').select('*').eq('owner', USER.id).eq('lop', lop).eq('ten', ten).maybeSingle());
+      if (!x) x = ok(await sb.from('sp_xem').insert({ owner: USER.id, lop, ten, ten_ds }).select('*').single());
+      else if (ten_ds.some(t => !(x.ten_ds || []).includes(t))) { x.ten_ds = [...new Set([...(x.ten_ds || []), ...ten_ds])].slice(0, 60); ok(await sb.from('sp_xem').update({ ten_ds: x.ten_ds }).eq('token', x.token)); }
+    } catch (e) { dangLam(''); return bao(chuaCaiDat(e) || /sp_xem/.test(e.message) ? 'Máy chủ chưa có trang phụ huynh: cô chạy lại tệp supabase.sql mới nhất nhé.' : 'Chưa mở được: ' + e.message, 7000); }
+    dangLam('');
+    const lk = new URL('xem.html?t=' + x.token, location.href).href;
+    const n = new Set(BAI.filter(b => b.lop === lop && chuan(tenHien(b)) === chuan(ten)).map(nhomCua)).size;
+    let qr = '';
+    if (window.qrcode) { const m = qrcode(0, 'M'); m.addData(lk); m.make(); qr = m.createSvgTag({ cellSize: 5, margin: 1, scalable: true }); }
+    $('hopTrong').innerHTML = `<h2>👪 Xem cho phụ huynh</h2>
+      <p><b>${esc(ten)}</b> · lớp ${esc(lop)} · ${n} lượt nộp</p>
+      <p class="nho">Phụ huynh mở link này chỉ <b>xem</b> được sản phẩm của con: không sửa, không xoá, không tải, không thấy bài của bạn khác.</p>
+      <div class="ph-lk"><div class="qr nho-qr">${qr}</div><div style="flex:1;min-width:0"><code class="lk-ph">${esc(lk)}</code>
+        <label class="nho" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="phCham"${x.hien_cham ? ' checked' : ''}> Cho phụ huynh xem mức đánh giá và nhận xét của cô</label></div></div>
+      <div class="hang"><button class="nut" data-x="chep">📋 Chép link</button><a class="nut tim" href="${esc(lk)}" target="_blank" rel="noopener">👀 Mở xem</a><button class="nut phu" data-x="tat" title="Link cũ sẽ không mở được nữa">🚫 Tắt link</button><button class="nut phu" data-x="">Đóng</button></div>`;
+    $('hop').classList.remove('hidden');
+    $('phCham').onchange = async e => { try { ok(await sb.from('sp_xem').update({ hien_cham: e.target.checked }).eq('token', x.token)); x.hien_cham = e.target.checked; bao(e.target.checked ? 'Phụ huynh sẽ thấy mức đánh giá và nhận xét.' : 'Đã ẩn mức đánh giá và nhận xét với phụ huynh.'); } catch (er) { bao('Chưa lưu được: ' + er.message, 6000); } };
+    $('hopTrong').onclick = async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      if (b.dataset.x === 'chep') { try { await navigator.clipboard.writeText(lk); } catch (er) { } return bao('Đã chép link xem cho phụ huynh của ' + ten + '.'); }
+      $('hop').classList.add('hidden');
+      if (b.dataset.x === 'tat') { if (!confirm('Tắt link xem của ' + ten + '?\nPhụ huynh mở link cũ sẽ không xem được nữa. Lần sau cô bấm 👪 sẽ có link mới.')) return;
+        try { ok(await sb.from('sp_xem').delete().eq('token', x.token)); bao('Đã tắt link xem của ' + ten + '.'); } catch (er) { bao('Chưa tắt được: ' + er.message, 6000); } }
+    };
+  }
 
   // ---------- thao tác ----------
   const timB = id => BAI.find(b => b.id === id);
@@ -279,6 +376,12 @@
     if (b.dataset.giao == null) return;
     BGC = b.dataset.giao; localStorage.setItem('sp_loc_bai', BGC); ve();
   });
+  $('lichCham').onclick = e => {
+    const b = e.target.closest('[data-lich]'); if (!b) return; const k = b.dataset.lich;
+    if (k === 'cham') { CD = 'cham'; localStorage.setItem('sp_cd', CD); ve(); return scrollTo({ top: $('ds').offsetTop - 140, behavior: 'smooth' }); }
+    if (k === 'gio') { const t = (prompt('Giờ chấm bài tối thứ Tư (ví dụ 20:00):', GIO().map(v => String(v).padStart(2, '0')).join(':')) || '').trim(); if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(t)) { localStorage.setItem('sp_gio_cham', t); veLich(); bao('Đã đổi giờ chấm: ' + t + ' tối thứ Tư.'); } return; }
+    suKienLich(k);
+  };
   document.querySelector('.che-do').onclick = e => { const b = e.target.closest('[data-cd]'); if (!b) return; CD = b.dataset.cd; localStorage.setItem('sp_cd', CD); ve(); };
   $('bangLop').onclick = e => {
     const b = e.target.closest('.o-hs.co'); if (!b) return;
@@ -297,9 +400,11 @@
   $('ds').addEventListener('click', e => {
     const t = e.target.closest('.the'); if (!t) return; const b = timB(t.dataset.id);
     const c = e.target.closest('[data-chon]'); if (c) return datTen(b, c.dataset.chon);
+    const mu = e.target.closest('[data-muc]'); if (mu) return cham(b, { muc: b.muc === mu.dataset.muc ? null : mu.dataset.muc });
+    if (e.target.closest('[data-nx]')) return vietNX(b);
     const n = e.target.closest('[data-tac]'); if (!n) return;
     ({
-      tm: () => moMenu(b.id, n), ten: () => suaTenHop(b),
+      tm: () => moMenu(b.id, n), ten: () => suaTenHop(b), ph: () => moPH(b.lop, tenHien(b)),
       xoa: () => { if (confirm('Xoá hẳn bài của ' + tenHien(b) + ' (' + b.lop + ')?\nFile bị xoá, không lấy lại được.')) xoaBai([b.id]); }
     })[n.dataset.tac]();
   });

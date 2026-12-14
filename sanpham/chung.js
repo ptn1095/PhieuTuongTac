@@ -51,6 +51,20 @@
   const MIME = { sb3: 'application/x.scratch.sb3', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword',
     xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', pdf: 'application/pdf' };
   const laLinkCanva = s => /^https:\/\/([A-Za-z0-9-]+\.)?canva\.(com|link)\/[^\s<>"']{3,}$/.test(String(s || '').trim()) && String(s).trim().length <= 500;
-  window.SP = { LOAI, MIME, laLinkCanva, HOP, chuanTen, tenHopLe, khongDau, slug, esc, urlFile, gio, phao };
+  // Đánh giá thường xuyên Tiểu học (TT 27/2020): 3 mức + nhận xét
+  const MUC = {
+    T: { ten: 'Hoàn thành tốt', ic: '🌟', mau: '#2FB37A' },
+    H: { ten: 'Hoàn thành', ic: '👍', mau: '#3C8DF0' },
+    C: { ten: 'Chưa hoàn thành', ic: '💪', mau: '#F7865F' }
+  };
+  // xem file ngay trên web (chỉ xem): Scratch → TurboWarp, Word/Excel → trình xem Microsoft, PDF → trình duyệt
+  const urlXem = (cfg, loai, path, link, nhung) => {
+    if (loai === 'canva') return link;
+    const u = urlFile(cfg, path);
+    if (loai === 'scratch') return (nhung ? 'https://turbowarp.org/embed?project_url=' : 'https://turbowarp.org/?project_url=') + encodeURIComponent(u);
+    if (loai === 'pdf') return u;
+    return 'https://view.officeapps.live.com/op/' + (nhung ? 'embed' : 'view') + '.aspx?src=' + encodeURIComponent(u);
+  };
+  window.SP = { MUC, urlXem, LOAI, MIME, laLinkCanva, HOP, chuanTen, tenHopLe, khongDau, slug, esc, urlFile, gio, phao };
   document.querySelectorAll('[data-hop]').forEach(e => { e.innerHTML = HOP; });
 })();
