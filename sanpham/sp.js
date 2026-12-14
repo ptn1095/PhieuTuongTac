@@ -279,6 +279,7 @@
     const n = chuaCham(BAI), now = new Date(), [h, m] = GIO(), gio = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
     const toiNay = now.getDay() === 3 && now.getHours() >= Math.max(0, h - 3), d = thuTuToi();
     $('lichCham').className = 'lich-cham' + (toiNay ? ' toi-nay' : '');
+    $('nutThuGon').classList.toggle('toi-nay', toiNay && n > 0); $('soThuGon').textContent = n; $('soThuGon').classList.toggle('hidden', !(toiNay && n));
     $('lichCham').innerHTML = (toiNay
       ? `<b>🌙 Tối thứ Tư rồi – giờ chấm bài của cô!</b> <span>${n ? 'Còn <b>' + n + '</b> lượt nộp chưa chấm.' : 'Cô đã chấm hết rồi 🎉'}</span>`
       : `<b>📅 Lịch chấm: ${gio} tối thứ Tư hằng tuần</b> <span>Lần tới: thứ Tư ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })} · ${n ? 'còn <b>' + n + '</b> lượt nộp chưa chấm' : 'chưa có bài chờ chấm'}</span>`)
@@ -455,6 +456,17 @@
     if (b.dataset.giao == null) return;
     BGC = b.dataset.giao; localStorage.setItem('sp_loc_bai', BGC); ve();
   });
+  // thu gọn: đường link, lịch chấm, lọc theo hộp nằm trong nút mũi tên ở góc màn hình
+  let MO_GON = localStorage.getItem('sp_mo_gon') === '1';
+  function veGon() {
+    $('thuGon').classList.toggle('hidden', !MO_GON); $('nutThuGon').setAttribute('aria-expanded', MO_GON);
+    $('nutThuGon').querySelector('.mt').textContent = MO_GON ? '▲' : '◀';
+  }
+  $('nutThuGon').onclick = () => {
+    MO_GON = !MO_GON; localStorage.setItem('sp_mo_gon', MO_GON ? '1' : '0');
+    if (!MO_GON && LOAIC) { LOAIC = ''; localStorage.setItem('sp_loc_loai', ''); ve(); }
+    veGon(); if (MO_GON) scrollTo({ top: 0, behavior: 'smooth' });
+  };
   $('taiNhieu').onclick = e => {
     const b = e.target.closest('[data-tai]'); if (!b) return; const k = b.dataset.tai;
     const hien = () => [...$('ds').querySelectorAll('.the')].map(t => timB(t.dataset.id)).filter(Boolean);
@@ -515,7 +527,7 @@
   // ---------- đăng nhập ----------
   async function moHop() {
     dangLam('Đang mở hộp…');
-    try { sb = await KHO.client(); await taiHop(); await taiBai(); $('khuCo').classList.remove('hidden'); veHop(); ve(); }
+    try { sb = await KHO.client(); await taiHop(); await taiBai(); $('khuCo').classList.remove('hidden'); $('nutThuGon').classList.remove('hidden'); if (!MO_GON && LOAIC) LOAIC = ''; veGon(); veHop(); ve(); }
     catch (e) {
       $('khuCo').classList.add('hidden');
       $('oDN').classList.remove('hidden');
@@ -526,7 +538,7 @@
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
     $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
-    if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; BAI = []; HOP = null; $('khuCo').classList.add('hidden'); veTK(); };
+    if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; BAI = []; HOP = null; $('khuCo').classList.add('hidden'); $('nutThuGon').classList.add('hidden'); veTK(); };
   }
   $('fDN').onsubmit = async e => {
     e.preventDefault(); const b = $('fDN').querySelector('button'); b.disabled = true; $('dnKq').innerHTML = '';

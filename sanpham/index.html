@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
-<link rel="stylesheet" href="sp.css?v=13">
+<link rel="stylesheet" href="sp.css?v=14">
 </head>
 <body>
 <header class="dau"><div class="trong">
@@ -35,6 +35,7 @@
   </section>
 
   <section id="khuCo" class="hidden">
+    <div id="thuGon" class="thu-gon hidden">
     <div class="o hopnhan">
       <div class="trai">
         <button type="button" class="cong" id="nutMo" aria-pressed="false" title="Đóng / mở nhận bài"></button>
@@ -51,13 +52,15 @@
 
     <div id="lichCham" class="lich-cham"></div>
 
+    <div class="thu-muc chips bai-giao" id="locHop"></div>
+    </div>
+
     <div class="loc">
       <div class="chips" id="locLop"></div>
       <input id="tim" type="search" placeholder="🔎 Tìm tên học sinh…" autocomplete="off">
       <select id="sapXep" title="Sắp xếp"><option value="moi">Mới nộp trước</option><option value="ten">Theo tên A → Z</option></select>
       <button class="nut phu" type="button" id="taiLai" title="Xem bài mới nộp">🔄 Tải lại</button>
     </div>
-    <div class="thu-muc chips bai-giao" id="locHop"></div>
     <div class="thu-muc chips bai-giao" id="baiGiao"></div>
     <div class="che-do" role="group" aria-label="Cách xem"><button type="button" class="chip" data-cd="lop">⭐ Bảng lớp</button><button type="button" class="chip" data-cd="the">🗂 Thẻ bài</button><button type="button" class="chip" data-cd="cham">✍️ Chấm bài <i id="soChuaCham" class="so-cham hidden"></i></button></div>
     <div class="thu-muc chips" id="thuMuc"></div>
@@ -69,6 +72,7 @@
   </section>
 </main>
 
+<button type="button" id="nutThuGon" class="nut-thu-gon hidden" aria-expanded="false" title="Mở / thu gọn: đường link nộp bài, lịch chấm, lọc theo hộp"><span class="mt">◀</span><i id="soThuGon" class="hidden"></i></button>
 <div id="menu" class="menu hidden"></div>
 <div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
 <div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
@@ -79,7 +83,7 @@
 <script src="../assets/js/dslop.js"></script>
 <script src="../assets/js/khopten.js"></script>
 <script src="../assets/js/qrcode.js"></script>
-<script src="chung.js?v=13"></script>
-<script src="sp.js?v=13"></script>
+<script src="chung.js?v=14"></script>
+<script src="sp.js?v=14"></script>
 </body>
 </html>

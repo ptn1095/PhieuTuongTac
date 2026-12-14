@@ -250,3 +250,8 @@ body.ph main{max-width:860px}
 .the.duoc-chon{border-color:var(--hong);background:#FFF6FA}
 .bang h3 .nut-lop{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .bang h3 .nut-lop .nut-phlop{margin-left:0}
+.nut-thu-gon{position:fixed;right:16px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;background:var(--hong);color:#fff;font-size:20px;font-weight:800;box-shadow:0 4px 0 var(--hongdam),0 8px 22px rgba(224,85,143,.35);display:grid;place-items:center}
+.nut-thu-gon:hover{filter:brightness(1.06)}
+.nut-thu-gon.toi-nay{background:#6E3FD0;box-shadow:0 4px 0 #4B2A99,0 8px 22px rgba(110,63,208,.4)}
+.nut-thu-gon i{position:absolute;top:-4px;right:-4px;font-style:normal;background:#FFD166;color:#3D314A;border-radius:999px;padding:1px 7px;font-size:12px}
+#khuCo{padding-bottom:70px}
