@@ -241,3 +241,12 @@ body.ph main{max-width:860px}
 .chon-ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .chon-ten .nut{justify-content:flex-start;box-shadow:0 3px 0 var(--vien)}
 .bang h3 .nut-phlop{margin-left:auto;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 var(--vien)}
+.tai-nhieu{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tai-nhieu:empty{display:none}
+.tai-nhieu .nut{padding:7px 14px;font-size:14px}
+.tai-nhieu .nut.phu{box-shadow:0 3px 0 var(--vien)}
+.chon-the{display:grid;place-items:center;flex:none;cursor:pointer}
+.chon-the input{width:20px;height:20px;accent-color:var(--hong);cursor:pointer}
+.the.duoc-chon{border-color:var(--hong);background:#FFF6FA}
+.bang h3 .nut-lop{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.bang h3 .nut-lop .nut-phlop{margin-left:0}
