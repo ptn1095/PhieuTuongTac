@@ -9,7 +9,7 @@
   const GOI_PRO = false, MAX = (GOI_PRO ? 100 : 50) * MB;
   const coMB = n => n < MB ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / MB).toFixed(1) + ' MB';
   const MA = (new URLSearchParams(location.search).get('ma') || '').trim();
-  let sb = null, HOP = null, LOP = localStorage.getItem('sp_lop') || '', BAI = localStorage.getItem('sp_bai') || '', FILE = null;
+  let sb = null, HOP = null, LOP = localStorage.getItem('sp_lop') || '', BAI = localStorage.getItem('sp_bai') || '';
 
   function bao(t, ms) { const b = $('bao'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(bao.t); bao.t = setTimeout(() => b.classList.add('hidden'), ms || 4000); }
   const loiDep = e => {
@@ -32,7 +32,7 @@
     document.querySelectorAll('[data-so]').forEach((e, i) => { e.textContent = (coBai() ? 3 : 2) + i; });
     if (!coBai()) return;
     if (HOP.bai.length === 1) BAI = HOP.bai[0].id;
-    $('chonBai').innerHTML = HOP.bai.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">${(SP.LOAI[b.loai] || SP.LOAI.scratch).icon} ${esc(b.ten)}<small>${esc((SP.LOAI[b.loai] || SP.LOAI.scratch).hop)}</small></button>`).join('');
+    $('chonBai').innerHTML = HOP.bai.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">${(b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].icon).join('')} ${esc(b.ten)}<small>${esc((b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].hop).join(' + '))}</small></button>`).join('');
   }
   $('chonBai').onclick = e => {
     const b = e.target.closest('[data-bai]'); if (!b) return;
@@ -57,69 +57,95 @@
   $('ten').oninput = () => kiemTen(true);
   $('ten').onblur = () => { if (SP.tenHopLe($('ten').value)) $('ten').value = SP.chuanTen($('ten').value); kiemTen(true); };
 
-  // ---------- loại sản phẩm theo bài (Scratch / Word / Excel / PDF / link Canva) ----------
-  const loai = () => (coBai() && (HOP.bai.find(b => b.id === BAI) || {}).loai) || 'scratch';
-  const L = () => SP.LOAI[loai()] || SP.LOAI.scratch;
+  // ---------- loại sản phẩm theo bài: mỗi loại một ô đính kèm (Scratch / Word / Excel / PDF / link Canva) ----------
+  const loais = () => { const g = coBai() && HOP.bai.find(b => b.id === BAI); const a = g ? (g.loais && g.loais.length ? g.loais : [g.loai || 'scratch']) : ['scratch']; return a.filter(k => SP.LOAI[k]); };
   const duoiFile = n => (String(n).match(/\.([A-Za-z0-9]+)$/) || [])[1]?.toLowerCase() || '';
-  const dsDuoi = () => Object.keys(L().duoi || {}).map(d => '.' + d).join(', ');
+  const dsDuoi = l => Object.keys(l.duoi || {}).map(d => '.' + d).join(', ');
+  let O = {};   // ô đính kèm theo loại: { file, link }
+  const GOI_LINK = 'Trong Canva em bấm <b>Chia sẻ</b> → Quyền truy cập: <b>Bất kỳ ai có liên kết</b> → <b>Sao chép liên kết</b>, rồi dán vào ô trên.';
   function veLoai() {
-    const l = L(), lk = !!l.link;
-    $('moTaHop').textContent = l.mota;
-    $('tdFile').textContent = lk ? 'Dán đường link Canva' : 'Chọn file ' + l.ten;
-    $('oLink').classList.toggle('hidden', !lk); $('vungFile').classList.toggle('hidden', lk);
-    $('iconFile').textContent = l.icon; $('file').accept = dsDuoi();
-    if (FILE && !(duoiFile(FILE.name) in (l.duoi || {}))) chonFile(null); else if (!FILE) chonFile(null);
+    const ks = loais(), cu = O; O = {};
+    ks.forEach(k => { O[k] = cu[k] || {}; });
+    $('moTaHop').textContent = ks.length > 1 ? 'Bài này em nộp ' + ks.length + ' phần: ' + ks.map(k => SP.LOAI[k].ten).join(', ') + '. Mỗi phần một ô, rồi bấm Nộp một lần.' : SP.LOAI[ks[0]].mota;
+    $('tdFile').textContent = ks.length > 1 ? 'Đính kèm bài làm (' + ks.length + ' phần)' : SP.LOAI[ks[0]].link ? 'Dán đường link Canva' : 'Chọn file ' + SP.LOAI[ks[0]].ten;
+    $('oNop').innerHTML = ks.map(k => {
+      const l = SP.LOAI[k], tde = ks.length > 1 ? `<div class="o-phan-td" style="--m:${l.mau}">${l.icon} ${l.link ? 'Link Canva' : 'File ' + l.ten}</div>` : '';
+      if (l.link) return `<div class="o-phan" data-k="${k}">${tde}<input class="o-ten o-link" data-link="${k}" type="url" inputmode="url" autocomplete="off" placeholder="https://www.canva.com/design/..." value="${esc(O[k].link || '')}"><div class="nhac nho" data-nhac="${k}">${GOI_LINK}</div></div>`;
+      return `<div class="o-phan" data-k="${k}">${tde}<label class="vung-file" data-vung="${k}"><span class="to">${l.icon}</span><b data-ten="${k}">Bấm vào đây để chọn file ${dsDuoi(l)}</b>
+        <span class="nho" data-mota="${k}">hoặc kéo file thả vào ô này · tối đa ${MAX / MB} MB</span><input type="file" data-file="${k}" accept="${dsDuoi(l)}" hidden></label><div class="nhac" data-nhac="${k}"></div></div>`;
+    }).join('');
+    ks.forEach(k => { if (O[k].file) { const f = O[k].file; O[k].file = null; chonFile(k, f); } });
   }
-  const GOI_LINK = $('nhacLink').innerHTML;
-  $('link').oninput = () => { const v = $('link').value.trim(), ok = !v || SP.laLinkCanva(v); $('link').classList.toggle('sai', !ok);
-    $('nhacLink').className = 'nhac ' + (ok ? 'nho' : 'sai'); if (ok) $('nhacLink').innerHTML = GOI_LINK; else $('nhacLink').textContent = '⚠ Đây chưa phải đường link Canva. Link đúng bắt đầu bằng https://www.canva.com/… hoặc https://canva.link/…'; };
+  const q = (a, k) => $('oNop').querySelector(`[${a}="${k}"]`);
+  $('oNop').addEventListener('input', e => {
+    const k = e.target.dataset.link; if (!k) return;
+    const v = e.target.value.trim(), ok = !v || SP.laLinkCanva(v), n = q('data-nhac', k);
+    O[k].link = v; e.target.classList.toggle('sai', !ok); n.className = 'nhac ' + (ok ? 'nho' : 'sai');
+    if (ok) n.innerHTML = GOI_LINK; else n.textContent = '⚠ Đây chưa phải đường link Canva. Link đúng bắt đầu bằng https://www.canva.com/… hoặc https://canva.link/…';
+  });
+  $('oNop').addEventListener('change', e => { const k = e.target.dataset.file; if (k) chonFile(k, e.target.files[0]); });
+  $('oNop').addEventListener('dragover', e => { const v = e.target.closest('[data-vung]'); if (v) { e.preventDefault(); v.classList.add('tha'); } });
+  $('oNop').addEventListener('dragleave', e => { const v = e.target.closest('[data-vung]'); if (v) v.classList.remove('tha'); });
+  $('oNop').addEventListener('drop', e => { const v = e.target.closest('[data-vung]'); if (!v) return; e.preventDefault(); v.classList.remove('tha'); chonFile(v.dataset.vung, e.dataTransfer.files[0]); });
 
-  // ---------- file ----------
-  async function chonFile(f) {
-    $('nhacFile').textContent = ''; $('nhacFile').className = 'nhac';
-    FILE = null; $('vungFile').classList.remove('co'); $('tenFile').textContent = 'Bấm vào đây để chọn file ' + dsDuoi(); $('moTaFile').textContent = 'hoặc kéo file thả vào ô này · tối đa ' + (MAX / MB) + ' MB';
+  // ---------- kiểm tra file ngay khi chọn ----------
+  async function chonFile(k, f) {
+    const l = SP.LOAI[k], n = q('data-nhac', k), v = q('data-vung', k); if (!n || !v) return;
+    n.textContent = ''; n.className = 'nhac'; O[k].file = null; v.classList.remove('co');
+    q('data-ten', k).textContent = 'Bấm vào đây để chọn file ' + dsDuoi(l); q('data-mota', k).textContent = 'hoặc kéo file thả vào ô này · tối đa ' + (MAX / MB) + ' MB';
     if (!f) return;
-    const l = L(), d = duoiFile(f.name), sai = t => { $('nhacFile').textContent = '⚠ ' + t; $('nhacFile').className = 'nhac sai'; };
-    if (!(d in (l.duoi || {}))) return sai('Bài này cô chỉ nhận file ' + l.ten + ' (' + dsDuoi() + '). ' + (l.luu || ''));
+    const d = duoiFile(f.name), sai = t => { n.textContent = '⚠ ' + t; n.className = 'nhac sai'; };
+    if (!(d in (l.duoi || {}))) return sai('Ô này chỉ nhận file ' + l.ten + ' (' + dsDuoi(l) + '). ' + (l.luu || ''));
     if (f.size > MAX) return sai('File quá lớn (' + coMB(f.size) + '). Cô chỉ nhận file tối đa ' + (MAX / MB) + ' MB. Em xoá bớt hình, âm thanh, video không dùng trong bài rồi lưu lại nhé.');
     if (f.size < 100) return sai('File trống, em lưu lại bài rồi chọn lại nhé.');
     const dau = [...new Uint8Array(await f.slice(0, 4).arrayBuffer())], ma = l.duoi[d];
     const dung = ma === 'PK' ? dau[0] === 0x50 && dau[1] === 0x4B : ma === 'D0CF' ? dau[0] === 0xD0 && dau[1] === 0xCF : String.fromCharCode(...dau) === '%PDF';
     if (!dung) return sai('File này không phải file ' + l.ten + ' thật (có thể chỉ bị đổi đuôi). ' + (l.luu || ''));
-    FILE = f; $('vungFile').classList.add('co');
-    $('tenFile').textContent = '✅ ' + f.name; $('moTaFile').textContent = coMB(f.size) + ' · bấm để chọn file khác';
-    if (f.size > NEN) { $('nhacFile').textContent = '⚠ File có dung lượng lớn, vui lòng kiểm tra trước khi tải lên. (' + coMB(f.size) + ' – tải lên sẽ lâu hơn bình thường)'; $('nhacFile').className = 'nhac canh'; }
+    O[k].file = f; v.classList.add('co');
+    q('data-ten', k).textContent = '✅ ' + f.name; q('data-mota', k).textContent = coMB(f.size) + ' · bấm để chọn file khác';
+    if (f.size > NEN) { n.textContent = '⚠ File có dung lượng lớn, vui lòng kiểm tra trước khi tải lên. (' + coMB(f.size) + ' – tải lên sẽ lâu hơn bình thường)'; n.className = 'nhac canh'; }
   }
-  $('file').onchange = () => chonFile($('file').files[0]);
-  const vf = $('vungFile');
-  vf.addEventListener('dragover', e => { e.preventDefault(); vf.classList.add('tha'); });
-  vf.addEventListener('dragleave', () => vf.classList.remove('tha'));
-  vf.addEventListener('drop', e => { e.preventDefault(); vf.classList.remove('tha'); chonFile(e.dataTransfer.files[0]); });
 
-  // ---------- nộp ----------
+  // ---------- nộp: gửi lần lượt từng phần, rồi ghi tên một lần cho cả bài ----------
   $('fNop').onsubmit = async e => {
     e.preventDefault(); $('kq').innerHTML = '';
     if (!LOP) { bao('Em chọn lớp của mình trước nhé.'); $('chonLop').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (coBai() && !tenBai()) { bao('Em chọn bài cần nộp nhé.'); $('chonBai').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!kiemTen(true)) { $('ten').focus(); return bao('Em kiểm tra lại họ tên nhé.'); }
-    const lk = !!L().link, link = $('link').value.trim();
-    if (lk && !SP.laLinkCanva(link)) { $('link').focus(); $('link').oninput(); return bao(link ? 'Đường link Canva chưa đúng.' : 'Em dán đường link Canva vào ô nhé.'); }
-    if (!lk && !FILE) { $('nhacFile').textContent = '⚠ Em chưa chọn file ' + dsDuoi() + '.'; $('nhacFile').className = 'nhac sai'; return; }
+    const ks = loais();
+    for (const k of ks) {
+      const l = SP.LOAI[k];
+      if (l.link && !SP.laLinkCanva(O[k].link)) { const i = q('data-link', k); i.focus(); i.dispatchEvent(new Event('input', { bubbles: true })); return bao(O[k].link ? 'Đường link Canva chưa đúng.' : 'Em dán đường link Canva vào ô nhé.'); }
+      if (!l.link && !O[k].file) { const n = q('data-nhac', k); n.textContent = '⚠ Em chưa chọn file ' + l.ten + ' (' + dsDuoi(l) + ').'; n.className = 'nhac sai'; q('data-vung', k).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    }
     const ten = SP.chuanTen($('ten').value); $('ten').value = ten; localStorage.setItem('sp_ten', ten);
-    const duoi = lk ? '' : duoiFile(FILE.name);
-    const path = lk ? null : `${HOP.hop}/${SP.slug(LOP)}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}-${SP.slug(ten)}.${duoi}`;
+    const nhom = crypto.randomUUID ? crypto.randomUUID() : null;
+    const tep = ks.filter(k => !SP.LOAI[k].link), tong = tep.reduce((a, k) => a + O[k].file.size, 0) || 1;
     const nut = $('nutNop'); nut.disabled = true; nut.textContent = '⏳ Đang gửi bài…';
     const th = $('thanh'); th.classList.remove('hidden'); th.firstChild.style.width = '2%';
-    const tienDo = (da, tong) => { th.firstChild.style.width = Math.max(2, Math.round(da / tong * 95)) + '%'; nut.textContent = '⏳ Đang gửi bài… ' + Math.round(da / tong * 100) + '%'; };
+    let xongB = 0;
+    const tienDo = (da) => { const p = (xongB + da) / tong; th.firstChild.style.width = Math.max(2, Math.round(p * 95)) + '%'; nut.textContent = '⏳ Đang gửi bài… ' + Math.min(100, Math.round(p * 100)) + '%'; };
     try {
-      if (!lk) await taiLen(path, FILE, tienDo, SP.MIME[duoi]);
-      const r = await sb.rpc('sp_nop', { p_ma: HOP.ma, p_lop: LOP, p_ten: ten, p_path: path, p_kb: lk ? 0 : Math.max(1, Math.round(FILE.size / 1024)), p_bai: coBai() ? BAI : null, p_link: lk ? link : null });
-      if (r.error) throw r.error;
+      // 1. tải tất cả file lên trước (nếu hỏng giữa chừng thì chưa ghi tên, em bấm Nộp lại)
+      const viec = [];
+      for (const k of ks) {
+        const l = SP.LOAI[k];
+        if (l.link) { viec.push({ k, link: O[k].link }); continue; }
+        const f = O[k].file, duoi = duoiFile(f.name);
+        const path = `${HOP.hop}/${SP.slug(LOP)}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}-${SP.slug(ten)}.${duoi}`;
+        await taiLen(path, f, (da) => tienDo(da), SP.MIME[duoi]); xongB += f.size;
+        viec.push({ k, path, kb: Math.max(1, Math.round(f.size / 1024)), ten: f.name });
+      }
+      // 2. ghi tên cho từng phần (cùng một lần nộp)
+      for (const v of viec) {
+        const r = await sb.rpc('sp_nop', { p_ma: HOP.ma, p_lop: LOP, p_ten: ten, p_path: v.path || null, p_kb: v.kb || 0, p_bai: coBai() ? BAI : null, p_link: v.link || null, p_loai: v.k, p_nhom: nhom });
+        if (r.error) throw r.error;
+      }
       th.firstChild.style.width = '100%';
-      $('xongChu').innerHTML = `Cô đã nhận ${lk ? '<b>link Canva</b>' : 'bài <b>' + esc(FILE.name) + '</b>'} của <b>${esc(ten)}</b> – lớp <b>${esc(LOP)}</b>${tenBai() ? ' · ' + esc(tenBai()) : ''}.`;
+      $('xongChu').innerHTML = `Cô đã nhận ${viec.map(v => v.link ? '<b>link Canva</b>' : '<b>' + esc(v.ten) + '</b>').join(', ')} của <b>${esc(ten)}</b> – lớp <b>${esc(LOP)}</b>${tenBai() ? ' · ' + esc(tenBai()) : ''}.`;
       $('fNop').classList.add('hidden'); $('xong').classList.remove('hidden');
       const rc = $('xong').getBoundingClientRect(); SP.phao(rc.left + rc.width / 2, rc.top + 90);
-      chonFile(null); $('file').value = ''; $('link').value = ''; taiDs();
+      O = {}; veLoai(); taiDs();
     } catch (er) { $('kq').innerHTML = `<div class="loi">Chưa nộp được: ${esc(loiDep(er))}</div>`; }
     nut.disabled = false; nut.textContent = '🎁 Nộp bài cho cô'; setTimeout(() => { th.classList.add('hidden'); th.firstChild.style.width = '0'; }, 600);
   };

@@ -18,7 +18,8 @@
   const dsGiao = () => (HOP && HOP.bai) || [];
   const tenGiao = id => (dsGiao().find(g => g.id === id) || {}).ten;
   const loaiCua = b => SP.LOAI[b.loai] ? b.loai : 'scratch', LB = b => SP.LOAI[loaiCua(b)];
-  const LG = g => SP.LOAI[g.loai] || SP.LOAI.scratch;
+  const LGs = g => (g.loais && g.loais.length ? g.loais : [g.loai || 'scratch']).filter(k => SP.LOAI[k]);
+  const LG = g => ({ icon: LGs(g).map(k => SP.LOAI[k].icon).join('') });
   const chuan = s => SP.khongDau(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
   // ---------- tải dữ liệu ----------
@@ -75,7 +76,7 @@
     const tatCaLop = BAI.filter(b => (!LOPC || b.lop === LOPC) && (!LOAIC || loaiCua(b) === LOAIC)), c3 = (id, nhan, n, dong) => `<button type="button" class="chip giao${BGC === id ? ' chon' : ''}${dong ? ' dong' : ''}" data-giao="${esc(id)}">${nhan}<i>${n}</i></button>`;
     const gc = g.find(x => x.id === BGC);
     $('baiGiao').innerHTML = '<b class="nhan">📝 Bài:</b>' + c3('', 'Tất cả bài', tatCaLop.length)
-      + g.filter(x => !LOAIC || (x.loai || 'scratch') === LOAIC).map(x => c3(x.id, (x.mo === false ? '🔒 ' : '') + LG(x).icon + ' ' + esc(x.ten), tatCaLop.filter(b => b.bai_id === x.id).length, x.mo === false)).join('')
+      + g.filter(x => !LOAIC || LGs(x).includes(LOAIC)).map(x => c3(x.id, (x.mo === false ? '🔒 ' : '') + LG(x).icon + ' ' + esc(x.ten), tatCaLop.filter(b => b.bai_id === x.id).length, x.mo === false)).join('')
       + (tatCaLop.some(b => !tenGiao(b.bai_id)) && g.length ? c3('khong', 'Chưa gắn bài', tatCaLop.filter(b => !tenGiao(b.bai_id)).length) : '')
       + `<button type="button" class="chip moi" data-taobai="1">＋ Tạo bài mới</button>`
       + (gc ? `<span class="tm-sua"><button type="button" data-mobai="1">${gc.mo === false ? '🔓 Mở nhận bài này' : '🔒 Đóng nhận bài này'}</button><button type="button" data-doibai="1">✏️ Đổi tên</button><button type="button" data-xoabai="1">✖ Xoá bài</button></span>` : '');
@@ -97,7 +98,8 @@
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
     // lần nộp thứ mấy của mỗi em (theo lớp + tên)
     const lan = {}, k = b => b.lop + '|' + (b.bai_id || '') + '|' + chuan(tenHien(b));
-    BAI.slice().sort((x, y) => x.created_at.localeCompare(y.created_at)).forEach(b => { lan[k(b)] = (lan[k(b)] || 0) + 1; b._lan = lan[k(b)]; });
+    const lanNhom = {};
+    BAI.slice().sort((x, y) => x.created_at.localeCompare(y.created_at)).forEach(b => { const n = b.nhom || b.id; if (lanNhom[n] == null) { lan[k(b)] = (lan[k(b)] || 0) + 1; lanNhom[n] = lan[k(b)]; } b._lan = lanNhom[n]; });
     a.sort($('sapXep').value === 'ten' ? (x, y) => tenHien(x).split(' ').pop().localeCompare(tenHien(y).split(' ').pop(), 'vi') || tenHien(x).localeCompare(tenHien(y), 'vi') || y.created_at.localeCompare(x.created_at) : (x, y) => y.created_at.localeCompare(x.created_at));
     if (!a.length) {
       $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>${BAI.length ? 'Không có bài nào ở đây.' : 'Hộp còn trống.'}</h3><p class="nho">${BAI.length ? 'Cô chọn lớp / thư mục khác nhé.' : 'Cô gửi đường link (hoặc mã QR) ở trên cho học sinh để các em nộp bài.'}</p></div>`;
@@ -138,7 +140,7 @@
       const o = ten.map(t => {
         const x = nop[chuan(t)], la = x && !ds.some(d => chuan(d) === chuan(t)) && ds.length;
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
-          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && x.ds.length > 1 ? `<i>${x.ds.length} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
+          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
       }).join('');
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
@@ -149,16 +151,17 @@
     const k0 = LOAIC || 'scratch';
     $('hopTrong').innerHTML = `<h2>＋ Tạo bài mới</h2>
       <input id="oGiao" class="o-ten" style="font-size:17px" maxlength="80" placeholder="Tên bài (ví dụ: Bài 5 – Mèo đuổi chuột)">
-      <p class="nho" style="margin:12px 0 6px">Học sinh nộp loại gì? (tích một hộp)</p>
-      <div class="chon-hop">${Object.entries(SP.LOAI).map(([k, l]) => `<label style="--m:${l.mau}"><input type="radio" name="loaiGiao" value="${k}"${k === k0 ? ' checked' : ''}><span>${l.icon}</span><b>${esc(l.hop)}</b><small>${l.link ? 'đường link' : Object.keys(l.duoi).map(d => '.' + d).join(' ')}</small></label>`).join('')}</div>
+      <p class="nho" style="margin:12px 0 6px">Học sinh nộp loại gì? Tích một hoặc nhiều hộp – mỗi hộp là một ô đính kèm, học sinh bấm Nộp một lần.</p>
+      <div class="chon-hop">${Object.entries(SP.LOAI).map(([k, l]) => `<label style="--m:${l.mau}"><input type="checkbox" name="loaiGiao" value="${k}"${k === k0 ? ' checked' : ''}><span>${l.icon}</span><b>${esc(l.hop)}</b><small>${l.link ? 'đường link' : Object.keys(l.duoi).map(d => '.' + d).join(' ')}</small></label>`).join('')}</div>
       <div class="hang"><button class="nut" data-x="tao">Tạo bài</button><button class="nut phu" data-x="">Thôi</button></div>`;
     $('hop').classList.remove('hidden'); $('oGiao').focus();
     const tao = async () => {
-      const ten = $('oGiao').value.trim().slice(0, 80), loai = ($('hopTrong').querySelector('[name=loaiGiao]:checked') || {}).value || 'scratch';
+      const ten = $('oGiao').value.trim().slice(0, 80), loais = [...$('hopTrong').querySelectorAll('[name=loaiGiao]:checked')].map(x => x.value), loai = loais[0];
       if (!ten) { $('oGiao').focus(); return bao('Cô gõ tên bài nhé.'); }
+      if (!loais.length) return bao('Cô tích ít nhất một hộp nhé.');
       $('hop').classList.add('hidden');
-      const g = { id: uid(), ten, loai, mo: true };
-      try { await luuHop({ bai: [...dsGiao(), g] }); BGC = g.id; localStorage.setItem('sp_loc_bai', BGC); ve(); bao('Đã tạo ' + SP.LOAI[loai].icon + ' ' + ten + ' (' + SP.LOAI[loai].hop + '). Học sinh chọn bài này khi nộp.'); }
+      const g = { id: uid(), ten, loai, loais, mo: true };
+      try { await luuHop({ bai: [...dsGiao(), g] }); BGC = g.id; localStorage.setItem('sp_loc_bai', BGC); ve(); bao('Đã tạo ' + ten + ' (' + loais.map(k => SP.LOAI[k].icon + ' ' + SP.LOAI[k].ten).join(' + ') + '). Học sinh chọn bài này khi nộp.'); }
       catch (e) { bao('Chưa tạo được: ' + e.message, 6000); }
     };
     $('hopTrong').onclick = e => { const x = e.target.closest('[data-x]'); if (!x) return; if (x.dataset.x === 'tao') tao(); else $('hop').classList.add('hidden'); };

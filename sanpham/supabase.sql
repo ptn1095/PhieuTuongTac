@@ -40,6 +40,8 @@ alter table public.sp_bai add column if not exists bai_id text;
 alter table public.sp_bai add column if not exists loai text not null default 'scratch';
 alter table public.sp_bai add column if not exists link text;
 alter table public.sp_bai alter column path drop not null;
+-- một lần nộp có thể gồm nhiều file khác loại (mỗi loại một ô đính kèm): các dòng cùng một 'nhom'
+alter table public.sp_bai add column if not exists nhom uuid;
 create index if not exists sp_bai_owner_idx on public.sp_bai (owner, created_at desc);
 
 alter table public.sp_hop enable row level security;
@@ -73,7 +75,7 @@ begin
   h := public.sp_tim_hop(p_ma);
   if h.owner is null then return null; end if;
   return json_build_object('hop', h.owner, 'ma', h.ma, 'mo', h.mo, 'lop', h.lop,
-    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten', 'loai', coalesce(x->>'loai', 'scratch'))) from jsonb_array_elements(h.bai) x
+    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten', 'loai', coalesce(x->>'loai', 'scratch'), 'loais', coalesce(x->'loais', jsonb_build_array(coalesce(x->>'loai', 'scratch'))))) from jsonb_array_elements(h.bai) x
                      where coalesce((x->>'mo')::boolean, true)), '[]'::json));
 end $$;
 
@@ -85,7 +87,9 @@ $$;
 
 drop function if exists public.sp_nop(text, text, text, text, int);
 drop function if exists public.sp_nop(text, text, text, text, int, text);
-create or replace function public.sp_nop(p_ma text, p_lop text, p_ten text, p_path text, p_kb int, p_bai text default null, p_link text default null) returns uuid
+drop function if exists public.sp_nop(text, text, text, text, int, text, text);
+create or replace function public.sp_nop(p_ma text, p_lop text, p_ten text, p_path text, p_kb int, p_bai text default null, p_link text default null,
+  p_loai text default null, p_nhom uuid default null) returns uuid
 language plpgsql volatile security definer set search_path = public as $$
 declare h public.sp_hop; t text; r uuid; lo text := 'scratch'; duoi text;
 begin
@@ -97,13 +101,17 @@ begin
   if length(t) < 2 or length(t) > 50 or t ~ '[\x01-\x1F!-@\[-`{-\x7F]' then raise exception 'Tên chỉ được có chữ cái và dấu cách'; end if;
   -- cô có giao bài đang mở thì em phải chọn đúng một bài đang mở; loại sản phẩm theo bài
   if exists (select 1 from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true)) then
-    select coalesce(x->>'loai', 'scratch') into lo from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true) and x->>'id' = p_bai;
+    -- các loại bài này nhận (mỗi loại một ô đính kèm); p_loai phải nằm trong đó
+    select case when coalesce(p_loai, '') = '' then coalesce(x->'loais'->>0, x->>'loai', 'scratch')
+                when coalesce(x->'loais', jsonb_build_array(coalesce(x->>'loai', 'scratch'))) ? p_loai then p_loai end
+      into lo from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true) and x->>'id' = p_bai;
     if lo is null then raise exception 'Em chọn bài cần nộp nhé'; end if;
   else p_bai := null; lo := 'scratch'; end if;
   if lo = 'canva' then
     p_link := trim(coalesce(p_link, ''));
     if p_link !~ '^https://([A-Za-z0-9-]+\.)?canva\.(com|link)/[^\s<>"'']{3,}$' or length(p_link) > 500 then raise exception 'Đường link Canva chưa đúng'; end if;
     insert into public.sp_bai (owner, lop, ten, path, kb, bai_id, loai, link) values (h.owner, p_lop, t, null, 0, p_bai, lo, p_link) returning id into r;
+    update public.sp_bai set nhom = coalesce(p_nhom, r) where id = r;
     return r;
   end if;
   duoi := case lo when 'word' then '(docx|doc)' when 'excel' then '(xlsx|xls)' when 'pdf' then 'pdf' else 'sb3' end;
@@ -111,6 +119,7 @@ begin
   if not exists (select 1 from storage.objects o where o.bucket_id = 'sanpham' and o.name = p_path) then raise exception 'Chưa thấy file đã tải lên'; end if;
   insert into public.sp_bai (owner, lop, ten, path, kb, bai_id, loai) values (h.owner, p_lop, t, p_path, greatest(0, least(coalesce(p_kb, 0), 110000)), p_bai, lo)
   returning id into r;
+  update public.sp_bai set nhom = coalesce(p_nhom, r) where id = r;
   return r;
 end $$;
 
@@ -118,13 +127,13 @@ end $$;
 drop function if exists public.sp_ds(text, text);
 create or replace function public.sp_ds(p_ma text, p_lop text, p_bai text default null) returns table (ten text, so_lan int, lan_cuoi timestamptz)
 language sql stable security definer set search_path = public as $$
-  select coalesce(b.ten_sua, b.ten), count(*)::int, max(b.created_at)
+  select coalesce(b.ten_sua, b.ten), count(distinct coalesce(b.nhom, b.id))::int, max(b.created_at)
   from public.sp_bai b, public.sp_tim_hop(p_ma) h
   where b.owner = h.owner and b.lop = p_lop and (coalesce(p_bai, '') = '' or b.bai_id = p_bai)
   group by 1 order by 3 desc limit 400
 $$;
 
-grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text, text), public.sp_ds(text, text, text) to anon, authenticated;
+grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text, text, text, uuid), public.sp_ds(text, text, text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin
