@@ -196,3 +196,5 @@ select{padding:9px 12px;border:2px solid var(--vien);border-radius:999px;backgro
 .o-nop{display:flex;flex-direction:column;gap:14px}
 .o-phan-td{font-weight:800;margin:0 0 6px;color:var(--m)}
 .o-link{font-size:16px}
+.trong-bai{background:#FFF8E1;border:2px dashed #FFD166;border-radius:16px;padding:14px;font-weight:700;color:#7A5200}
+.chon-lop-giao{display:flex;gap:8px;flex-wrap:wrap}.chon-lop-giao label{border:2px solid #CDEFEF;border-radius:999px;padding:6px 12px;font-weight:800;color:#178A8E;cursor:pointer;background:#fff}.chon-lop-giao label:has(input:checked){background:#E0F8F7;border-color:var(--bh)}

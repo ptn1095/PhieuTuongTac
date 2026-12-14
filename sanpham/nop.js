@@ -26,13 +26,20 @@
   }
   // ---------- chọn bài (cô giao theo từng bài) ----------
   const coBai = () => HOP && HOP.bai && HOP.bai.length;
-  const tenBai = () => (coBai() && (HOP.bai.find(b => b.id === BAI) || {}).ten) || '';
+  // bài cô giao cho lớp em đang chọn (bài không ghi lớp = giao cho mọi lớp)
+  const baiLop = () => coBai() ? HOP.bai.filter(b => !b.lop || !b.lop.length || b.lop.includes(LOP)) : [];
+  const tenBai = () => (coBai() && (baiLop().find(b => b.id === BAI) || {}).ten) || '';
   function veBai() {
-    $('khoiBai').classList.toggle('hidden', !coBai());
+    $('khoiBai').classList.toggle('hidden', !coBai() || !LOP);
     document.querySelectorAll('[data-so]').forEach((e, i) => { e.textContent = (coBai() ? 3 : 2) + i; });
     if (!coBai()) return;
-    if (HOP.bai.length === 1) BAI = HOP.bai[0].id;
-    $('chonBai').innerHTML = HOP.bai.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">${(b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].icon).join('')} ${esc(b.ten)}<small>${esc((b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].hop).join(' + '))}</small></button>`).join('');
+    const ds = baiLop();
+    if (!ds.some(b => b.id === BAI)) BAI = '';
+    if (ds.length === 1) BAI = ds[0].id;
+    const het = LOP && !ds.length;
+    $('nutNop').disabled = !!het; document.querySelectorAll('.khoi-sau').forEach(e => e.classList.toggle('hidden', !!het || !LOP));
+    if (het) { $('chonBai').innerHTML = `<div class="trong-bai">🎈 Lớp ${esc(LOP)} hiện chưa có bài nào cần nộp. Em chờ cô giao bài nhé!</div>`; return; }
+    $('chonBai').innerHTML = ds.map(b => `<button type="button" aria-pressed="${b.id === BAI}" data-bai="${esc(b.id)}">${(b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].icon).join('')} ${esc(b.ten)}<small>${esc((b.loais && b.loais.length ? b.loais : [b.loai || 'scratch']).filter(k => SP.LOAI[k]).map(k => SP.LOAI[k].hop).join(' + '))}</small></button>`).join('');
   }
   $('chonBai').onclick = e => {
     const b = e.target.closest('[data-bai]'); if (!b) return;
@@ -40,7 +47,7 @@
   };
   $('chonLop').onclick = e => {
     const b = e.target.closest('[data-lop]'); if (!b) return;
-    LOP = b.dataset.lop; localStorage.setItem('sp_lop', LOP); veLop(); taiDs();
+    LOP = b.dataset.lop; localStorage.setItem('sp_lop', LOP); veLop(); veBai(); veLoai(); taiDs();
   };
 
   // ---------- tên ----------
@@ -58,7 +65,7 @@
   $('ten').onblur = () => { if (SP.tenHopLe($('ten').value)) $('ten').value = SP.chuanTen($('ten').value); kiemTen(true); };
 
   // ---------- loại sản phẩm theo bài: mỗi loại một ô đính kèm (Scratch / Word / Excel / PDF / link Canva) ----------
-  const loais = () => { const g = coBai() && HOP.bai.find(b => b.id === BAI); const a = g ? (g.loais && g.loais.length ? g.loais : [g.loai || 'scratch']) : ['scratch']; return a.filter(k => SP.LOAI[k]); };
+  const loais = () => { const g = coBai() && baiLop().find(b => b.id === BAI); const a = g ? (g.loais && g.loais.length ? g.loais : [g.loai || 'scratch']) : ['scratch']; return a.filter(k => SP.LOAI[k]); };
   const duoiFile = n => (String(n).match(/\.([A-Za-z0-9]+)$/) || [])[1]?.toLowerCase() || '';
   const dsDuoi = l => Object.keys(l.duoi || {}).map(d => '.' + d).join(', ');
   let O = {};   // ô đính kèm theo loại: { file, link }
@@ -208,7 +215,7 @@
       if (!HOP.mo) { $('dong').classList.remove('hidden'); return; }
       if (!HOP.lop.includes(LOP)) LOP = '';
       $('ten').value = localStorage.getItem('sp_ten') || '';
-      if (!coBai() || !HOP.bai.some(b => b.id === BAI)) BAI = ''; veBai(); veLoai();
+      veBai(); veLoai();
       veLop(); $('fNop').classList.remove('hidden'); taiDs();
     } catch (e) { $('dangTai').innerHTML = '😕 Chưa mở được hộp: ' + esc(loiDep(e)) + '<br><span class="nho">Em tải lại trang sau ít phút nhé.</span>'; }
   })();

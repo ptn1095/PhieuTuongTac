@@ -75,7 +75,7 @@ begin
   h := public.sp_tim_hop(p_ma);
   if h.owner is null then return null; end if;
   return json_build_object('hop', h.owner, 'ma', h.ma, 'mo', h.mo, 'lop', h.lop,
-    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten', 'loai', coalesce(x->>'loai', 'scratch'), 'loais', coalesce(x->'loais', jsonb_build_array(coalesce(x->>'loai', 'scratch'))))) from jsonb_array_elements(h.bai) x
+    'bai', coalesce((select json_agg(json_build_object('id', x->>'id', 'ten', x->>'ten', 'loai', coalesce(x->>'loai', 'scratch'), 'loais', coalesce(x->'loais', jsonb_build_array(coalesce(x->>'loai', 'scratch'))), 'lop', x->'lop')) from jsonb_array_elements(h.bai) x
                      where coalesce((x->>'mo')::boolean, true)), '[]'::json));
 end $$;
 
@@ -106,6 +106,10 @@ begin
                 when coalesce(x->'loais', jsonb_build_array(coalesce(x->>'loai', 'scratch'))) ? p_loai then p_loai end
       into lo from jsonb_array_elements(h.bai) x where coalesce((x->>'mo')::boolean, true) and x->>'id' = p_bai;
     if lo is null then raise exception 'Em chọn bài cần nộp nhé'; end if;
+    -- bài chỉ giao cho một số lớp thì lớp của em phải có trong đó
+    if exists (select 1 from jsonb_array_elements(h.bai) x where x->>'id' = p_bai and jsonb_typeof(x->'lop') = 'array'
+               and jsonb_array_length(x->'lop') > 0 and not (x->'lop' ? p_lop)) then
+      raise exception 'Bài này cô không giao cho lớp em'; end if;
   else p_bai := null; lo := 'scratch'; end if;
   if lo = 'canva' then
     p_link := trim(coalesce(p_link, ''));
