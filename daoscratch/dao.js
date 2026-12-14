@@ -86,7 +86,7 @@
         <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.${x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3'}" title="Tải file về máy, mở bằng Scratch">⬇ Tải về</a>
-          <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>
+          <button type="button" class="nut xanh" data-tac="chay" title="Mở to ngay trên trang để chạy thử">▶ Mở</button>
           <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
           <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
           <button type="button" class="nut phu" data-tac="xoa" title="Xoá file">🗑</button>
@@ -177,6 +177,41 @@
     m.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden'); let v = b.dataset.v; if (v === '+') { const f = taoTM(); if (!f) return; v = f.id; } chuyen(id, v); };
   }
 
+  // ---------- khung xem: mở to file ngay trên trang (chạy ↔ sửa) ----------
+  let XEM = null;   // { x, sua }
+  const TW = 'https://turbowarp.org/';
+  function srcXem(x, sua) {
+    const q = 'project_url=' + encodeURIComponent(x.url) + '&project_title=' + encodeURIComponent(x.ten);
+    return sua ? TW + 'editor?' + q : TW + 'embed?' + q + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
+  }
+  function datXem(sua) {
+    XEM.sua = sua;
+    $('xem').classList.toggle('sua', sua);
+    $('xemSua').innerHTML = sua ? '▶ Chỉ chạy' : '✏️ Sửa';
+    $('xemSua').title = sua ? 'Quay về màn hình chạy' : 'Mở phần lập trình (See inside) để sửa ngay tại đây';
+    $('xemKhung').src = srcXem(XEM.x, sua);
+  }
+  function moXem(x) {
+    if (!x) return;
+    XEM = { x, sua: false };
+    $('xemTen').textContent = x.ten;
+    $('xemTai').href = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
+    $('xemTai').download = x.ten + '.' + (x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3');
+    datXem(false);
+    $('xem').classList.remove('hidden'); document.body.classList.add('dang-xem');
+    $('xemDong').focus();
+  }
+  const hoiBoSua = () => !XEM.sua || confirm('Đóng phần sửa?\nNhững chỗ cô vừa sửa sẽ không được giữ lại.\n(Muốn giữ: bấm File → Save to your computer trước.)');
+  function dongXem() {
+    if (!XEM || !hoiBoSua()) return;
+    XEM = null; $('xemKhung').src = 'about:blank';
+    $('xem').classList.add('hidden'); document.body.classList.remove('dang-xem');
+  }
+  $('xemDong').onclick = dongXem;
+  $('xemSua').onclick = () => { if (XEM && (!XEM.sua || hoiBoSua())) datXem(!XEM.sua); };
+  $('xem').addEventListener('click', e => { if (e.target === $('xem')) dongXem(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && XEM && !XEM.sua) dongXem(); });
+
   // ---------- sự kiện ----------
   $('thuMuc').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -188,6 +223,7 @@
   });
   $('ds').addEventListener('click', e => {
     const b = e.target.closest('[data-tac]'); if (!b) return; const id = b.closest('.the').dataset.id;
+    if (b.dataset.tac === 'chay') return moXem(timX(id));
     if (!can()) return;
     ({ tm: () => moMenu(id, b), ten: () => doiTen(id), xoa: () => xoa(id) })[b.dataset.tac]();
   });
