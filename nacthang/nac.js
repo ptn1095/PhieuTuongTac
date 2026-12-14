@@ -6,6 +6,7 @@
   'use strict';
   const KHO = window.TS_KHO, $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const LK = 'nacthang_ch', MAX = 5 * 1024 * 1024;
   let CH = docLocal(), CLAUDE = [], USER = null, TMC = localStorage.getItem('nacthang_tm') || '', keo = null, luuT;
@@ -271,7 +272,7 @@
   // ---------- đăng nhập ----------
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
-    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
+    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(anEmail(USER.email))} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
     if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; CH = chuan(null); localStorage.removeItem(LK); veTK(); ve(); };
   }
   $('fDN').onsubmit = async e => {

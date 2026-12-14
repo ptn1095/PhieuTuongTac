@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   const CFG = window.CLASSLIVE || {}, KHO = window.TS_KHO, $ = id => document.getElementById(id), { esc } = SP;
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   let sb = null, USER = null, HOP = null, BAI = [], LOPC = localStorage.getItem('sp_loc_lop') || '', TMC = localStorage.getItem('sp_loc_tm') || '', BGC = localStorage.getItem('sp_loc_bai') || '', LOAIC = localStorage.getItem('sp_loc_loai') || '', CD = localStorage.getItem('sp_cd') || 'lop', keo = null;
   const DSHS = (() => { try { const d = window.DSLop && DSLop.tai(); return d && d.hs ? d.hs.map(h => [h.lop, h.ten]) : []; } catch (e) { return []; } })();
@@ -537,7 +538,7 @@
   }
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
-    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
+    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(anEmail(USER.email))} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
     if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; BAI = []; HOP = null; $('khuCo').classList.add('hidden'); $('nutThuGon').classList.add('hidden'); veTK(); };
   }
   $('fDN').onsubmit = async e => {

@@ -3,6 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const TH = window.TS_THEMES, RD = window.TS_RENDER, IC = window.TS_ICONS, PS = window.TS_PARSE;
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const KEY = 'taoslide_baidang';
   let deck = null, themeId = 'hocduong', editIdx = -1, showIdx = 0, iconFor = -1;
 
@@ -559,7 +560,7 @@
     const box = $('khoNoi');
     try { nguoiDung = await KHO.user(); } catch (e) { box.innerHTML = '<div class="nho">Chưa kết nối được chỗ lưu bài. Bài vẫn được lưu trên máy này.</div>'; return; }
     $('khoXuat').classList.toggle('hidden', !nguoiDung);
-    $('khoAi').textContent = nguoiDung ? '· ' + nguoiDung.email : '';
+    $('khoAi').textContent = nguoiDung ? '· ' + anEmail(nguoiDung.email) : '';
     if (!nguoiDung) {
       box.innerHTML = `<p class="nho" style="margin:0 0 10px">Đăng nhập (dùng chung tài khoản ClassLive) để lưu mọi bài lên mạng: mở lại, đổi tên, xoá, tải lại PowerPoint ở bất kì máy nào.</p>
         <form class="kho-dn" id="fKho"><input id="khoEmail" type="email" placeholder="Email" autocomplete="username" required><input id="khoMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="nut" type="submit">Đăng nhập</button><span class="nho" id="khoLoi" style="color:#C0392B;font-weight:700"></span></form>`;
