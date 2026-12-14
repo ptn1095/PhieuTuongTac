@@ -70,6 +70,8 @@ create table if not exists public.sp_xem (
   created_at timestamptz not null default now(),
   unique (owner, lop, ten)
 );
+-- link chung cả lớp: phụ huynh chọn tên con, chỉ thấy sản phẩm (không thấy mức chấm, nhận xét)
+alter table public.sp_xem add column if not exists ca_lop boolean not null default false;
 alter table public.sp_xem enable row level security;
 drop policy if exists sp_xem_cua_co on public.sp_xem;
 create policy sp_xem_cua_co on public.sp_xem for all to authenticated
@@ -162,23 +164,35 @@ $$;
 grant execute on function public.sp_thong_tin(text), public.sp_dang_mo(text), public.sp_nop(text, text, text, text, int, text, text, text, uuid), public.sp_ds(text, text, text) to anon, authenticated;
 
 -- phụ huynh mở link: chỉ đọc sản phẩm của đúng một em
-create or replace function public.sp_xem_hs(p_t text) returns json
+--   link riêng (nút 👪 trên thẻ bài): thấy sản phẩm + mức chấm, nhận xét (nếu cô cho)
+--   link chung cả lớp: không có p_ten → trả danh sách tên các em đã nộp; có p_ten → sản phẩm của em đó, KHÔNG có mức chấm, nhận xét
+drop function if exists public.sp_xem_hs(text);
+create or replace function public.sp_xem_hs(p_t text, p_ten text default null) returns json
 language plpgsql stable security definer set search_path = public as $$
-declare x public.sp_xem;
+declare x public.sp_xem; v_cham boolean; v_ds text[]; v_ten text;
 begin
+  if length(coalesce(p_t, '')) < 16 then return null; end if;
   select * into x from public.sp_xem where token = p_t;
-  if x.token is null or length(coalesce(p_t, '')) < 16 then return null; end if;
-  return json_build_object('ten', x.ten, 'lop', x.lop, 'hien_cham', x.hien_cham,
+  if x.token is null then return null; end if;
+  if x.ca_lop then
+    if coalesce(trim(p_ten), '') = '' then
+      return json_build_object('ca_lop', true, 'lop', x.lop,
+        'ds', coalesce((select json_agg(t order by t) from (select distinct coalesce(b.ten_sua, b.ten) t from public.sp_bai b
+                         where b.owner = x.owner and b.lop = x.lop limit 300) q), '[]'::json));
+    end if;
+    v_ten := trim(p_ten); v_ds := array[v_ten]; v_cham := false;
+  else v_ten := x.ten; v_ds := x.ten_ds; v_cham := x.hien_cham; end if;
+  return json_build_object('ten', v_ten, 'lop', x.lop, 'hien_cham', v_cham, 'ca_lop', x.ca_lop,
     'bai', coalesce((select json_agg(r order by r.created_at desc) from (
       select coalesce((select y->>'ten' from public.sp_hop h, jsonb_array_elements(h.bai) y where h.owner = x.owner and y->>'id' = b.bai_id limit 1), '') as bai,
              b.loai, b.path, b.link, b.kb, b.created_at, coalesce(b.nhom, b.id) as nhom,
-             case when x.hien_cham then b.muc end as muc, case when x.hien_cham then b.nhan_xet end as nhan_xet
+             case when v_cham then b.muc end as muc, case when v_cham then b.nhan_xet end as nhan_xet
       from public.sp_bai b
       where b.owner = x.owner and b.lop = x.lop
-        and (coalesce(b.ten_sua, b.ten) = any(x.ten_ds) or lower(coalesce(b.ten_sua, b.ten)) = lower(x.ten))
+        and (coalesce(b.ten_sua, b.ten) = any(v_ds) or (not x.ca_lop and lower(coalesce(b.ten_sua, b.ten)) = lower(v_ten)))
       order by b.created_at desc limit 300) r), '[]'::json));
 end $$;
-grant execute on function public.sp_xem_hs(text) to anon, authenticated;
+grant execute on function public.sp_xem_hs(text, text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin

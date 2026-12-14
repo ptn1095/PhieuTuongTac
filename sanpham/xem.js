@@ -34,6 +34,29 @@
   }
   $('nutIn').onclick = () => print();
 
+  // link chung cả lớp: phụ huynh chọn tên con
+  let SB = null;
+  const hoTen = t => t.split(' ').pop();
+  function veChon(d) {
+    document.title = 'Sản phẩm lớp ' + d.lop + ' – Cô Thùy Tin';
+    $('tieuDe').innerHTML = 'Sản phẩm học sinh lớp ' + esc(d.lop) + '<small>Trang chỉ để xem · Cô Thùy Tin</small>';
+    const ds = d.ds.slice().sort((a, b) => hoTen(a).localeCompare(hoTen(b), 'vi') || a.localeCompare(b, 'vi'));
+    $('tom').innerHTML = '<b style="font-size:17px">👪 Phụ huynh chọn tên con để xem sản phẩm</b>';
+    $('nutIn').parentNode.classList.add('hidden'); document.querySelectorAll('.quay').forEach(x => x.remove());
+    $('ds').innerHTML = ds.length ? `<div class="o"><div class="chon-ten">${ds.map(t => `<button type="button" class="nut phu" data-ten="${esc(t)}">⭐ ${esc(t)}</button>`).join('')}</div>
+      <p class="nho" style="margin-top:10px">Không thấy tên con? Có thể con chưa nộp bài, phụ huynh hỏi cô giáo nhé.</p></div>` : '<div class="o" style="text-align:center">Lớp chưa có bạn nào nộp sản phẩm.</div>';
+    $('ds').onclick = e => { const b = e.target.closest('[data-ten]'); if (b) moTen(b.dataset.ten, d); };
+  }
+  async function moTen(ten, dLop) {
+    $('ds').innerHTML = '<div class="o" style="text-align:center">⏳ Đang mở…</div>';
+    const r = await SB.rpc('sp_xem_hs', { p_t: T, p_ten: ten });
+    if (r.error || !r.data) { $('ds').innerHTML = '<div class="o">Chưa mở được, phụ huynh thử lại nhé.</div>'; return; }
+    $('nutIn').parentNode.classList.remove('hidden'); ve(r.data);
+    const v = document.createElement('div'); v.className = 'hang quay'; v.style.marginTop = '10px';
+    v.innerHTML = '<button type="button" class="nut phu ph-in">← Chọn tên khác</button>'; v.firstChild.onclick = () => { veChon(dLop); scrollTo(0, 0); };
+    $('tom').parentNode.appendChild(v); scrollTo(0, 0);
+  }
+
   (async function batDau() {
     try {
       if (T.length < 16) throw new Error('khong');
@@ -41,7 +64,8 @@
       const sb = createClient(CFG.url, CFG.anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
       const r = await sb.rpc('sp_xem_hs', { p_t: T });
       if (r.error || !r.data) throw new Error('khong');
-      hien('dangTai', false); hien('noiDung', true); ve(r.data);
+      SB = sb; hien('dangTai', false); hien('noiDung', true);
+      if (r.data.ca_lop && r.data.ds) veChon(r.data); else ve(r.data);
     } catch (e) { hien('dangTai', false); hien('khong', true); }
   })();
 })();

@@ -154,7 +154,7 @@
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
           <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${(() => { const m = x && x.ds.slice().sort((p, q) => q.created_at.localeCompare(p.created_at)).find(b => b.muc); return m ? `<i class="muc" style="background:${SP.MUC[m.muc].mau}" title="${SP.MUC[m.muc].ten}">${m.muc}</i>` : x ? '<i class="muc chua" title="Chưa chấm">✍️</i>' : ''; })()}${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
       }).join('');
-      return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span></h3>
+      return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span><button type="button" class="nut phu nut-phlop" data-phlop="${esc(l)}" title="Một link cho phụ huynh cả lớp: chọn tên con để xem sản phẩm">👪 Link phụ huynh lớp ${esc(l)}</button></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
         ${ten.length ? `<div class="luoi-hs">${o}</div>` : '<p class="nho">Chưa có bạn nào nộp.</p>'}</section>`;
     }).join('') + (DSHS.length ? '<p class="nho">⭐ đã nộp · ☆ chưa nộp · T/H/C: mức cô đã chấm (bài mới nhất) · ✍️ chưa chấm. Bấm tên bạn có ⭐ để xem, chấm bài của bạn ấy.</p>' : '');
@@ -237,6 +237,32 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'lich-cham-san-pham.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     bao('Đã tải file lịch. Cô mở file để thêm vào lịch điện thoại / Outlook (nhắc trước 10 phút).', 6000);
   }
+  // ---------- link chung cả lớp cho phụ huynh: chọn tên con, chỉ thấy sản phẩm (không có mức chấm, nhận xét) ----------
+  async function moPHLop(lop) {
+    dangLam('Đang mở link phụ huynh…');
+    let x;
+    try {
+      x = ok(await sb.from('sp_xem').select('*').eq('owner', USER.id).eq('lop', lop).eq('ca_lop', true).maybeSingle());
+      if (!x) x = ok(await sb.from('sp_xem').insert({ owner: USER.id, lop, ten: '', ca_lop: true }).select('*').single());
+    } catch (e) { dangLam(''); return bao(/sp_xem|ca_lop|schema cache|does not exist/i.test(e.message) ? 'Máy chủ chưa có link phụ huynh: cô chạy lại tệp supabase.sql mới nhất nhé.' : 'Chưa mở được: ' + e.message, 7000); }
+    dangLam('');
+    const lk = new URL('xem.html?t=' + x.token, location.href).href;
+    let qr = '';
+    if (window.qrcode) { const m = qrcode(0, 'M'); m.addData(lk); m.make(); qr = m.createSvgTag({ cellSize: 5, margin: 1, scalable: true }); }
+    $('hopTrong').innerHTML = `<h2>👪 Link phụ huynh lớp ${esc(lop)}</h2>
+      <p class="nho">Cô gửi <b>một link này</b> vào nhóm phụ huynh lớp ${esc(lop)}. Phụ huynh bấm vào, chọn tên con là xem được sản phẩm con đã nộp.<br>
+      Chỉ xem: không sửa, không xoá, không tải về. <b>Không hiện mức chấm và nhận xét</b> của cô.</p>
+      <div class="ph-lk"><div class="qr nho-qr">${qr}</div><div style="flex:1;min-width:0"><code class="lk-ph">${esc(lk)}</code></div></div>
+      <div class="hang"><button class="nut" data-x="chep">📋 Chép link</button><a class="nut tim" href="${esc(lk)}" target="_blank" rel="noopener">👀 Mở xem</a><button class="nut phu" data-x="tat" title="Link cũ sẽ không mở được nữa">🚫 Tắt link</button><button class="nut phu" data-x="">Đóng</button></div>`;
+    $('hop').classList.remove('hidden');
+    $('hopTrong').onclick = async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      if (b.dataset.x === 'chep') { try { await navigator.clipboard.writeText(lk); } catch (er) { } return bao('Đã chép link phụ huynh lớp ' + lop + '.'); }
+      $('hop').classList.add('hidden');
+      if (b.dataset.x === 'tat') { if (!confirm('Tắt link phụ huynh lớp ' + lop + '?\nLink cũ sẽ không mở được nữa. Lần sau cô bấm lại sẽ có link mới.')) return;
+        try { ok(await sb.from('sp_xem').delete().eq('token', x.token)); bao('Đã tắt link phụ huynh lớp ' + lop + '.'); } catch (er) { bao('Chưa tắt được: ' + er.message, 6000); } }
+    };
+  }
   // ---------- trang xem cho phụ huynh (chỉ xem) ----------
   async function moPH(lop, ten) {
     dangLam('Đang mở trang phụ huynh…');
@@ -244,7 +270,7 @@
     try {
       const ds = BAI.filter(b => b.lop === lop && chuan(tenHien(b)) === chuan(ten));
       const ten_ds = [...new Set(ds.flatMap(b => [tenHien(b), b.ten]))].slice(0, 40);
-      x = ok(await sb.from('sp_xem').select('*').eq('owner', USER.id).eq('lop', lop).eq('ten', ten).maybeSingle());
+      x = ok(await sb.from('sp_xem').select('*').eq('owner', USER.id).eq('lop', lop).eq('ten', ten).eq('ca_lop', false).maybeSingle());
       if (!x) x = ok(await sb.from('sp_xem').insert({ owner: USER.id, lop, ten, ten_ds }).select('*').single());
       else if (ten_ds.some(t => !(x.ten_ds || []).includes(t))) { x.ten_ds = [...new Set([...(x.ten_ds || []), ...ten_ds])].slice(0, 60); ok(await sb.from('sp_xem').update({ ten_ds: x.ten_ds }).eq('token', x.token)); }
     } catch (e) { dangLam(''); return bao(chuaCaiDat(e) || /sp_xem/.test(e.message) ? 'Máy chủ chưa có trang phụ huynh: cô chạy lại tệp supabase.sql mới nhất nhé.' : 'Chưa mở được: ' + e.message, 7000); }
@@ -384,6 +410,7 @@
   };
   document.querySelector('.che-do').onclick = e => { const b = e.target.closest('[data-cd]'); if (!b) return; CD = b.dataset.cd; localStorage.setItem('sp_cd', CD); ve(); };
   $('bangLop').onclick = e => {
+    const pl = e.target.closest('[data-phlop]'); if (pl) return moPHLop(pl.dataset.phlop);
     const b = e.target.closest('.o-hs.co'); if (!b) return;
     CD = 'the'; LOPC = b.dataset.l; TMC = ''; $('tim').value = b.dataset.hs; ve(); scrollTo({ top: $('ds').offsetTop - 120, behavior: 'smooth' });
   };

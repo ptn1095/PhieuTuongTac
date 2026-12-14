@@ -238,3 +238,6 @@ body.ph main{max-width:860px}
 .ph-khung.doc{height:70vh}
 .ph-muc{display:inline-block;color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;margin-top:10px}
 @media print{.dau,.ph-in,.ph-phan .nut,.ph-khung{display:none!important}body{background:#fff}.ph-the{box-shadow:none;break-inside:avoid}}
+.chon-ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.chon-ten .nut{justify-content:flex-start;box-shadow:0 3px 0 var(--vien)}
+.bang h3 .nut-phlop{margin-left:auto;padding:5px 12px;font-size:13px;box-shadow:0 3px 0 var(--vien)}
