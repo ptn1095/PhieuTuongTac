@@ -177,40 +177,39 @@
     m.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden'); let v = b.dataset.v; if (v === '+') { const f = taoTM(); if (!f) return; v = f.id; } chuyen(id, v); };
   }
 
-  // ---------- khung xem: mở to file ngay trên trang (chạy ↔ sửa) ----------
-  let XEM = null;   // { x, sua }
+  // ---------- khung xem: mở to file ngay trên trang; ✏️ Sửa mở thẳng phần lập trình ----------
+  // TurboWarp không cho đặt phần lập trình (editor) bên trong trang khác, nên ✏️ Sửa mở một cửa sổ riêng,
+  // gọn (không thanh địa chỉ, dấu trang), vào thẳng phần khối lệnh.
+  let XEM = null;
   const TW = 'https://turbowarp.org/';
-  function srcXem(x, sua) {
-    const q = 'project_url=' + encodeURIComponent(x.url) + '&project_title=' + encodeURIComponent(x.ten);
-    return sua ? TW + 'editor?' + q : TW + 'embed?' + q + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
-  }
-  function datXem(sua) {
-    XEM.sua = sua;
-    $('xem').classList.toggle('sua', sua);
-    $('xemSua').innerHTML = sua ? '▶ Chỉ chạy' : '✏️ Sửa';
-    $('xemSua').title = sua ? 'Quay về màn hình chạy' : 'Mở phần lập trình (See inside) để sửa ngay tại đây';
-    $('xemKhung').src = srcXem(XEM.x, sua);
-  }
+  const thamSo = x => 'project_url=' + encodeURIComponent(x.url) + '&project_title=' + encodeURIComponent(x.ten);
   function moXem(x) {
     if (!x) return;
-    XEM = { x, sua: false };
+    XEM = x;
     $('xemTen').textContent = x.ten;
     $('xemTai').href = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
     $('xemTai').download = x.ten + '.' + (x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3');
-    datXem(false);
+    $('xemKhung').src = TW + 'embed?' + thamSo(x) + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
     $('xem').classList.remove('hidden'); document.body.classList.add('dang-xem');
     $('xemDong').focus();
   }
-  const hoiBoSua = () => !XEM.sua || confirm('Đóng phần sửa?\nNhững chỗ cô vừa sửa sẽ không được giữ lại.\n(Muốn giữ: bấm File → Save to your computer trước.)');
   function dongXem() {
-    if (!XEM || !hoiBoSua()) return;
+    if (!XEM) return;
     XEM = null; $('xemKhung').src = 'about:blank';
     $('xem').classList.add('hidden'); document.body.classList.remove('dang-xem');
   }
+  function moSua() {
+    if (!XEM) return;
+    const w = Math.min(screen.availWidth, 1600), h = screen.availHeight;
+    const cs = window.open(TW + 'editor?' + thamSo(XEM), 'daoscratch_sua',
+      `popup=yes,width=${w},height=${h},left=${Math.round((screen.availWidth - w) / 2)},top=0`);
+    if (cs) { cs.focus(); dongXem(); }
+    else bao('Trình duyệt đang chặn cửa sổ mới. Cô bấm cho phép cửa sổ bật lên (popup) rồi bấm ✏️ Sửa lại nhé.', 7000);
+  }
   $('xemDong').onclick = dongXem;
-  $('xemSua').onclick = () => { if (XEM && (!XEM.sua || hoiBoSua())) datXem(!XEM.sua); };
+  $('xemSua').onclick = moSua;
   $('xem').addEventListener('click', e => { if (e.target === $('xem')) dongXem(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && XEM && !XEM.sua) dongXem(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && XEM) dongXem(); });
 
   // ---------- sự kiện ----------
   $('thuMuc').addEventListener('click', e => {
