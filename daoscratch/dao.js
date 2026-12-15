@@ -87,9 +87,7 @@
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.${x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3'}" title="Tải file về máy, mở bằng Scratch">⬇ Tải về</a>
           <button type="button" class="nut xanh" data-tac="chay" title="Mở to ngay trên trang để chạy thử">▶ Mở</button>
-          <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
-          <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
-          <button type="button" class="nut phu" data-tac="xoa" title="Xoá file">🗑</button>
+          <button type="button" class="nut phu mui" data-tac="them" title="Thêm: xếp thư mục, đổi tên, chia sẻ, xoá" aria-label="Thêm">▾</button>
         </div></div>`;
     }).join('');
   }
@@ -168,12 +166,33 @@
     dangLam(''); if (TMC === 'claude' || laTK(TMC)) TMC = ''; ve();
     if (xong) bao('Đã cất ' + xong + ' file lên đảo' + (tm ? ' (📁 ' + tenTM(tm) + ')' : '') + '.');
   }
+  function datViTri(m, nut) {
+    const r = nut.getBoundingClientRect();
+    m.style.left = Math.max(scrollX + 8, Math.min(r.right + scrollX - 230, scrollX + innerWidth - 240)) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
+  }
+  function moThem(id, nut) {
+    const x = timX(id), m = $('menu');
+    m.innerHTML = `<b>${esc(x.ten)}</b>`
+      + '<button type="button" data-v="chiase">🔗 Chia sẻ</button>'
+      + '<button type="button" data-v="tm">📁 Xếp vào thư mục…</button>'
+      + '<button type="button" data-v="ten">✏️ Đổi tên</button>'
+      + `<button type="button" data-v="xoa" class="do">🗑 ${x.cl ? 'Bỏ khỏi đảo' : 'Xoá'}</button>`;
+    datViTri(m, nut); m.classList.remove('hidden');
+    m.onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden');
+      const v = b.dataset.v;
+      if (v === 'chiase') return chiaSe(x);
+      if (!can()) return;
+      if (v === 'tm') return moMenu(id, nut);
+      if (v === 'ten') return doiTen(id);
+      if (v === 'xoa') return xoa(id);
+    };
+  }
   function moMenu(id, nut) {
-    const x = timX(id), m = $('menu'), r = nut.getBoundingClientRect();
+    const x = timX(id), m = $('menu');
     m.innerHTML = '<b>Xếp vào thư mục</b>' + CH.thuMuc.map(f => `<button type="button" data-v="${f.id}"${x.tm === f.id ? ' class="chon"' : ''}>📁 ${esc(f.ten)}</button>`).join('')
       + (x.tm ? '<button type="button" data-v="">↩ Bỏ khỏi thư mục</button>' : '') + '<button type="button" data-v="+">＋ Thư mục mới…</button>';
-    m.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - 240) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
-    m.classList.remove('hidden');
+    datViTri(m, nut); m.classList.remove('hidden');
     m.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden'); let v = b.dataset.v; if (v === '+') { const f = taoTM(); if (!f) return; v = f.id; } chuyen(id, v); };
   }
 
@@ -196,6 +215,7 @@
   function dongXem() {
     if (!XEM) return;
     XEM = null; $('xemKhung').src = 'about:blank';
+    if (location.search.includes('mo=')) history.replaceState(null, '', location.pathname);
     $('xem').classList.add('hidden'); document.body.classList.remove('dang-xem');
   }
   function moSua() {
@@ -206,6 +226,22 @@
     if (cs) { cs.focus(); dongXem(); }
     else bao('Trình duyệt đang chặn cửa sổ mới. Cô bấm cho phép cửa sổ bật lên (popup) rồi bấm ✏️ Sửa lại nhé.', 7000);
   }
+  // ---------- chia sẻ: đường link mở thẳng khung xem của bài ----------
+  const nguonHop = u => { try { const h = new URL(u, location.href); return (h.href.startsWith(new URL('claude/', location.href).href) || (h.protocol === 'https:' && /\.supabase\.co$/.test(h.hostname))); } catch (e) { return false; } };
+  const linkChiaSe = x => location.origin + location.pathname + '?mo=' + encodeURIComponent(x.url) + '&ten=' + encodeURIComponent(x.ten);
+  async function chiaSe(x) {
+    if (!x) return;
+    const link = linkChiaSe(x);
+    try { await navigator.clipboard.writeText(link); bao('Đã chép link “' + x.ten + '”. Cô dán (Ctrl+V) gửi học sinh, mở ra là thấy bài hiện to luôn.', 6000); }
+    catch (e) { prompt('Cô chép link này để gửi:', link); }
+  }
+  $('xemChiaSe').onclick = () => chiaSe(XEM);
+  (function moTuLink() {
+    const q = new URLSearchParams(location.search), u = q.get('mo');
+    if (!u || !nguonHop(u)) return;
+    const ten = (q.get('ten') || 'Bài Scratch').slice(0, 150);
+    moXem({ id: 'link', url: u, ten, cl: !/\.supabase\.co/.test(u), file: u.split('/').pop() });
+  })();
   $('xemDong').onclick = dongXem;
   $('xemSua').onclick = moSua;
   $('xem').addEventListener('click', e => { if (e.target === $('xem')) dongXem(); });
@@ -223,10 +259,9 @@
   $('ds').addEventListener('click', e => {
     const b = e.target.closest('[data-tac]'); if (!b) return; const id = b.closest('.the').dataset.id;
     if (b.dataset.tac === 'chay') return moXem(timX(id));
-    if (!can()) return;
-    ({ tm: () => moMenu(id, b), ten: () => doiTen(id), xoa: () => xoa(id) })[b.dataset.tac]();
+    if (b.dataset.tac === 'them') return moThem(id, b);
   });
-  document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=tm]')) $('menu').classList.add('hidden'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=them]')) $('menu').classList.add('hidden'); });
   $('hop').addEventListener('click', e => { if (e.target === $('hop')) $('hop').classList.add('hidden'); });
   $('tim').oninput = ve; $('sapXep').onchange = () => { localStorage.setItem('daoscratch_sx', $('sapXep').value); ve(); };
   $('sapXep').value = localStorage.getItem('daoscratch_sx') || 'moi';
