@@ -1,10 +1,11 @@
-// ĐẢO FILE SCRATCH: cất file .sb3 trên mạng (kho tệp Supabase của tài khoản ClassLive), thư mục, kéo thả, xoá.
+// ĐẢO SCRATCH: cất file .sb3 trên mạng (kho tệp Supabase của tài khoản ClassLive), thư mục, kéo thả, xoá.
 // Danh sách thư mục + file nằm trong dòng cấu hình của cô (TS_KHO.luuCauHinh('daoscratch', …)).
 // File Claude làm: nằm trong kho GitHub daoscratch/claude/, danh sách claude.json (node tools/build_daoscratch.mjs).
 (function () {
   'use strict';
   const KHO = window.TS_KHO, $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const LK = 'daoscratch_ch', MAX = 50 * 1024 * 1024;
   let CH = docLocal(), CLAUDE = [], USER = null, TMC = localStorage.getItem('daoscratch_tm') || '', keo = null, luuT;
@@ -85,10 +86,8 @@
         <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.${x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3'}" title="Tải file về máy, mở bằng Scratch">⬇ Tải về</a>
-          <a class="nut phu" href="https://turbowarp.org/?project_url=${encodeURIComponent(x.url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>
-          <button type="button" class="nut phu" data-tac="tm" title="Xếp vào thư mục">📁</button>
-          <button type="button" class="nut phu" data-tac="ten" title="Đổi tên">✏️</button>
-          <button type="button" class="nut phu" data-tac="xoa" title="Xoá file">🗑</button>
+          <button type="button" class="nut xanh" data-tac="chay" title="Mở to ngay trên trang để chạy thử">▶ Mở</button>
+          <button type="button" class="nut phu mui" data-tac="them" title="Thêm: xếp thư mục, đổi tên, chia sẻ, xoá" aria-label="Thêm">▾</button>
         </div></div>`;
     }).join('');
   }
@@ -167,14 +166,86 @@
     dangLam(''); if (TMC === 'claude' || laTK(TMC)) TMC = ''; ve();
     if (xong) bao('Đã cất ' + xong + ' file lên đảo' + (tm ? ' (📁 ' + tenTM(tm) + ')' : '') + '.');
   }
+  function datViTri(m, nut) {
+    const r = nut.getBoundingClientRect();
+    m.style.left = Math.max(scrollX + 8, Math.min(r.right + scrollX - 230, scrollX + innerWidth - 240)) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
+  }
+  function moThem(id, nut) {
+    const x = timX(id), m = $('menu');
+    m.innerHTML = `<b>${esc(x.ten)}</b>`
+      + '<button type="button" data-v="chiase">🔗 Chia sẻ</button>'
+      + '<button type="button" data-v="tm">📁 Xếp vào thư mục…</button>'
+      + '<button type="button" data-v="ten">✏️ Đổi tên</button>'
+      + `<button type="button" data-v="xoa" class="do">🗑 ${x.cl ? 'Bỏ khỏi đảo' : 'Xoá'}</button>`;
+    datViTri(m, nut); m.classList.remove('hidden');
+    m.onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden');
+      const v = b.dataset.v;
+      if (v === 'chiase') return chiaSe(x);
+      if (!can()) return;
+      if (v === 'tm') return moMenu(id, nut);
+      if (v === 'ten') return doiTen(id);
+      if (v === 'xoa') return xoa(id);
+    };
+  }
   function moMenu(id, nut) {
-    const x = timX(id), m = $('menu'), r = nut.getBoundingClientRect();
+    const x = timX(id), m = $('menu');
     m.innerHTML = '<b>Xếp vào thư mục</b>' + CH.thuMuc.map(f => `<button type="button" data-v="${f.id}"${x.tm === f.id ? ' class="chon"' : ''}>📁 ${esc(f.ten)}</button>`).join('')
       + (x.tm ? '<button type="button" data-v="">↩ Bỏ khỏi thư mục</button>' : '') + '<button type="button" data-v="+">＋ Thư mục mới…</button>';
-    m.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - 240) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
-    m.classList.remove('hidden');
+    datViTri(m, nut); m.classList.remove('hidden');
     m.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden'); let v = b.dataset.v; if (v === '+') { const f = taoTM(); if (!f) return; v = f.id; } chuyen(id, v); };
   }
+
+  // ---------- khung xem: mở to file ngay trên trang; ✏️ Sửa mở thẳng phần lập trình ----------
+  // TurboWarp không cho đặt phần lập trình (editor) bên trong trang khác, nên ✏️ Sửa mở một cửa sổ riêng,
+  // gọn (không thanh địa chỉ, dấu trang), vào thẳng phần khối lệnh.
+  let XEM = null;
+  const TW = 'https://turbowarp.org/';
+  const thamSo = x => 'project_url=' + encodeURIComponent(x.url) + '&project_title=' + encodeURIComponent(x.ten);
+  function moXem(x) {
+    if (!x) return;
+    XEM = x;
+    $('xemTen').textContent = x.ten;
+    $('xemTai').href = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
+    $('xemTai').download = x.ten + '.' + (x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3');
+    $('xemKhung').src = TW + 'embed?' + thamSo(x) + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
+    $('xem').classList.remove('hidden'); document.body.classList.add('dang-xem');
+    $('xemDong').focus();
+  }
+  function dongXem() {
+    if (!XEM) return;
+    XEM = null; $('xemKhung').src = 'about:blank';
+    if (location.search.includes('mo=')) history.replaceState(null, '', location.pathname);
+    $('xem').classList.add('hidden'); document.body.classList.remove('dang-xem');
+  }
+  function moSua() {
+    if (!XEM) return;
+    const w = Math.min(screen.availWidth, 1600), h = screen.availHeight;
+    const cs = window.open(TW + 'editor?' + thamSo(XEM), 'daoscratch_sua',
+      `popup=yes,width=${w},height=${h},left=${Math.round((screen.availWidth - w) / 2)},top=0`);
+    if (cs) { cs.focus(); dongXem(); }
+    else bao('Trình duyệt đang chặn cửa sổ mới. Cô bấm cho phép cửa sổ bật lên (popup) rồi bấm ✏️ Sửa lại nhé.', 7000);
+  }
+  // ---------- chia sẻ: đường link mở thẳng khung xem của bài ----------
+  const nguonHop = u => { try { const h = new URL(u, location.href); return (h.href.startsWith(new URL('claude/', location.href).href) || (h.protocol === 'https:' && /\.supabase\.co$/.test(h.hostname))); } catch (e) { return false; } };
+  const linkChiaSe = x => location.origin + location.pathname + '?mo=' + encodeURIComponent(x.url) + '&ten=' + encodeURIComponent(x.ten);
+  async function chiaSe(x) {
+    if (!x) return;
+    const link = linkChiaSe(x);
+    try { await navigator.clipboard.writeText(link); bao('Đã chép link “' + x.ten + '”. Cô dán (Ctrl+V) gửi học sinh, mở ra là thấy bài hiện to luôn.', 6000); }
+    catch (e) { prompt('Cô chép link này để gửi:', link); }
+  }
+  $('xemChiaSe').onclick = () => chiaSe(XEM);
+  (function moTuLink() {
+    const q = new URLSearchParams(location.search), u = q.get('mo');
+    if (!u || !nguonHop(u)) return;
+    const ten = (q.get('ten') || 'Bài Scratch').slice(0, 150);
+    moXem({ id: 'link', url: u, ten, cl: !/\.supabase\.co/.test(u), file: u.split('/').pop() });
+  })();
+  $('xemDong').onclick = dongXem;
+  $('xemSua').onclick = moSua;
+  $('xem').addEventListener('click', e => { if (e.target === $('xem')) dongXem(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && XEM) dongXem(); });
 
   // ---------- sự kiện ----------
   $('thuMuc').addEventListener('click', e => {
@@ -187,10 +258,10 @@
   });
   $('ds').addEventListener('click', e => {
     const b = e.target.closest('[data-tac]'); if (!b) return; const id = b.closest('.the').dataset.id;
-    if (!can()) return;
-    ({ tm: () => moMenu(id, b), ten: () => doiTen(id), xoa: () => xoa(id) })[b.dataset.tac]();
+    if (b.dataset.tac === 'chay') return moXem(timX(id));
+    if (b.dataset.tac === 'them') return moThem(id, b);
   });
-  document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=tm]')) $('menu').classList.add('hidden'); });
+  document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=them]')) $('menu').classList.add('hidden'); });
   $('hop').addEventListener('click', e => { if (e.target === $('hop')) $('hop').classList.add('hidden'); });
   $('tim').oninput = ve; $('sapXep').onchange = () => { localStorage.setItem('daoscratch_sx', $('sapXep').value); ve(); };
   $('sapXep').value = localStorage.getItem('daoscratch_sx') || 'moi';
@@ -213,7 +284,7 @@
   // ---------- đăng nhập ----------
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
-    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
+    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(anEmail(USER.email))} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
     if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; CH = chuan(null); localStorage.removeItem(LK); veTK(); ve(); };
   }
   $('fDN').onsubmit = async e => {

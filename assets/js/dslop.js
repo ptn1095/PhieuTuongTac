@@ -1,4 +1,4 @@
-/* Danh sách lớp của cô (dùng chung cho Vườn lớp học và Ngẫu nhiên cùng cô Thùy Tin).
+/* Danh sách lớp của cô (dùng chung cho Khu vườn lớp học và Ngẫu nhiên cùng cô Thùy Tin).
    Dữ liệu CHỈ lưu trong bộ nhớ trình duyệt của máy cô (localStorage của ptn1095.github.io),
    không đưa lên mạng, không nằm trong kho GitHub. Máy nào chưa mở file Excel thì không có dữ liệu.
    Nhóm tự tạo (vd. Đội tuyển) chỉ lưu MÃ học sinh. */

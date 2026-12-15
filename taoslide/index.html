@@ -128,12 +128,36 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 #ndText{flex:1;width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:12px 14px;font:15px/1.55 'Be Vietnam Pro',sans-serif;resize:none}
 #suaND .goi-nd{display:flex;gap:10px;justify-content:flex-end}
 #sua{position:fixed;inset:0;z-index:50;background:rgba(20,12,40,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
-#sua .vung{position:relative;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#sua .vung{position:relative;background:#000;border-radius:10px;overflow:visible;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #sua .vung>.sl{transform-origin:0 0;position:absolute;left:0;top:0}
 #sua .goi{color:#fff;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px}
 [data-ed]{outline:none;cursor:text;border-radius:6px}
 #sua [data-ed]:hover{box-shadow:0 0 0 2px rgba(131,56,236,.55)}
-#sua [data-ed]:focus{box-shadow:0 0 0 3px #8338EC;background:rgba(255,255,255,.12)}
+#sua [data-ed]:focus,#sua .ob-chu:focus{box-shadow:0 0 0 3px #8338EC;background:rgba(255,255,255,.12)}
+#sua [data-ed],#sua .ob-chu{outline:none;cursor:text}
+#sua .sl-them .ob{cursor:move}
+#sua .sl-them .ob-hop:hover{box-shadow:0 0 0 1px rgba(131,56,236,.6)}
+#sua .vung.dang-keo,#sua .vung.dang-keo *{user-select:none;cursor:move!important}
+#khungChon{position:absolute;z-index:20;border:2px solid #8338EC;border-radius:4px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+#khungChon .kc-keo{pointer-events:auto;position:absolute;left:-2px;top:-30px;width:28px;height:26px;border:0;border-radius:7px 7px 0 0;background:#8338EC;color:#fff;font-size:16px;line-height:1;cursor:move;padding:0}
+#khungChon .kc-cham{pointer-events:auto;position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #8338EC;margin:-6px 0 0 -6px}
+.kc-nw{left:0;top:0;cursor:nwse-resize}.kc-n{left:50%;top:0;cursor:ns-resize}.kc-ne{left:100%;top:0;cursor:nesw-resize}.kc-e{left:100%;top:50%;cursor:ew-resize}
+.kc-se{left:100%;top:100%;cursor:nwse-resize}.kc-s{left:50%;top:100%;cursor:ns-resize}.kc-sw{left:0;top:100%;cursor:nesw-resize}.kc-w{left:0;top:50%;cursor:ew-resize}
+.tb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:#fff;border-radius:12px;padding:6px 8px;margin-bottom:10px;max-width:min(1280px,96vw);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tb-nhom{display:flex;gap:3px;align-items:center;padding-right:6px;border-right:1px solid var(--vien)}
+.tb-nhom:last-child{border-right:0}
+.tb button,.tb select,.tb-mau{height:32px;min-width:32px;border:1px solid transparent;background:#F4F0FB;border-radius:7px;padding:0 8px;font-size:14px;color:var(--chu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.tb select{max-width:150px;padding:0 4px}
+.tb #tbCo{width:62px}
+.tb button:hover:not(:disabled),.tb-mau:hover{border-color:var(--tim);background:#EDE4FB}
+.tb button.bat{background:var(--tim);color:#fff}
+.tb button:disabled,.tb select:disabled{opacity:.4;cursor:default}
+.tb button.xoa{color:#C0392B}
+.tb-mau{position:relative;flex-direction:column;font-weight:700;line-height:1;padding:3px 8px 0}
+.tb-mau i{display:block;width:20px;height:5px;border-radius:2px;margin-top:2px;border:1px solid rgba(0,0,0,.15);box-sizing:border-box}
+.tb-mau input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.tb sup{font-size:10px}
+.tb small{font-size:10px}
 /* Kho hình */
 #khoHinh{position:fixed;inset:0;z-index:60;background:rgba(20,12,40,.6);display:grid;place-items:center;padding:16px}
 #khoHinh .o{max-width:900px;width:100%;max-height:86vh;overflow:auto}
@@ -167,6 +191,7 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
 }
 @media (max-width:820px){#buoc1{grid-template-columns:1fr}.ds-slide{grid-template-columns:1fr}}
 </style>
+<script src="../assets/js/menu-ctt.js" defer></script>
 </head>
 <body>
 <header class="dau"><div class="trong">
@@ -277,9 +302,21 @@ select{padding:8px 10px;border-radius:10px;border:1.5px solid var(--vien);backgr
   <div class="goi-nd"><button class="nut phu" id="sbDong" type="button">Đóng</button><button class="nut" id="sbLuu" type="button">📦 Lưu vào SlideBox</button></div>
 </div></div>
 <div id="sua" class="hidden" role="dialog" aria-label="Sửa slide">
+  <div id="suaThanh" class="tb" role="toolbar" aria-label="Công cụ sửa slide">
+    <span class="tb-nhom"><button type="button" data-l="lui" id="tbLui" title="Hoàn tác (Ctrl+Z)">↶</button><button type="button" data-l="toi" id="tbToi" title="Làm lại (Ctrl+Y)">↷</button></span>
+    <span class="tb-nhom"><select id="tbFont" title="Phông chữ"></select><select id="tbCo" title="Cỡ chữ"></select><button type="button" data-l="to" title="Chữ to hơn">A<sup>+</sup></button><button type="button" data-l="nho" title="Chữ nhỏ hơn">A<sup>−</sup></button></span>
+    <span class="tb-nhom"><button type="button" data-l="bold" id="tb_bold" title="In đậm (Ctrl+B)"><b>B</b></button><button type="button" data-l="italic" id="tb_italic" title="In nghiêng (Ctrl+I)"><i>I</i></button><button type="button" data-l="underline" id="tb_underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+      <label class="tb-mau" title="Màu chữ">A<i id="tbMauV" style="background:#D62828"></i><input type="color" id="tbMau" value="#d62828"></label>
+      <label class="tb-mau" title="Tô nền chữ (bút dạ quang)">🖍<i id="tbToV" style="background:#FFE14D"></i><input type="color" id="tbTo" value="#ffe14d"></label>
+      <button type="button" data-l="xoaDD" title="Xoá định dạng chữ">✕<small>A</small></button></span>
+    <span class="tb-nhom"><button type="button" data-l="al-left" title="Căn trái">⫷</button><button type="button" data-l="al-center" title="Căn giữa">☰</button><button type="button" data-l="al-right" title="Căn phải">⫸</button><button type="button" data-l="al-justify" title="Căn đều hai bên">≣</button></span>
+    <span class="tb-nhom"><button type="button" data-l="hop" title="Thêm hộp chữ">＋ Hộp chữ</button><select id="tbHinh" title="Thêm hình vẽ"><option value="">＋ Hình</option><option value="rect">▭ Chữ nhật</option><option value="round">▢ Chữ nhật bo góc</option><option value="ellipse">◯ Tròn / elip</option><option value="tri">△ Tam giác</option><option value="arrow">➜ Mũi tên</option><option value="star">☆ Ngôi sao</option><option value="heart">♡ Trái tim</option><option value="callout">💬 Bong bóng lời</option></select><button type="button" data-l="anh" title="Chèn ảnh từ máy">🖼 Ảnh</button><input type="file" id="tbAnhF" accept="image/*" hidden></span>
+    <span class="tb-nhom"><label class="tb-mau chi-ob-l" title="Màu nền hình / hộp">🎨<i id="tbNenV" style="background:#8338EC"></i><input type="color" id="tbNen" value="#8338ec"></label><button type="button" class="chi-ob" data-l="boNen" title="Bỏ màu nền">∅</button><label class="tb-mau chi-ob-l" title="Màu viền">▢<i id="tbVienV" style="background:#251E33"></i><input type="color" id="tbVien" value="#251e33"></label><select id="tbVienW" class="chi-ob" title="Độ dày viền"><option value="0">Không viền</option><option value="2">Viền mảnh</option><option value="4">Viền vừa</option><option value="8">Viền dày</option></select></span>
+    <span class="tb-nhom"><button type="button" class="chi-ob" data-l="tren" title="Đưa lên trên cùng">⬆ Lên trên</button><button type="button" class="chi-ob" data-l="duoi" title="Đưa xuống dưới cùng">⬇ Xuống dưới</button><button type="button" class="can-chon" data-l="nhan" title="Nhân đôi (Ctrl+D)">⧉</button><button type="button" class="can-chon xoa" data-l="xoa" title="Xoá phần đang chọn (Delete)">🗑 Xoá</button><button type="button" data-l="goc" title="Đưa các phần đã dời về chỗ cũ, hiện lại phần đã ẩn">⟲ Bố cục gốc</button></span>
+  </div>
   <div class="vung" id="suaVung"></div>
   <textarea id="ghiChu" placeholder="Ghi chú cho cô (không hiện trên slide, có trong phần Notes của PowerPoint)"></textarea>
-  <div class="goi">✏️ Bấm vào chữ trên slide để sửa. <button class="nut phu" id="suaTruoc" type="button">‹ Trước</button><button class="nut phu" id="suaSau" type="button">Sau ›</button><button class="nut" id="suaXong" type="button">Xong</button></div>
+  <div class="goi">✏️ Bấm vào chữ để gõ · giữ chuột kéo để dời · kéo chấm tròn để đổi khung to – nhỏ · Delete để xoá. <button class="nut phu" id="suaTruoc" type="button">‹ Trước</button><button class="nut phu" id="suaSau" type="button">Sau ›</button><button class="nut" id="suaXong" type="button">Xong</button></div>
 </div>
 <div id="khoHinh" class="hidden" role="dialog" aria-label="Chọn hình"><div class="o">
   <div class="hang" style="margin:0 0 12px;justify-content:space-between"><h2 style="margin:0">Chọn hình minh hoạ</h2><span><label class="nut phu" style="cursor:pointer">🖼 Ảnh của cô…<input type="file" id="anhRieng" accept="image/*" hidden></label> <button class="nut" id="dongKho" type="button">Đóng</button></span></div>

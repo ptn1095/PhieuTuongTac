@@ -51,10 +51,22 @@
   // ---------- Trang kho ----------
   const MON = ['Tin học', 'Công nghệ', 'Chuyên đề'];
   const tenChip = n => n.khoi ? 'Lớp ' + n.khoi : (n.tenCo || n.ten);
+  let moCum = '';   // môn đang xổ ra (bộ lọc thu gọn 1 dòng)
   function veNhom() {
-    $('dsNhom').innerHTML = MON.map(m => [m, DS.nhom.filter(n => n.mon === m)]).filter(x => x[1].length).map(([t, ds]) => `<div class="cum"><b>${t}</b>${ds.map(n => `<button type="button" class="chip${nhom && nhom.id === n.id ? ' chon' : ''}" data-id="${n.id}">${esc(tenChip(n))}</button>`).join('')}</div>`).join('');
+    $('dsNhom').innerHTML = MON.map(m => [m, DS.nhom.filter(n => n.mon === m)]).filter(x => x[1].length).map(([t, ds]) => {
+      const dang = nhom && ds.some(n => n.id === nhom.id);
+      return `<div class="cum${dang ? ' dang' : ''}${moCum === t ? ' mo' : ''}"><button type="button" class="mo-cum" data-mon="${t}" aria-expanded="${moCum === t}">${t}${dang ? `<span class="dang-chon">${esc(tenChip(nhom))}</span>` : ''}<i>▾</i></button>`
+        + `<div class="xo">${ds.map(n => `<button type="button" class="chip${nhom && nhom.id === n.id ? ' chon' : ''}" data-id="${n.id}">${esc(tenChip(n))}</button>`).join('')}</div></div>`;
+    }).join('');
+    { const x = $('dsNhom').querySelector('.cum.mo .xo'); if (x) { x.style.left = '0px'; const r = x.getBoundingClientRect(), du = r.right - (innerWidth - 12); if (du > 0) x.style.left = -Math.min(du, r.left - 12) + 'px'; } }
   }
-  $('dsNhom').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; chonNhom(b.dataset.id); };
+  $('dsNhom').onclick = e => {
+    const m = e.target.closest('.mo-cum');
+    if (m) { moCum = moCum === m.dataset.mon ? '' : m.dataset.mon; veNhom(); return; }
+    const b = e.target.closest('.chip'); if (!b) return; moCum = ''; chonNhom(b.dataset.id);
+  };
+  document.addEventListener('click', e => { if (moCum && !e.composedPath().includes($('dsNhom'))) { moCum = ''; veNhom(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && moCum) { moCum = ''; veNhom(); } });
   async function chonNhom(id) {
     nhom = DS.nhom.find(n => n.id === id) || DS.nhom[0];
     localStorage.setItem('slidebox_nhom', nhom.id);

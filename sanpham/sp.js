@@ -1,9 +1,10 @@
 // SẢN PHẨM HỌC SINH (trang cô): xem bài học sinh nộp (sp_bai), chia theo lớp, thư mục, chạy thử, tải về, sửa tên, xoá.
 // Học sinh nộp ở nop.html (không đăng nhập). Cơ sở dữ liệu: sanpham/supabase.sql.
-// Tên học sinh tự sửa theo danh sách lớp trên máy cô (Vườn lớp học, chỉ lưu trong trình duyệt) bằng khopTen.
+// Tên học sinh tự sửa theo danh sách lớp trên máy cô (Khu vườn lớp học, chỉ lưu trong trình duyệt) bằng khopTen.
 (function () {
   'use strict';
   const CFG = window.CLASSLIVE || {}, KHO = window.TS_KHO, $ = id => document.getElementById(id), { esc } = SP;
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   let sb = null, USER = null, HOP = null, BAI = [], LOPC = localStorage.getItem('sp_loc_lop') || '', TMC = localStorage.getItem('sp_loc_tm') || '', BGC = localStorage.getItem('sp_loc_bai') || '', LOAIC = localStorage.getItem('sp_loc_loai') || '', CD = localStorage.getItem('sp_cd') || 'lop', keo = null;
   const DSHS = (() => { try { const d = window.DSLop && DSLop.tai(); return d && d.hs ? d.hs.map(h => [h.lop, h.ten]) : []; } catch (e) { return []; } })();
@@ -100,7 +101,7 @@
     veLoc();
     const bang = CD === 'lop';
     ['thuMuc', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
-    $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
+    $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Khu vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
     $('taiNhieu').classList.toggle('hidden', bang);
     if (bang) return veBangLop();
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
@@ -537,7 +538,7 @@
   }
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
-    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(USER.email || '')} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
+    $('taiKhoan').innerHTML = USER ? `👩‍🏫 ${esc(anEmail(USER.email))} <button type="button" id="dangXuat">Đăng xuất</button>` : '';
     if (USER) $('dangXuat').onclick = async () => { await KHO.dangXuat(); USER = null; BAI = []; HOP = null; $('khuCo').classList.add('hidden'); $('nutThuGon').classList.add('hidden'); veTK(); };
   }
   $('fDN').onsubmit = async e => {

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1279B8">
-<title>Đảo file Scratch – Cô Thùy Tin</title>
+<title>Đảo Scratch – Cô Thùy Tin</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
 <link rel="stylesheet" href="dao.css">
+<script src="../assets/js/menu-ctt.js" defer></script>
 </head>
 <body>
 <div class="canh" aria-hidden="true">
@@ -38,7 +39,7 @@
   <div class="bien"><div class="song s1"></div><div class="song s2"></div><div class="song s3"></div></div>
 </div>
 <header class="dau"><div class="trong">
-  <h1>🖥️ Đảo file Scratch<small>Cất file .sb3 trên mạng, mở ở máy nào cũng thấy · Tạo thư mục, kéo thả để xếp · Tải lên, tải về, chạy thử</small></h1>
+  <h1>🖥️ Đảo Scratch<small>Cất file .sb3 trên mạng, mở ở máy nào cũng thấy · Tạo thư mục, kéo thả để xếp · Tải lên, tải về, mở chạy và sửa ngay tại đây</small></h1>
   <span id="taiKhoan" class="tk"></span>
   <a class="ve" href="../cothuytools/">🧰 CoThuyTools</a>
 </div></header>
@@ -74,6 +75,18 @@
 <div id="thaVao" class="hidden"><div>⬇ Thả file .sb3 vào đây để cất lên đảo</div></div>
 <div id="menu" class="menu hidden"></div>
 <div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
+<div id="xem" class="xem hidden" role="dialog" aria-modal="true" aria-labelledby="xemTen">
+  <div class="xem-hop">
+    <div class="xem-thanh">
+      <button type="button" class="xem-x" id="xemDong" title="Đóng (Esc)" aria-label="Đóng">✕</button>
+      <button type="button" class="nut xem-sua" id="xemSua" title="Mở phần khối lệnh (See inside) trong cửa sổ riêng để sửa">✏️ Sửa</button>
+      <b id="xemTen" class="xem-ten"></b>
+      <button type="button" class="nut phu xem-chiase" id="xemChiaSe" title="Chép link để gửi người khác, mở ra là thấy bài này luôn">🔗 Chia sẻ</button>
+      <a class="nut phu xem-tai" id="xemTai" href="#" title="Tải file về máy">⬇ Tải về</a>
+    </div>
+    <iframe id="xemKhung" class="xem-khung" title="Chạy file Scratch" allow="autoplay; fullscreen; microphone; camera" allowfullscreen allowtransparency="true" style="color-scheme:auto"></iframe>
+  </div>
+</div>
 <div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
 <div id="bao" class="hidden" role="status"></div>
 

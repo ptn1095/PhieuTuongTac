@@ -99,7 +99,7 @@
    "loi": "Kho câu hỏi đây rồi!"
   },
   {
-   "ten": "Đảo file Scratch",
+   "ten": "Đảo Scratch",
    "mota": "Cất file Scratch (.sb3) trên mạng: tải lên, tải về, chạy thử ngay trên web; tạo thư mục, kéo thả để xếp; xoá file, xoá thư mục. Mục 📚 Tham khảo có sẵn file mẫu để cô dùng.",
    "icon": "🖥️",
    "mau": "#1279B8",
@@ -189,8 +189,8 @@
    "loi": "Cắt phiếu ra PDF!"
   },
   {
-   "ten": "Vườn lớp học – Quản lí HS & GV",
-   "mota": "Mở file Excel danh sách ngay trên máy (không gửi đi, không lưu): tra cứu học sinh, danh sách lớp, danh bạ giáo viên, sinh nhật, gọi tên, chia nhóm, điểm danh, so sánh file mới.",
+   "ten": "Khu vườn lớp học – Quản lí HS & GV",
+   "mota": "Mở file Excel danh sách ngay trên máy (không gửi đi, không lưu): tra cứu học sinh, danh sách lớp, danh bạ giáo viên, sinh nhật, gọi tên, chia nhóm, điểm danh, sơ đồ chỗ ngồi phòng máy 117T – 119T, so sánh file mới.",
    "icon": "🌷",
    "mau": "#FF8FB8",
    "nhom": "quanly",

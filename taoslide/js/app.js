@@ -3,6 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const TH = window.TS_THEMES, RD = window.TS_RENDER, IC = window.TS_ICONS, PS = window.TS_PARSE;
+  const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
   const KEY = 'taoslide_baidang';
   let deck = null, themeId = 'hocduong', editIdx = -1, showIdx = 0, iconFor = -1;
 
@@ -344,32 +345,364 @@
     bao('Đã tạo lại ' + deck.slides.length + ' slide từ nội dung mới. Bấm 💾 Lưu nháp để lưu vào Bài đang làm.', 5000);
   };
 
-  // ---------- Sửa ----------
+  // ---------- Sửa (như PowerPoint: định dạng chữ, dời – phóng – xoá từng phần, thêm hộp chữ / hình / ảnh) ----------
   function setPath(o, path, v) {
     const ks = path.split('.'); let c = o;
     for (let i = 0; i < ks.length - 1; i++) c = c[ks[i]];
     c[ks[ks.length - 1]] = v;
   }
+  const getPath = (o, path) => path.split('.').reduce((c, k) => c == null ? c : c[k], o);
+  const MANG = /^(k:)?((?:left|right)\.items|quiz\.opts|items|cards|steps|timeline)\.(\d+)(.*)$/;
+  let chon = null, lui = [], toi = [], daChup = false, sc = 1;
+  const SL = () => deck.slides[editIdx];
+  function chup() { lui.push(JSON.stringify(SL())); if (lui.length > 80) lui.shift(); toi = []; veNutLui(); }
+  function veNutLui() { $('tbLui').disabled = !lui.length; $('tbToi').disabled = !toi.length; }
+  function hoanTac(lai) {
+    const tu = lai ? toi : lui, sang = lai ? lui : toi; if (!tu.length) return;
+    if (document.activeElement && $('suaVung').contains(document.activeElement)) document.activeElement.blur();
+    sang.push(JSON.stringify(SL())); deck.slides[editIdx] = JSON.parse(tu.pop());
+    const k = chon && chon.key; veSua(k); veNutLui(); luu();
+  }
+  // đổi số thứ tự trong các khoá (định dạng, vị trí, ẩn) khi xoá / chèn một mục
+  function doiKhoa(s, mang, idx, chen) {
+    const doi = k => { const m = k.match(MANG); if (!m || m[2] !== mang) return k; const n = +m[3]; if (chen) return n > idx ? (m[1] || '') + mang + '.' + (n + 1) + m[4] : k; if (n === idx) return null; return n > idx ? (m[1] || '') + mang + '.' + (n - 1) + m[4] : k; };
+    ['st', 'html', 'dx'].forEach(f => { if (!s[f]) return; const o = {}; Object.keys(s[f]).forEach(k => { const k2 = doi(k); if (k2) o[k2] = s[f][k]; }); if (chen) Object.keys(s[f]).forEach(k => { const m = k.match(MANG); if (m && m[2] === mang && +m[3] === idx) o[(m[1] || '') + mang + '.' + (idx + 1) + m[4]] = JSON.parse(JSON.stringify(s[f][k])); }); s[f] = o; });
+    if (s.an) s.an = s.an.map(doi).filter(Boolean);
+  }
+  // xoá một mục (ý, thẻ, bước, đáp án…) – trả về true nếu đã xoá
+  function xoaMuc(s, path) {
+    const m = path.match(MANG); if (!m) return false;
+    const mang = m[2], idx = +m[3], arr = getPath(s, mang); if (!Array.isArray(arr)) return false;
+    if (arr.length <= (mang === 'quiz.opts' ? 2 : 1)) return false;
+    arr.splice(idx, 1);
+    if (mang === 'quiz.opts' && s.quiz.ans >= 0) s.quiz.ans = s.quiz.ans === idx ? -1 : s.quiz.ans > idx ? s.quiz.ans - 1 : s.quiz.ans;
+    doiKhoa(s, mang, idx, false);
+    return true;
+  }
+  function nhanMuc(s, path) {
+    const m = path.match(MANG); if (!m) return false;
+    const mang = m[2], idx = +m[3], arr = getPath(s, mang); if (!Array.isArray(arr)) return false;
+    if (mang === 'quiz.opts' && arr.length >= 4) return false;
+    arr.splice(idx + 1, 0, JSON.parse(JSON.stringify(arr[idx])));
+    if (mang === 'quiz.opts' && s.quiz.ans > idx) s.quiz.ans++;
+    doiKhoa(s, mang, idx, true);
+    return true;
+  }
+  // chữ bị xoá hết → bỏ luôn mục đó (thẻ, ý, bước…)
+  function boChuTrong(s, p) {
+    const v = getPath(s, p); if (String(v == null ? '' : v).trim()) return false;
+    const mc = p.match(/^cards\.(\d+)\.(t|s)$/);
+    if (mc) { const c = s.cards[+mc[1]]; if (mc[2] === 's') { delete c.s; return true; } if (c.s) { c.t = c.s; delete c.s; return true; } }
+    if (MANG.test(p)) return xoaMuc(s, p);
+    if (['lead', 'sub', 'kicker', 'ngay'].includes(p)) { delete s[p]; if (s.html) delete s.html[p]; return true; }
+    return false;
+  }
+
+  function coKhung(el, d) {
+    if (d.w) Object.assign(el.style, { width: d.w + 'px', maxWidth: 'none', minWidth: '0', flex: 'none' });
+    if (d.h) Object.assign(el.style, { height: d.h + 'px', maxHeight: 'none', minHeight: '0' });
+    if (d.w || d.h) el.querySelectorAll('[data-fit]').forEach(f => { if (f !== el) f.style.maxHeight = 'none'; });
+  }
   function moSua(i) {
-    editIdx = i;
-    const s = deck.slides[i], v = $('suaVung');
-    const sc = Math.min((innerWidth - 40) / RD.W, (innerHeight - 170) / RD.H);
+    editIdx = i; lui = []; toi = []; chon = null; veNutLui();
+    $('ghiChu').value = deck.slides[i].note || '';
+    $('ghiChu').oninput = () => { deck.slides[editIdx].note = $('ghiChu').value; luu(); };
+    $('sua').classList.remove('hidden');
+    veSua();
+  }
+  function veSua(giuKey) {
+    const s = SL(), v = $('suaVung');
+    sc = Math.min((innerWidth - 40) / RD.W, (innerHeight - 250) / RD.H);
     v.style.width = RD.W * sc + 'px'; v.style.height = RD.H * sc + 'px';
     v.innerHTML = '';
-    const el = mkSlide(s, i, theme(), newCtx(), sc);
+    const el = mkSlide(s, editIdx, theme(), newCtx(), sc);
     v.appendChild(el); RD.fit(el);
-    el.querySelectorAll('[data-ed]').forEach(x => {
-      x.contentEditable = 'plaintext-only';
-      if (x.contentEditable !== 'plaintext-only') x.contentEditable = 'true';
-      x.spellcheck = false;
-      x.addEventListener('blur', () => { const val = x.innerText.replace(/\s+/g, ' ').trim(); setPath(s, x.dataset.ed, val); if (x.dataset.ed === 'def') s.term = s.term && val.includes(s.term) ? s.term : ''; if (i === 0 && x.dataset.ed === 'title') deck.title = val; luu(); });
-      x.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); x.blur(); } e.stopPropagation(); });
+    const khung = document.createElement('div'); khung.id = 'khungChon'; khung.className = 'hidden'; v.appendChild(khung);
+    // các phần dời được
+    v._phan = new Map(); RD.khoaPhan(el).forEach(([k, e]) => v._phan.set(e, k));
+    el.querySelectorAll('.sl-in [data-ed], .ob-chu').forEach(x => {
+      x.contentEditable = 'true'; x.spellcheck = false;
+      x.addEventListener('focus', () => { daChup = false; });
+      x.addEventListener('input', () => { if (!daChup) { daChup = true; const cu = JSON.parse(lui.length ? lui[lui.length - 1] : 'null'); chup(); if (cu) { /* giữ */ } } luuChu(x, false); veKhung(); });
+      x.addEventListener('blur', () => luuChu(x, true));
+      x.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData && e.clipboardData.getData('text/plain')) || ''; document.execCommand('insertText', false, x.dataset.ed ? t.replace(/\s+/g, ' ') : t); });
+      x.addEventListener('keydown', e => {
+        e.stopPropagation();
+        if (e.key === 'Escape') { e.preventDefault(); x.blur(); return; }
+        if ((e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key)) { e.preventDefault(); x.blur(); hoanTac(e.key.toLowerCase() === 'y' || e.shiftKey); return; }
+        if (e.key === 'Enter') { e.preventDefault(); if (x.dataset.ed && !e.shiftKey) x.blur(); else document.execCommand('insertLineBreak'); }
+      });
+      x.addEventListener('keyup', veTrangThai); x.addEventListener('mouseup', veTrangThai);
     });
-    $('ghiChu').value = s.note || '';
-    $('ghiChu').oninput = () => { s.note = $('ghiChu').value; luu(); };
-    $('sua').classList.remove('hidden');
+    // chọn lại phần đang chọn
+    if (giuKey) { const e = timPhan(giuKey); if (e) datChon(e.k, giuKey, e.el); }
+    veKhung(); veTrangThai();
   }
-  function dongSua() { if (document.activeElement) document.activeElement.blur(); $('sua').classList.add('hidden'); editIdx = -1; veDS(); if (iconFor < 0) veTheme(); }
+  function timPhan(key) {
+    const v = $('suaVung');
+    if (key.startsWith('ob:')) { const e = v.querySelector(`[data-ob="${CSS.escape(key.slice(3))}"]`); return e && { k: 'ob', el: e }; }
+    for (const [e, k] of v._phan) if (k === key) return { k: 'phan', el: e };
+    return null;
+  }
+  function datChon(k, key, el) { chon = k ? { k, key, el } : null; veKhung(); veTrangThai(); }
+  // ô chữ thuộc phần đang chọn
+  function chuCua(c) {
+    if (!c) return null;
+    if (c.k === 'ob') return c.el.querySelector('.ob-chu');
+    if (c.el.matches('[data-ed]')) return c.el;
+    const e = c.el.querySelectorAll('[data-ed]'); return e.length === 1 ? e[0] : (e[0] || null);
+  }
+  function obCua(c) { return c && c.k === 'ob' ? SL().obj.find(o => o.id === c.key.slice(3)) : null; }
+  function luuChu(x, xong) {
+    const s = SL();
+    if (x.classList.contains('ob-chu')) { const id = x.closest('[data-ob]').dataset.ob, o = (s.obj || []).find(o => o.id === id); if (o) o.html = RD.sach(x.innerHTML); luu(); return; }
+    const p = x.dataset.ed, val = x.innerText.replace(/\s+/g, ' ').trim(), h = RD.sach(x.innerHTML);
+    setPath(s, p, val);
+    s.html = s.html || {};
+    if (/<(b|strong|i|em|u|span|sub|sup)\b/i.test(h) && val) s.html[p] = h; else delete s.html[p];
+    if (!Object.keys(s.html).length) delete s.html;
+    if (p === 'def') s.term = s.term && val.includes(s.term) ? s.term : '';
+    if (editIdx === 0 && p === 'title') deck.title = val;
+    if (xong && !val && boChuTrong(s, p)) { luu(); setTimeout(() => veSua(), 0); return; }
+    luu();
+  }
+  // khung chọn + nút kéo + chấm co giãn
+  function veKhung() {
+    const k = $('khungChon'); if (!k) return;
+    if (!chon || !chon.el.isConnected) { k.classList.add('hidden'); return; }
+    const vr = $('suaVung').getBoundingClientRect(), r = chon.el.getBoundingClientRect();
+    Object.assign(k.style, { left: r.left - vr.left - 3 + 'px', top: r.top - vr.top - 3 + 'px', width: r.width + 6 + 'px', height: r.height + 6 + 'px' });
+    k.innerHTML = `<button type="button" class="kc-keo" data-keo="move" title="Giữ chuột và kéo để dời">✥</button>` + (true ? (!/^h:/.test(chon.key) ? ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] : ['nw', 'ne', 'se', 'sw']).map(d => `<i class="kc-cham kc-${d}" data-keo="${d}"></i>`).join('') : '');
+    k.classList.remove('hidden');
+  }
+  // trạng thái nút (đậm/nghiêng/gạch, cỡ chữ, phông) theo chỗ đang gõ
+  function veTrangThai() {
+    const cmd = c => { try { return document.queryCommandState(c); } catch (e) { return false; } };
+    const dangGo = document.activeElement && $('suaVung').contains(document.activeElement);
+    ['bold', 'italic', 'underline'].forEach(c => $('tb_' + c).classList.toggle('bat', !!dangGo && cmd(c)));
+    let e = null;
+    if (dangGo) { const sel = getSelection(); e = sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode); }
+    else e = chuCua(chon);
+    if (e && e.isConnected) {
+      const cs = getComputedStyle(e);
+      const co = String(Math.round(parseFloat(cs.fontSize) * .75)); if (![...$('tbCo').options].some(o => o.value === co)) { const op = document.createElement('option'); op.textContent = co; op.className = 'tam'; $('tbCo').querySelectorAll('.tam').forEach(x => x.remove()); $('tbCo').insertBefore(op, [...$('tbCo').options].find(o => +o.value > +co) || null); } $('tbCo').value = co;
+      const f = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(); if ([...$('tbFont').options].some(o => o.value === f)) $('tbFont').value = f; else $('tbFont').value = '';
+    }
+    const o = obCua(chon);
+    document.querySelectorAll('#suaThanh .chi-ob').forEach(b => b.disabled = !o);
+    const coChon = !!chon; document.querySelectorAll('#suaThanh .can-chon').forEach(b => b.disabled = !coChon);
+  }
+
+  // áp định dạng: có bôi đen thì cho phần bôi đen, không thì cho cả ô đang chọn
+  function lamChu(fn) {
+    const v = $('suaVung'); let x = document.activeElement && v.contains(document.activeElement) ? document.activeElement : null;
+    let caO = false;
+    if (!x) { x = chuCua(chon); if (!x) return bao('Cô bấm chọn một ô chữ (hoặc bôi đen chữ) trên slide trước nhé.'); x.focus(); caO = true; }
+    const sel = getSelection();
+    if (caO || sel.isCollapsed || !x.contains(sel.anchorNode)) { const r = document.createRange(); r.selectNodeContents(x); sel.removeAllRanges(); sel.addRange(r); caO = true; }
+    if (!daChup) { daChup = true; chup(); }
+    fn(x);
+    if (x.dataset.ed) { x.style.maxHeight = 'none'; x.style.overflow = 'visible'; }
+    luuChu(x, false);
+    if (caO) { x.blur(); } else veTrangThai();
+    veKhung();
+  }
+  const lenh = (c, v, css) => { document.execCommand('styleWithCSS', false, !!css); document.execCommand(c, false, v); };
+  function doiCo(x, px) {
+    lenh('fontSize', '7');
+    x.querySelectorAll('font[size="7"]').forEach(f => { const sp = document.createElement('span'); sp.style.fontSize = Math.round(px) + 'px'; while (f.firstChild) sp.appendChild(f.firstChild); sp.querySelectorAll('[style]').forEach(c => c.style.fontSize = ''); f.replaceWith(sp); });
+    x.querySelectorAll('span[style*="xxx-large"],span[style*="-webkit-xxx-large"]').forEach(sp => sp.style.fontSize = Math.round(px) + 'px');
+  }
+  function coHienTai() { const sel = getSelection(); const e = sel.anchorNode ? (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode) : null; return e ? parseFloat(getComputedStyle(e).fontSize) : 30; }
+  const TB = $('suaThanh');
+  TB.addEventListener('mousedown', e => { if (e.target.closest('button') && !e.target.closest('label')) e.preventDefault(); });
+  // phông chữ: phông của các theme (đều có dấu tiếng Việt)
+  $('tbFont').innerHTML = '<option value="">Phông chữ</option>' + [...new Set(TH.list.flatMap(t => [t.f.t, t.f.b]).concat(['Arial', 'Times New Roman']))].sort().map(f => `<option value="${f}" style="font-family:'${f}'">${f}</option>`).join('');
+  $('tbCo').innerHTML = [10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40, 44, 48, 54, 60, 66, 72, 80, 96].map(n => `<option>${n}</option>`).join('');
+  // nhớ chỗ bôi đen trước khi bấm vào ô chọn (ô chọn lấy mất con trỏ)
+  let chonCu = null;
+  ['tbFont', 'tbCo', 'tbMau', 'tbTo', 'tbNen', 'tbVien'].forEach(id => $(id).addEventListener('pointerdown', () => {
+    const a = document.activeElement, sel = getSelection();
+    chonCu = a && $('suaVung').contains(a) && sel.rangeCount && !sel.isCollapsed ? { x: a, r: sel.getRangeAt(0).cloneRange() } : null;
+  }));
+  function lamChuCu(fn) {
+    if (chonCu && chonCu.x.isConnected) { const { x, r } = chonCu; chonCu = null; x.focus(); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    lamChu(fn);
+  }
+  $('tbFont').onchange = e => { const f = e.target.value; if (!f) return; lamChuCu(() => lenh('fontName', f, 1)); };
+  $('tbCo').onchange = e => { const pt = +e.target.value; lamChuCu(x => doiCo(x, pt / .75)); };
+  $('tbMau').oninput = null; $('tbMau').onchange = e => { const c = e.target.value; $('tbMauV').style.background = c; lamChuCu(() => lenh('foreColor', c, 1)); };
+  $('tbTo').onchange = e => { const c = e.target.value; $('tbToV').style.background = c; lamChuCu(() => lenh('hiliteColor', c, 1)); };
+  TB.addEventListener('click', e => {
+    const b = e.target.closest('button[data-l]'); if (!b || b.disabled) return;
+    const l = b.dataset.l, s = SL();
+    if (l === 'bold' || l === 'italic' || l === 'underline') return lamChu(() => lenh(l));
+    if (l === 'to' || l === 'nho') return lamChu(x => doiCo(x, coHienTai() * (l === 'to' ? 1.12 : 1 / 1.12)));
+    if (l === 'xoaDD') return lamChu(x => { lenh('removeFormat'); x.querySelectorAll('span,b,i,u,strong,em').forEach(n => n.replaceWith(...n.childNodes)); });
+    if (l.startsWith('al-')) {
+      const al = l.slice(3), x = (document.activeElement && $('suaVung').contains(document.activeElement)) ? document.activeElement : chuCua(chon);
+      if (!x) return bao('Cô bấm chọn một ô chữ trên slide trước nhé.');
+      chup();
+      if (x.classList.contains('ob-chu')) { const o = s.obj.find(o => o.id === x.closest('[data-ob]').dataset.ob); o.al = al; }
+      else { s.st = s.st || {}; s.st[x.dataset.ed] = Object.assign(s.st[x.dataset.ed] || {}, { al }); }
+      x.style.textAlign = al; if (x.dataset.ed) { x.classList.remove('can-left', 'can-center', 'can-right', 'can-justify'); x.classList.add('can-' + al); } luu(); return;
+    }
+    if (l === 'lui') return hoanTac(false);
+    if (l === 'toi') return hoanTac(true);
+    if (l === 'hop') return themOb({ k: 'hop', hinh: 'none', x: 390, y: 290, w: 500, h: 110, html: 'Nhập chữ ở đây', co: 36 }, true);
+    if (l === 'anh') return $('tbAnhF').click();
+    if (l === 'xoa') return xoaChon();
+    if (l === 'nhan') return nhanChon();
+    if (l === 'tren' || l === 'duoi') { const o = obCua(chon); if (!o) return; chup(); s.obj.splice(s.obj.indexOf(o), 1); l === 'tren' ? s.obj.push(o) : s.obj.unshift(o); luu(); return veSua(chon.key); }
+    if (l === 'boNen') { const o = obCua(chon); if (!o) return; chup(); delete o.nen; luu(); return veSua(chon.key); }
+    if (l === 'goc') { if (!s.dx && !s.an) return bao('Slide này chưa dời hay ẩn phần nào.'); chup(); delete s.dx; delete s.an; luu(); bao('Đã đưa các phần về chỗ cũ và hiện lại phần đã ẩn.'); return veSua(); }
+  });
+  $('tbHinh').onchange = e => {
+    const h = e.target.value; e.target.value = ''; if (!h) return;
+    const a = theme().c.a;
+    themOb({ k: 'hop', hinh: h, x: 490, y: 230, w: h === 'arrow' ? 320 : 300, h: h === 'arrow' ? 180 : h === 'ellipse' || h === 'star' || h === 'heart' ? 260 : 200, nen: a[(SL().obj || []).length % 5], mau: '#ffffff', html: '', co: 32 }, false);
+  };
+  $('tbNen').onchange = e => { const o = obCua(chon); $('tbNenV').style.background = e.target.value; if (!o) return; chup(); o.nen = e.target.value; luu(); veSua(chon.key); };
+  $('tbVien').onchange = e => { const o = obCua(chon); $('tbVienV').style.borderColor = e.target.value; if (!o) return; chup(); o.vien = e.target.value; o.vienW = o.vienW || 4; luu(); veSua(chon.key); };
+  $('tbVienW').onchange = e => { const o = obCua(chon); if (!o) return; chup(); o.vienW = +e.target.value; if (o.vienW && !o.vien) o.vien = theme().c.tx; luu(); veSua(chon.key); };
+  $('tbAnhF').onchange = e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const r = new FileReader(); r.onload = () => {
+      const im = new Image(); im.onload = () => {
+        const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        const src = /png|gif|webp/.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .88);
+        const kk = Math.min(560 / im.width, 400 / im.height), w = Math.round(im.width * kk), h = Math.round(im.height * kk);
+        themOb({ k: 'anh', src: src.length > 900000 ? c.toDataURL('image/jpeg', .8) : src, x: Math.round(640 - w / 2), y: Math.round(380 - h / 2), w, h }, false);
+      }; im.src = r.result;
+    }; r.readAsDataURL(f);
+  };
+  function themOb(o, goNgay) {
+    const s = SL(); chup();
+    o.id = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    (s.obj = s.obj || []).push(o); luu();
+    veSua('ob:' + o.id);
+    if (goNgay) { const x = chon && chon.el.querySelector('.ob-chu'); if (x) { x.focus(); const r = document.createRange(); r.selectNodeContents(x); getSelection().removeAllRanges(); getSelection().addRange(r); } }
+  }
+  function xoaChon() {
+    if (!chon) return bao('Cô bấm chọn phần cần xoá trên slide trước nhé.');
+    const s = SL(); chup();
+    if (chon.k === 'ob') { s.obj = s.obj.filter(o => o.id !== chon.key.slice(3)); if (!s.obj.length) delete s.obj; }
+    else {
+      const p = chon.key.replace(/^k:/, '');
+      if (!(MANG.test(p) && xoaMuc(s, p))) {
+        if (['lead', 'sub', 'kicker', 'ngay'].includes(p) && s[p] != null) { delete s[p]; if (s.html) delete s.html[p]; }
+        else { s.an = s.an || []; if (!s.an.includes(chon.key)) s.an.push(chon.key); bao('Đã ẩn phần này. Muốn hiện lại, bấm "⟲ Bố cục gốc".', 4500); }
+      }
+    }
+    chon = null; luu(); veSua();
+  }
+  function nhanChon() {
+    if (!chon) return bao('Cô bấm chọn phần cần nhân đôi trước nhé.');
+    const s = SL();
+    if (chon.k === 'ob') { const o = JSON.parse(JSON.stringify(obCua(chon))); o.x += 24; o.y += 24; delete o.id; return themOb(o, false); }
+    const p = chon.key.replace(/^k:/, '');
+    chup(); if (!nhanMuc(s, p)) { lui.pop(); veNutLui(); return bao('Phần này không nhân đôi được. Cô dùng "＋ Hộp chữ" để thêm chữ nhé.'); }
+    luu(); veSua(chon.key);
+  }
+
+  // chuột trên slide: bấm để chọn, giữ và kéo để dời, kéo chấm để phóng to / thu nhỏ
+  (() => {
+    const v = $('suaVung'); let keo = null;
+    const phanCua = t => {
+      const ob = t.closest('[data-ob]'); if (ob) return { k: 'ob', key: 'ob:' + ob.dataset.ob, el: ob };
+      for (let e = t; e && e !== v; e = e.parentElement) if (v._phan && v._phan.has(e)) return { k: 'phan', key: v._phan.get(e), el: e };
+      return null;
+    };
+    v.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      const h = e.target.closest('[data-keo]');
+      if (h && chon) { e.preventDefault(); batDauKeo(e, h.dataset.keo); return; }
+      const p = phanCua(e.target);
+      if (!p) { if (document.activeElement && v.contains(document.activeElement)) document.activeElement.blur(); datChon(null); return; }
+      const chu = e.target.closest('[data-ed], .ob-chu');
+      if (chu && document.activeElement === chu) { if (!chon || chon.el !== p.el) datChon(p.k, p.key, p.el); return; } // đang gõ: để bôi đen chữ bình thường
+      e.preventDefault();
+      if (document.activeElement && v.contains(document.activeElement)) document.activeElement.blur();
+      datChon(p.k, p.key, p.el);
+      batDauKeo(e, 'move', chu || (p.k === 'ob' && p.el.querySelector('.ob-chu')));
+    });
+    function batDauKeo(e, kieu, chuSauBam) {
+      const s = SL(), o = obCua(chon), d0 = o ? null : JSON.parse(JSON.stringify((s.dx && s.dx[chon.key]) || {}));
+      const r0 = chon.el.getBoundingClientRect();
+      keo = { x: e.clientX, y: e.clientY, kieu, o0: o && { x: o.x, y: o.y, w: o.w, h: o.h }, d0, r0, w0: chon.el.offsetWidth, h0: chon.el.offsetHeight, da: false, chuSauBam, tl: o ? o.w / o.h : 1 };
+      v.setPointerCapture(e.pointerId);
+    }
+    v.addEventListener('pointermove', e => {
+      if (!keo) return;
+      const dx = (e.clientX - keo.x) / sc, dy = (e.clientY - keo.y) / sc;
+      if (!keo.da) { if (Math.hypot(dx * sc, dy * sc) < 4) return; keo.da = true; chup(); v.classList.add('dang-keo'); }
+      const s = SL(), o = obCua(chon), K = keo.kieu;
+      if (o) {
+        const a = keo.o0;
+        if (K === 'move') { o.x = Math.round(a.x + dx); o.y = Math.round(a.y + dy); }
+        else {
+          let { x, y, w, h } = a;
+          if (K.includes('e')) w = a.w + dx; if (K.includes('w')) { w = a.w - dx; x = a.x + dx; }
+          if (K.includes('s')) h = a.h + dy; if (K.includes('n')) { h = a.h - dy; y = a.y + dy; }
+          if ((o.k === 'anh' || e.shiftKey) && K.length === 2) { const nh = w / keo.tl; if (K.includes('n')) y = a.y + a.h - nh; h = nh; }
+          w = Math.max(24, w); h = Math.max(20, h);
+          Object.assign(o, { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) });
+        }
+        Object.assign(chon.el.style, { left: o.x + 'px', top: o.y + 'px', width: o.w + 'px', height: o.h + 'px' });
+      } else {
+        const d = Object.assign({ x: 0, y: 0, k: 1 }, keo.d0);
+        if (K === 'move') { d.x = Math.round((keo.d0.x || 0) + dx); d.y = Math.round((keo.d0.y || 0) + dy); }
+        else if (!/^h:/.test(chon.key)) {
+          // khung chữ / khung thẻ: đổi rộng – cao của khung, chữ tự xuống dòng và co giãn theo
+          let w = keo.w0, h = keo.h0;
+          if (K.includes('e')) w = keo.w0 + dx; if (K.includes('w')) { w = keo.w0 - dx; d.x = Math.round((keo.d0.x || 0) + dx); }
+          if (K.includes('s')) h = keo.h0 + dy; if (K.includes('n')) { h = keo.h0 - dy; d.y = Math.round((keo.d0.y || 0) + dy); }
+          if (/[ew]/.test(K)) d.w = Math.round(Math.max(40, w)); if (/[ns]/.test(K)) d.h = Math.round(Math.max(24, h));
+          coKhung(chon.el, d);
+          RD.fit($('suaVung').querySelector('.sl'));
+        }
+        else { const sx = K.includes('e') ? 1 : -1, sy = K.includes('s') ? 1 : -1, them = (sx * dx + sy * dy) * sc; d.k = Math.max(.2, Math.min(4, (keo.d0.k || 1) * (keo.r0.width + them) / keo.r0.width)); d.k = Math.round(d.k * 100) / 100; }
+        s.dx = s.dx || {}; s.dx[chon.key] = d;
+        chon.el.style.translate = `${d.x}px ${d.y}px`; chon.el.style.scale = d.k;
+      }
+      veKhung();
+    });
+    const tha = e => {
+      if (!keo) return;
+      const k = keo; keo = null; v.classList.remove('dang-keo');
+      if (k.da) { luu(); return; }
+      // chỉ bấm (không kéo): đặt con trỏ vào chữ để gõ
+      if (k.chuSauBam && k.kieu === 'move') {
+        const x = k.chuSauBam; x.focus();
+        let r = null; if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(e.clientX, e.clientY); else if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(e.clientX, e.clientY); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
+        if (r && x.contains(r.startContainer)) { const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        veTrangThai();
+      }
+    };
+    v.addEventListener('pointerup', tha); v.addEventListener('pointercancel', tha);
+    addEventListener('resize', () => { if (!$('sua').classList.contains('hidden') && editIdx >= 0) veSua(chon && chon.key); });
+  })();
+  // phím khi đang chọn một phần (không gõ chữ)
+  function phimSua(e) {
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && /^z$/i.test(e.key)) { e.preventDefault(); return hoanTac(e.shiftKey); }
+    if (ctrl && /^y$/i.test(e.key)) { e.preventDefault(); return hoanTac(true); }
+    if (e.target.closest && e.target.closest('textarea,input,select')) return;
+    if (ctrl && /^d$/i.test(e.key)) { e.preventDefault(); return nhanChon(); }
+    if (e.key === 'Escape') { if (chon) datChon(null); else dongSua(); return; }
+    if (!chon) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return xoaChon(); }
+    const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (mv) {
+      e.preventDefault(); const n = e.shiftKey ? 10 : 2, s = SL(), o = obCua(chon);
+      chup();
+      if (o) { o.x += mv[0] * n; o.y += mv[1] * n; chon.el.style.left = o.x + 'px'; chon.el.style.top = o.y + 'px'; }
+      else { s.dx = s.dx || {}; const d = s.dx[chon.key] = Object.assign({ x: 0, y: 0 }, s.dx[chon.key]); d.x += mv[0] * n; d.y += mv[1] * n; chon.el.style.translate = `${d.x}px ${d.y}px`; }
+      luu(); veKhung();
+    }
+  }
+  function dongSua() { if (document.activeElement) document.activeElement.blur(); $('sua').classList.add('hidden'); editIdx = -1; chon = null; veDS(); if (iconFor < 0) veTheme(); }
   $('suaXong').onclick = dongSua;
   $('suaTruoc').onclick = () => { document.activeElement.blur(); if (editIdx > 0) moSua(editIdx - 1); };
   $('suaSau').onclick = () => { document.activeElement.blur(); if (editIdx < deck.slides.length - 1) moSua(editIdx + 1); };
@@ -522,7 +855,7 @@
       else if (e.key === 'Home') chieu(0); else if (e.key === 'End') chieu(deck.slides.length - 1);
       else if (e.key === 'Escape') tatChieu();
     } else if (!$('sua').classList.contains('hidden')) {
-      if (e.key === 'Escape') dongSua();
+      phimSua(e);
     } else if (e.key === 'Escape') $('khoHinh').classList.add('hidden');
   });
   document.addEventListener('fullscreenchange', () => { if (!$('chieu').classList.contains('hidden')) veChieu(); });
@@ -559,7 +892,7 @@
     const box = $('khoNoi');
     try { nguoiDung = await KHO.user(); } catch (e) { box.innerHTML = '<div class="nho">Chưa kết nối được chỗ lưu bài. Bài vẫn được lưu trên máy này.</div>'; return; }
     $('khoXuat').classList.toggle('hidden', !nguoiDung);
-    $('khoAi').textContent = nguoiDung ? '· ' + nguoiDung.email : '';
+    $('khoAi').textContent = nguoiDung ? '· ' + anEmail(nguoiDung.email) : '';
     if (!nguoiDung) {
       box.innerHTML = `<p class="nho" style="margin:0 0 10px">Đăng nhập (dùng chung tài khoản ClassLive) để lưu mọi bài lên mạng: mở lại, đổi tên, xoá, tải lại PowerPoint ở bất kì máy nào.</p>
         <form class="kho-dn" id="fKho"><input id="khoEmail" type="email" placeholder="Email" autocomplete="username" required><input id="khoMk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="nut" type="submit">Đăng nhập</button><span class="nho" id="khoLoi" style="color:#C0392B;font-weight:700"></span></form>`;

@@ -51,19 +51,24 @@
   }
   function runsOf(el) {
     const runs = [];
-    const walk = (n, cs) => {
+    const walk = (n, cs, con) => {
       for (const c of n.childNodes) {
-        if (c.nodeType === 3) { const t = c.textContent.replace(/\s+/g, ' '); if (t.trim() || runs.length) runs.push({ text: t, cs }); }
-        else if (c.nodeType === 1 && !c.hasAttribute('data-x') && getComputedStyle(c).display !== 'none') walk(c, getComputedStyle(c));
+        if (c.nodeType === 3) { const t = c.textContent.replace(/\s+/g, ' '); if (t.trim() || runs.length) runs.push({ text: t, cs, con }); }
+        else if (c.tagName === 'BR') { if (runs.length) runs.push({ text: '\n', cs }); }
+        else if (c.nodeType === 1 && !c.hasAttribute('data-x') && getComputedStyle(c).display !== 'none') {
+          const khoi = /^(DIV|P)$/.test(c.tagName);
+          if (khoi && runs.length && !/\n$/.test(runs[runs.length - 1].text)) runs.push({ text: '\n', cs });
+          walk(c, getComputedStyle(c), true);
+        }
       }
     };
-    walk(el, getComputedStyle(el));
+    walk(el, getComputedStyle(el), false);
     if (runs.length) { runs[0].text = runs[0].text.replace(/^\s+/, ''); runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, ''); }
     return runs.filter(r => r.text);
   }
-  function runOpt(cs, upper) {
+  function runOpt(cs, upper, con) {
     const col = parseColor(cs.color) || { hex: '000000', a: 1 };
-    return { fontFace: fam(cs.fontFamily), fontSize: Math.max(6, parseFloat(cs.fontSize) * .75), color: col.hex, bold: +cs.fontWeight >= 600, italic: cs.fontStyle === 'italic', _up: upper };
+    return { fontFace: fam(cs.fontFamily), fontSize: Math.max(6, parseFloat(cs.fontSize) * .75), color: col.hex, bold: +cs.fontWeight >= 600, italic: cs.fontStyle === 'italic', underline: /underline/.test(cs.textDecorationLine || cs.textDecoration) ? { style: 'sng' } : undefined, highlight: con ? (b => b && b.a > .3 ? b.hex : undefined)(parseColor(cs.backgroundColor)) : undefined, _up: upper };
   }
 
   async function slideToPptx(pptx, el, model) {
@@ -131,7 +136,7 @@
       const lh = parseFloat(cs.lineHeight), fs = parseFloat(cs.fontSize);
       const ta = cs.textAlign === 'center' ? 'center' : cs.textAlign === 'right' || cs.textAlign === 'end' ? 'right' : 'left';
       const centerBox = /grid|flex/.test(cs.display) && (cs.placeItems.includes('center') || cs.alignItems === 'center') && (cs.justifyContent === 'center' || cs.placeItems.includes('center'));
-      const textRuns = runs.map(rn => ({ text: up ? rn.text.toUpperCase() : rn.text, options: runOpt(rn.cs, up) }));
+      const textRuns = runs.map(rn => ({ text: up ? rn.text.toUpperCase() : rn.text, options: runOpt(rn.cs, up, rn.con) }));
       const o = {
         x: p.x + pl * PX, y: p.y + pt * PX, w: Math.max(.2, p.w - (pl + pr) * PX) * 1.03, h: Math.max(.2, p.h - (pt + pb) * PX),
         margin: 0, valign: centerBox || /^(B|SPAN)$/.test(n.tagName) && n.parentElement && /qz-o|ag|q |step|cyc|sec-num/.test(n.parentElement.className + ' ') && n.tagName === 'B' ? 'middle' : 'top',

@@ -279,9 +279,22 @@ async function veXem() {
     location.hash = '#/tro/' + b.dataset.id;
   });
   if (XEM.kieu !== 'nd') { el.innerHTML = `<div class="luoi">${xepTro(TRO).map(t => theTro(t)).join('')}</div>`; return ganThe(); }
-  el.innerHTML = `<div class="khoi clay chon-nd">${CAP_HOC.map(([ten, ds]) => `<div class="cap-hoc"><b>${ten}</b><div class="nhom-chip">${ds.map(n => `<button class="chip${KHO_CO[n] ? ' kho-co' : ''}" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(tenMuc(n))}</button>`).join('')}</div></div>`).join('')}</div>
+  let moCap = '';   // nhóm đang xổ ra (bộ lọc thu gọn 1 dòng)
+  const veChon = () => { const c = $('.chon-nd', el); if (c) c.innerHTML = CAP_HOC.map(([ten, ds]) => {
+    const dang = ds.includes(XEM.nhom);
+    return `<div class="cap-hoc${dang ? ' dang' : ''}${moCap === ten ? ' mo' : ''}"><button type="button" class="chip mo-cap" data-cap="${esc(ten)}" aria-expanded="${moCap === ten}">${ten}${dang ? `<span class="dang-chon">${esc(tenMuc(XEM.nhom))}</span>` : ''}<i>▾</i></button>`
+      + `<div class="nhom-chip xo">${ds.map(n => `<button class="chip${KHO_CO[n] ? ' kho-co' : ''}" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(tenMuc(n))}</button>`).join('')}</div></div>`;
+  }).join(''); const x = c && c.querySelector('.cap-hoc.mo .xo'); if (x) { x.style.left = '0px'; const r = x.getBoundingClientRect(), du = r.right - (innerWidth - 12); if (du > 0) x.style.left = -Math.min(du, r.left - 12) + 'px'; } };
+  el.innerHTML = `<div class="khoi clay chon-nd"></div>
     <div id="ndTro"><div class="ghi" style="text-align:center;margin:18px">Cô chọn môn – khối lớp hoặc chuyên đề ở trên, máy sẽ hiện các trò chơi có sẵn nội dung phù hợp.</div></div>`;
-  $$('.chon-nd .chip', el).forEach(b => b.onclick = () => { am('bam'); XEM.nhom = b.dataset.nhom; ghiLS(KEY_XEM, XEM); $$('.chon-nd .chip', el).forEach(x => x.setAttribute('aria-pressed', x === b)); veNd(); });
+  veChon();
+  $('.chon-nd', el).onclick = e => {
+    const m = e.target.closest('.mo-cap');
+    if (m) { am('bam'); moCap = m.parentNode.classList.contains('mo') ? '' : m.dataset.cap; return veChon(); }
+    const b = e.target.closest('[data-nhom]'); if (!b) return;
+    am('bam'); XEM.nhom = b.dataset.nhom; ghiLS(KEY_XEM, XEM); moCap = ''; veChon(); veNd();
+  };
+  if (!document._dongCap) { document._dongCap = 1; document.addEventListener('click', e => { const c = $('.chon-nd'); if (c && c.querySelector('.cap-hoc.mo') && !e.composedPath().includes(c)) { c.querySelectorAll('.cap-hoc.mo').forEach(x => x.classList.remove('mo')); } }); }
   const veNd = async () => {
     const n = XEM.nhom; if (!n || !tenMuc(n) || n === tenMuc(n)) return;
     $('#ndTro').innerHTML = '<div class="ghi" style="text-align:center;margin:18px">Đang tải thư viện…</div>';

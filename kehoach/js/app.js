@@ -4,6 +4,7 @@
 // Tệp cô tải lên nằm trong kho tệp ClassLive (Supabase, thư mục riêng của cô) – cần đăng nhập tài khoản ClassLive.
 import { $, $$, esc, hop, bao, boDau } from '../../trochoi/js/chung.js';
 import { quenCache, NHOM, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
+const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
 const KEY_GV = 'coThuyTin_gv', KEY_CO = 'kh_cua_co', KEY_LOC = 'kh_loc', ID_SHEET = 'kehoach-cua-co';
@@ -411,7 +412,7 @@ async function hopDangNhap() {
       ${GV ? '<div class="hang"><span class="ok">✅ Đã đăng nhập: kế hoạch lưu lên Google Sheet, mở được ở máy khác.</span><button class="nut nho mo" id="dxGV">Đăng xuất</button></div>'
         : `<form id="fGV" class="hang"><input class="o-nhap" type="password" id="mk" placeholder="Mật khẩu" autocomplete="current-password" required style="flex:1 1 200px"><button class="nut nho chinh" type="submit">Đăng nhập</button></form><div class="loi" id="gvLoi"></div>`}</div>
     <div class="buoc"><b>② Tài khoản ClassLive</b> <span class="ghi">– để thấy bài ClassLive, bài Tạo slide của cô và tải tệp lên</span>
-      ${CL ? `<div class="hang"><span class="ok">✅ ${esc(CL.email || '')}</span><button class="nut nho mo" id="dxCL">Đăng xuất</button></div>`
+      ${CL ? `<div class="hang"><span class="ok">✅ ${esc(anEmail(CL.email))}</span><button class="nut nho mo" id="dxCL">Đăng xuất</button></div>`
         : `<form id="fCL" class="cot"><div class="hang"><input class="o-nhap" type="email" id="em" placeholder="Email" autocomplete="username" required style="flex:1 1 200px"><input class="o-nhap" type="password" id="mk2" placeholder="Mật khẩu ClassLive" autocomplete="current-password" required style="flex:1 1 160px"></div><div class="hang"><button class="nut nho chinh" type="submit">Đăng nhập</button></div></form><div class="loi" id="clLoi"></div>`}</div>
     <div class="hang" style="margin-top:10px"><button class="nut mo" id="dong">Đóng</button></div>`, { rong: 560 });
   const xong = () => { h.tat(); veLai(); };
