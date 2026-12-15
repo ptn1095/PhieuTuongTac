@@ -398,6 +398,10 @@
     return false;
   }
 
+  function coKhung(el, d) {
+    if (d.w) Object.assign(el.style, { width: d.w + 'px', maxWidth: 'none', minWidth: '0', flex: 'none' });
+    if (d.h) Object.assign(el.style, { height: d.h + 'px', maxHeight: 'none', minHeight: '0' });
+  }
   function moSua(i) {
     editIdx = i; lui = []; toi = []; chon = null; veNutLui();
     $('ghiChu').value = deck.slides[i].note || '';
@@ -467,8 +471,7 @@
     if (!chon || !chon.el.isConnected) { k.classList.add('hidden'); return; }
     const vr = $('suaVung').getBoundingClientRect(), r = chon.el.getBoundingClientRect();
     Object.assign(k.style, { left: r.left - vr.left - 3 + 'px', top: r.top - vr.top - 3 + 'px', width: r.width + 6 + 'px', height: r.height + 6 + 'px' });
-    const coGian = chon.k === 'ob' || /^h:/.test(chon.key);
-    k.innerHTML = `<button type="button" class="kc-keo" data-keo="move" title="Giữ chuột và kéo để dời">✥</button>` + (coGian ? (chon.k === 'ob' ? ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] : ['nw', 'ne', 'se', 'sw']).map(d => `<i class="kc-cham kc-${d}" data-keo="${d}"></i>`).join('') : '');
+    k.innerHTML = `<button type="button" class="kc-keo" data-keo="move" title="Giữ chuột và kéo để dời">✥</button>` + (true ? (!/^h:/.test(chon.key) ? ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] : ['nw', 'ne', 'se', 'sw']).map(d => `<i class="kc-cham kc-${d}" data-keo="${d}"></i>`).join('') : '');
     k.classList.remove('hidden');
   }
   // trạng thái nút (đậm/nghiêng/gạch, cỡ chữ, phông) theo chỗ đang gõ
@@ -625,7 +628,7 @@
     function batDauKeo(e, kieu, chuSauBam) {
       const s = SL(), o = obCua(chon), d0 = o ? null : JSON.parse(JSON.stringify((s.dx && s.dx[chon.key]) || {}));
       const r0 = chon.el.getBoundingClientRect();
-      keo = { x: e.clientX, y: e.clientY, kieu, o0: o && { x: o.x, y: o.y, w: o.w, h: o.h }, d0, r0, da: false, chuSauBam, tl: o ? o.w / o.h : 1 };
+      keo = { x: e.clientX, y: e.clientY, kieu, o0: o && { x: o.x, y: o.y, w: o.w, h: o.h }, d0, r0, w0: chon.el.offsetWidth, h0: chon.el.offsetHeight, da: false, chuSauBam, tl: o ? o.w / o.h : 1 };
       v.setPointerCapture(e.pointerId);
     }
     v.addEventListener('pointermove', e => {
@@ -648,6 +651,15 @@
       } else {
         const d = Object.assign({ x: 0, y: 0, k: 1 }, keo.d0);
         if (K === 'move') { d.x = Math.round((keo.d0.x || 0) + dx); d.y = Math.round((keo.d0.y || 0) + dy); }
+        else if (!/^h:/.test(chon.key)) {
+          // khung chữ / khung thẻ: đổi rộng – cao của khung, chữ tự xuống dòng và co giãn theo
+          let w = keo.w0, h = keo.h0;
+          if (K.includes('e')) w = keo.w0 + dx; if (K.includes('w')) { w = keo.w0 - dx; d.x = Math.round((keo.d0.x || 0) + dx); }
+          if (K.includes('s')) h = keo.h0 + dy; if (K.includes('n')) { h = keo.h0 - dy; d.y = Math.round((keo.d0.y || 0) + dy); }
+          if (/[ew]/.test(K)) d.w = Math.round(Math.max(40, w)); if (/[ns]/.test(K)) d.h = Math.round(Math.max(24, h));
+          coKhung(chon.el, d);
+          RD.fit($('suaVung').querySelector('.sl'));
+        }
         else { const sx = K.includes('e') ? 1 : -1, sy = K.includes('s') ? 1 : -1, them = (sx * dx + sy * dy) * sc; d.k = Math.max(.2, Math.min(4, (keo.d0.k || 1) * (keo.r0.width + them) / keo.r0.width)); d.k = Math.round(d.k * 100) / 100; }
         s.dx = s.dx || {}; s.dx[chon.key] = d;
         chon.el.style.translate = `${d.x}px ${d.y}px`; chon.el.style.scale = d.k;

@@ -326,6 +326,8 @@
       const d = s.dx && s.dx[k]; if (!d) return;
       if (d.x || d.y) el.style.translate = `${d.x || 0}px ${d.y || 0}px`;
       if (d.k && d.k !== 1) el.style.scale = d.k;
+      if (d.w) Object.assign(el.style, { width: d.w + 'px', maxWidth: 'none', minWidth: '0', flex: 'none' });
+      if (d.h) Object.assign(el.style, { height: d.h + 'px', maxHeight: 'none', minHeight: '0' });
     });
     if (s.obj && s.obj.length) { const l = document.createElement('div'); l.className = 'sl-them'; l.innerHTML = s.obj.map(o => obHTML(o, th)).join(''); sl.insertBefore(l, sl.querySelector('.pg')); }
     return t.innerHTML;
