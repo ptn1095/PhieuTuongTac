@@ -271,6 +271,77 @@
     },
   };
 
+
+  // ---------- Phần cô sửa như PowerPoint: định dạng chữ, dời / phóng hình, ẩn, hộp chữ – hình – ảnh thêm ----------
+  const CHO_TAG = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, SPAN: 1, BR: 1, DIV: 1, P: 1, SUB: 1, SUP: 1 };
+  const CHO_CSS = ['color', 'background-color', 'font-size', 'font-family', 'font-weight', 'font-style', 'text-decoration', 'text-decoration-line'];
+  // chỉ giữ thẻ định dạng chữ, bỏ mọi thứ khác (an toàn khi lưu / mở lại)
+  function sach(html) {
+    const t = document.createElement('template'); t.innerHTML = String(html || '');
+    const di = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1) { c.remove(); return; }
+        if (c.tagName === 'FONT') { const sp = document.createElement('span'); if (c.color) sp.style.color = c.color; if (c.face) sp.style.fontFamily = c.face; while (c.firstChild) sp.appendChild(c.firstChild); c.replaceWith(sp); di(sp); return; }
+        if (!CHO_TAG[c.tagName]) { di(c); c.replaceWith(...c.childNodes); return; }
+        const st = c.getAttribute('style'); [...c.attributes].forEach(a => c.removeAttribute(a.name));
+        if (st) { const tam = document.createElement('span'); tam.setAttribute('style', st); CHO_CSS.forEach(k => { const v = tam.style.getPropertyValue(k); if (v && !/url\(|expression/i.test(v)) c.style.setProperty(k, v); }); }
+        di(c);
+      });
+    };
+    di(t.content);
+    return t.innerHTML;
+  }
+  const chuTron = html => { const t = document.createElement('template'); t.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, ' '); return t.content.textContent.replace(/\s+/g, ' ').trim(); };
+  function layPath(o, path) { return path.split('.').reduce((c, k) => c == null ? c : c[k], o); }
+  const HINH = {
+    tri: '<path d="M50 3L97 97H3Z"/>', arrow: '<path d="M3 30H62V6L97 50L62 94V70H3Z"/>', star: '<path d="M50 3L62 37H97L69 58L80 94L50 72L20 94L31 58L3 37H38Z"/>',
+    heart: '<path d="M50 94C20 70 3 52 3 31C3 14 16 4 29 4C39 4 46 10 50 18C54 10 61 4 71 4C84 4 97 14 97 31C97 52 80 70 50 94Z"/>',
+    callout: '<path d="M8 4H92Q97 4 97 9V64Q97 69 92 69H42L22 95L26 69H8Q3 69 3 64V9Q3 4 8 4Z"/>',
+  };
+  function obHTML(o, th) {
+    const nen = o.nen || 'transparent', vien = o.vien && o.vienW ? o.vien : '', vw = o.vienW || 0;
+    let st = `left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;`;
+    if (o.xoay) st += `rotate:${o.xoay}deg;`;
+    let ve = '';
+    if (o.k === 'anh') return `<div class="ob ob-anh" data-ob="${esc(o.id)}" style="${st}"><img data-x="img" src="${esc(o.src)}" alt="" style="width:100%;height:100%;object-fit:${o.cat ? 'cover' : 'contain'}${o.bo ? ';border-radius:' + o.bo + 'px' : ''}"></div>`;
+    if (HINH[o.hinh]) ve = `<svg class="ob-ve" data-x="img" viewBox="0 0 100 100" preserveAspectRatio="none" width="${o.w}" height="${o.h}"><g fill="${esc(nen)}" stroke="${esc(vien || 'none')}" stroke-width="${vw ? vw * 100 / Math.min(o.w, o.h) : 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round">${HINH[o.hinh]}</g></svg>`;
+    else st += `background:${nen};` + (vien ? `border:${vw}px solid ${vien};` : '') + (o.hinh === 'round' ? 'border-radius:22px;' : o.hinh === 'ellipse' ? 'border-radius:50%;' : '');
+    st += `justify-content:${o.va === 'top' ? 'flex-start' : o.va === 'bottom' ? 'flex-end' : 'center'};`;
+    const chu = `<div class="ob-chu" data-x="text" data-obchu="1" style="text-align:${o.al || 'center'};font-size:${o.co || 32}px;color:${esc(o.mau || th.c.tx)};${o.ff ? 'font-family:' + esc(o.ff) + ';' : ''}">${sach(o.html || '')}</div>`;
+    return `<div class="ob ob-hop${HINH[o.hinh] ? ' ob-svg' : ''}" data-ob="${esc(o.id)}"${!HINH[o.hinh] && (o.nen || vien) ? ' data-x="box"' : ''} style="${st}">${ve}${chu}</div>`;
+  }
+  function apSua(html, s, th) {
+    if (!(s.st || s.html || s.dx || s.an || (s.obj && s.obj.length))) return html;
+    const t = document.createElement('template'); t.innerHTML = html;
+    const sl = t.content.firstElementChild;
+    if (s.html || s.st) sl.querySelectorAll('[data-ed]').forEach(el => {
+      const p = el.dataset.ed, h = s.html && s.html[p], v = layPath(s, p);
+      if (h && chuTron(h) === String(v == null ? '' : v).replace(/\s+/g, ' ').trim()) el.innerHTML = sach(h);
+      const st = s.st && s.st[p]; if (st && st.al) { el.style.textAlign = st.al; el.classList.add('can-' + st.al); }
+    });
+    // dời / phóng / ẩn từng phần có sẵn
+    if (s.dx || s.an) khoaPhan(sl).forEach(([k, el]) => {
+      if (s.an && s.an.includes(k)) { el.style.display = 'none'; return; }
+      const d = s.dx && s.dx[k]; if (!d) return;
+      if (d.x || d.y) el.style.translate = `${d.x || 0}px ${d.y || 0}px`;
+      if (d.k && d.k !== 1) el.style.scale = d.k;
+    });
+    if (s.obj && s.obj.length) { const l = document.createElement('div'); l.className = 'sl-them'; l.innerHTML = s.obj.map(o => obHTML(o, th)).join(''); sl.insertBefore(l, sl.querySelector('.pg')); }
+    return t.innerHTML;
+  }
+  // các phần dời được: khung chứa chữ (thẻ, bước…), dòng chữ, hình minh hoạ
+  function khoaPhan(sl) {
+    const out = [], co = new Set(), inn = sl.querySelector('.sl-in') || sl;
+    inn.querySelectorAll('[data-ed]').forEach(el => {
+      const box = el.closest('[data-x="box"]'), dich = box && inn.contains(box) && box.querySelectorAll('[data-ed]').length <= 2 ? box : el;
+      if (co.has(dich)) return; co.add(dich); out.push([dich === el ? el.dataset.ed : 'k:' + el.dataset.ed, dich]);
+    });
+    let n = 0;
+    inn.querySelectorAll('[data-x="img"]').forEach(el => { if (el.parentElement.closest('[data-x]') || el.closest('[data-x="box"]')) return; out.push(['h:' + (n++), el]); });
+    return out;
+  }
+
   function slideHTML(s, theme, i, ctx) {
     const kind = s.type === 'cover' || s.type === 'end' ? 'cover' : s.type === 'section' ? 'section' : 'content';
     const deco = theme.decor(kind, W, H, (i + 1) * 7);
@@ -280,7 +351,7 @@
     const body = fn(s, theme, ctx, i);
     const k = theme.k;
     const cls = ['sl', 'th-' + theme.id, 't-' + s.type, 'tt-' + theme.b.tieuDe, 'al-' + theme.b.canh, k.tay || theme.rough > 1 ? 'tay' : '', k.cat ? 'cat' : '', k.doi ? 'doi' : '', k.bang ? 'bangdinh' : '', theme.hoa ? 'hoa' : '', /^#[0-2]/.test(theme.c.bg) ? 'toi' : ''].filter(Boolean).join(' ');
-    return `<section class="${cls}" data-i="${i}" style="${THEMES().cssVars(theme)}"><svg class="decor" data-x="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" id="${id}">${deco}</svg>${theme.extra ? theme.extra(kind, s, i) : ''}${roughWrap}<div class="sl-in">${body}</div>${s.type !== 'cover' && s.type !== 'end' ? `<div class="pg" data-x="text">${i + 1}</div>` : ''}</section>`;
+    return apSua(`<section class="${cls}" data-i="${i}" style="${THEMES().cssVars(theme)}"><svg class="decor" data-x="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" id="${id}">${deco}</svg>${theme.extra ? theme.extra(kind, s, i) : ''}${roughWrap}<div class="sl-in">${body}</div>${s.type !== 'cover' && s.type !== 'end' ? `<div class="pg" data-x="text">${i + 1}</div>` : ''}</section>`, s, theme);
   }
 
   // co chữ cho vừa khung
@@ -297,5 +368,5 @@
       while (box.scrollHeight > box.clientHeight + 2 && k > .55 && guard++ < 20) { k *= .93; box.style.fontSize = (k * 100).toFixed(0) + '%'; }
     });
   }
-  window.TS_RENDER = { slideHTML, fit, chartSVG, illus, insight, W, H, esc };
+  window.TS_RENDER = { slideHTML, fit, chartSVG, illus, insight, W, H, esc, sach, chuTron, khoaPhan, HINH };
 })();
