@@ -401,6 +401,7 @@
   function coKhung(el, d) {
     if (d.w) Object.assign(el.style, { width: d.w + 'px', maxWidth: 'none', minWidth: '0', flex: 'none' });
     if (d.h) Object.assign(el.style, { height: d.h + 'px', maxHeight: 'none', minHeight: '0' });
+    if (d.w || d.h) el.querySelectorAll('[data-fit]').forEach(f => { if (f !== el) f.style.maxHeight = 'none'; });
   }
   function moSua(i) {
     editIdx = i; lui = []; toi = []; chon = null; veNutLui();
@@ -501,6 +502,7 @@
     if (caO || sel.isCollapsed || !x.contains(sel.anchorNode)) { const r = document.createRange(); r.selectNodeContents(x); sel.removeAllRanges(); sel.addRange(r); caO = true; }
     if (!daChup) { daChup = true; chup(); }
     fn(x);
+    if (x.dataset.ed) { x.style.maxHeight = 'none'; x.style.overflow = 'visible'; }
     luuChu(x, false);
     if (caO) { x.blur(); } else veTrangThai();
     veKhung();

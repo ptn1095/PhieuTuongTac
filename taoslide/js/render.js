@@ -317,7 +317,7 @@
     const sl = t.content.firstElementChild;
     if (s.html || s.st) sl.querySelectorAll('[data-ed]').forEach(el => {
       const p = el.dataset.ed, h = s.html && s.html[p], v = layPath(s, p);
-      if (h && chuTron(h) === String(v == null ? '' : v).replace(/\s+/g, ' ').trim()) el.innerHTML = sach(h);
+      if (h && chuTron(h) === String(v == null ? '' : v).replace(/\s+/g, ' ').trim()) { el.innerHTML = sach(h); el.style.maxHeight = 'none'; el.style.overflow = 'visible'; }
       const st = s.st && s.st[p]; if (st && st.al) { el.style.textAlign = st.al; el.classList.add('can-' + st.al); }
     });
     // dời / phóng / ẩn từng phần có sẵn
@@ -328,6 +328,7 @@
       if (d.k && d.k !== 1) el.style.scale = d.k;
       if (d.w) Object.assign(el.style, { width: d.w + 'px', maxWidth: 'none', minWidth: '0', flex: 'none' });
       if (d.h) Object.assign(el.style, { height: d.h + 'px', maxHeight: 'none', minHeight: '0' });
+      if (d.w || d.h) el.querySelectorAll('[data-fit]').forEach(f => { if (f !== el) f.style.maxHeight = 'none'; });
     });
     if (s.obj && s.obj.length) { const l = document.createElement('div'); l.className = 'sl-them'; l.innerHTML = s.obj.map(o => obHTML(o, th)).join(''); sl.insertBefore(l, sl.querySelector('.pg')); }
     return t.innerHTML;
@@ -337,6 +338,7 @@
     const out = [], co = new Set(), inn = sl.querySelector('.sl-in') || sl;
     inn.querySelectorAll('[data-ed]').forEach(el => {
       const box = el.closest('[data-x="box"]'), dich = box && inn.contains(box) && box.querySelectorAll('[data-ed]').length <= 2 ? box : el;
+      if (dich !== el) out.push([el.dataset.ed, el]); // ô chữ bên trong thẻ: chỉnh khung riêng
       if (co.has(dich)) return; co.add(dich); out.push([dich === el ? el.dataset.ed : 'k:' + el.dataset.ed, dich]);
     });
     let n = 0;
