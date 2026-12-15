@@ -220,7 +220,7 @@
         try {
           const r = await fetch(SP.urlFile(CFG, b.path)); if (!r.ok) throw new Error(r.status);
           const du = new Uint8Array(await r.arrayBuffer());
-          them(ten(thuMuc(b) + sach(tenHien(b) + (b._lan > 1 ? ' - lan ' + b._lan : '')) + '.' + b.path.split('.').pop().toLowerCase()), du);
+          them(ten(thuMuc(b) + sach(tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')) + '.' + b.path.split('.').pop().toLowerCase()), du);
         } catch (e) { loi++; }
       }
       if (canva.length) {
