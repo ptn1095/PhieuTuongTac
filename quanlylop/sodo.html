@@ -180,6 +180,11 @@ body.nhung header,body.nhung #btnNow,body.nhung #today,body.nhung #selLop,body.n
         <div data-p="list">
           <div class="hint" id="listHint"></div>
           <div class="list" id="list"></div>
+          <div id="themBox" class="bar" style="margin-top:8px;gap:6px">
+            <input type="text" id="themTen" placeholder="Họ tên học sinh mới" style="flex:1;min-width:0">
+            <button class="btn g" id="btnThem">＋ Thêm</button>
+          </div>
+          <div id="daXoa" class="today" style="margin-top:6px"></div>
         </div>
         <div data-p="paste" hidden>
           <div class="hint">Chép cột họ tên từ Excel, Word hay Zalo rồi dán vào đây, mỗi dòng một em.</div>
@@ -310,7 +315,27 @@ function layout(room) { return Object.assign({ broken: [], side: 0, sideAt: 'lef
 const NHUNG = /[?&]nhung=1/.test(location.search);   // mở bên trong Khu vườn lớp học
 const lopVuon = () => (window.DSLop ? DSLop.cacLop() : []);
 function tuVuon(lop) { const k = s => String(s).replace(/\s+/g, '').toLowerCase(); const l = lopVuon().find(x => k(x.ten) === k(lop)); return l && l.tenHS.length ? uniq(l.tenHS) : null; }
-function dsOf(lop) { return tuVuon(lop) || get('ds|' + lop) || []; }
+function goc(lop) { return tuVuon(lop) || get('ds|' + lop) || []; }
+// Cô tự thêm / xoá học sinh trong lớp (chỉ cho sơ đồ, không đổi file Excel): chinh|lớp = {them:[…], bo:[…]}
+function chinh(lop) { const c = get('chinh|' + lop) || {}; return { them: c.them || [], bo: c.bo || [] }; }
+function dsOf(lop) { const c = chinh(lop), a = goc(lop).filter(n => !c.bo.includes(n)); c.them.forEach(n => { if (!a.includes(n)) a.push(n); }); return a; }
+function boChoNgoi(lop, n) {
+  ROOMS.forEach(R => { const k = 'sodo|' + R.id + '|' + lop, c = get(k); if (!c || !c.seats) return;
+    Object.keys(c.seats).forEach(no => { c.seats[no] = c.seats[no].filter(x => x !== n); if (!c.seats[no].length) delete c.seats[no]; }); put(k, c); });
+}
+function themHS(ten) {
+  ten = cleanName(ten); if (!LOP) return toast('Chọn lớp trước.'); if (!ten) return;
+  const c = chinh(LOP);
+  if (c.bo.includes(ten)) c.bo = c.bo.filter(x => x !== ten);
+  else if (dsOf(LOP).includes(ten)) return toast(ten + ' đã có trong lớp.');
+  else c.them.push(ten);
+  put('chinh|' + LOP, c); render(); toast('Đã thêm ' + ten + ' vào lớp ' + LOP + '.', true);
+}
+function xoaHS(ten) {
+  const c = chinh(LOP);
+  if (c.them.includes(ten)) c.them = c.them.filter(x => x !== ten); else c.bo.push(ten);
+  put('chinh|' + LOP, c); boChoNgoi(LOP, ten); SEL = null; render(); toast('Đã xoá ' + ten + ' khỏi lớp ' + LOP + '.', true);
+}
 function chart() {
   const c = get('sodo|' + ROOM + '|' + LOP) || {};
   return { seats: c.seats || {}, fixed: c.fixed || [], notes: c.notes || {}, apart: c.apart || [],
@@ -373,10 +398,13 @@ function renderList() {
   if (vuon) showTab('list');
   $('listHint').innerHTML = !LOP ? 'Chọn lớp ở trên trước.' : !ds.length
     ? (lopVuon().length ? 'Lớp này không có trong danh sách của Khu vườn lớp học. Cô dán danh sách hoặc tải file Excel.' : 'Máy này chưa mở file Excel danh sách. Cô mở <a href="./" target="_top">🌷 Khu vườn lớp học</a> và chọn file, hoặc dán / tải Excel ở đây.')
-    : (vuon ? 'Danh sách lấy từ Khu vườn lớp học. ' : '') + (free ? `<b style="color:var(--orange-d)">${free} em chưa có chỗ</b> (viền cam). Kéo tên vào máy, hoặc bấm tên rồi bấm máy.` : 'Em nào cũng đã có chỗ.');
+    : (vuon ? 'Danh sách lấy từ Khu vườn lớp học; cô thêm / xoá em ở đây chỉ đổi trong sơ đồ. ' : '') + (free ? `<b style="color:var(--orange-d)">${free} em chưa có chỗ</b> (viền cam). Kéo tên vào máy, hoặc bấm tên rồi bấm máy.` : 'Em nào cũng đã có chỗ.');
   $('list').innerHTML = ds.map(n => `<div class="hs ${seatOf[n] ? '' : 'free'} ${SEL && SEL.t === 'hs' && SEL.name === n ? 'sel' : ''}" draggable="true" data-hs="${esc(n)}">
     ${c.fixed.includes(n) ? '📌' : ''}${esc(n)}<span class="no">${seatOf[n] ? 'máy ' + seatOf[n] : ''}</span>
-    ${vuon ? '' : `<button class="x" title="Xoá em này khỏi danh sách" data-del="${esc(n)}">×</button>`}</div>`).join('');
+    <button class="x" title="Xoá em này khỏi lớp" data-del="${esc(n)}">×</button></div>`).join('');
+  const ch = LOP ? chinh(LOP) : { them: [], bo: [] };
+  $('themBox').hidden = !LOP;
+  $('daXoa').innerHTML = ch.bo.length ? '<span class="hint">Đã xoá:</span> ' + ch.bo.map(n => `<button class="chip" data-khoiphuc="${esc(n)}" title="Thêm lại vào lớp">↩ ${esc(n)}</button>`).join(' ') : '';
   const opts = '<option value="">—</option>' + ds.map(n => `<option>${esc(n)}</option>`).join('');
   $('ap1').innerHTML = opts; $('ap2').innerHTML = opts;
 }
@@ -642,9 +670,12 @@ function bind() {
     } catch (err) { $('xlsMsg').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
     e.target.value = '';
   };
+  $('btnThem').onclick = () => { themHS($('themTen').value); $('themTen').value = ''; $('themTen').focus(); };
+  $('themTen').onkeydown = e => { if (e.key === 'Enter') $('btnThem').click(); };
+  $('daXoa').onclick = e => { const b = e.target.closest('[data-khoiphuc]'); b && themHS(b.dataset.khoiphuc); };
   $('list').onclick = e => {
     const d = e.target.closest('[data-del]');
-    if (d) { const n = d.dataset.del; if (!confirm('Xoá ' + n + ' khỏi danh sách lớp ' + LOP + '?')) return; setDs(dsOf(LOP).filter(x => x !== n)); return; }
+    if (d) { const n = d.dataset.del; if (!confirm('Xoá ' + n + ' khỏi lớp ' + LOP + '?')) return; xoaHS(n); return; }
     const h = e.target.closest('[data-hs]'); if (!h) return;
     const n = h.dataset.hs, c = chart();
     if (SEL && SEL.t === 'seat') { placeName(c, n, SEL.no); SEL = null; saveChart(c); render(); return; }
