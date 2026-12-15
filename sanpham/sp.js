@@ -117,7 +117,7 @@
       return;
     }
     $('ds').innerHTML = a.map(b => {
-      const l = LB(b), url = b.path ? SP.urlFile(CFG, b.path) : '', tenF = (tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')).replace(/[\\/:*?"<>|]/g, '');
+      const l = LB(b), url = b.path ? SP.urlFile(CFG, b.path) : '', tenF = b.path ? tenTep(b).replace(/\.[^.]+$/, '') : '';
       const duoi = b.path ? b.path.split('.').pop() : '', tai = url ? `<a class="nut phu" href="${esc(url + '?download=' + encodeURIComponent(tenF + '.' + duoi))}" download="${esc(tenF)}.${duoi}" title="Tải file về máy">⬇ Tải về</a>` : '';
       const mo = loaiCua(b) === 'scratch' ? `<a class="nut tim" href="https://turbowarp.org/?project_url=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>`
         : loaiCua(b) === 'canva' ? `<a class="nut tim" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" title="Mở bài trên Canva">🎨 Mở Canva</a>`
@@ -196,12 +196,14 @@
   }
   const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-  const sach = t => String(t || '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Bai';
+  const sach = t => String(t || '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 150) || 'Bai';
+  // tên file khi tải về (mọi loại file): Lớp Tên học sinh Tên bài.đuôi
+  const tenTep = b => sach(b.lop + ' ' + tenHien(b) + (tenGiao(b.bai_id) ? ' ' + tenGiao(b.bai_id) : '') + (b._lan > 1 ? ' lan ' + b._lan : '')) + '.' + b.path.split('.').pop().toLowerCase();
   async function taiZip(ds, tenZip) {
     ds = ds.filter(b => b.path || b.link);
     if (!ds.length) return bao('Không có file nào để tải.');
     const tep = ds.filter(b => b.path), canva = ds.filter(b => !b.path && b.link);
-    if (tep.length === 1 && !canva.length) { const b = tep[0], d = b.path.split('.').pop(), t = sach(tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')) + '.' + d;
+    if (tep.length === 1 && !canva.length) { const b = tep[0], t = tenTep(b);
       const a = document.createElement('a'); a.href = SP.urlFile(CFG, b.path) + '?download=' + encodeURIComponent(t); a.download = t; a.click(); return; }
     const tong = tep.reduce((n, b) => n + (b.kb || 0), 0);
     if (tong > 1900 * 1024) return bao('Các file nặng quá (' + Math.round(tong / 1024) + ' MB). Cô chọn từng lớp hoặc từng bài rồi tải nhé.', 7000);
@@ -221,7 +223,7 @@
         try {
           const r = await fetch(SP.urlFile(CFG, b.path)); if (!r.ok) throw new Error(r.status);
           const du = new Uint8Array(await r.arrayBuffer());
-          them(ten(thuMuc(b) + sach(tenHien(b) + ' - ' + b.lop + (b._lan > 1 ? ' - lan ' + b._lan : '')) + '.' + b.path.split('.').pop().toLowerCase()), du);
+          them(ten(thuMuc(b) + tenTep(b)), du);
         } catch (e) { loi++; }
       }
       if (canva.length) {
