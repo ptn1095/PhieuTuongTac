@@ -282,7 +282,7 @@
   }
 
   /* ---------------- 2. Danh sách lớp + nhóm (Đội tuyển) ---------------- */
-  let khoiDangChon = '', lopDangChon = '', xepTheoTen = false;
+  let khoiDangChon = '', lopDangChon = '', xepTheoTen = false, xemSoDo = false;
   function nutKhoi(hop, dangChon, coTatCa) {
     const laLopTab = hop.id === 'khoiLop';
     hop.innerHTML = (coTatCa ? `<button data-k="" class="${dangChon === '' ? 'on' : ''}">Tất cả</button>` : '') +
@@ -326,6 +326,7 @@
     return `<div class="cacnut">
         <a class="nut nut-hong nho" href="${ngauNhien(ten, 'goi')}" target="_blank" rel="noopener">🎯 Gọi ngẫu nhiên</a>
         <a class="nut nut-xanh nho" href="${ngauNhien(ten, 'nhom')}" target="_blank" rel="noopener">🧺 Chia nhóm</a>
+        <button class="nut nut-hong nho" id="nutSoDo">${xemSoDo ? '📋 Xem danh sách' : '🪑 Sơ đồ chỗ ngồi'}</button>
         <button class="nut nut-vang nho" id="nutSao" data-sao="${esc(sao)}">${lopCuaToi.has(sao) ? '⭐ Bỏ khỏi lớp của tôi' : '☆ Lớp của tôi'}</button>
         <button class="nut nut-trang nho" id="nutXep">${xepTheoTen ? '🔢 Theo thứ tự' : '🔤 Xếp theo tên'}</button>
         <button class="nut nut-trang nho" id="nutChep">📋 Sao chép tên</button>
@@ -336,6 +337,7 @@
   function ganNutChung(ten, hs) {
     $('#nutSao').onclick = (e) => { const s = e.currentTarget.dataset.sao; lopCuaToi.has(s) ? lopCuaToi.delete(s) : lopCuaToi.add(s); luuCuaToi(); veLop(); };
     $('#nutXep').onclick = () => { xepTheoTen = !xepTheoTen; veMotLop(); };
+    $('#nutSoDo').onclick = () => { xemSoDo = !xemSoDo; veMotLop(); };
     $('#nutChep').onclick = () => chep(hs.map((h) => h.ten).join('\n'), `Đã sao chép ${hs.length} tên`);
     $('#nutIn').onclick = () => window.print();
     $('#nutTai').onclick = () => {
@@ -361,6 +363,16 @@
       <table class="bang"><thead><tr><th>STT</th><th>Họ và tên</th><th class="an-dt">Mã HS</th><th>Ngày sinh</th><th>Giới tính</th></tr></thead><tbody>
       ${hs.map((h, i) => dongHS(h, i, false)).join('')}</tbody></table>`;
     ganNutChung(l.ten, hs);
+    hienSoDo(l.ten);
+  }
+  /* Sơ đồ chỗ ngồi phòng máy (sodo.html) hiện ngay dưới lớp đang chọn, dùng danh sách của lớp đó */
+  function hienSoDo(ten) {
+    const hop = $('#inLop'); if (!xemSoDo) return;
+    $$('.bang, .themhs', hop).forEach((x) => x.remove());
+    const k = document.createElement('iframe');
+    k.className = 'khungsodo'; k.title = 'Sơ đồ chỗ ngồi lớp ' + ten;
+    k.src = 'sodo.html?nhung=1&lop=' + encodeURIComponent(ten);
+    hop.appendChild(k);
   }
   function veMotNhom(i) {
     const n = NHOM[i]; const hop = $('#inLop');
@@ -393,6 +405,7 @@
       gy.innerHTML = kq.map((h) => `<button data-ma="${esc(h.ma)}">＋ <b>${esc(h.ten)}</b> <small>${esc(h.lop)}${h.ns ? ' · ' + nsStr(h.ns) : ''}</small></button>`).join('') || '<span class="goiy">Không thấy học sinh nào.</span>';
     };
     gy.onclick = (e) => { const b = e.target.closest('button[data-ma]'); if (!b) return; n.ma.push(b.dataset.ma); luuNhom(); const giu = o.value; veLop(); const o2 = $('#timThem'); o2.value = giu; o2.focus(); o2.oninput(); bao('Đã thêm vào ' + n.ten); };
+    hienSoDo(n.ten);
   }
 
   /* ---------------- 3. Danh bạ GV ---------------- */

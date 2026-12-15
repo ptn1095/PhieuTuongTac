@@ -325,3 +325,7 @@ button.thesn:hover .banhnho{transform:scale(1.25) rotate(-10deg)}
 @media (prefers-reduced-motion:reduce){.hb span,.tenchuc,.banh3d,.bong-bay span{animation:none}}
 
 .chonkhoi button.taomoi{background:linear-gradient(180deg,#FFB0CD,#FF7FAE);color:#fff;box-shadow:0 4px 0 var(--hong-d);margin-left:auto}
+
+/* Sơ đồ chỗ ngồi phòng máy (khung sodo.html) */
+.khungsodo{display:block;width:100%;min-height:700px;border:0;border-radius:18px;margin-top:12px;background:transparent}
+@media print{.khungsodo{display:none}}
