@@ -684,5 +684,8 @@ document.getElementById('go').onclick = begin;
 go(0, true);
 setTimeout(guiLai, 4000);
 </script>
+<script>/* chữ đáp án dài (công thức…) tự co cho vừa ô, không tràn ra ngoài khung đố vui */
+(function(){function fit(){document.querySelectorAll('.opt>span:last-child').forEach(function(s){s.style.fontSize='';s.style.overflowWrap='normal';var f=parseFloat(getComputedStyle(s).fontSize),n=0;while(s.scrollWidth>s.clientWidth+1&&f>24&&n++<30){f-=1;s.style.fontSize=f+'px';}s.style.overflowWrap='';});}
+fit();addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
 </body>
 </html>

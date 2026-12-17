@@ -58,7 +58,8 @@ code{font-family:Inter,sans-serif;background:#EDE7FF;color:#5A189A;border-radius
 .qbadge{position:absolute;right:44px;top:30px;width:140px;height:140px;border-radius:50%;border:9px solid #fff;color:#fff;font-weight:900;font-size:96px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(20,20,50,.25);animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .qtext{position:absolute;left:60px;right:210px;top:150px;font-weight:900;font-size:50px;line-height:1.22}
-.opts{position:absolute;left:56px;right:56px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.opts{position:absolute;left:56px;right:56px;top:330px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.opt>span:last-child{min-width:0;overflow-wrap:anywhere}
 .opt{display:flex;align-items:center;gap:22px;min-height:126px;background:#fff;border:7px solid #CBD5E1;border-radius:34px;padding:12px 26px;font-weight:800;font-size:38px;line-height:1.18;box-shadow:0 10px 0 #CBD5E1;cursor:pointer;transition:transform .12s,box-shadow .12s,background .2s,border-color .2s}
 .cur .opt:hover{transform:translateY(-4px);box-shadow:0 14px 0 #CBD5E1}
 .opt:active{transform:translateY(6px)!important;box-shadow:0 4px 0 #CBD5E1!important}
@@ -815,5 +816,8 @@ document.getElementById('go').onclick = begin;
 go(0, true);
 setTimeout(guiLai, 4000);
 </script>
+<script>/* chữ đáp án dài (công thức…) tự co cho vừa ô, không tràn ra ngoài khung đố vui */
+(function(){function fit(){document.querySelectorAll('.opt>span:last-child').forEach(function(s){s.style.fontSize='';s.style.overflowWrap='normal';var f=parseFloat(getComputedStyle(s).fontSize),n=0;while(s.scrollWidth>s.clientWidth+1&&f>24&&n++<30){f-=1;s.style.fontSize=f+'px';}s.style.overflowWrap='';});}
+fit();addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
 </body>
 </html>
