@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#101828">
-<title>Chơi bài Scratch – Cô Thùy Tin</title>
+<title>Thư viện Scratch Cô Thuỳ</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
 </style>
 </head>
 <body>
-<header class="dau" id="dau"><h1>🎮 Bài Scratch của cô</h1><p>Bấm vào bài để chơi. Bấm lá cờ xanh 🏁 để bắt đầu.</p></header>
+<header class="dau" id="dau"><h1>🎮 THƯ VIỆN SCRATCH CÔ THUỲ</h1><p>Bấm vào bài để chơi. Bấm lá cờ xanh 🏁 để bắt đầu.</p></header>
 <div class="ds" id="ds"></div>
 <div class="bao hidden" id="bao"></div>
 <div class="choi-khung hidden" id="choi">
@@ -71,13 +71,13 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
     $('ds').innerHTML = DS.map((x, i) => `<button type="button" class="the" data-i="${i}"><div class="ic">🐱</div><div><b>${esc(x.ten)}</b>${x.mota ? `<small>${esc(x.mota)}</small>` : ''}</div><span class="choi" aria-hidden="true">▶</span></button>`).join('');
   }
   function choi(x, coDS) {
-    $('ten').textContent = x.ten; document.title = x.ten + ' – Cô Thùy Tin';
+    $('ten').textContent = x.ten; document.title = x.ten + ' – Thư viện Scratch Cô Thuỳ';
     $('ve').classList.toggle('hidden', !coDS);
     $('khung').src = 'https://turbowarp.org/embed?project_url=' + encodeURIComponent(x.url) + '&project_title=' + encodeURIComponent(x.ten) + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
     $('choi').classList.remove('hidden'); document.body.style.overflow = 'hidden';
     $('toanMH').focus();
   }
-  function dong() { $('khung').src = 'about:blank'; $('choi').classList.add('hidden'); document.body.style.overflow = ''; document.title = 'Chơi bài Scratch – Cô Thùy Tin'; history.replaceState(null, '', '?d=' + encodeURIComponent(D)); }
+  function dong() { $('khung').src = 'about:blank'; $('choi').classList.add('hidden'); document.body.style.overflow = ''; document.title = 'Thư viện Scratch Cô Thuỳ'; history.replaceState(null, '', '?d=' + encodeURIComponent(D)); }
   $('ds').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const x = DS[+b.dataset.i]; history.replaceState(null, '', '?d=' + encodeURIComponent(D) + '&b=' + encodeURIComponent(x.k)); choi(x, true); };
   $('ve').onclick = dong;
   $('toanMH').onclick = () => { const k = $('choi'); (k.requestFullscreen || k.webkitRequestFullscreen || (() => {})).call(k); };
