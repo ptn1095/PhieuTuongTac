@@ -11,7 +11,7 @@
   let CH = docLocal(), CLAUDE = [], USER = null, TMC = localStorage.getItem('daoscratch_tm') || '', keo = null, luuT;
 
   function docLocal() { try { return chuan(JSON.parse(localStorage.getItem(LK))); } catch (e) { return chuan(null); } }
-  function chuan(c) { c = c && typeof c === 'object' ? c : {}; return { sua: c.sua || 0, thuMuc: c.thuMuc || [], tep: c.tep || [], claude: c.claude || {} }; }
+  function chuan(c) { c = c && typeof c === 'object' ? c : {}; return { sua: c.sua || 0, thuMuc: c.thuMuc || [], tep: c.tep || [], claude: c.claude || {}, hsId: c.hsId || '' }; }
   function bao(t, ms) { const b = $('bao'); b.textContent = t; b.classList.remove('hidden'); clearTimeout(bao.t); bao.t = setTimeout(() => b.classList.add('hidden'), ms || 3500); }
   function dangLam(t) { $('dangLamChu').textContent = t || ''; $('dangLam').classList.toggle('hidden', !t); }
 
@@ -20,7 +20,44 @@
     CH.sua = Date.now(); localStorage.setItem(LK, JSON.stringify(CH));
     clearTimeout(luuT);
     const go = () => USER && KHO.luuCauHinh('daoscratch', CH).catch(e => bao('Chưa lưu được lên mạng: ' + e.message, 6000));
+    dongBoHS();
     if (ngay) return go(); luuT = setTimeout(go, 400);
+  }
+  // ---------- mục 👀 Cho học sinh xem: danh sách công khai (học sinh mở link không cần đăng nhập) ----------
+  let hsDaGhi = null, hsT;
+  const dsHS = () => tatCa().filter(x => x.hs).map(x => ({ k: x.id, ten: x.ten, url: x.url, mota: x.mota || '' }));
+  function dongBoHS() {
+    clearTimeout(hsT);
+    hsT = setTimeout(async () => {
+      if (!USER) return;
+      const ds = dsHS(), j = JSON.stringify(ds);
+      if (j === hsDaGhi || (!CH.hsId && !ds.length)) return;
+      try {
+        const id = await KHO.ghiCongKhai('daoscratch-hs', '👀 Đảo Scratch – bài cho học sinh xem (máy tự dùng, cô đừng xoá)', { ds, sua: Date.now() });
+        hsDaGhi = j; if (id && id !== CH.hsId) { CH.hsId = id; luu(); }
+      } catch (e) { bao('Chưa cập nhật được mục Cho học sinh xem: ' + e.message, 6000); }
+    }, 600);
+  }
+  async function idHS() {
+    if (CH.hsId) return CH.hsId;
+    dangLam('Đang tạo link…');
+    try { CH.hsId = await KHO.ghiCongKhai('daoscratch-hs', '👀 Đảo Scratch – bài cho học sinh xem (máy tự dùng, cô đừng xoá)', { ds: dsHS(), sua: Date.now() }); hsDaGhi = JSON.stringify(dsHS()); luu(); }
+    catch (e) { bao('Chưa tạo được link: ' + e.message, 6000); }
+    dangLam(''); return CH.hsId;
+  }
+  const linkHS = (id, k) => new URL('hocsinh/', location.href).href + '?d=' + encodeURIComponent(id) + (k ? '&b=' + encodeURIComponent(k) : '');
+  async function chepLinkHS(x) {
+    if (!can()) return;
+    const id = await idHS(); if (!id) return;
+    const link = linkHS(id, x && x.id);
+    try { await navigator.clipboard.writeText(link); bao(x ? 'Đã chép link “' + x.ten + '” cho học sinh. Học sinh mở ra là bài hiện to, chỉ chơi, không xem khối lệnh, không tải về.' : 'Đã chép link mục Cho học sinh xem. Học sinh mở ra thấy các bài cô đã tích, bấm bài nào là bài đó hiện to để chơi.', 7000); }
+    catch (e) { prompt('Cô chép link này gửi học sinh:', link); }
+  }
+  function tichHS(id, bat) {
+    const x = timX(id); if (!x || !can()) return;
+    if (x.cl) CH.claude[x.file] = { ...(CH.claude[x.file] || {}), hs: bat ? 1 : 0 };
+    else CH.tep.find(t => t.id === x.id).hs = bat ? 1 : 0;
+    luu(); ve(); bao(bat ? '👀 Đã thêm “' + x.ten + '” vào mục Cho học sinh xem.' : 'Đã bỏ “' + x.ten + '” khỏi mục Cho học sinh xem.');
   }
   async function taiMang() {
     if (!USER) return;
@@ -33,8 +70,8 @@
 
   // ---------- danh sách gộp (file cô + file Claude làm) ----------
   function tatCa() {
-    const a = CH.tep.map(t => ({ ...t, cl: false }));
-    CLAUDE.forEach(c => { const x = CH.claude[c.file] || {}; if (!x.an) a.push({ id: 'cl:' + c.file, file: c.file, ten: x.ten || c.ten, mota: c.mota || '', kb: c.kb, ngay: c.ngay, nhom: c.thumuc || '', tm: x.tm || '', url: new URL('claude/' + c.file, location.href).href, cl: true }); });
+    const a = CH.tep.map(t => ({ ...t, hs: !!t.hs, cl: false }));
+    CLAUDE.forEach(c => { const x = CH.claude[c.file] || {}; if (!x.an) a.push({ id: 'cl:' + c.file, file: c.file, ten: x.ten || c.ten, mota: c.mota || '', kb: c.kb, ngay: c.ngay, nhom: c.thumuc || '', tm: x.tm || '', url: new URL('claude/' + c.file, location.href).href, hs: !!x.hs, cl: true }); });
     return a;
   }
   const tenTM = id => (CH.thuMuc.find(f => f.id === id) || {}).ten;
@@ -55,12 +92,13 @@
 
   function veThuMuc() {
     const a = tatCa(), dem = f => a.filter(f).length;
-    if (TMC && !['chua', 'claude'].includes(TMC) && !laTK(TMC) && !tenTM(TMC)) TMC = '';
+    if (TMC && !['chua', 'claude', 'hs'].includes(TMC) && !laTK(TMC) && !tenTM(TMC)) TMC = '';
     const chip = (id, nhan, n, cls) => `<button type="button" class="tm ${cls || ''}${TMC === id ? ' chon' : ''}" data-tm="${id}">${nhan}<i>${n}</i></button>`;
     const f = tenTM(TMC);
     $('thuMuc').innerHTML = chip('', '🏝️ Tất cả', a.length) + chip('chua', '📄 Chưa xếp', dem(x => !x.cl && (!x.tm || !tenTM(x.tm))))
       + CH.thuMuc.map(t => chip(t.id, '📁 ' + esc(t.ten), dem(x => x.tm === t.id))).join('')
       + `<button type="button" class="tm moi" data-moi="1">＋ Thư mục mới</button>`
+      + (USER ? chip('hs', '👀 Cho học sinh xem', dem(x => x.hs), 'hs') : '')
       + (CLAUDE.length ? `<button type="button" class="tm claude${TMC === 'claude' || laTK(TMC) ? ' chon' : ''}" data-xem="claude">📚 Tham khảo<i>${dem(x => x.cl)}</i></button>` : '')
       + (TMC === 'claude' || laTK(TMC) ? veNhom(a) : '')
       + (f ? `<span class="tm-sua"><button type="button" data-doiten="1">✏️ Đổi tên thư mục</button><button type="button" data-xoatm="1">✖ Xoá thư mục</button></span>` : '');
@@ -69,13 +107,14 @@
   function ve() {
     veThuMuc();
     const q = $('tim').value.trim().toLowerCase();
-    let a = tatCa().filter(x => TMC === '' ? true : TMC === 'chua' ? !x.cl && (!x.tm || !tenTM(x.tm)) : TMC === 'claude' ? x.cl : laTK(TMC) ? x.cl && trongNhom(x, TMC.slice(7)) : x.tm === TMC);
+    let a = tatCa().filter(x => TMC === '' ? true : TMC === 'chua' ? !x.cl && (!x.tm || !tenTM(x.tm)) : TMC === 'hs' ? x.hs : TMC === 'claude' ? x.cl : laTK(TMC) ? x.cl && trongNhom(x, TMC.slice(7)) : x.tm === TMC);
     if (q) a = a.filter(x => (x.ten + ' ' + (x.mota || '')).toLowerCase().includes(q));
     a.sort($('sapXep').value === 'ten' ? (x, y) => x.ten.localeCompare(y.ten, 'vi') : (x, y) => String(y.ngay).localeCompare(String(x.ngay)));
-    $('goiY').textContent = USER ? 'Kéo thẻ file thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ). Kéo file .sb3 từ máy thả vào trang để tải lên.' : '';
+    $('hsBang').classList.toggle('hidden', TMC !== 'hs' || !USER);
+    $('goiY').textContent = TMC === 'hs' ? '' : USER ? 'Kéo thẻ file thả vào tên thư mục để xếp (hoặc bấm 📁 trên thẻ). Kéo file .sb3 từ máy thả vào trang để tải lên.' : '';
     if (!a.length) {
-      $('ds').innerHTML = `<div class="trong-rong"><div class="to">🏝️</div><b>${q ? 'Không thấy file nào khớp.' : TMC && TMC !== 'chua' ? 'Thư mục này chưa có file.' : 'Đảo còn trống.'}</b>
-        <p class="nho">${USER ? 'Bấm ⬆ Tải file .sb3 lên, hoặc kéo file từ máy thả vào đây' + (TMC && tenTM(TMC) ? ' (file sẽ vào thẳng thư mục này)' : '') + '.' : 'Cô đăng nhập để cất file của mình.'}</p></div>`;
+      $('ds').innerHTML = `<div class="trong-rong"><div class="to">🏝️</div><b>${q ? 'Không thấy file nào khớp.' : TMC === 'hs' ? 'Chưa có bài nào cho học sinh xem.' : TMC && TMC !== 'chua' ? 'Thư mục này chưa có file.' : 'Đảo còn trống.'}</b>
+        <p class="nho">${TMC === 'hs' ? 'Cô bấm 🏝️ Tất cả (hoặc một thư mục), rồi tích ô 👀 Cho HS xem trên bài muốn cho học sinh chơi mẫu.' : USER ? 'Bấm ⬆ Tải file .sb3 lên, hoặc kéo file từ máy thả vào đây' + (TMC && tenTM(TMC) ? ' (file sẽ vào thẳng thư mục này)' : '') + '.' : 'Cô đăng nhập để cất file của mình.'}</p></div>`;
       return;
     }
     $('ds').innerHTML = a.map(x => {
@@ -83,6 +122,7 @@
       const tai = x.cl ? x.url : x.url + '?download=' + encodeURIComponent(x.ten + '.sb3');
       return `<div class="the${x.cl ? ' cl' : ''}" draggable="${USER ? 'true' : 'false'}" data-id="${esc(x.id)}">
         <div class="dau-the"><div class="ic">${x.cl ? "📚" : "🐱"}</div><div><b>${esc(x.ten)}</b>${x.mota ? `<div class="nho">${esc(x.mota)}</div>` : ''}</div></div>
+        ${USER ? `<label class="hs-tich${x.hs ? ' bat' : ''}" title="Tích để bài này hiện trong mục 👀 Cho học sinh xem (học sinh chỉ chơi, không xem khối lệnh, không tải về)"><input type="checkbox" data-hs="1"${x.hs ? ' checked' : ''}> 👀 Cho HS xem</label>` : ''}
         <div class="huy">${x.cl ? '<span class="cl">📚 Tham khảo</span>' : ''}${tm ? `<span>📁 ${esc(tm)}</span>` : ''}${x.kb ? `<span>${x.kb >= 1024 ? (x.kb / 1024).toFixed(1) + ' MB' : x.kb + ' KB'}</span>` : ''}${ngay ? `<span>${ngay}</span>` : ''}</div>
         <div class="tac">
           <a class="nut" href="${esc(tai)}" download="${esc(x.ten)}.${x.cl && /\.sb2$/i.test(x.file) ? 'sb2' : 'sb3'}" title="Tải file về máy, mở bằng Scratch">⬇ Tải về</a>
@@ -173,6 +213,7 @@
   function moThem(id, nut) {
     const x = timX(id), m = $('menu');
     m.innerHTML = `<b>${esc(x.ten)}</b>`
+      + (x.hs ? '<button type="button" data-v="hs">🎮 Link cho học sinh (chỉ chơi)</button>' : '')
       + '<button type="button" data-v="chiase">🔗 Chia sẻ</button>'
       + '<button type="button" data-v="tm">📁 Xếp vào thư mục…</button>'
       + '<button type="button" data-v="ten">✏️ Đổi tên</button>'
@@ -182,6 +223,7 @@
       const b = e.target.closest('[data-v]'); if (!b) return; m.classList.add('hidden');
       const v = b.dataset.v;
       if (v === 'chiase') return chiaSe(x);
+      if (v === 'hs') return chepLinkHS(x);
       if (!can()) return;
       if (v === 'tm') return moMenu(id, nut);
       if (v === 'ten') return doiTen(id);
@@ -261,6 +303,9 @@
     if (b.dataset.tac === 'chay') return moXem(timX(id));
     if (b.dataset.tac === 'them') return moThem(id, b);
   });
+  $('ds').addEventListener('change', e => { const c = e.target.closest('[data-hs]'); if (c) tichHS(c.closest('.the').dataset.id, c.checked); });
+  $('hsChep').onclick = () => chepLinkHS(null);
+  $('hsMo').onclick = async () => { const id = await idHS(); if (id) open(linkHS(id), '_blank', 'noopener'); };
   document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=them]')) $('menu').classList.add('hidden'); });
   $('hop').addEventListener('click', e => { if (e.target === $('hop')) $('hop').classList.add('hidden'); });
   $('tim').oninput = ve; $('sapXep').onchange = () => { localStorage.setItem('daoscratch_sx', $('sapXep').value); ve(); };
@@ -273,7 +318,7 @@
   $('ds').addEventListener('dragend', e => { const t = e.target.closest('.the'); if (t) t.classList.remove('dang'); document.body.classList.remove('dang-keo'); $('thuMuc').querySelectorAll('.tha').forEach(x => x.classList.remove('tha')); setTimeout(() => { keo = null; }, 50); });
   $('thuMuc').addEventListener('dragover', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); $('thuMuc').querySelectorAll('.tha').forEach(x => x !== b && x.classList.remove('tha')); b.classList.add('tha'); });
   $('thuMuc').addEventListener('dragleave', e => { const b = e.target.closest('[data-tm]'); if (b && !b.contains(e.relatedTarget)) b.classList.remove('tha'); });
-  $('thuMuc').addEventListener('drop', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); b.classList.remove('tha'); const v = b.dataset.tm; chuyen(keo, v === 'chua' ? '' : v); });
+  $('thuMuc').addEventListener('drop', e => { const b = e.target.closest('[data-tm]'); if (!b || !keo) return; e.preventDefault(); b.classList.remove('tha'); const v = b.dataset.tm; if (v === 'hs') return tichHS(keo, true); chuyen(keo, v === 'chua' ? '' : v); });
   // kéo file từ máy tính vào trang → tải lên
   let demVao = 0; const laFile = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter', e => { if (!laFile(e)) return; demVao++; $('thaVao').classList.remove('hidden'); });

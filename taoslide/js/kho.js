@@ -30,6 +30,15 @@
       else ok(await sb.from('ts_decks').insert({ title: '⚙ Thư mục SlideBox / ClassLive (máy tự dùng, cô đừng xoá)', so_slide: 0, nguon: CH, deck: { slides: [], [khoa]: gt } }));
       return true;
     },
+    // dòng CÔNG KHAI (ai có link cũng đọc được, không cần đăng nhập): vd Đảo Scratch – mục "Cho học sinh xem" (nguon = 'daoscratch-hs').
+    // Trả về id dòng (dùng làm link cho học sinh). Không hiện trong danh sách bài của SlideBox / Kế hoạch.
+    async ghiCongKhai(nguon, tieuDe, duLieu) {
+      await init(); const { data: ss } = await sb.auth.getSession(); if (!ss.session) throw loi('Cô đăng nhập trước nhé.');
+      const r = ok(await sb.from('ts_decks').select('id').eq('owner', ss.session.user.id).eq('nguon', nguon).order('created_at').limit(1));
+      const deck = { slides: [], congkhai: duLieu };
+      if (r[0]) { ok(await sb.from('ts_decks').update({ deck, cong_khai: true }).eq('id', r[0].id)); return r[0].id; }
+      return ok(await sb.from('ts_decks').insert({ title: tieuDe, so_slide: 0, nguon, deck, cong_khai: true }).select('id').single()).id;
+    },
     async xoaTep(urls) { await init(); const ps = (urls || []).map(u => (String(u).match(/\/object\/public\/slides\/(.+)$/) || [])[1]).filter(Boolean).map(decodeURIComponent); if (ps.length) ok(await sb.storage.from('slides').remove(ps)); },
     async user() { await init(); const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
     async dangNhap(email, mk) {
@@ -39,7 +48,7 @@
       return data.user;
     },
     async dangXuat() { await init(); await sb.auth.signOut(); },
-    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').neq('nguon', CH); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
+    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').not('nguon', 'in', '(' + CH + ',daoscratch-hs)'); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
     async lay(id) { await init(); return ok(await sb.from('ts_decks').select('*').eq('id', id).maybeSingle()); },
     async luu(deck, theme) {
       await init();

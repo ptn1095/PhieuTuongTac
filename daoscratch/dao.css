@@ -118,3 +118,13 @@ body.dang-xem{overflow:hidden}
 .the .tac .nut.mui{padding:6px 12px;font-size:15px;margin-left:auto}
 .menu button.do{color:#B42318}.menu button.do:hover{background:#FFF1F1;color:#B42318}
 @media (max-width:560px){.xem-chiase{padding:8px 10px;font-size:0}.xem-chiase::before{content:'🔗';font-size:16px}}
+/* mục 👀 Cho học sinh xem */
+.tm.hs{background:#E6F8EC;color:#15803D}.tm.hs.chon{background:#16A34A;color:#fff}
+.hs-tich{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:#F1F5F9;color:var(--phu);font-size:13px;font-weight:700;cursor:pointer;user-select:none;border:1.5px solid transparent}
+.hs-tich input{width:17px;height:17px;margin:0;accent-color:#16A34A;cursor:pointer}
+.hs-tich.bat{background:#DCFCE7;color:#15803D;border-color:#86EFAC}
+.hs-tich:has(input:focus-visible){outline:3px solid #FBBF24;outline-offset:2px}
+.hs-bang{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #86EFAC;border-radius:18px;padding:14px 16px;margin:4px 0 12px;box-shadow:0 4px 14px rgba(22,163,74,.12)}
+.hs-ic{font-size:38px;width:62px;height:62px;flex:none;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#86EFAC,#16A34A)}
+.hs-chu{flex:1 1 320px}.hs-chu p{margin:4px 0 0}
+.hs-nut{display:flex;gap:8px;flex-wrap:wrap}
