@@ -73,6 +73,15 @@ code{font-family:Inter,sans-serif;background:#EDE7FF;color:#5A189A;border-radius
 .fb.ok{display:flex;background:#2DA44E;color:#fff;box-shadow:0 9px 0 #1E7B38}
 .fb.bad{display:flex;background:#FFF3BF;color:var(--ink);border:6px solid #FFB703;box-shadow:0 9px 0 #E09F00}
 .fb .ic{font-size:54px;flex:none}
+/* ===== Bít gợi ý (câu đố có goi) ===== */
+.fb.hint{display:flex;right:400px;background:#E7F5FF;color:var(--ink);border:6px solid #4DABF7;box-shadow:0 9px 0 #1C7ED6}
+.fb.hint b.gn{color:#1864AB;white-space:nowrap}
+.qhelp{position:absolute;right:56px;top:650px;width:320px;min-height:96px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFD43B,#FAB005);color:var(--ink);font:900 36px Inter,sans-serif;box-shadow:0 9px 0 #E67700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.qhelp small{font-size:24px;font-weight:800;opacity:.8}
+.qhelp:active{transform:translateY(6px);box-shadow:0 3px 0 #E67700}
+.answered .qhelp{display:none}
+.opt.x{opacity:.38;text-decoration:line-through;cursor:default;background:#F1F3F5}
+.opt.x .L{filter:grayscale(1)}
 /* ===== Khung tiêu đề & kết quả ===== */
 .titlef{border-radius:72px;border:14px solid #fff;box-shadow:0 30px 0 rgba(20,20,50,.3)}
 .bigtitle{position:absolute;left:70px;top:150px;font-weight:900;font-size:128px;line-height:1.02;color:#fff;text-shadow:6px 0 0 var(--purple),-6px 0 0 var(--purple),0 6px 0 var(--purple),0 -6px 0 var(--purple),5px 5px 0 var(--purple),-5px -5px 0 var(--purple),5px -5px 0 var(--purple),-5px 5px 0 var(--purple),0 16px 0 rgba(20,20,50,.3)}
@@ -311,8 +320,8 @@ const TOPICS = [
       <li>Điều kiện <b>sai</b> → trả về giá trị thứ 3.</li>
       <li><code>=IF(B2&gt;=5,"Đạt","Chưa đạt")</code></li></ul>`,
     quiz: [
-      { q: 'B2 = 7. Công thức =IF(B2>=5,"Đạt","Chưa đạt") cho kết quả:', o: ['Chưa đạt', '7', 'Đạt', 'TRUE'], a: 2, why: '7 ≥ 5 đúng → trả về "Đạt".' },
-      { q: 'Hàm IF có bao nhiêu đối số (tham số)?', o: ['1', '2', '4', '3'], a: 3, why: 'Điều kiện, giá trị khi đúng, giá trị khi sai.' } ] },
+      { q: 'B2 = 7. Công thức =IF(B2>=5,"Đạt","Chưa đạt") cho kết quả:', o: ['Chưa đạt', '7', 'Đạt', 'TRUE'], a: 2, why: '7 ≥ 5 đúng → trả về "Đạt".', goi: ['Hàm IF có 3 phần: điều kiện, kết quả khi đúng, kết quả khi sai. Điều kiện ở đây là gì?', 'Thay B2 bằng 7, điều kiện thành 7>=5. Câu này đúng hay sai?', 'Điều kiện đúng thì IF lấy phần thứ hai hay phần thứ ba?', 'Phần thứ hai là "Đạt", phần thứ ba là "Chưa đạt". IF trả về chữ, không trả về 7 hay TRUE.'] },
+      { q: 'Hàm IF có bao nhiêu đối số (tham số)?', o: ['1', '2', '4', '3'], a: 3, why: 'Điều kiện, giá trị khi đúng, giá trị khi sai.', goi: ['Nhớ câu: "Nếu … thì … ngược lại …". Có mấy chỗ trống?', 'Chỗ 1 là điều kiện, chỗ 2 là kết quả khi đúng. Còn chỗ nào nữa?', 'Nhìn ví dụ =IF(B2>=5,"Đạt","Chưa đạt"). Đếm số dấu phẩy rồi cộng thêm 1.', 'Có 2 dấu phẩy ngăn cách, vậy số đối số là 2 + 1.'] } ] },
   { title: 'Biểu thức điều kiện', tip: 'Dấu "khác" trong bảng tính viết là &lt;&gt; nha, không phải ≠!',
     key: '<b>=  &lt;&gt;  &gt;  &lt;  &gt;=  &lt;=</b><br>Kết quả: TRUE / FALSE',
     ill: () => svg(`${[['=', '#1982C4'], ['<>', '#E5383B'], ['>', '#2DA44E'], ['<', '#FF7F11'], ['>=', '#8338EC'], ['<=', '#FF006E']].map(([t, c], i) => key3d(40 + (i % 3)*180, 30 + Math.floor(i/3)*140, 150, 110, c, '#1D3557', t.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 54)).join('')}
@@ -323,8 +332,8 @@ const TOPICS = [
       <tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>lớn hơn hoặc bằng…</td><td><code>D2&gt;=8</code></td></tr>
       <tr><td colspan="3">Kết quả so sánh: <b>TRUE</b> (đúng) / <b>FALSE</b> (sai)</td></tr></table>`,
     quiz: [
-      { q: 'Trong bảng tính, điều kiện "A1 khác 0" được viết là:', o: ['A1≠0', 'A1<>0', 'A1!=0', 'A1=/0'], a: 1, why: 'Dấu khác trong bảng tính là <>.' },
-      { q: 'A1 = 10. Công thức =A1<=10 cho kết quả gì?', o: ['TRUE', 'FALSE', '10', '#VALUE!'], a: 0, why: '10 ≤ 10 là đúng → TRUE.' } ] },
+      { q: 'Trong bảng tính, điều kiện "A1 khác 0" được viết là:', o: ['A1≠0', 'A1<>0', 'A1!=0', 'A1=/0'], a: 1, why: 'Dấu khác trong bảng tính là <>.', goi: ['Bàn phím có phím ≠ không? Bảng tính có hiểu kí hiệu ≠ không?', '!= là cách viết của một số ngôn ngữ lập trình, không phải của bảng tính.', 'Bảng tính ghép hai dấu so sánh lại để chỉ "khác".', '"Khác" nghĩa là nhỏ hơn hoặc lớn hơn, vậy ghép dấu nào với dấu nào?'] },
+      { q: 'A1 = 10. Công thức =A1<=10 cho kết quả gì?', o: ['TRUE', 'FALSE', '10', '#VALUE!'], a: 0, why: '10 ≤ 10 là đúng → TRUE.', goi: ['Công thức này không có hàm, chỉ là một phép so sánh. Phép so sánh cho kết quả kiểu gì?', 'So sánh luôn cho kết quả TRUE (đúng) hoặc FALSE (sai).', '<= nghĩa là "nhỏ hơn hoặc bằng". 10 có nhỏ hơn hoặc bằng 10 không?', '10 bằng 10, vậy "nhỏ hơn hoặc bằng" là đúng hay sai?'] } ] },
   { title: 'Kết quả là chữ', tip: 'Chữ trong công thức phải mặc áo ngoặc kép " " mới ra ngoài được!',
     key: 'Văn bản để trong<br>dấu <b>" "</b>',
     ill: () => svg(`${pillS(40, 40, 520, 80, '#fff', '=IF(C2="Nam","Anh","Chị")', 32, 0, '#8338EC')}
@@ -338,8 +347,8 @@ const TOPICS = [
       <li>Muốn để trống: dùng <code>""</code></li>
       <li>Quên dấu nháy → lỗi <code>#NAME?</code></li></ul>`,
     quiz: [
-      { q: 'Viết công thức nào đúng khi kết quả là chữ "Đỗ" hoặc "Trượt"?', o: ['=IF(B2>=5,Đỗ,Trượt)', `=IF(B2>=5,'Đỗ','Trượt')`, '=IF(B2>=5;Đỗ;Trượt)', '=IF(B2>=5,"Đỗ","Trượt")'], a: 3, why: 'Văn bản phải đặt trong dấu nháy kép " ".' },
-      { q: 'Quên dấu " " quanh chữ trong hàm IF thường gây lỗi gì?', o: ['#DIV/0!', '#NAME?', '#####', 'Không lỗi'], a: 1, why: 'Bảng tính tưởng chữ đó là tên hàm / tên ô lạ → #NAME?' } ] },
+      { q: 'Viết công thức nào đúng khi kết quả là chữ "Đỗ" hoặc "Trượt"?', o: ['=IF(B2>=5,Đỗ,Trượt)', `=IF(B2>=5,'Đỗ','Trượt')`, '=IF(B2>=5;Đỗ;Trượt)', '=IF(B2>=5,"Đỗ","Trượt")'], a: 3, why: 'Văn bản phải đặt trong dấu nháy kép " ".', goi: ['Khi kết quả là chữ, chữ đó phải đặt trong dấu gì?', 'Bảng tính dùng nháy kép " ", không dùng nháy đơn \' \'.', 'Các đối số ngăn cách bằng dấu phẩy, giống các ví dụ đã học.', 'Tìm đáp án có dấu phẩy và chữ nằm trong " ".'] },
+      { q: 'Quên dấu " " quanh chữ trong hàm IF thường gây lỗi gì?', o: ['#DIV/0!', '#NAME?', '#####', 'Không lỗi'], a: 1, why: 'Bảng tính tưởng chữ đó là tên hàm / tên ô lạ → #NAME?', goi: ['Không có " ", bảng tính nghĩ chữ Đỗ là gì: tên hàm, tên ô hay là chữ?', '#DIV/0! là lỗi chia cho 0, ##### là cột hẹp quá. Có liên quan ở đây không?', 'Gặp một "tên" lạ mà nó không biết, bảng tính báo lỗi về tên.', '"Tên" trong tiếng Anh là NAME.'] } ] },
   { title: 'IF lồng nhau', tip: 'Có 3 mức xếp loại thì dùng 2 hàm IF lồng vào nhau!',
     key: '3 mức → <b>2 IF</b> lồng<br><b>=IF(…,"Giỏi",IF(…))</b>',
     ill: () => svg(`<polygon points="150,20 260,80 150,140 40,80" fill="#FFD60A" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>${T(150, 90, '≥ 8?', 28)}
@@ -357,8 +366,8 @@ const TOPICS = [
       <li>Xét điều kiện <b>từ cao xuống thấp</b> (hoặc thấp lên cao).</li>
       <li>Đếm đủ số dấu ngoặc <code>)</code> ở cuối.</li></ul>`,
     quiz: [
-      { q: 'B2 = 7. =IF(B2>=8,"Giỏi",IF(B2>=6.5,"Khá","Đạt")) cho kết quả:', o: ['Khá', 'Giỏi', 'Đạt', '#VALUE!'], a: 0, why: '7 không ≥ 8, nhưng ≥ 6.5 → "Khá".' },
-      { q: 'Xếp loại có 4 mức thì cần ít nhất bao nhiêu hàm IF lồng nhau?', o: ['4', '2', '3', '1'], a: 2, why: 'n mức cần n − 1 hàm IF → 3.' } ] },
+      { q: 'B2 = 7. =IF(B2>=8,"Giỏi",IF(B2>=6.5,"Khá","Đạt")) cho kết quả:', o: ['Khá', 'Giỏi', 'Đạt', '#VALUE!'], a: 0, why: '7 không ≥ 8, nhưng ≥ 6.5 → "Khá".', goi: ['Bảng tính xét IF ngoài cùng trước. Điều kiện đầu tiên là gì?', '7>=8 đúng hay sai? Nếu sai thì bảng tính chuyển sang phần nào?', 'Phần khi sai là IF thứ hai: IF(B2>=6.5,"Khá","Đạt"). 7>=6.5 đúng hay sai?', 'Điều kiện thứ hai đúng, vậy lấy kết quả khi đúng của IF thứ hai.'] },
+      { q: 'Xếp loại có 4 mức thì cần ít nhất bao nhiêu hàm IF lồng nhau?', o: ['4', '2', '3', '1'], a: 2, why: 'n mức cần n − 1 hàm IF → 3.', goi: ['Ví dụ 3 mức Giỏi – Khá – Đạt dùng mấy hàm IF?', '3 mức dùng 2 IF. Mỗi IF tách ra một mức, mức cuối là phần "còn lại".', 'Vậy số hàm IF luôn ít hơn số mức bao nhiêu?', 'Số IF = số mức − 1. Với 4 mức thì sao?'] } ] },
   { title: 'IF kết hợp tính toán', tip: 'Giá trị trả về của IF cũng có thể là một phép tính đó!',
     key: 'Giá trị đúng / sai có thể<br>là <b>công thức</b>',
     ill: () => svg(`${fbar(30, 30, 540, 'C2', '=IF(B2>=100,B2*0.9,B2)', 22)}
@@ -372,8 +381,8 @@ const TOPICS = [
       <li><code>=IF(B2&gt;=100,B2*0.9,B2)</code></li>
       <li>Điều kiện cũng có thể là hàm: <code>=IF(AVERAGE(B2:D2)&gt;=5,"Lên lớp","Ở lại")</code></li></ul>`,
     quiz: [
-      { q: 'B2 = 200. Công thức =IF(B2>=100,B2*0.9,B2) cho kết quả:', o: ['200', '180', '20', '100'], a: 1, why: '200 ≥ 100 → 200 × 0.9 = 180.' },
-      { q: 'B2 = 50. Công thức =IF(B2>=100,B2*0.9,B2) cho kết quả:', o: ['45', '0', '90', '50'], a: 3, why: '50 < 100 nên điều kiện sai → trả về B2 = 50.' } ] },
+      { q: 'B2 = 200. Công thức =IF(B2>=100,B2*0.9,B2) cho kết quả:', o: ['200', '180', '20', '100'], a: 1, why: '200 ≥ 100 → 200 × 0.9 = 180.', goi: ['B2 = 200. Điều kiện 200>=100 đúng hay sai?', 'Đúng thì IF lấy phần thứ hai: B2*0.9. Phần này là một phép tính.', 'Em tính 200 × 0.9 xem (0.9 nghĩa là còn 90%).', '200 × 0.9 = 200 − 20 = ?'] },
+      { q: 'B2 = 50. Công thức =IF(B2>=100,B2*0.9,B2) cho kết quả:', o: ['45', '0', '90', '50'], a: 3, why: '50 < 100 nên điều kiện sai → trả về B2 = 50.', goi: ['B2 = 50. Điều kiện 50>=100 đúng hay sai?', 'Điều kiện sai thì IF lấy phần thứ mấy?', 'Phần thứ ba là B2, tức là giữ nguyên giá trị của B2.', 'Không nhân 0.9 nữa. B2 đang bằng bao nhiêu?'] } ] },
   { title: 'Lỗi hay gặp với IF', tip: 'Viết xong hàm IF, thử vài số ở ranh giới như đúng 5, đúng 8 để kiểm tra!',
     key: 'Thiếu <b>" "</b> • thiếu <b>)</b><br>Sai thứ tự điều kiện',
     ill: () => svg(`<path d="M300 30 L430 260 H170Z" fill="#FFD60A" stroke="${O}" stroke-width="11" stroke-linejoin="round"/>${T(300, 236, '!', 130)}
@@ -386,8 +395,8 @@ const TOPICS = [
       <li>Xét điều kiện <b>sai thứ tự</b>: <code>IF(B2&gt;=5,"Đạt",IF(B2&gt;=8,"Giỏi",…))</code> → không bao giờ ra "Giỏi".</li>
       <li>Kiểm tra bằng các số <b>ở ranh giới</b>: 5; 6.5; 8.</li></ul>`,
     quiz: [
-      { q: 'Công thức =IF(B2>=5,"Đạt",IF(B2>=8,"Giỏi","Yếu")) sai ở đâu?', o: ['Thiếu dấu " "', 'Thừa dấu )', 'Xét ≥5 trước nên không ra "Giỏi"', 'Không sai'], a: 2, why: 'Điểm ≥ 8 cũng ≥ 5 nên luôn dừng ở "Đạt". Phải xét ≥ 8 trước.' },
-      { q: 'Để kiểm tra hàm IF xếp loại "≥ 5 là Đạt", nên thử điểm nào?', o: ['Đúng 5 và 4.9', 'Chỉ điểm 10', 'Chỉ điểm 0', 'Không cần thử'], a: 0, why: 'Thử ngay ranh giới để biết dùng >= hay > đã đúng chưa.' } ] },
+      { q: 'Công thức =IF(B2>=5,"Đạt",IF(B2>=8,"Giỏi","Yếu")) sai ở đâu?', o: ['Thiếu dấu " "', 'Thừa dấu )', 'Xét ≥5 trước nên không ra "Giỏi"', 'Không sai'], a: 2, why: 'Điểm ≥ 8 cũng ≥ 5 nên luôn dừng ở "Đạt". Phải xét ≥ 8 trước.', goi: ['Thử với điểm 9: điều kiện đầu tiên B2>=5 đúng hay sai?', 'Đúng ngay ở IF đầu thì kết quả là gì? Bảng tính có xét tiếp IF thứ hai không?', 'Vậy có điểm nào ra được "Giỏi" không? Dấu " " và dấu ) ở đây vẫn đủ cả.', 'Lỗi nằm ở thứ tự: điều kiện rộng (≥5) đứng trước điều kiện hẹp (≥8).'] },
+      { q: 'Để kiểm tra hàm IF xếp loại "≥ 5 là Đạt", nên thử điểm nào?', o: ['Đúng 5 và 4.9', 'Chỉ điểm 10', 'Chỉ điểm 0', 'Không cần thử'], a: 0, why: 'Thử ngay ranh giới để biết dùng >= hay > đã đúng chưa.', goi: ['Lỗi hay gặp là nhầm >= với >. Điểm nào làm hai dấu đó cho kết quả khác nhau?', 'Với điểm 10 hay điểm 0, >= và > có cho kết quả khác nhau không?', 'Chỉ điểm nằm ngay ranh giới (đúng bằng 5) mới làm lộ ra sai sót.', 'Nên thử điểm ngay ranh giới và một điểm sát dưới ranh giới.'] } ] },
 ];
 
 const ILL = {}, KEY = [];
@@ -494,7 +503,7 @@ TOPICS.forEach((t, i) => {
       <div class="qbadge" style="background:${t.c[0]}">?</div>
       <div class="qtext">${q.q.replace(/</g, '&lt;')}</div>
       <div class="opts">${q.o.map((o, n) => `<div class="opt" data-n="${n}"><span class="L" style="background:${LCOL[n]}">${'ABCD'[n]}</span><span>${o.replace(/</g, '&lt;')}</span></div>`).join('')}</div>
-      <div class="fb"></div>`, { borderColor: t.c[0] });
+      <div class="fb"></div>${q.goi ? '<button type="button" class="qhelp" data-act="hint">💡 Hỏi Bít<small></small></button>' : ''}`, { borderColor: t.c[0] });
     PATH.push(id);
   });
 });
@@ -601,38 +610,72 @@ const goId = id => { const i = PATH.indexOf(id); if (i >= 0) go(i); };
 /* =========================================================
    6. ĐỐ VUI
    ========================================================= */
-function score() { return Object.keys(ans).filter(id => ans[id] === QUIZ[id].q.a).length; }
+/* Câu đố có gợi ý (q.goi): chọn sai thì chưa hiện đáp án, mỗi lần sai hoặc bấm 💡 Hỏi Bít là một lượt gợi ý.
+   Đúng ngay = 1 ⭐; có dùng gợi ý / chọn sai rồi mới đúng = ½ ⭐; lượt 5 Bít giải thích đáp án = 0 ⭐. */
+const LUOT = 5;
+const goiN = {}, sai = {}, loai = {}, giai = {};   // id -> số lượt đã dùng / các ô đã chọn sai / ô Bít loại / Bít đã giải
+const saoCau = id => ans[id] !== QUIZ[id].q.a || giai[id] ? 0 : goiN[id] ? 0.5 : 1;
+function score() { return Object.keys(ans).reduce((s, id) => s + saoCau(id), 0); }
+const fmtSao = s => String(s).replace('.', ',');
+const escH = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderQuiz(id) {
   const box = FR[id].el, q = QUIZ[id].q, c = ans[id];
   box.classList.toggle('answered', c != null);
   box.querySelectorAll('.opt').forEach(o => {
     const n = +o.dataset.n; o.className = 'opt';
     if (c != null) { if (n === q.a) o.classList.add('ok'); else if (n === c) o.classList.add('bad'); else o.classList.add('dim'); }
+    else if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) o.classList.add('x');
   });
-  const fb = box.querySelector('.fb');
-  if (c == null) { fb.className = 'fb'; fb.innerHTML = ''; return; }
-  const ok = c === q.a;
+  const fb = box.querySelector('.fb'), hb = box.querySelector('.qhelp');
+  if (hb) { const k = goiN[id] || 0; hb.firstChild.textContent = k >= LUOT - 1 ? '📖 Xem lời giải' : '💡 Hỏi Bít'; hb.lastChild.textContent = `Gợi ý ${k}/${LUOT - 1}`; }
+  if (c == null) {
+    const k = goiN[id] || 0;
+    if (q.goi && k) { fb.className = 'fb hint'; fb.innerHTML = `<span class="ic">🤖</span><span><b class="gn">Gợi ý ${k}:</b> ${escH(q.goi[k - 1])}</span>`; }
+    else { fb.className = 'fb'; fb.innerHTML = ''; }
+    return;
+  }
+  const ok = c === q.a && !giai[id];
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? '' : `Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? (goiN[id] ? '<b>Đúng rồi! Có dùng gợi ý nên được ½ ⭐.</b> ' : '') : `${giai[id] ? '<b>Bít giải thích:</b> ' : ''}Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+}
+function hint(id, tuSai) {   // thêm một lượt gợi ý; lượt cuối Bít giải thích đáp án
+  const q = QUIZ[id].q; if (!q.goi || ans[id] != null) return;
+  const k = (goiN[id] || 0) + 1; goiN[id] = k;
+  if (k >= LUOT) { giai[id] = true; ans[id] = q.a; renderQuiz(id); document.getElementById('sc').textContent = fmtSao(score()); sfx.pop(); say('Câu này khó nhỉ! Bít giải thích đáp án rồi đó, em đọc kĩ để lần sau làm được nha 📖', 2500); return; }
+  if (k === 3) {   // gợi ý 3: Bít gạch bớt một đáp án sai (nếu còn từ 2 đáp án sai trở lên)
+    const con = q.o.map((_, n) => n).filter(n => n !== q.a && !(sai[id] || []).includes(n) && !(loai[id] || []).includes(n));
+    if (con.length >= 2) (loai[id] = loai[id] || []).push(con[Math.floor(Math.random()*con.length)]);
+  }
+  renderQuiz(id); sfx.pop();
+  if (!tuSai) say(`Gợi ý ${k} nè! Đọc ô màu xanh rồi chọn lại nhé 💡` + (k === 3 && loai[id] ? ' Bít gạch bớt một đáp án sai rồi đó.' : ''), 2500);
 }
 function choose(id, n) {
   if (ans[id] != null) return;
+  const q = QUIZ[id].q;
+  if (q.goi && n !== q.a) {   // chọn sai: chưa hiện đáp án, gạch ô sai và cho thêm gợi ý
+    if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) return;
+    (sai[id] = sai[id] || []).push(n);
+    sfx.buzz(); bitMood('sad');
+    hint(id, true);
+    if (ans[id] == null) say(`Chưa đúng rồi! Bít cho em gợi ý ${goiN[id]} ở ô màu xanh, em chọn lại nhé 💪`, 2500);
+    return;
+  }
   ans[id] = n; renderQuiz(id);
-  const ok = n === QUIZ[id].q.a;
-  document.getElementById('sc').textContent = score();
-  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say(PRAISE[Math.floor(Math.random()*PRAISE.length)] + ' Bấm ▶ để đi tiếp nhé!', 3500); }
+  const ok = n === q.a;
+  document.getElementById('sc').textContent = fmtSao(score());
+  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say((goiN[id] ? 'Đúng rồi! Có dùng gợi ý nên được ½ ⭐ nha.' : PRAISE[Math.floor(Math.random()*PRAISE.length)]) + ' Bấm ▶ để đi tiếp nhé!', 3500); }
   else { sfx.buzz(); bitMood('sad'); say('Ối, chưa đúng rồi! Đọc lời giải màu vàng nha 💡', 3500); }
 }
 function veKQ() {   // điểm chỉ hiện ở khung Về đích sau khi đã bấm 🧮 Tính điểm
   const s = score(), T = Object.keys(QUIZ).length, pct = s/T, done = Object.keys(ans).length;
   const st = pct >= .8 ? 3 : pct >= .5 ? 2 : s > 0 ? 1 : 0;
-  document.getElementById('rScore').textContent = s; document.getElementById('sc').textContent = s;
+  document.getElementById('rScore').textContent = fmtSao(s); document.getElementById('sc').textContent = fmtSao(s);
   document.getElementById('rStars').innerHTML = '<span style="color:#FFF3BF">★</span>'.repeat(st) + '<span style="color:rgba(255,255,255,.45)">☆</span>'.repeat(3 - st);
   document.getElementById('rDiem').style.display = daNop ? '' : 'none';
   document.getElementById('rMsg').textContent = done < T ? `Em mới trả lời ${done}/${T} câu. Quay lại làm nốt rồi bấm “🧮 Tính điểm” nhé!` :
     !daNop ? 'Em đã làm xong tất cả các câu! Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô 🧮' :
     daNop.dat ? 'Chúc mừng! Bấm “🎓 Nhận chứng nhận” để lấy giấy chứng nhận của em 🎓' :
-    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${PASS - s}). Bấm “Làm lại” để thử lần nữa nhé!`;
+    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${fmtSao(PASS - s)}). Bấm “Làm lại” để thử lần nữa nhé!`;
   khoaCert();
 }
 function showResult() {
@@ -641,7 +684,7 @@ function showResult() {
 }
 function reset() {
   daNop = null; veKQ();
-  Object.keys(ans).forEach(k => delete ans[k]);
+  [ans, goiN, sai, loai, giai].forEach(o => Object.keys(o).forEach(k => delete o[k]));
   Object.keys(QUIZ).forEach(renderQuiz);
   document.getElementById('sc').textContent = 0;
   go(1);
@@ -667,7 +710,7 @@ function sayFor(id) {
   if (id === 'result') return say(daNop ? (daNop.dat ? 'Giỏi quá! Bấm “🎓 Nhận chứng nhận” nha 🎓' : 'Bấm “Làm lại” để thử lần nữa nhé!') : 'Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô nhé!', 5000);
   if (id === 'recap') return say(`Ôn nhanh ${NT} nội dung nè! Bấm vào thẻ nào để xem lại nội dung đó.`);
   const q = QUIZ[id];
-  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!`) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
+  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!` + (q.q.goi ? ' Khó quá thì bấm 💡 Hỏi Bít.' : '')) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
   const t = TOPICS.find(x => x.id === id); if (t) say(t.tip);
 }
 
@@ -777,7 +820,8 @@ stage.addEventListener('click', e => {
   else if (b.dataset.act.startsWith('goto:')) goId(b.dataset.act.slice(5));
   else if (b.dataset.act === 'calc') openCalc();
   else if (b.dataset.act === 'cert') { if (daNop && daNop.dat) openCert(); else if (score() >= PASS) { sfx.buzz(); say('Em bấm “🧮 Tính điểm” trước để gửi kết quả cho cô nhé, xong sẽ mở khoá chứng nhận!'); } else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ mới nhận được chứng nhận. Làm lại các câu sai nhé!`); } }
-  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && ans[id] !== QUIZ[id].q.a); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
+  else if (b.dataset.act === 'hint') hint(id);
+  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && saoCau(id) < 1); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
 });
 // hiện dần câu hỏi / đáp án trong bảng 4 bước (S4Q) trước khi bay sang khung kế
 function revealNext(id) { const f = FR[id]; if (!f || QUIZ[id]) return false; const r = f.el.querySelector('.s4q .rv:not(.on)'); if (!r) return false; r.classList.add('on'); sfx.pop(); if (!f.el.querySelector('.s4q .rv:not(.on)')) say('Xong rồi! Bấm ▶ để sang phần tiếp theo nhé.', 3000); return true; }
@@ -795,6 +839,7 @@ addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); forward(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); sfx.pop(); go(step - 1); }
   else if (e.key === 'Escape' || e.key === 'Home') go(0);
+  else if (QUIZ[curId] && (e.key === 'h' || e.key === 'H' || e.key === '?')) hint(curId);
   else if (QUIZ[curId] && /^[a-dA-D1-4]$/.test(e.key)) { const n = isNaN(e.key) ? 'abcd'.indexOf(e.key.toLowerCase()) : +e.key - 1; sfx.click(); choose(curId, n); }
 });
 // vuốt trái/phải trên điện thoại khi đang xem khung
@@ -827,7 +872,7 @@ function openCalc() {
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
   if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
   $('cName').value = ''; $('cClass').value = '';   // lần nào cũng tự điền họ tên, lớp
-  $('cScore').textContent = score(); $('cErr').textContent = '';
+  $('cScore').textContent = fmtSao(score()); $('cErr').textContent = '';
   SHOW('cForm'); cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
 }
 function openCert() {
@@ -881,7 +926,7 @@ async function tinhDiem() {
   daNop = { ten: name, lop: cls, sao, dat }; veKQ();
   $('kqTen').textContent = name + ' – lớp ' + cls;
   $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
-  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${sao}/${tong} ⭐)`;
+  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${fmtSao(sao)}/${tong} ⭐)`;
   $('kqNx').textContent = kq.nhanxet; $('kqGui').textContent = gui;
   $('kqCert').style.display = dat ? '' : 'none'; $('kqRedo').style.display = dat ? 'none' : '';
   SHOW('cKq');
@@ -930,7 +975,7 @@ async function drawCert(name, cls, sc) {
   const TQ = Object.keys(QUIZ).length, rank = sc >= TQ ? 'XUẤT SẮC TUYỆT ĐỐI' : sc >= Math.ceil(TQ*.9) ? 'XUẤT SẮC' : 'HOÀN THÀNH TỐT';
   rr(g, Wd/2 - 360, 800, 720, 96, 48); g.fillStyle = '#FFF3BF'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#FFB703'; g.stroke();
   cStar(g, Wd/2 - 300, 848, 30, '#FFD60A', INK);
-  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${sc}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
+  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${fmtSao(sc)}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
   g.fillStyle = '#E5383B'; fitText(g, rank, 330, 40); g.textAlign = 'right'; g.fillText(rank, Wd/2 + 330, 863); g.textAlign = 'center';
   const d = new Date();
   g.fillStyle = INK; g.font = '700 32px Inter, sans-serif'; g.fillText(`Ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`, 400, 990);

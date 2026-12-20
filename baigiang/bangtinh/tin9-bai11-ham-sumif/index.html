@@ -73,6 +73,15 @@ code{font-family:Inter,sans-serif;background:#EDE7FF;color:#5A189A;border-radius
 .fb.ok{display:flex;background:#2DA44E;color:#fff;box-shadow:0 9px 0 #1E7B38}
 .fb.bad{display:flex;background:#FFF3BF;color:var(--ink);border:6px solid #FFB703;box-shadow:0 9px 0 #E09F00}
 .fb .ic{font-size:54px;flex:none}
+/* ===== Bít gợi ý (câu đố có goi) ===== */
+.fb.hint{display:flex;right:400px;background:#E7F5FF;color:var(--ink);border:6px solid #4DABF7;box-shadow:0 9px 0 #1C7ED6}
+.fb.hint b.gn{color:#1864AB;white-space:nowrap}
+.qhelp{position:absolute;right:56px;top:650px;width:320px;min-height:96px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFD43B,#FAB005);color:var(--ink);font:900 36px Inter,sans-serif;box-shadow:0 9px 0 #E67700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.qhelp small{font-size:24px;font-weight:800;opacity:.8}
+.qhelp:active{transform:translateY(6px);box-shadow:0 3px 0 #E67700}
+.answered .qhelp{display:none}
+.opt.x{opacity:.38;text-decoration:line-through;cursor:default;background:#F1F3F5}
+.opt.x .L{filter:grayscale(1)}
 /* ===== Khung tiêu đề & kết quả ===== */
 .titlef{border-radius:72px;border:14px solid #fff;box-shadow:0 30px 0 rgba(20,20,50,.3)}
 .bigtitle{position:absolute;left:70px;top:150px;font-weight:900;font-size:128px;line-height:1.02;color:#fff;text-shadow:6px 0 0 var(--purple),-6px 0 0 var(--purple),0 6px 0 var(--purple),0 -6px 0 var(--purple),5px 5px 0 var(--purple),-5px -5px 0 var(--purple),5px -5px 0 var(--purple),-5px 5px 0 var(--purple),0 16px 0 rgba(20,20,50,.3)}
@@ -309,8 +318,8 @@ const TOPICS = [
       <li><b>sum_range</b>: vùng chứa các số cần cộng.</li>
       <li>Tổng tiền ăn: <code>=SUMIF(A1:A4,"Ăn",B1:B4)</code></li></ul>`,
     quiz: [
-      { q: 'Hàm SUMIF dùng để làm gì?', o: ['Đếm ô thoả điều kiện', 'Tìm giá trị nhỏ nhất', 'Tính tổng các ô thoả điều kiện', 'Tính trung bình'], a: 2, why: 'SUMIF cộng các giá trị thoả mãn điều kiện.' },
-      { q: 'A1:A4 = Ăn, Học, Ăn, Chơi; B1:B4 = 50, 30, 40, 20. =SUMIF(A1:A4,"Ăn",B1:B4) =', o: ['140', '50', '2', '90'], a: 3, why: 'Cộng các khoản "Ăn": 50 + 40 = 90.' } ] },
+      { q: 'Hàm SUMIF dùng để làm gì?', o: ['Đếm ô thoả điều kiện', 'Tìm giá trị nhỏ nhất', 'Tính tổng các ô thoả điều kiện', 'Tính trung bình'], a: 2, why: 'SUMIF cộng các giá trị thoả mãn điều kiện.', goi: ['Tên hàm ghép từ hai phần: SUM và IF. Em nhớ lại hàm SUM làm gì nhé.', 'SUM là tính tổng. Còn IF nghĩa là "nếu", tức là có điều kiện.', 'Vậy SUM + IF là làm phép tính gì, với những ô như thế nào?', 'Đừng nhầm với COUNTIF: COUNT là đếm, còn SUM là…?'] },
+      { q: 'A1:A4 = Ăn, Học, Ăn, Chơi; B1:B4 = 50, 30, 40, 20. =SUMIF(A1:A4,"Ăn",B1:B4) =', o: ['140', '50', '2', '90'], a: 3, why: 'Cộng các khoản "Ăn": 50 + 40 = 90.', goi: ['Điều kiện là "Ăn". Trong cột A, những hàng nào ghi "Ăn"?', 'Hàng 1 và hàng 3 ghi "Ăn". Bên cột B, hai hàng đó có số bao nhiêu?', 'SUMIF chỉ cộng số của các hàng thoả điều kiện, không cộng cả cột.', 'Em cộng 50 với 40 xem được bao nhiêu. Kết quả là tổng tiền, không phải số hàng.'] } ] },
   { title: 'Vùng điều kiện, vùng tổng', tip: 'Xét điều kiện ở cột này, cộng số ở cột kia. Hai cột phải dài bằng nhau!',
     key: 'Xét ở <b>range</b><br>Cộng ở <b>sum_range</b><br>Hai vùng cùng số hàng',
     ill: () => svg(`${grid(60, 30, [['Loại', 'Tiền'], ['Thu', '100'], ['Chi', '15'], ['Chi', '25']], { cw: 150, rh: 54, fs: 26, bold: [0] })}
@@ -325,8 +334,8 @@ const TOPICS = [
       <li>Hai vùng phải <b>cùng số hàng</b> và bắt đầu cùng hàng.</li>
       <li>Hàng nào thoả điều kiện thì cộng số ở <b>cùng hàng</b> đó.</li></ul>`,
     quiz: [
-      { q: 'Trong =SUMIF(A2:A9,"Ăn",B2:B9), phần B2:B9 là gì?', o: ['Vùng điều kiện', 'Điều kiện', 'Vùng tính tổng', 'Tên hàm'], a: 2, why: 'Đối số thứ 3 (sum_range) là vùng chứa số cần cộng.' },
-      { q: 'Cột A ghi "Thu"/"Chi", cột B ghi tiền (hàng 2–20). Tổng chi là:', o: ['=SUMIF(A2:A20,"Chi",B2:B20)', '=SUMIF(B2:B20,"Chi",A2:A20)', '=SUM(A2:A20,"Chi")', '=COUNTIF(A2:A20,"Chi")'], a: 0, why: 'Xét điều kiện ở cột A, cộng tiền ở cột B.' } ] },
+      { q: 'Trong =SUMIF(A2:A9,"Ăn",B2:B9), phần B2:B9 là gì?', o: ['Vùng điều kiện', 'Điều kiện', 'Vùng tính tổng', 'Tên hàm'], a: 2, why: 'Đối số thứ 3 (sum_range) là vùng chứa số cần cộng.', goi: ['SUMIF có 3 đối số: vùng điều kiện, điều kiện, vùng tính tổng. B2:B9 đứng ở vị trí thứ mấy?', '"Ăn" là điều kiện, A2:A9 là nơi tìm chữ "Ăn". Vậy B2:B9 dùng để làm gì?', 'Số tiền cần cộng nằm ở vùng nào trong công thức?', 'Đối số thứ 3 có tên tiếng Anh là sum_range. "sum" nghĩa là gì nhỉ?'] },
+      { q: 'Cột A ghi "Thu"/"Chi", cột B ghi tiền (hàng 2–20). Tổng chi là:', o: ['=SUMIF(A2:A20,"Chi",B2:B20)', '=SUMIF(B2:B20,"Chi",A2:A20)', '=SUM(A2:A20,"Chi")', '=COUNTIF(A2:A20,"Chi")'], a: 0, why: 'Xét điều kiện ở cột A, cộng tiền ở cột B.', goi: ['Cột nào ghi chữ "Chi", cột nào ghi số tiền?', 'Cột có chữ "Thu"/"Chi" là vùng điều kiện, phải đứng đầu tiên trong SUMIF.', 'Cột tiền là vùng tính tổng, đứng cuối cùng.', 'COUNTIF chỉ đếm, SUM không có điều kiện. Còn hai đáp án SUMIF, cái nào để cột A đứng đầu?'] } ] },
   { title: 'Điều kiện so sánh số', tip: 'Nếu cộng chính các ô dùng làm điều kiện thì bỏ qua đối số thứ ba cũng được!',
     key: '<b>"&gt;=100"</b> • <b>"&lt;50"</b><br>Không có sum_range →<br>cộng chính <b>range</b>',
     ill: () => svg(`${grid(30, 30, [['120'], ['80'], ['200'], ['60']], { cw: 140, rh: 56, fs: 26, fill: { '0-0': '#D3F9D8', '2-0': '#D3F9D8' } })}
@@ -339,8 +348,8 @@ const TOPICS = [
       <li><code>=SUMIF(A1:A4,"&gt;=100")</code> cộng các số ≥ 100.</li>
       <li>Tổng tiền các đơn từ 100 nghìn: <code>=SUMIF(C2:C30,"&gt;=100")</code></li></ul>`,
     quiz: [
-      { q: 'A1:A4 = 120, 80, 200, 60. Công thức =SUMIF(A1:A4,">=100") bằng:', o: ['320', '460', '140', '2'], a: 0, why: 'Cộng các số ≥ 100: 120 + 200 = 320.' },
-      { q: 'Khi nào được bỏ đối số thứ ba (sum_range) của SUMIF?', o: ['Không bao giờ', 'Khi điều kiện là chữ', 'Khi cộng chính các ô của vùng điều kiện', 'Khi vùng có ô trống'], a: 2, why: 'Thiếu sum_range thì SUMIF cộng chính các ô trong range.' } ] },
+      { q: 'A1:A4 = 120, 80, 200, 60. Công thức =SUMIF(A1:A4,">=100") bằng:', o: ['320', '460', '140', '2'], a: 0, why: 'Cộng các số ≥ 100: 120 + 200 = 320.', goi: ['Điều kiện ">=100" nghĩa là lấy những số nào?', 'Em xét lần lượt 120, 80, 200, 60: số nào từ 100 trở lên?', 'Không có đối số thứ 3 nên SUMIF cộng chính các số thoả điều kiện trong A1:A4.', 'Chỉ có 120 và 200 thoả. Em cộng hai số đó lại (đừng chọn số lượng ô nhé).'] },
+      { q: 'Khi nào được bỏ đối số thứ ba (sum_range) của SUMIF?', o: ['Không bao giờ', 'Khi điều kiện là chữ', 'Khi cộng chính các ô của vùng điều kiện', 'Khi vùng có ô trống'], a: 2, why: 'Thiếu sum_range thì SUMIF cộng chính các ô trong range.', goi: ['Đối số thứ 3 là vùng chứa số cần cộng. Nếu bỏ nó đi thì SUMIF lấy số ở đâu để cộng?', 'Câu trước, =SUMIF(A1:A4,">=100") không có đối số thứ 3 mà vẫn ra kết quả. Nó cộng những ô nào?', 'Điều kiện là chữ hay vùng có ô trống có liên quan gì đến việc bỏ đối số thứ 3 không?', 'Khi số cần cộng cũng chính là các ô dùng để xét điều kiện thì sao?'] } ] },
   { title: 'Điều kiện lấy từ ô', tip: 'Đổi tên khoản ở ô E2 là tổng tự tính lại. Tiện ghê!',
     key: 'Điều kiện là ô: <b>E2</b><br>So sánh: <b>"&gt;"&amp;E1</b>',
     ill: () => svg(`${grid(30, 30, [['Ăn', '50', '', 'Ăn'], ['Học', '30', '', ''], ['Ăn', '40', '', '']], { cw: 100, rh: 56, fs: 24, cws: [100, 90, 30, 100], fill: { '0-3': '#FFE066', '0-0': '#FFE3E3', '2-0': '#FFE3E3' } })}
@@ -354,8 +363,8 @@ const TOPICS = [
       <li><code>=SUMIF(B2:B30,"&gt;"&amp;F1)</code></li>
       <li>Sửa ô điều kiện → tổng <b>tự cập nhật</b>.</li></ul>`,
     quiz: [
-      { q: 'Ô F1 chứa 50. Cộng các số trong B2:B30 lớn hơn F1, viết:', o: ['=SUMIF(B2:B30,">F1")', '=SUMIF(B2:B30,">"&F1)', '=SUMIF(F1,B2:B30)', '=SUM(B2:B30>F1)'], a: 1, why: 'Dùng & nối dấu ">" với giá trị ô F1.' },
-      { q: 'Điều kiện là ô D1 chứa chữ "Ăn", công thức nào đúng?', o: ['=SUMIF(A2:A9,"D1",B2:B9)', '=SUMIF(D1,A2:A9,B2:B9)', '=SUMIF(A2:A9,&D1,B2:B9)', '=SUMIF(A2:A9,D1,B2:B9)'], a: 3, why: 'Dùng thẳng địa chỉ ô D1, không đặt trong " ".' } ] },
+      { q: 'Ô F1 chứa 50. Cộng các số trong B2:B30 lớn hơn F1, viết:', o: ['=SUMIF(B2:B30,">F1")', '=SUMIF(B2:B30,">"&F1)', '=SUMIF(F1,B2:B30)', '=SUM(B2:B30>F1)'], a: 1, why: 'Dùng & nối dấu ">" với giá trị ô F1.', goi: ['Nếu viết ">F1" trong ngoặc kép, bảng tính hiểu F1 là chữ "F1" hay là số 50?', 'Muốn ghép dấu ">" với giá trị trong ô F1, ta cần một dấu để nối. Đó là dấu gì?', 'Dấu & dùng để nối. Dấu ">" vẫn nằm trong " ", còn F1 đứng ngoài.', 'Tìm đáp án có dạng ">"&F1, vùng đứng trước, điều kiện đứng sau.'] },
+      { q: 'Điều kiện là ô D1 chứa chữ "Ăn", công thức nào đúng?', o: ['=SUMIF(A2:A9,"D1",B2:B9)', '=SUMIF(D1,A2:A9,B2:B9)', '=SUMIF(A2:A9,&D1,B2:B9)', '=SUMIF(A2:A9,D1,B2:B9)'], a: 3, why: 'Dùng thẳng địa chỉ ô D1, không đặt trong " ".', goi: ['Nếu viết "D1" có ngoặc kép, bảng tính sẽ tìm chữ "D1" hay chữ "Ăn"?', 'Thứ tự đối số: vùng điều kiện, điều kiện, vùng tổng. Đáp án nào đặt D1 lên đầu là sai thứ tự.', 'Ở đây điều kiện chỉ là "bằng D1", không có dấu so sánh. Có cần dấu & không?', 'Chỉ cần ghi thẳng địa chỉ D1 vào chỗ điều kiện, không có ngoặc kép.'] } ] },
   { title: 'Bảng tổng hợp theo khoản', tip: 'Viết SUMIF một lần rồi kéo xuống, nhớ ghim hai vùng bằng $!',
     key: 'Hai vùng dùng <b>$</b><br>Điều kiện <b>E2</b> tương đối',
     ill: () => svg(`${grid(30, 30, [['Khoản', 'Tổng'], ['Ăn', '90'], ['Học', '30'], ['Chơi', '20']], { cw: 150, rh: 54, fs: 24, bold: [0], fill: { '1-1': '#D3F9D8', '2-1': '#D3F9D8', '3-1': '#D3F9D8' }, sel: [1, 1], handle: true })}
@@ -369,8 +378,8 @@ const TOPICS = [
       <li><span class="k">range</span> và <span class="k">sum_range</span> dùng địa chỉ <b>tuyệt đối</b>.</li>
       <li>Điều kiện <code>E2</code> tương đối → tự thành E3, E4…</li></ul>`,
     quiz: [
-      { q: 'F2 có =SUMIF($A$2:$A$30,E2,$B$2:$B$30). Kéo xuống F3 được:', o: ['=SUMIF($A$2:$A$30,E3,$B$2:$B$30)', '=SUMIF($A$3:$A$31,E3,$B$3:$B$31)', '=SUMIF($A$2:$A$30,E2,$B$2:$B$30)', '=SUMIF(A3:A31,E3,B3:B31)'], a: 0, why: 'Hai vùng tuyệt đối giữ nguyên, E2 tương đối → E3.' },
-      { q: 'Quên dấu $ ở vùng dữ liệu rồi kéo xuống, lỗi gì xảy ra?', o: ['Báo #NAME?', 'Không có lỗi gì', 'Vùng bị trượt xuống, tổng bị sai', 'Bảng tính tự thêm $'], a: 2, why: 'Vùng tương đối trượt theo hàng → bỏ sót dữ liệu, tổng sai.' } ] },
+      { q: 'F2 có =SUMIF($A$2:$A$30,E2,$B$2:$B$30). Kéo xuống F3 được:', o: ['=SUMIF($A$2:$A$30,E3,$B$2:$B$30)', '=SUMIF($A$3:$A$31,E3,$B$3:$B$31)', '=SUMIF($A$2:$A$30,E2,$B$2:$B$30)', '=SUMIF(A3:A31,E3,B3:B31)'], a: 0, why: 'Hai vùng tuyệt đối giữ nguyên, E2 tương đối → E3.', goi: ['Dấu $ có tác dụng gì khi kéo công thức?', '$A$2:$A$30 và $B$2:$B$30 có $, vậy khi kéo xuống chúng có thay đổi không?', 'E2 không có $. Kéo xuống 1 hàng thì E2 thành ô nào?', 'Tìm đáp án mà hai vùng giữ nguyên, chỉ E2 đổi thành E3.'] },
+      { q: 'Quên dấu $ ở vùng dữ liệu rồi kéo xuống, lỗi gì xảy ra?', o: ['Báo #NAME?', 'Không có lỗi gì', 'Vùng bị trượt xuống, tổng bị sai', 'Bảng tính tự thêm $'], a: 2, why: 'Vùng tương đối trượt theo hàng → bỏ sót dữ liệu, tổng sai.', goi: ['Không có $, vùng A2:A30 khi kéo xuống 1 hàng sẽ thành gì?', 'A2:A30 thành A3:A31. Vậy hàng 2 có còn được xét nữa không?', 'Bảng tính có báo lỗi gì không, hay vẫn ra một con số bình thường?', 'Vùng trượt đi thì bỏ sót dữ liệu. Con số đó còn đúng không?'] } ] },
   { title: 'Ứng dụng: quản lí thu chi', tip: 'Dùng SUMIF quản lí tiền tiêu vặt, cuối tháng biết ngay mình tiêu vào đâu!',
     key: 'Tổng thu, tổng chi<br>theo từng <b>khoản</b><br>bằng <b>SUMIF</b>',
     ill: () => svg(`${grid(30, 30, [['Khoản', 'Loại', 'Tiền'], ['Mẹ cho', 'Thu', '100'], ['Bút', 'Chi', '15'], ['Truyện', 'Chi', '25']], { cw: 110, rh: 50, fs: 22, cws: [120, 90, 100], bold: [0] })}
@@ -385,8 +394,8 @@ const TOPICS = [
       <li>Còn lại = Tổng thu − Tổng chi.</li>
       <li>Vẽ biểu đồ tròn để xem tỉ lệ các khoản chi.</li></ul>`,
     quiz: [
-      { q: 'Cột B ghi "Thu"/"Chi", cột C ghi tiền (hàng 2–50). Tổng thu là:', o: ['=SUM(C2:C50)', '=SUMIF(C2:C50,"Thu",B2:B50)', '=COUNTIF(B2:B50,"Thu")', '=SUMIF(B2:B50,"Thu",C2:C50)'], a: 3, why: 'Vùng điều kiện là cột B, cộng tiền ở cột C.' },
-      { q: 'Tổng thu ở F1, tổng chi ở F2. Số tiền còn lại được tính bằng:', o: ['=F1-F2', '=F1+F2', '=SUMIF(F1,F2)', '=COUNTIF(F1:F2)'], a: 0, why: 'Còn lại = tổng thu − tổng chi.' } ] },
+      { q: 'Cột B ghi "Thu"/"Chi", cột C ghi tiền (hàng 2–50). Tổng thu là:', o: ['=SUM(C2:C50)', '=SUMIF(C2:C50,"Thu",B2:B50)', '=COUNTIF(B2:B50,"Thu")', '=SUMIF(B2:B50,"Thu",C2:C50)'], a: 3, why: 'Vùng điều kiện là cột B, cộng tiền ở cột C.', goi: ['Lần này chữ "Thu"/"Chi" nằm ở cột nào, tiền nằm ở cột nào?', 'Cột có chữ là vùng điều kiện, đứng đầu. Cột tiền là vùng tổng, đứng cuối.', 'SUM cộng cả thu lẫn chi, COUNTIF chỉ đếm. Hai cái đó có đúng yêu cầu không?', 'Còn hai đáp án SUMIF: cái nào để cột B ở đầu và cột C ở cuối?'] },
+      { q: 'Tổng thu ở F1, tổng chi ở F2. Số tiền còn lại được tính bằng:', o: ['=F1-F2', '=F1+F2', '=SUMIF(F1,F2)', '=COUNTIF(F1:F2)'], a: 0, why: 'Còn lại = tổng thu − tổng chi.', goi: ['Có tiền thu vào, có tiền chi ra. Số tiền còn lại tính bằng phép gì?', 'Ví dụ thu 100 nghìn, chi 30 nghìn thì còn bao nhiêu? Em vừa làm phép tính gì?', 'Câu này không cần điều kiện nữa, chỉ là phép tính giữa hai ô.', 'Lấy tổng thu (F1) … tổng chi (F2).'] } ] },
 ];
 
 const ILL = {}, KEY = [];
@@ -493,7 +502,7 @@ TOPICS.forEach((t, i) => {
       <div class="qbadge" style="background:${t.c[0]}">?</div>
       <div class="qtext">${q.q.replace(/</g, '&lt;')}</div>
       <div class="opts">${q.o.map((o, n) => `<div class="opt" data-n="${n}"><span class="L" style="background:${LCOL[n]}">${'ABCD'[n]}</span><span>${o.replace(/</g, '&lt;')}</span></div>`).join('')}</div>
-      <div class="fb"></div>`, { borderColor: t.c[0] });
+      <div class="fb"></div>${q.goi ? '<button type="button" class="qhelp" data-act="hint">💡 Hỏi Bít<small></small></button>' : ''}`, { borderColor: t.c[0] });
     PATH.push(id);
   });
 });
@@ -600,38 +609,72 @@ const goId = id => { const i = PATH.indexOf(id); if (i >= 0) go(i); };
 /* =========================================================
    6. ĐỐ VUI
    ========================================================= */
-function score() { return Object.keys(ans).filter(id => ans[id] === QUIZ[id].q.a).length; }
+/* Câu đố có gợi ý (q.goi): chọn sai thì chưa hiện đáp án, mỗi lần sai hoặc bấm 💡 Hỏi Bít là một lượt gợi ý.
+   Đúng ngay = 1 ⭐; có dùng gợi ý / chọn sai rồi mới đúng = ½ ⭐; lượt 5 Bít giải thích đáp án = 0 ⭐. */
+const LUOT = 5;
+const goiN = {}, sai = {}, loai = {}, giai = {};   // id -> số lượt đã dùng / các ô đã chọn sai / ô Bít loại / Bít đã giải
+const saoCau = id => ans[id] !== QUIZ[id].q.a || giai[id] ? 0 : goiN[id] ? 0.5 : 1;
+function score() { return Object.keys(ans).reduce((s, id) => s + saoCau(id), 0); }
+const fmtSao = s => String(s).replace('.', ',');
+const escH = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderQuiz(id) {
   const box = FR[id].el, q = QUIZ[id].q, c = ans[id];
   box.classList.toggle('answered', c != null);
   box.querySelectorAll('.opt').forEach(o => {
     const n = +o.dataset.n; o.className = 'opt';
     if (c != null) { if (n === q.a) o.classList.add('ok'); else if (n === c) o.classList.add('bad'); else o.classList.add('dim'); }
+    else if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) o.classList.add('x');
   });
-  const fb = box.querySelector('.fb');
-  if (c == null) { fb.className = 'fb'; fb.innerHTML = ''; return; }
-  const ok = c === q.a;
+  const fb = box.querySelector('.fb'), hb = box.querySelector('.qhelp');
+  if (hb) { const k = goiN[id] || 0; hb.firstChild.textContent = k >= LUOT - 1 ? '📖 Xem lời giải' : '💡 Hỏi Bít'; hb.lastChild.textContent = `Gợi ý ${k}/${LUOT - 1}`; }
+  if (c == null) {
+    const k = goiN[id] || 0;
+    if (q.goi && k) { fb.className = 'fb hint'; fb.innerHTML = `<span class="ic">🤖</span><span><b class="gn">Gợi ý ${k}:</b> ${escH(q.goi[k - 1])}</span>`; }
+    else { fb.className = 'fb'; fb.innerHTML = ''; }
+    return;
+  }
+  const ok = c === q.a && !giai[id];
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? '' : `Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? (goiN[id] ? '<b>Đúng rồi! Có dùng gợi ý nên được ½ ⭐.</b> ' : '') : `${giai[id] ? '<b>Bít giải thích:</b> ' : ''}Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+}
+function hint(id, tuSai) {   // thêm một lượt gợi ý; lượt cuối Bít giải thích đáp án
+  const q = QUIZ[id].q; if (!q.goi || ans[id] != null) return;
+  const k = (goiN[id] || 0) + 1; goiN[id] = k;
+  if (k >= LUOT) { giai[id] = true; ans[id] = q.a; renderQuiz(id); document.getElementById('sc').textContent = fmtSao(score()); sfx.pop(); say('Câu này khó nhỉ! Bít giải thích đáp án rồi đó, em đọc kĩ để lần sau làm được nha 📖', 2500); return; }
+  if (k === 3) {   // gợi ý 3: Bít gạch bớt một đáp án sai (nếu còn từ 2 đáp án sai trở lên)
+    const con = q.o.map((_, n) => n).filter(n => n !== q.a && !(sai[id] || []).includes(n) && !(loai[id] || []).includes(n));
+    if (con.length >= 2) (loai[id] = loai[id] || []).push(con[Math.floor(Math.random()*con.length)]);
+  }
+  renderQuiz(id); sfx.pop();
+  if (!tuSai) say(`Gợi ý ${k} nè! Đọc ô màu xanh rồi chọn lại nhé 💡` + (k === 3 && loai[id] ? ' Bít gạch bớt một đáp án sai rồi đó.' : ''), 2500);
 }
 function choose(id, n) {
   if (ans[id] != null) return;
+  const q = QUIZ[id].q;
+  if (q.goi && n !== q.a) {   // chọn sai: chưa hiện đáp án, gạch ô sai và cho thêm gợi ý
+    if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) return;
+    (sai[id] = sai[id] || []).push(n);
+    sfx.buzz(); bitMood('sad');
+    hint(id, true);
+    if (ans[id] == null) say(`Chưa đúng rồi! Bít cho em gợi ý ${goiN[id]} ở ô màu xanh, em chọn lại nhé 💪`, 2500);
+    return;
+  }
   ans[id] = n; renderQuiz(id);
-  const ok = n === QUIZ[id].q.a;
-  document.getElementById('sc').textContent = score();
-  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say(PRAISE[Math.floor(Math.random()*PRAISE.length)] + ' Bấm ▶ để đi tiếp nhé!', 3500); }
+  const ok = n === q.a;
+  document.getElementById('sc').textContent = fmtSao(score());
+  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say((goiN[id] ? 'Đúng rồi! Có dùng gợi ý nên được ½ ⭐ nha.' : PRAISE[Math.floor(Math.random()*PRAISE.length)]) + ' Bấm ▶ để đi tiếp nhé!', 3500); }
   else { sfx.buzz(); bitMood('sad'); say('Ối, chưa đúng rồi! Đọc lời giải màu vàng nha 💡', 3500); }
 }
 function veKQ() {   // điểm chỉ hiện ở khung Về đích sau khi đã bấm 🧮 Tính điểm
   const s = score(), T = Object.keys(QUIZ).length, pct = s/T, done = Object.keys(ans).length;
   const st = pct >= .8 ? 3 : pct >= .5 ? 2 : s > 0 ? 1 : 0;
-  document.getElementById('rScore').textContent = s; document.getElementById('sc').textContent = s;
+  document.getElementById('rScore').textContent = fmtSao(s); document.getElementById('sc').textContent = fmtSao(s);
   document.getElementById('rStars').innerHTML = '<span style="color:#FFF3BF">★</span>'.repeat(st) + '<span style="color:rgba(255,255,255,.45)">☆</span>'.repeat(3 - st);
   document.getElementById('rDiem').style.display = daNop ? '' : 'none';
   document.getElementById('rMsg').textContent = done < T ? `Em mới trả lời ${done}/${T} câu. Quay lại làm nốt rồi bấm “🧮 Tính điểm” nhé!` :
     !daNop ? 'Em đã làm xong tất cả các câu! Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô 🧮' :
     daNop.dat ? 'Chúc mừng! Bấm “🎓 Nhận chứng nhận” để lấy giấy chứng nhận của em 🎓' :
-    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${PASS - s}). Bấm “Làm lại” để thử lần nữa nhé!`;
+    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${fmtSao(PASS - s)}). Bấm “Làm lại” để thử lần nữa nhé!`;
   khoaCert();
 }
 function showResult() {
@@ -640,7 +683,7 @@ function showResult() {
 }
 function reset() {
   daNop = null; veKQ();
-  Object.keys(ans).forEach(k => delete ans[k]);
+  [ans, goiN, sai, loai, giai].forEach(o => Object.keys(o).forEach(k => delete o[k]));
   Object.keys(QUIZ).forEach(renderQuiz);
   document.getElementById('sc').textContent = 0;
   go(1);
@@ -666,7 +709,7 @@ function sayFor(id) {
   if (id === 'result') return say(daNop ? (daNop.dat ? 'Giỏi quá! Bấm “🎓 Nhận chứng nhận” nha 🎓' : 'Bấm “Làm lại” để thử lần nữa nhé!') : 'Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô nhé!', 5000);
   if (id === 'recap') return say(`Ôn nhanh ${NT} nội dung nè! Bấm vào thẻ nào để xem lại nội dung đó.`);
   const q = QUIZ[id];
-  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!`) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
+  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!` + (q.q.goi ? ' Khó quá thì bấm 💡 Hỏi Bít.' : '')) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
   const t = TOPICS.find(x => x.id === id); if (t) say(t.tip);
 }
 
@@ -776,7 +819,8 @@ stage.addEventListener('click', e => {
   else if (b.dataset.act.startsWith('goto:')) goId(b.dataset.act.slice(5));
   else if (b.dataset.act === 'calc') openCalc();
   else if (b.dataset.act === 'cert') { if (daNop && daNop.dat) openCert(); else if (score() >= PASS) { sfx.buzz(); say('Em bấm “🧮 Tính điểm” trước để gửi kết quả cho cô nhé, xong sẽ mở khoá chứng nhận!'); } else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ mới nhận được chứng nhận. Làm lại các câu sai nhé!`); } }
-  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && ans[id] !== QUIZ[id].q.a); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
+  else if (b.dataset.act === 'hint') hint(id);
+  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && saoCau(id) < 1); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
 });
 // hiện dần câu hỏi / đáp án trong bảng 4 bước (S4Q) trước khi bay sang khung kế
 function revealNext(id) { const f = FR[id]; if (!f || QUIZ[id]) return false; const r = f.el.querySelector('.s4q .rv:not(.on)'); if (!r) return false; r.classList.add('on'); sfx.pop(); if (!f.el.querySelector('.s4q .rv:not(.on)')) say('Xong rồi! Bấm ▶ để sang phần tiếp theo nhé.', 3000); return true; }
@@ -794,6 +838,7 @@ addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); forward(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); sfx.pop(); go(step - 1); }
   else if (e.key === 'Escape' || e.key === 'Home') go(0);
+  else if (QUIZ[curId] && (e.key === 'h' || e.key === 'H' || e.key === '?')) hint(curId);
   else if (QUIZ[curId] && /^[a-dA-D1-4]$/.test(e.key)) { const n = isNaN(e.key) ? 'abcd'.indexOf(e.key.toLowerCase()) : +e.key - 1; sfx.click(); choose(curId, n); }
 });
 // vuốt trái/phải trên điện thoại khi đang xem khung
@@ -826,7 +871,7 @@ function openCalc() {
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
   if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
   $('cName').value = ''; $('cClass').value = '';   // lần nào cũng tự điền họ tên, lớp
-  $('cScore').textContent = score(); $('cErr').textContent = '';
+  $('cScore').textContent = fmtSao(score()); $('cErr').textContent = '';
   SHOW('cForm'); cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
 }
 function openCert() {
@@ -880,7 +925,7 @@ async function tinhDiem() {
   daNop = { ten: name, lop: cls, sao, dat }; veKQ();
   $('kqTen').textContent = name + ' – lớp ' + cls;
   $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
-  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${sao}/${tong} ⭐)`;
+  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${fmtSao(sao)}/${tong} ⭐)`;
   $('kqNx').textContent = kq.nhanxet; $('kqGui').textContent = gui;
   $('kqCert').style.display = dat ? '' : 'none'; $('kqRedo').style.display = dat ? 'none' : '';
   SHOW('cKq');
@@ -929,7 +974,7 @@ async function drawCert(name, cls, sc) {
   const TQ = Object.keys(QUIZ).length, rank = sc >= TQ ? 'XUẤT SẮC TUYỆT ĐỐI' : sc >= Math.ceil(TQ*.9) ? 'XUẤT SẮC' : 'HOÀN THÀNH TỐT';
   rr(g, Wd/2 - 360, 800, 720, 96, 48); g.fillStyle = '#FFF3BF'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#FFB703'; g.stroke();
   cStar(g, Wd/2 - 300, 848, 30, '#FFD60A', INK);
-  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${sc}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
+  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${fmtSao(sc)}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
   g.fillStyle = '#E5383B'; fitText(g, rank, 330, 40); g.textAlign = 'right'; g.fillText(rank, Wd/2 + 330, 863); g.textAlign = 'center';
   const d = new Date();
   g.fillStyle = INK; g.font = '700 32px Inter, sans-serif'; g.fillText(`Ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`, 400, 990);

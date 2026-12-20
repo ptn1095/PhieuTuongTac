@@ -73,6 +73,15 @@ code{font-family:Inter,sans-serif;background:#EDE7FF;color:#5A189A;border-radius
 .fb.ok{display:flex;background:#2DA44E;color:#fff;box-shadow:0 9px 0 #1E7B38}
 .fb.bad{display:flex;background:#FFF3BF;color:var(--ink);border:6px solid #FFB703;box-shadow:0 9px 0 #E09F00}
 .fb .ic{font-size:54px;flex:none}
+/* ===== Bít gợi ý (câu đố có goi) ===== */
+.fb.hint{display:flex;right:400px;background:#E7F5FF;color:var(--ink);border:6px solid #4DABF7;box-shadow:0 9px 0 #1C7ED6}
+.fb.hint b.gn{color:#1864AB;white-space:nowrap}
+.qhelp{position:absolute;right:56px;top:650px;width:320px;min-height:96px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFD43B,#FAB005);color:var(--ink);font:900 36px Inter,sans-serif;box-shadow:0 9px 0 #E67700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.qhelp small{font-size:24px;font-weight:800;opacity:.8}
+.qhelp:active{transform:translateY(6px);box-shadow:0 3px 0 #E67700}
+.answered .qhelp{display:none}
+.opt.x{opacity:.38;text-decoration:line-through;cursor:default;background:#F1F3F5}
+.opt.x .L{filter:grayscale(1)}
 /* ===== Khung tiêu đề & kết quả ===== */
 .titlef{border-radius:72px;border:14px solid #fff;box-shadow:0 30px 0 rgba(20,20,50,.3)}
 .bigtitle{position:absolute;left:70px;top:150px;font-weight:900;font-size:128px;line-height:1.02;color:#fff;text-shadow:6px 0 0 var(--purple),-6px 0 0 var(--purple),0 6px 0 var(--purple),0 -6px 0 var(--purple),5px 5px 0 var(--purple),-5px -5px 0 var(--purple),5px -5px 0 var(--purple),-5px 5px 0 var(--purple),0 16px 0 rgba(20,20,50,.3)}
@@ -496,7 +505,7 @@ TOPICS.forEach((t, i) => {
       <div class="qbadge" style="background:${t.c[0]}">?</div>
       <div class="qtext">${q.q.replace(/</g, '&lt;')}</div>
       <div class="opts">${q.o.map((o, n) => `<div class="opt" data-n="${n}"><span class="L" style="background:${LCOL[n]}">${'ABCD'[n]}</span><span>${o.replace(/</g, '&lt;')}</span></div>`).join('')}</div>
-      <div class="fb"></div>`, { borderColor: t.c[0] });
+      <div class="fb"></div>${q.goi ? '<button type="button" class="qhelp" data-act="hint">💡 Hỏi Bít<small></small></button>' : ''}`, { borderColor: t.c[0] });
     PATH.push(id);
   });
 });
@@ -603,38 +612,72 @@ const goId = id => { const i = PATH.indexOf(id); if (i >= 0) go(i); };
 /* =========================================================
    6. ĐỐ VUI
    ========================================================= */
-function score() { return Object.keys(ans).filter(id => ans[id] === QUIZ[id].q.a).length; }
+/* Câu đố có gợi ý (q.goi): chọn sai thì chưa hiện đáp án, mỗi lần sai hoặc bấm 💡 Hỏi Bít là một lượt gợi ý.
+   Đúng ngay = 1 ⭐; có dùng gợi ý / chọn sai rồi mới đúng = ½ ⭐; lượt 5 Bít giải thích đáp án = 0 ⭐. */
+const LUOT = 5;
+const goiN = {}, sai = {}, loai = {}, giai = {};   // id -> số lượt đã dùng / các ô đã chọn sai / ô Bít loại / Bít đã giải
+const saoCau = id => ans[id] !== QUIZ[id].q.a || giai[id] ? 0 : goiN[id] ? 0.5 : 1;
+function score() { return Object.keys(ans).reduce((s, id) => s + saoCau(id), 0); }
+const fmtSao = s => String(s).replace('.', ',');
+const escH = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function renderQuiz(id) {
   const box = FR[id].el, q = QUIZ[id].q, c = ans[id];
   box.classList.toggle('answered', c != null);
   box.querySelectorAll('.opt').forEach(o => {
     const n = +o.dataset.n; o.className = 'opt';
     if (c != null) { if (n === q.a) o.classList.add('ok'); else if (n === c) o.classList.add('bad'); else o.classList.add('dim'); }
+    else if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) o.classList.add('x');
   });
-  const fb = box.querySelector('.fb');
-  if (c == null) { fb.className = 'fb'; fb.innerHTML = ''; return; }
-  const ok = c === q.a;
+  const fb = box.querySelector('.fb'), hb = box.querySelector('.qhelp');
+  if (hb) { const k = goiN[id] || 0; hb.firstChild.textContent = k >= LUOT - 1 ? '📖 Xem lời giải' : '💡 Hỏi Bít'; hb.lastChild.textContent = `Gợi ý ${k}/${LUOT - 1}`; }
+  if (c == null) {
+    const k = goiN[id] || 0;
+    if (q.goi && k) { fb.className = 'fb hint'; fb.innerHTML = `<span class="ic">🤖</span><span><b class="gn">Gợi ý ${k}:</b> ${escH(q.goi[k - 1])}</span>`; }
+    else { fb.className = 'fb'; fb.innerHTML = ''; }
+    return;
+  }
+  const ok = c === q.a && !giai[id];
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? '' : `Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+  fb.innerHTML = `<span class="ic">${ok ? '✅' : '💡'}</span><span>${ok ? (goiN[id] ? '<b>Đúng rồi! Có dùng gợi ý nên được ½ ⭐.</b> ' : '') : `${giai[id] ? '<b>Bít giải thích:</b> ' : ''}Đáp án đúng: <b>${'ABCD'[q.a]}</b>. `}${q.why}</span>`;
+}
+function hint(id, tuSai) {   // thêm một lượt gợi ý; lượt cuối Bít giải thích đáp án
+  const q = QUIZ[id].q; if (!q.goi || ans[id] != null) return;
+  const k = (goiN[id] || 0) + 1; goiN[id] = k;
+  if (k >= LUOT) { giai[id] = true; ans[id] = q.a; renderQuiz(id); document.getElementById('sc').textContent = fmtSao(score()); sfx.pop(); say('Câu này khó nhỉ! Bít giải thích đáp án rồi đó, em đọc kĩ để lần sau làm được nha 📖', 2500); return; }
+  if (k === 3) {   // gợi ý 3: Bít gạch bớt một đáp án sai (nếu còn từ 2 đáp án sai trở lên)
+    const con = q.o.map((_, n) => n).filter(n => n !== q.a && !(sai[id] || []).includes(n) && !(loai[id] || []).includes(n));
+    if (con.length >= 2) (loai[id] = loai[id] || []).push(con[Math.floor(Math.random()*con.length)]);
+  }
+  renderQuiz(id); sfx.pop();
+  if (!tuSai) say(`Gợi ý ${k} nè! Đọc ô màu xanh rồi chọn lại nhé 💡` + (k === 3 && loai[id] ? ' Bít gạch bớt một đáp án sai rồi đó.' : ''), 2500);
 }
 function choose(id, n) {
   if (ans[id] != null) return;
+  const q = QUIZ[id].q;
+  if (q.goi && n !== q.a) {   // chọn sai: chưa hiện đáp án, gạch ô sai và cho thêm gợi ý
+    if ((sai[id] || []).includes(n) || (loai[id] || []).includes(n)) return;
+    (sai[id] = sai[id] || []).push(n);
+    sfx.buzz(); bitMood('sad');
+    hint(id, true);
+    if (ans[id] == null) say(`Chưa đúng rồi! Bít cho em gợi ý ${goiN[id]} ở ô màu xanh, em chọn lại nhé 💪`, 2500);
+    return;
+  }
   ans[id] = n; renderQuiz(id);
-  const ok = n === QUIZ[id].q.a;
-  document.getElementById('sc').textContent = score();
-  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say(PRAISE[Math.floor(Math.random()*PRAISE.length)] + ' Bấm ▶ để đi tiếp nhé!', 3500); }
+  const ok = n === q.a;
+  document.getElementById('sc').textContent = fmtSao(score());
+  if (ok) { sfx.correct(); burst(80); bitMood('happy'); say((goiN[id] ? 'Đúng rồi! Có dùng gợi ý nên được ½ ⭐ nha.' : PRAISE[Math.floor(Math.random()*PRAISE.length)]) + ' Bấm ▶ để đi tiếp nhé!', 3500); }
   else { sfx.buzz(); bitMood('sad'); say('Ối, chưa đúng rồi! Đọc lời giải màu vàng nha 💡', 3500); }
 }
 function veKQ() {   // điểm chỉ hiện ở khung Về đích sau khi đã bấm 🧮 Tính điểm
   const s = score(), T = Object.keys(QUIZ).length, pct = s/T, done = Object.keys(ans).length;
   const st = pct >= .8 ? 3 : pct >= .5 ? 2 : s > 0 ? 1 : 0;
-  document.getElementById('rScore').textContent = s; document.getElementById('sc').textContent = s;
+  document.getElementById('rScore').textContent = fmtSao(s); document.getElementById('sc').textContent = fmtSao(s);
   document.getElementById('rStars').innerHTML = '<span style="color:#FFF3BF">★</span>'.repeat(st) + '<span style="color:rgba(255,255,255,.45)">☆</span>'.repeat(3 - st);
   document.getElementById('rDiem').style.display = daNop ? '' : 'none';
   document.getElementById('rMsg').textContent = done < T ? `Em mới trả lời ${done}/${T} câu. Quay lại làm nốt rồi bấm “🧮 Tính điểm” nhé!` :
     !daNop ? 'Em đã làm xong tất cả các câu! Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô 🧮' :
     daNop.dat ? 'Chúc mừng! Bấm “🎓 Nhận chứng nhận” để lấy giấy chứng nhận của em 🎓' :
-    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${PASS - s}). Bấm “Làm lại” để thử lần nữa nhé!`;
+    `Cần ít nhất ${PASS} ⭐ để nhận chứng nhận (em còn thiếu ${fmtSao(PASS - s)}). Bấm “Làm lại” để thử lần nữa nhé!`;
   khoaCert();
 }
 function showResult() {
@@ -643,7 +686,7 @@ function showResult() {
 }
 function reset() {
   daNop = null; veKQ();
-  Object.keys(ans).forEach(k => delete ans[k]);
+  [ans, goiN, sai, loai, giai].forEach(o => Object.keys(o).forEach(k => delete o[k]));
   Object.keys(QUIZ).forEach(renderQuiz);
   document.getElementById('sc').textContent = 0;
   go(1);
@@ -669,7 +712,7 @@ function sayFor(id) {
   if (id === 'result') return say(daNop ? (daNop.dat ? 'Giỏi quá! Bấm “🎓 Nhận chứng nhận” nha 🎓' : 'Bấm “Làm lại” để thử lần nữa nhé!') : 'Về đích rồi! 🏆 Bấm “🧮 Tính điểm” để xem điểm và gửi kết quả cho cô nhé!', 5000);
   if (id === 'recap') return say(`Ôn nhanh ${NT} nội dung nè! Bấm vào thẻ nào để xem lại nội dung đó.`);
   const q = QUIZ[id];
-  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!`) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
+  if (q) return ans[id] == null ? say(`Đố vui ${q.i + 1}: chọn A, B, C hoặc D nhé!` + (q.q.goi ? ' Khó quá thì bấm 💡 Hỏi Bít.' : '')) : say('Câu này em làm rồi. Bấm ▶ để đi tiếp nha!');
   const t = TOPICS.find(x => x.id === id); if (t) say(t.tip);
 }
 
@@ -779,7 +822,8 @@ stage.addEventListener('click', e => {
   else if (b.dataset.act.startsWith('goto:')) goId(b.dataset.act.slice(5));
   else if (b.dataset.act === 'calc') openCalc();
   else if (b.dataset.act === 'cert') { if (daNop && daNop.dat) openCert(); else if (score() >= PASS) { sfx.buzz(); say('Em bấm “🧮 Tính điểm” trước để gửi kết quả cho cô nhé, xong sẽ mở khoá chứng nhận!'); } else { sfx.buzz(); bitMood('sad'); say(`Em cần ít nhất ${PASS} ⭐ mới nhận được chứng nhận. Làm lại các câu sai nhé!`); } }
-  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && ans[id] !== QUIZ[id].q.a); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
+  else if (b.dataset.act === 'hint') hint(id);
+  else if (b.dataset.act === 'wrong') { const w = PATH.find(id => QUIZ[id] && saoCau(id) < 1); if (w) goId(w); else say('Em không có câu sai nào! Giỏi quá 🎉'); }
 });
 // hiện dần câu hỏi / đáp án trong bảng 4 bước (S4Q) trước khi bay sang khung kế
 function revealNext(id) { const f = FR[id]; if (!f || QUIZ[id]) return false; const r = f.el.querySelector('.s4q .rv:not(.on)'); if (!r) return false; r.classList.add('on'); sfx.pop(); if (!f.el.querySelector('.s4q .rv:not(.on)')) say('Xong rồi! Bấm ▶ để sang phần tiếp theo nhé.', 3000); return true; }
@@ -797,6 +841,7 @@ addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); forward(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); sfx.pop(); go(step - 1); }
   else if (e.key === 'Escape' || e.key === 'Home') go(0);
+  else if (QUIZ[curId] && (e.key === 'h' || e.key === 'H' || e.key === '?')) hint(curId);
   else if (QUIZ[curId] && /^[a-dA-D1-4]$/.test(e.key)) { const n = isNaN(e.key) ? 'abcd'.indexOf(e.key.toLowerCase()) : +e.key - 1; sfx.click(); choose(curId, n); }
 });
 // vuốt trái/phải trên điện thoại khi đang xem khung
@@ -829,7 +874,7 @@ function openCalc() {
   const T = Object.keys(QUIZ).length, done = Object.keys(ans).length;
   if (done < T) { sfx.buzz(); say(`Em mới trả lời ${done}/${T} câu. Làm hết các câu rồi mới tính điểm nhé!`); const w = PATH.find(id => QUIZ[id] && ans[id] == null); if (w) setTimeout(() => goId(w), 900); return; }
   $('cName').value = ''; $('cClass').value = '';   // lần nào cũng tự điền họ tên, lớp
-  $('cScore').textContent = score(); $('cErr').textContent = '';
+  $('cScore').textContent = fmtSao(score()); $('cErr').textContent = '';
   SHOW('cForm'); cBox.classList.add('show'); sfx.pop(); setTimeout(() => $('cName').focus(), 100);
 }
 function openCert() {
@@ -883,7 +928,7 @@ async function tinhDiem() {
   daNop = { ten: name, lop: cls, sao, dat }; veKQ();
   $('kqTen').textContent = name + ' – lớp ' + cls;
   $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
-  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${sao}/${tong} ⭐)`;
+  $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${fmtSao(sao)}/${tong} ⭐)`;
   $('kqNx').textContent = kq.nhanxet; $('kqGui').textContent = gui;
   $('kqCert').style.display = dat ? '' : 'none'; $('kqRedo').style.display = dat ? 'none' : '';
   SHOW('cKq');
@@ -932,7 +977,7 @@ async function drawCert(name, cls, sc) {
   const TQ = Object.keys(QUIZ).length, rank = sc >= TQ ? 'XUẤT SẮC TUYỆT ĐỐI' : sc >= Math.ceil(TQ*.9) ? 'XUẤT SẮC' : 'HOÀN THÀNH TỐT';
   rr(g, Wd/2 - 360, 800, 720, 96, 48); g.fillStyle = '#FFF3BF'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#FFB703'; g.stroke();
   cStar(g, Wd/2 - 300, 848, 30, '#FFD60A', INK);
-  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${sc}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
+  g.textAlign = 'left'; g.fillStyle = INK; g.font = '900 44px Inter, sans-serif'; g.fillText(`${fmtSao(sc)}/${Object.keys(QUIZ).length} sao`, Wd/2 - 252, 864);
   g.fillStyle = '#E5383B'; fitText(g, rank, 330, 40); g.textAlign = 'right'; g.fillText(rank, Wd/2 + 330, 863); g.textAlign = 'center';
   const d = new Date();
   g.fillStyle = INK; g.font = '700 32px Inter, sans-serif'; g.fillText(`Ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`, 400, 990);
