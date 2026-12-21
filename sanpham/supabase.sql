@@ -72,6 +72,8 @@ create table if not exists public.sp_xem (
 );
 -- link chung cả lớp: phụ huynh chọn tên con, chỉ thấy sản phẩm (không thấy mức chấm, nhận xét)
 alter table public.sp_xem add column if not exists ca_lop boolean not null default false;
+-- link cho trợ lý chấm (Claude): CHỈ ĐỌC toàn bộ bài đã nộp để đề xuất mức chấm; cô tắt link lúc nào cũng được
+alter table public.sp_xem add column if not exists tro_ly boolean not null default false;
 alter table public.sp_xem enable row level security;
 drop policy if exists sp_xem_cua_co on public.sp_xem;
 create policy sp_xem_cua_co on public.sp_xem for all to authenticated
@@ -193,6 +195,22 @@ begin
       order by b.created_at desc limit 300) r), '[]'::json));
 end $$;
 grant execute on function public.sp_xem_hs(text, text) to anon, authenticated;
+
+-- trợ lý chấm: đọc danh sách bài đã nộp (chỉ đọc; kết quả chấm do cô tự nhập vào trang)
+create or replace function public.sp_cham_ds(p_t text) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare x public.sp_xem; h public.sp_hop;
+begin
+  if length(coalesce(p_t, '')) < 16 then return null; end if;
+  select * into x from public.sp_xem where token = p_t and tro_ly;
+  if x.token is null then return null; end if;
+  select * into h from public.sp_hop where owner = x.owner;
+  return json_build_object('bai_giao', h.bai, 'lop', h.lop,
+    'bai', coalesce((select json_agg(r order by r.created_at) from (
+      select b.id, b.lop, coalesce(b.ten_sua, b.ten) as ten, b.bai_id, b.loai, b.path, b.link, b.kb, b.created_at, coalesce(b.nhom, b.id) as nhom, b.muc, b.nhan_xet
+      from public.sp_bai b where b.owner = x.owner order by b.created_at limit 5000) r), '[]'::json));
+end $$;
+grant execute on function public.sp_cham_ds(text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin

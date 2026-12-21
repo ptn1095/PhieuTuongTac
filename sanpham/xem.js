@@ -58,6 +58,17 @@
 
   (async function batDau() {
     try {
+      const C = new URLSearchParams(location.search).get('cham') || '';
+      if (C.length >= 16) {
+        const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+        const r = await createClient(CFG.url, CFG.anonKey, { auth: { persistSession: false, autoRefreshToken: false } }).rpc('sp_cham_ds', { p_t: C });
+        if (r.error || !r.data) throw new Error('khong');
+        const ds = r.data.bai || [], chua = new Set(ds.filter(b => !b.muc).map(b => b.nhom)).size;
+        $('tieuDe').textContent = '🤖 Link cho Claude chấm bài';
+        $('tom').innerHTML = `<b style="font-size:17px">${new Set(ds.map(b => b.nhom)).size} lượt nộp · ${chua} lượt chưa chấm</b>`;
+        $('nutIn').parentNode.classList.add('hidden'); $('ds').innerHTML = '';
+        hien('dangTai', false); hien('noiDung', true); return;
+      }
       if (T.length < 16) throw new Error('khong');
       const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
       const sb = createClient(CFG.url, CFG.anonKey, { auth: { persistSession: false, autoRefreshToken: false } });

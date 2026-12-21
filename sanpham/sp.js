@@ -470,6 +470,57 @@
     if (!MO_GON && LOAIC) { LOAIC = ''; localStorage.setItem('sp_loc_loai', ''); ve(); }
     veGon(); if (MO_GON) scrollTo({ top: 0, behavior: 'smooth' });
   };
+  // ---------- nhờ Claude chấm: link CHỈ ĐỌC cho Claude, kết quả Claude gửi lại là file .json, cô xem rồi bấm nhập ----------
+  async function linkTroLy() {
+    dangLam('Đang tạo link…'); let x;
+    try {
+      x = ok(await sb.from('sp_xem').select('*').eq('owner', USER.id).eq('tro_ly', true).maybeSingle());
+      if (!x) x = ok(await sb.from('sp_xem').insert({ owner: USER.id, lop: '', ten: '__troly__', tro_ly: true }).select('*').single());
+    } catch (e) { dangLam(''); return bao(/tro_ly|sp_xem|schema cache|does not exist/i.test(e.message) ? 'Máy chủ chưa có phần này: cô chạy lại tệp supabase.sql mới nhất nhé.' : 'Chưa tạo được: ' + e.message, 7000); }
+    dangLam('');
+    const lk = new URL('xem.html?cham=' + x.token, location.href).href;
+    $('hopTrong').innerHTML = `<h2>🤖 Link cho Claude chấm giúp</h2>
+      <p>Cô chép link này gửi cho Claude. Claude chỉ <b>đọc</b> được bài các em đã nộp, không sửa, không xoá được gì.</p>
+      <code class="lk-ph">${esc(lk)}</code>
+      <div class="hang"><button class="nut" data-x="chep">📋 Chép link</button><button class="nut phu" data-x="tat">🚫 Tắt link</button><button class="nut phu" data-x="">Đóng</button></div>`;
+    $('hop').classList.remove('hidden');
+    $('hopTrong').onclick = async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      if (b.dataset.x === 'chep') { try { await navigator.clipboard.writeText(lk); } catch (er) { } return bao('Đã chép link cho Claude.'); }
+      $('hop').classList.add('hidden');
+      if (b.dataset.x === 'tat') { try { ok(await sb.from('sp_xem').delete().eq('token', x.token)); bao('Đã tắt link. Claude không đọc được bài nữa.'); } catch (er) { bao('Chưa tắt được: ' + er.message, 6000); } }
+    };
+  }
+  async function nhapCham(f) {
+    let ds;
+    try { const j = JSON.parse(await f.text()); ds = (Array.isArray(j) ? j : j.cham || []).filter(c => c && c.id && (SP.MUC[c.muc] || c.nhan_xet)); }
+    catch (e) { return bao('File kết quả chưa đúng. Cô gửi lại file .json Claude gửi nhé.', 6000); }
+    const co = ds.map(c => ({ c, b: timB(c.id) })).filter(x => x.b);
+    if (!co.length) return bao('File không có bài nào khớp với hộp của cô.', 6000);
+    const daCham = co.filter(x => x.b.muc).length, dem = k => co.filter(x => x.c.muc === k).length;
+    $('hopTrong').innerHTML = `<h2>📥 Nhập kết quả chấm</h2>
+      <p><b>${co.length}</b> lượt nộp: ${Object.entries(SP.MUC).map(([k, m]) => `${m.ic} ${m.ten}: <b>${dem(k)}</b>`).join(' · ')}</p>
+      ${daCham ? `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ghiDe"> Ghi đè ${daCham} bài cô đã chấm</label>` : ''}
+      <div class="hang"><button class="nut" data-x="nhap">Nhập</button><button class="nut phu" data-x="">Thôi</button></div>`;
+    $('hop').classList.remove('hidden');
+    $('hopTrong').onclick = async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return; $('hop').classList.add('hidden'); if (!b.dataset.x) return;
+      const ghiDe = $('ghiDe') && $('ghiDe').checked; let n = 0;
+      dangLam('Đang nhập kết quả…');
+      try {
+        for (const { c, b: bai } of co) {
+          if (bai.muc && !ghiDe) continue;
+          const gt = {}; if (SP.MUC[c.muc]) { gt.muc = c.muc; gt.cham_luc = new Date().toISOString(); } if (c.nhan_xet) gt.nhan_xet = String(c.nhan_xet).slice(0, 300);
+          const ids = cungNhom(bai).map(x => x.id);
+          ok(await sb.from('sp_bai').update(gt).in('id', ids)); cungNhom(bai).forEach(x => Object.assign(x, gt)); n++;
+        }
+        bao('Đã nhập kết quả chấm cho ' + n + ' lượt nộp.', 6000);
+      } catch (er) { bao('Chưa nhập hết được: ' + er.message, 7000); }
+      dangLam(''); ve();
+    };
+  }
+  $('troLy').onclick = e => { const b = e.target.closest('[data-tl]'); if (!b) return; if (b.dataset.tl === 'link') linkTroLy(); else $('fileCham').click(); };
+  $('fileCham').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) nhapCham(f); };
   $('taiNhieu').onclick = e => {
     const b = e.target.closest('[data-tai]'); if (!b) return; const k = b.dataset.tai;
     const hien = () => [...$('ds').querySelectorAll('.the')].map(t => timB(t.dataset.id)).filter(Boolean);
