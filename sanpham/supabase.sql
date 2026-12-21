@@ -46,6 +46,7 @@ alter table public.sp_bai add column if not exists nhom uuid;
 alter table public.sp_bai add column if not exists muc text;
 alter table public.sp_bai add column if not exists nhan_xet text;
 alter table public.sp_bai add column if not exists cham_luc timestamptz;
+alter table public.sp_bai add column if not exists cham_boi text;   -- 'claude' = Claude tự chấm (cô xem lại); trống = cô chấm
 alter table public.sp_bai drop constraint if exists sp_bai_muc_ck;
 alter table public.sp_bai add constraint sp_bai_muc_ck check (muc is null or muc in ('T','H','C'));
 create index if not exists sp_bai_owner_idx on public.sp_bai (owner, created_at desc);
@@ -207,10 +208,27 @@ begin
   select * into h from public.sp_hop where owner = x.owner;
   return json_build_object('bai_giao', h.bai, 'lop', h.lop,
     'bai', coalesce((select json_agg(r order by r.created_at) from (
-      select b.id, b.lop, coalesce(b.ten_sua, b.ten) as ten, b.bai_id, b.loai, b.path, b.link, b.kb, b.created_at, coalesce(b.nhom, b.id) as nhom, b.muc, b.nhan_xet
+      select b.id, b.lop, coalesce(b.ten_sua, b.ten) as ten, b.bai_id, b.loai, b.path, b.link, b.kb, b.created_at, coalesce(b.nhom, b.id) as nhom, b.muc, b.nhan_xet, b.cham_boi
       from public.sp_bai b where b.owner = x.owner order by b.created_at limit 5000) r), '[]'::json));
 end $$;
 grant execute on function public.sp_cham_ds(text) to anon, authenticated;
+
+-- Claude tự chấm: chỉ ghi mức + nhận xét cho lượt nộp CHƯA chấm (không bao giờ đè mức cô đã chấm)
+create or replace function public.sp_cham_ghi(p_t text, p_id uuid, p_muc text, p_nx text default null) returns int
+language plpgsql volatile security definer set search_path = public as $$
+declare x public.sp_xem; b public.sp_bai; n int;
+begin
+  if length(coalesce(p_t, '')) < 16 then raise exception 'Link không đúng'; end if;
+  select * into x from public.sp_xem where token = p_t and tro_ly;
+  if x.token is null then raise exception 'Link đã tắt'; end if;
+  if p_muc not in ('T','H','C') then raise exception 'Mức không đúng'; end if;
+  select * into b from public.sp_bai where id = p_id and owner = x.owner;
+  if b.id is null then raise exception 'Không thấy bài'; end if;
+  update public.sp_bai set muc = p_muc, nhan_xet = left(nullif(trim(p_nx), ''), 300), cham_luc = now(), cham_boi = 'claude'
+   where owner = x.owner and coalesce(nhom, id) = coalesce(b.nhom, b.id) and muc is null;
+  get diagnostics n = row_count; return n;
+end $$;
+grant execute on function public.sp_cham_ghi(text, uuid, text, text) to anon, authenticated;
 
 -- ---------- kho tệp 'sanpham' ----------
 do $$ begin

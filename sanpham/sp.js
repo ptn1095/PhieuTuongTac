@@ -105,7 +105,7 @@
     $('taiNhieu').classList.toggle('hidden', bang);
     if (bang) return veBangLop();
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
-    if (CD === 'cham') a = a.filter(b => !b.muc || DA_CHAM.has(nhomCua(b)));
+    if (CD === 'cham') a = a.filter(b => !b.muc || b.cham_boi === 'claude' || DA_CHAM.has(nhomCua(b)));
     tinhLan();
     const dangHien = a.filter(b => b.path || b.link);
     $('taiNhieu').innerHTML = dangHien.length ? `<button type="button" class="nut phu" data-tai="hien">⬇ Tải ${LOPC ? 'lớp ' + esc(LOPC) : 'tất cả'}${BGC && tenGiao(BGC) ? ' · ' + esc(tenGiao(BGC)) : ''} (${dangHien.length} file)</button>`
@@ -130,6 +130,7 @@
         <div class="huy"><span class="lop">${esc(b.lop)}</span><span style="background:${l.mau}22;color:${l.mau}">${l.icon} ${l.ten}</span>${tenGiao(b.bai_id) ? `<span class="giao">📝 ${esc(tenGiao(b.bai_id))}</span>` : ''}${b._lan > 1 ? `<span class="lan">Lần ${b._lan}</span>` : ''}${tenTM(b.thu_muc) ? `<span class="tm">📁 ${esc(tenTM(b.thu_muc))}</span>` : ''}<span>${SP.gio(b.created_at)}</span>${b.path ? `<span>${b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + ' MB' : b.kb + ' KB'}</span>` : ''}</div>
         ${goiY}
         <div class="cham">${Object.entries(SP.MUC).map(([k, m]) => `<button type="button" class="m m-${k}${b.muc === k ? ' chon' : ''}" data-muc="${k}" title="${m.ten}">${m.ic} ${m.ten}</button>`).join('')}<button type="button" class="m nx" data-nx="1" title="Viết nhận xét">💬 Nhận xét</button></div>
+        ${b.cham_boi === 'claude' && b.muc ? '<div class="cl-cham" title="Claude tự chấm – cô bấm mức khác để sửa, hoặc bấm lại đúng mức để giữ">🤖 Claude chấm · cô xem lại</div>' : ''}
         ${b.nhan_xet ? `<div class="nx-co">💬 ${esc(b.nhan_xet)}</div>` : ''}
         <div class="tac">
           ${mo}${tai}
@@ -248,7 +249,7 @@
   // ---------- chấm bài (điểm thường xuyên Tiểu học) ----------
   async function cham(b, gt) {
     const ds = cungNhom(b), ids = ds.map(x => x.id);
-    if ('muc' in gt) gt.cham_luc = gt.muc ? new Date().toISOString() : null;
+    if ('muc' in gt) { gt.cham_luc = gt.muc ? new Date().toISOString() : null; gt.cham_boi = null; }
     try {
       ok(await sb.from('sp_bai').update(gt).in('id', ids));
       ds.forEach(x => Object.assign(x, gt)); DA_CHAM.add(nhomCua(b)); ve();
@@ -279,14 +280,12 @@
   }
   const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   function veLich() {
-    const n = chuaCham(BAI), now = new Date(), [h, m] = GIO(), gio = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-    const toiNay = now.getDay() === 3 && now.getHours() >= Math.max(0, h - 3), d = thuTuToi();
-    $('lichCham').className = 'lich-cham' + (toiNay ? ' toi-nay' : '');
-    $('nutThuGon').classList.toggle('toi-nay', toiNay && n > 0); $('soThuGon').textContent = n; $('soThuGon').classList.toggle('hidden', !(toiNay && n));
-    $('lichCham').innerHTML = (toiNay
-      ? `<b>🌙 Tối thứ Tư rồi – giờ chấm bài của cô!</b> <span>${n ? 'Còn <b>' + n + '</b> lượt nộp chưa chấm.' : 'Cô đã chấm hết rồi 🎉'}</span>`
-      : `<b>📅 Lịch chấm: ${gio} tối thứ Tư hằng tuần</b> <span>Lần tới: thứ Tư ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })} · ${n ? 'còn <b>' + n + '</b> lượt nộp chưa chấm' : 'chưa có bài chờ chấm'}</span>`)
-      + `<span class="lich-nut">${n ? '<button type="button" class="nut" data-lich="cham">✍️ Chấm ngay</button>' : ''}<button type="button" class="nut phu" data-lich="gg" title="Thêm lịch nhắc vào Google Lịch">📅 Google Lịch</button><button type="button" class="nut phu" data-lich="ics" title="Tải file lịch cho điện thoại / Outlook">📲 Lịch điện thoại</button><button type="button" class="nut phu" data-lich="gio" title="Đổi giờ chấm">🕗 ${gio}</button></span>`;
+    // Lịch chấm: Claude tự chấm 17:00 hằng ngày (thay cho lịch tối thứ Tư trước đây)
+    const n = chuaCham(BAI), cl = new Set(BAI.filter(b => b.cham_boi === 'claude').map(nhomCua)).size;
+    $('lichCham').className = 'lich-cham';
+    $('nutThuGon').classList.remove('toi-nay'); $('soThuGon').classList.add('hidden');
+    $('lichCham').innerHTML = `<b>🤖 Claude tự chấm lúc 17:00 hằng ngày</b> <span>${cl ? '<b>' + cl + '</b> lượt Claude đã chấm (có dấu 🤖) · ' : ''}${n ? 'còn <b>' + n + '</b> lượt chưa chấm' : 'đã chấm hết'}</span>`
+      + `<span class="lich-nut">${n ? '<button type="button" class="nut" data-lich="cham">✍️ Chấm ngay</button>' : ''}</span>`;
   }
   function suKienLich(k) {
     const d = thuTuToi(), c = new Date(d.getTime() + 90 * 60e3), tieuDe = '✍️ Chấm sản phẩm học sinh (điểm thường xuyên)', url = location.href.split('?')[0];
@@ -510,7 +509,7 @@
       try {
         for (const { c, b: bai } of co) {
           if (bai.muc && !ghiDe) continue;
-          const gt = {}; if (SP.MUC[c.muc]) { gt.muc = c.muc; gt.cham_luc = new Date().toISOString(); } if (c.nhan_xet) gt.nhan_xet = String(c.nhan_xet).slice(0, 300);
+          const gt = {}; if (SP.MUC[c.muc]) { gt.muc = c.muc; gt.cham_luc = new Date().toISOString(); gt.cham_boi = 'claude'; } if (c.nhan_xet) gt.nhan_xet = String(c.nhan_xet).slice(0, 300);
           const ids = cungNhom(bai).map(x => x.id);
           ok(await sb.from('sp_bai').update(gt).in('id', ids)); cungNhom(bai).forEach(x => Object.assign(x, gt)); n++;
         }
@@ -556,7 +555,7 @@
     const t = e.target.closest('.the'); if (!t) return; const b = timB(t.dataset.id);
     const c = e.target.closest('[data-chon]'); if (c) return datTen(b, c.dataset.chon);
     const ct = e.target.closest('[data-chonthe]'); if (ct) { if (ct.checked) CHON.add(b.id); else CHON.delete(b.id); return ve(); }
-    const mu = e.target.closest('[data-muc]'); if (mu) return cham(b, { muc: b.muc === mu.dataset.muc ? null : mu.dataset.muc });
+    const mu = e.target.closest('[data-muc]'); if (mu) return cham(b, { muc: b.muc === mu.dataset.muc && b.cham_boi !== 'claude' ? null : mu.dataset.muc });
     if (e.target.closest('[data-nx]')) return vietNX(b);
     const n = e.target.closest('[data-tac]'); if (!n) return;
     ({
