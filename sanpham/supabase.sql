@@ -1,5 +1,5 @@
 -- =====================================================================
--- SẢN PHẨM HỌC SINH – học sinh nộp Scratch, Word, Excel, PDF, link Canva không cần đăng nhập
+-- SẢN PHẨM HỌC SINH – PHIÊN BẢN 2 (21/12/2026: chấm bài, link phụ huynh, Claude tự chấm) – học sinh nộp Scratch, Word, Excel, PDF, link Canva không cần đăng nhập
 -- Cách dùng: Supabase → SQL Editor → New query → dán toàn bộ tệp này → Run.
 -- Chạy lại nhiều lần không sao.
 --
