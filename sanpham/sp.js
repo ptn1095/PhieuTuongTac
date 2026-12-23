@@ -156,7 +156,7 @@
       const o = ten.map(t => {
         const x = nop[chuan(t)], la = x && !ds.some(d => chuan(d) === chuan(t)) && ds.length;
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
-          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${(() => { const m = x && x.ds.slice().sort((p, q) => q.created_at.localeCompare(p.created_at)).find(b => b.muc); return m ? `<i class="muc" style="background:${SP.MUC[m.muc].mau}" title="${SP.MUC[m.muc].ten}">${m.muc}</i>` : x ? '<i class="muc chua" title="Chưa chấm">✍️</i>' : ''; })()}${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
+          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
       }).join('');
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span><span class="nut-lop"><button type="button" class="nut phu nut-phlop" data-tailop="${esc(l)}" title="Tải các file của lớp về máy (một file .zip)">⬇ Tải cả lớp</button><button type="button" class="nut phu nut-phlop" data-phlop="${esc(l)}" title="Một link cho phụ huynh cả lớp: chọn tên con để xem sản phẩm">👪 Link phụ huynh lớp ${esc(l)}</button></span></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
