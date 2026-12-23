@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap">
-<link rel="stylesheet" href="sp.css?v=18">
+<link rel="stylesheet" href="sp.css?v=20">
 <script src="../assets/js/menu-ctt.js" defer></script>
 </head>
 <body>
@@ -75,6 +75,18 @@
 </main>
 
 <button type="button" id="nutThuGon" class="nut-thu-gon hidden" aria-expanded="false" title="Mở / thu gọn: đường link nộp bài, lịch chấm, lọc theo hộp"><span class="mt">◀</span><i id="soThuGon" class="hidden"></i></button>
+<div id="xem" class="xem hidden" role="dialog" aria-modal="true" aria-labelledby="xemTen">
+  <div class="xem-hop">
+    <div class="xem-thanh">
+      <button type="button" class="xem-x" id="xemDong" title="Đóng (Esc)" aria-label="Đóng">✕</button>
+      <button type="button" class="nut xem-trong" id="xemTrong" title="Mở phần khối lệnh của bài (See inside) trong cửa sổ riêng">👁 Xem bên trong</button>
+      <b id="xemTen" class="xem-ten"></b>
+      <button type="button" class="nut phu" id="xemChiaSe" title="Chép link để gửi, mở ra là thấy bài này luôn">🔗 Chia sẻ</button>
+      <a class="nut phu" id="xemTai" href="#" title="Tải file về máy">⬇ Tải về</a>
+    </div>
+    <iframe id="xemKhung" class="xem-khung" title="Chạy bài Scratch" allow="autoplay; fullscreen; microphone; camera" allowfullscreen></iframe>
+  </div>
+</div>
 <div id="menu" class="menu hidden"></div>
 <div id="hop" class="hop hidden" role="dialog" aria-modal="true"><div class="hop-trong" id="hopTrong"></div></div>
 <div id="dangLam" class="hidden">⏳ <span id="dangLamChu">Đang làm…</span></div>
@@ -86,6 +98,6 @@
 <script src="../assets/js/khopten.js"></script>
 <script src="../assets/js/qrcode.js"></script>
 <script src="chung.js?v=18"></script>
-<script src="sp.js?v=19"></script>
+<script src="sp.js?v=20"></script>
 </body>
 </html>

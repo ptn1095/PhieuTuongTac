@@ -256,3 +256,15 @@ body.ph main{max-width:860px}
 .nut-thu-gon i{position:absolute;top:-4px;right:-4px;font-style:normal;background:#FFD166;color:#3D314A;border-radius:999px;padding:1px 7px;font-size:12px}
 #khuCo{padding-bottom:70px}
 .cl-cham{font-size:12.5px;font-weight:700;color:#6E3FD0;background:#F1EAFF;border-radius:999px;padding:2px 10px;align-self:flex-start}
+.xem{position:fixed;inset:0;z-index:120;background:rgba(40,20,50,.62);backdrop-filter:blur(4px);display:grid;place-items:center;padding:clamp(8px,2vw,22px)}
+.xem-hop{width:100%;height:100%;max-width:1500px;background:linear-gradient(180deg,#FFF6FA,#FCE4EF);border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden;border:3px solid #fff}
+.xem-thanh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:2px solid var(--vien)}
+.xem-thanh .nut{padding:8px 14px;font-size:14px}
+.xem-thanh .nut.phu{box-shadow:0 3px 0 var(--vien)}
+.xem-x{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#EF4444;color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #B91C1C;display:grid;place-items:center}
+.xem-trong{background:var(--tim);box-shadow:0 3px 0 #6E3FD0!important}
+.xem-ten{flex:1;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.xem-khung{flex:1;width:100%;border:0;display:block;background:transparent}
+body.dang-xem{overflow:hidden}
+body.dang-xem .nut-thu-gon{display:none}
+@media (max-width:640px){#xemTai{display:none}.xem-ten{font-size:15px}}

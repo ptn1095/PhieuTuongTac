@@ -119,7 +119,7 @@
     $('ds').innerHTML = a.map(b => {
       const l = LB(b), url = b.path ? SP.urlFile(CFG, b.path) : '', tenF = b.path ? tenTep(b).replace(/\.[^.]+$/, '') : '';
       const duoi = b.path ? b.path.split('.').pop() : '', tai = url ? `<a class="nut phu" href="${esc(url + '?download=' + encodeURIComponent(tenF + '.' + duoi))}" download="${esc(tenF)}.${duoi}" title="Tải file về máy">⬇ Tải về</a>` : '';
-      const mo = loaiCua(b) === 'scratch' ? `<a class="nut tim" href="https://turbowarp.org/?project_url=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Mở chạy thử ngay trên web">▶ Chạy thử</a>`
+      const mo = loaiCua(b) === 'scratch' ? `<button type="button" class="nut tim" data-tac="chay" title="Mở to bài ngay trên trang">▶ Chạy thử</button>`
         : loaiCua(b) === 'canva' ? `<a class="nut tim" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer" title="Mở bài trên Canva">🎨 Mở Canva</a>`
         : loaiCua(b) === 'pdf' ? `<a class="nut tim" href="${esc(url)}" target="_blank" rel="noopener" title="Đọc ngay trên web">👀 Xem</a>`
         : `<a class="nut tim" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}" target="_blank" rel="noopener" title="Xem ngay trên web">👀 Xem</a>`;
@@ -245,6 +245,34 @@
     } catch (e) { bao('Chưa tải được: ' + e.message, 6000); }
     dangLam('');
   }
+
+  // ---------- ▶ Chạy thử: bài Scratch hiện to ngay trên trang (thanh trên: ✕ · 👁 Xem bên trong · tên · 🔗 Chia sẻ · ⬇ Tải về) ----------
+  let XEM = null;
+  const TW = 'https://turbowarp.org/';
+  const thamSo = b => 'project_url=' + encodeURIComponent(SP.urlFile(CFG, b.path)) + '&project_title=' + encodeURIComponent(tenHien(b));
+  function moXem(b) {
+    if (!b || !b.path) return;
+    XEM = b; tinhLan();
+    $('xemTen').textContent = tenHien(b) + ' · ' + b.lop + (tenGiao(b.bai_id) ? ' · ' + tenGiao(b.bai_id) : '');
+    const t = tenTep(b); $('xemTai').href = SP.urlFile(CFG, b.path) + '?download=' + encodeURIComponent(t); $('xemTai').download = t;
+    $('xemKhung').src = TW + 'embed?' + thamSo(b) + '&addons=pause,remove-curved-stage-border&fullscreen-background=%23101828';
+    $('xem').classList.remove('hidden'); document.body.classList.add('dang-xem'); $('xemDong').focus();
+  }
+  function dongXem() { if (!XEM) return; XEM = null; $('xemKhung').src = 'about:blank'; $('xem').classList.add('hidden'); document.body.classList.remove('dang-xem'); }
+  $('xemDong').onclick = dongXem;
+  $('xem').addEventListener('click', e => { if (e.target === $('xem')) dongXem(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && XEM) dongXem(); });
+  $('xemTrong').onclick = () => {
+    if (!XEM) return;
+    const w = Math.min(screen.availWidth, 1600), h = screen.availHeight;
+    const cs = open(TW + 'editor?' + thamSo(XEM), 'sanpham_trong', `popup=yes,width=${w},height=${h},left=${Math.round((screen.availWidth - w) / 2)},top=0`);
+    if (cs) { cs.focus(); dongXem(); } else bao('Trình duyệt đang chặn cửa sổ mới. Cô cho phép cửa sổ bật lên (popup) rồi bấm 👁 Xem bên trong lại nhé.', 7000);
+  };
+  $('xemChiaSe').onclick = async () => {
+    if (!XEM) return;
+    const lk = new URL('../daoscratch/?mo=' + encodeURIComponent(SP.urlFile(CFG, XEM.path)) + '&ten=' + encodeURIComponent(tenHien(XEM) + ' - ' + XEM.lop), location.href).href;
+    try { await navigator.clipboard.writeText(lk); bao('Đã chép link bài của ' + tenHien(XEM) + '. Mở ra là thấy bài hiện to, chỉ để xem và chạy.', 6000); } catch (e) { prompt('Cô chép link này để gửi:', lk); }
+  };
 
   // ---------- chấm bài (điểm thường xuyên Tiểu học) ----------
   async function cham(b, gt) {
@@ -559,7 +587,7 @@
     if (e.target.closest('[data-nx]')) return vietNX(b);
     const n = e.target.closest('[data-tac]'); if (!n) return;
     ({
-      tm: () => moMenu(b.id, n), ten: () => suaTenHop(b), ph: () => moPH(b.lop, tenHien(b)),
+      chay: () => moXem(b), tm: () => moMenu(b.id, n), ten: () => suaTenHop(b), ph: () => moPH(b.lop, tenHien(b)),
       xoa: () => { if (confirm('Xoá hẳn bài của ' + tenHien(b) + ' (' + b.lop + ')?\nFile bị xoá, không lấy lại được.')) xoaBai([b.id]); }
     })[n.dataset.tac]();
   });
