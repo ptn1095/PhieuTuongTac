@@ -1,5 +1,5 @@
 // ClassLive – điều hướng các màn hình
-import { Store, MODE, KV } from './store.js';
+import { Store, MODE, KV, TRONGPHONG, HETPHIEN } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, modal, confirmBox, fmtDate, errMsg } from './ui.js';
 import { zoomCatalog, readZoomQuizzes } from './zoom.js';
@@ -79,6 +79,7 @@ export function nameProblem(name, lop) {
 export const nameCase = s => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('vi'));
 function home(code) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
+  sessionStorage.removeItem(TRONGPHONG);   // đã ra ngoài: phiên kết thúc rồi thì không quay lại được
   if (code && me && me.code === code) { location.hash = '#/hs'; return; }   // quét lại mã QR: vào thẳng phòng
   // học sinh vừa học xong bấm "Về trang chủ": bạn đồng hành đi chơi trong vườn như phòng chờ
   let back = null; try { back = JSON.parse(localStorage.getItem('classlive:back') || 'null'); } catch (e) {}
@@ -122,6 +123,8 @@ function home(code) {
   const pk = petPicker($('#jp'), localStorage.getItem('classlive:pet') || '');
   jc.oninput = () => { jc.value = jc.value.replace(/\D/g, '').slice(0, 6); };
   const showErr = m => { jerr.textContent = m; jerr.style.display = m ? '' : 'none'; jn.style.borderColor = m ? '#E5486B' : ''; };
+  const baoPhong = m => { jerr.textContent = m; jerr.style.display = ''; jerr.scrollIntoView({ block: 'nearest' }); };
+  if (sessionStorage.getItem(HETPHIEN)) { sessionStorage.removeItem(HETPHIEN); baoPhong('Phiên học này đã kết thúc nên em không vào lại được nữa. Khi học buổi mới, em nhập mã phòng mới của cô nhé.'); }
   const check = () => showErr(nameProblem(jn.value, jl.value));
   jn.oninput = check; jl.oninput = () => { jl.value = jl.value.replace(/[^0-9A-Za-z]/g, ''); if (jn.value) check(); };
   jn.onfocus = () => { if (!jl.value.trim()) { toast('Em chọn lớp trước rồi mới điền tên nhé'); jl.focus(); } };
@@ -142,7 +145,10 @@ function home(code) {
       const r = await Store.join(c, n, l, old && me.name.toLowerCase() === n.toLowerCase() ? old : null, pk.value);
       KV.setItem('classlive:me', JSON.stringify({ token: r.token, sid: r.session_id, pid: r.participant_id, code: r.code, name: r.name, lop: r.lop || l, pet: r.pet || pk.value }));
       location.hash = '#/hs';
-    } catch (er) { toast(errMsg(er), 4000); $('#jb').disabled = false; }
+    } catch (er) {
+      if (/không tìm thấy phòng/i.test(errMsg(er))) baoPhong('Không vào được phòng này: mã phòng chưa đúng hoặc phiên học đã kết thúc. Em xem lại mã hoặc hỏi cô mã phòng mới nhé.');
+      else toast(errMsg(er), 4000);
+      $('#jb').disabled = false; }
   };
 }
 

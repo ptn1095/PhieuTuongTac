@@ -5,6 +5,9 @@ const CFG = window.CLASSLIVE || {};
 export const MODE = CFG.url && CFG.anonKey ? 'cloud' : 'local';
 // thông tin học sinh trong phòng: chế độ thử lưu theo từng tab (mỗi tab là một học sinh)
 export const KV = MODE === 'local' ? sessionStorage : localStorage;
+// em đang ngồi trong phòng ở tab này (giữ mã vé của em): cô kết thúc phiên thì vẫn xem điểm, tải lại trang được;
+// ra khỏi phòng / quét lại mã / mở lại sau khi phiên đã kết thúc thì không vào được nữa
+export const TRONGPHONG = 'classlive:trongphong', HETPHIEN = 'classlive:hetphien';
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Math.random().toString(36).slice(2) + Date.now().toString(36));
 const now = () => Date.now();

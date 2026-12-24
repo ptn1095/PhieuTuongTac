@@ -2,6 +2,7 @@
 
 Trang web: https://ptn1095.github.io/PhieuTuongTac/classlive/
 Học sinh vào: quét mã QR trên màn chờ (mã phòng tự điền) rồi nhập **họ tên** và **lớp** (máy tự nhớ lớp cho lần sau). Quét lại mã QR là vào thẳng phòng.
+Cô bấm **Kết thúc phiên** thì mã phòng, mã QR và link cũ hết hiệu lực: không em nào vào hoặc quay lại phòng được nữa. Em đang ngồi trong phòng lúc đó vẫn xem được điểm và giấy chứng nhận của mình cho tới khi bấm *Về trang chủ*. Lưu ý: chỉ đóng tab hoặc bấm ✕ thì phiên **chưa** kết thúc, học sinh vẫn vào được.
 
 ## 1. Dùng thử ngay (không cần cài gì)
 Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một máy**: mở 1 tab làm giáo viên, mở thêm vài tab khác làm học sinh để xem toàn bộ luồng. Dữ liệu chỉ nằm trong trình duyệt đó.

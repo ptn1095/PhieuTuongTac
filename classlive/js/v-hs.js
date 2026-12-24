@@ -1,5 +1,5 @@
 // Màn hình học sinh: xem slide theo cô, trả lời câu hỏi, xem điểm cuối giờ
-import { Store, KV } from './store.js';
+import { Store, KV, TRONGPHONG, HETPHIEN } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
 import { Stage } from './stage.js';
@@ -83,8 +83,15 @@ export async function studentView(app) {
   }
   $('#out').onclick = () => { if (confirm('Rời khỏi phòng học?')) { KV.removeItem('classlive:me'); location.hash = '#/'; } };
 
+  let daRa = false;
   function apply(s, fromServer) {
-    if (!s || (st && s.rev < st.rev)) return;
+    if (daRa || !s || (st && s.rev < st.rev)) return;
+    if (!st) {   // lần đầu mở phòng: phiên đã kết thúc thì không cho vào nữa
+      if (s.status === 'ended' && sessionStorage.getItem(TRONGPHONG) !== me.token) {
+        daRa = true; KV.removeItem('classlive:me'); sessionStorage.setItem(HETPHIEN, '1'); location.hash = '#/'; return;
+      }
+      sessionStorage.setItem(TRONGPHONG, me.token);
+    }
     if (s.now && fromServer) skew = s.now - Date.now();
     if (s.me) Object.assign(mine, s.me.answers || {});
     const prevQ = st && st.qid, prevStatus = st && st.status;
