@@ -38,12 +38,10 @@
 .b1 .bk { height: 92px; background: linear-gradient(#FFD23F, #FF9A1F); } .b2 .bk { height: 66px; background: linear-gradient(#7CCBFF, #3B8BFF); } .b3 .bk { height: 48px; background: linear-gradient(#C9A2FF, #8E5BEE); }
 
 /* ---------- Leo lên đỉnh núi ---------- */
-.tsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: inherit; }
-.tsvg .mtroi { animation: mtroi 46s ease-in-out infinite alternate; } .tsvg .m2 { animation-duration: 62s; animation-direction: alternate-reverse; }
-@keyframes mtroi { from { transform: translateX(-60px); } to { transform: translateX(90px); } }
-.tsvg .chay { animation: chay 1.6s linear infinite; } @keyframes chay { to { stroke-dashoffset: -56; } }
-.tsvg .cobay { transform-origin: 4px 0; animation: cobay 2.2s ease-in-out infinite; } @keyframes cobay { 50% { transform: skewY(5deg) scaleX(.94); } }
-.tsvg .co { transition: filter .6s; } .tsvg .co.len { filter: drop-shadow(0 0 16px #FFE46B) drop-shadow(0 0 6px #fff); }
+.tcanh.nenanh { background: center / cover; } .tcanh.nenanh::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.tsvg { position: absolute; font-family: inherit; }
+.tsvg .sang { opacity: 0; transition: opacity .8s; mix-blend-mode: screen; } .tsvg .sang.len { opacity: .85; animation: sang 2.4s ease-in-out infinite; } @keyframes sang { 50% { opacity: .5; } }
+.tsvg .lap { animation: lap 3s ease-in-out infinite; } @keyframes lap { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: .95; } }
 .tlop { position: absolute; inset: 0; }
 .tpet { position: absolute; left: 0; top: 0; transition: transform 1.2s cubic-bezier(.4,.1,.3,1), opacity .4s; }
 .tpet.off { opacity: .55; } .tpet.an { opacity: 0; }
