@@ -1,13 +1,13 @@
 // Bạn đồng hành tiến hoá trong chế độ học sinh tự chơi.
 // Mỗi chặng = 20% số câu hỏi trả lời ĐÚNG → lên một cấp (0 … 5).
-// Hình tiến hoá: ảnh bạn đồng hành + trang trí: c1 lấp lánh, c2 thêm cánh + nhiều lấp lánh + tấm khiên bay vòng quanh người, c3 thêm vòng nền xanh, c4 vòng cầu vồng, c5 thêm vương miện.
+// Hình tiến hoá: ảnh bạn đồng hành + trang trí: c1 lấp lánh + tấm khiên 3D bay vòng quanh người, c2 thêm cánh, c3 thêm vòng nền xanh, c4 vòng cầu vồng, c5 thêm vương miện.
 import { esc, h } from './ui.js';
 import { pet, petImg } from './pets.js';
 
 export const EVO = [
   { n: 'Sơ sinh', d: 'Bạn đồng hành vừa chào đời' },
-  { n: 'Tiến hoá cấp 1', d: 'Những ngôi sao lấp lánh xuất hiện quanh bạn ấy' },
-  { n: 'Tiến hoá cấp 2', d: 'Bạn ấy mọc đôi cánh lấp lánh và có tấm khiên thần bay quanh bảo vệ' },
+  { n: 'Tiến hoá cấp 1', d: 'Tấm khiên thần lấp lánh bay quanh bảo vệ bạn ấy' },
+  { n: 'Tiến hoá cấp 2', d: 'Bạn ấy mọc thêm đôi cánh kì diệu' },
   { n: 'Tiến hoá cấp 3', d: 'Một vòng nền xanh kì diệu toả sáng phía sau bạn ấy' },
   { n: 'Tiến hoá cấp 4', d: 'Vòng nền xanh biến thành vòng cầu vồng rực rỡ' },
   { n: 'Tiến hoá cấp 5', d: 'Bạn ấy được đội vương miện vàng – tiến hoá cao nhất!' }
@@ -31,20 +31,18 @@ const CROWN = `<svg viewBox="0 0 64 44" class="cr"><path d="M5 38L8 10l13 13L32 
   <circle cx="8" cy="9" r="2.6" class="j3"/><circle cx="32" cy="3" r="2.8" class="j3"/><circle cx="56" cy="9" r="2.6" class="j3"/></svg>`;
 const SPK = '<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✧</i><i class="sp s4">✦</i>';
 const SPK2 = Array.from({ length: 7 }, (_, i) => `<i class="sp t${i + 1}">✦</i>`).join('');
-// tấm khiên: quay quanh trục dọc của nhân vật (lúc ra trước, lúc vòng ra sau lưng), kèm vệt sáng quỹ đạo
-const SHIELD = `<i class="orb bk"></i><i class="orb ft"></i><span class="khien"><svg viewBox="0 0 64 74"><path d="M32 3c8 6 17 8 27 8 1 28-6 48-27 60C11 59 4 39 5 11c10 0 19-2 27-8z" class="k1"/>
-  <path d="M32 11c6 4 13 6 20 6 0 22-5 36-20 46z" class="k2"/><path d="M32 11c-6 4-13 6-20 6 0 22 5 36 20 46z" class="k3"/>
-  <path d="M32 21l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L32 44.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" class="k4"/><path d="M13 19c5 0 9-1 13-3-4 8-9 14-12 17-1-5-1-9-1-14z" class="k5"/></svg></span>`;
+// tấm khiên 3D (ảnh 64 khung hình, dựng bằng tools/tao_khien.js): quay quanh trục dọc của nhân vật, nửa vòng sau khuất sau lưng
+const SHIELD = `<span class="khien"><i><img src="${new URL('../img/khien.webp', import.meta.url).href}" alt=""></i></span>`;
 
 // hình bạn đồng hành ở cấp k; size = cạnh khung (px)
 export function evoHTML(petId, k, size = 80, cls = '') {
   k = Math.max(0, Math.min(MAXEVO, k | 0));
   return `<div class="evo e${k} ${cls}" style="--sz:${size}px" title="${esc((pet(petId) || {}).name || '')} – ${esc(EVO[k].n)}">
     ${k === 3 ? '<i class="au"></i><i class="rp"></i><i class="rp r2"></i>' : ''}${k >= 4 ? '<i class="au"></i><i class="rb"></i>' : ''}
-    ${k >= 2 ? `<span class="wing l">${WING}</span><span class="wing r">${WING}</span>${SHIELD}${SPK2}` : ''}
+    ${k >= 2 ? `<span class="wing l">${WING}</span><span class="wing r">${WING}</span>` : ''}
     <img src="${petImg(petId)}" alt="">
     ${k >= 5 ? `<span class="crown">${CROWN}</span>` : ''}
-    ${k >= 1 ? SPK : ''}</div>`;
+    ${k >= 1 ? SHIELD + SPK + SPK2 : ''}</div>`;
 }
 
 // sao nhỏ hiện cấp: ★★★☆☆

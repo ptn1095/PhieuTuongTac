@@ -374,28 +374,30 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .evo .wg .wl { fill: none; stroke: rgba(120,170,255,.75); stroke-width: 1.6; stroke-linecap: round; }
 @keyframes flap { 50% { transform: rotate(-14deg); } }
 @keyframes flapl { 50% { transform: rotate(14deg); } }
-/* c2+: lấp lánh dày hơn */
+/* c1+: lấp lánh dày hơn */
 .evo .t1, .evo .t2, .evo .t3, .evo .t4, .evo .t5, .evo .t6, .evo .t7 { font-size: calc(var(--sz) * .13); animation-duration: 1.2s; }
 .evo .t1 { left: 22%; top: -10%; animation-delay: -.2s; color: #FF8AD0; } .evo .t2 { right: 18%; top: -8%; animation-delay: -.8s; font-size: calc(var(--sz) * .17); }
 .evo .t3 { left: -20%; top: 42%; animation-delay: -.5s; color: #B58BFF; } .evo .t4 { right: -20%; top: 4%; animation-delay: -1s; color: #7FD8FF; font-size: calc(var(--sz) * .16); }
 .evo .t5 { right: -18%; bottom: 16%; animation-delay: -.35s; } .evo .t6 { left: -14%; bottom: 14%; animation-delay: -.65s; color: #FF8AD0; font-size: calc(var(--sz) * .16); }
 .evo .t7 { left: 44%; bottom: -12%; animation-delay: -.9s; color: #7FD8FF; }
-/* c2+: tấm khiên bay vòng quanh trục dọc nhân vật; z-index đổi để khiên khuất sau lưng ở nửa vòng sau */
-.evo .khien { position: absolute; left: 33.5%; top: 49%; width: 33%; z-index: 4; pointer-events: none; animation: khien 4s linear infinite; }
-.evo .khien svg { display: block; width: 100%; overflow: visible; }
-.evo .k1 { fill: #FFC83D; stroke: #E59A00; stroke-width: 2; stroke-linejoin: round; }
-.evo .k2 { fill: #2E9BFF; } .evo .k3 { fill: #5CC8FF; } .evo .k4 { fill: #FFE680; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; } .evo .k5 { fill: rgba(255,255,255,.55); }
+/* c1+: tấm khiên 3D bay vòng quanh trục dọc nhân vật; z-index đổi để khiên khuất sau lưng ở nửa vòng sau */
+.evo .khien { position: absolute; left: 30%; top: 46%; width: 40%; height: 40%; z-index: 4; pointer-events: none; animation: khien 4s linear infinite, khienz 4s linear infinite; }
+.evo .khien i { position: absolute; inset: 0; overflow: hidden; }
+.evo .khien img { position: absolute; left: 0; top: 0; width: 800%; height: 800%; max-width: none; animation: khienx .5s steps(8) infinite, khieny 4s steps(8) infinite; }
 @keyframes khien {
-  0%   { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(0deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
-  25%  { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(90deg) translateZ(calc(var(--sz) * .62)) rotateY(-35deg); }
-  25.01% { z-index: 1; }
-  50%  { transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(180deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
-  74.99% { z-index: 1; }
-  75%  { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(270deg) translateZ(calc(var(--sz) * .62)) rotateY(35deg); }
-  100% { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(360deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
+  0% { transform: translate(calc(var(--sz) * 0.000), calc(var(--sz) * 0.130)) scale(1.245); } 4.17% { transform: translate(calc(var(--sz) * 0.192), calc(var(--sz) * 0.124)) scale(1.235); } 8.33% { transform: translate(calc(var(--sz) * 0.362), calc(var(--sz) * 0.109)) scale(1.206); }
+  12.5% { transform: translate(calc(var(--sz) * 0.493), calc(var(--sz) * 0.086)) scale(1.162); } 16.67% { transform: translate(calc(var(--sz) * 0.576), calc(var(--sz) * 0.058)) scale(1.109); } 20.83% { transform: translate(calc(var(--sz) * 0.611), calc(var(--sz) * 0.028)) scale(1.054); }
+  25% { transform: translate(calc(var(--sz) * 0.600), calc(var(--sz) * 0.000)) scale(1.000); } 29.17% { transform: translate(calc(var(--sz) * 0.551), calc(var(--sz) * -0.026)) scale(0.951); } 33.33% { transform: translate(calc(var(--sz) * 0.473), calc(var(--sz) * -0.047)) scale(0.910); }
+  37.5% { transform: translate(calc(var(--sz) * 0.372), calc(var(--sz) * -0.065)) scale(0.878); } 41.67% { transform: translate(calc(var(--sz) * 0.256), calc(var(--sz) * -0.077)) scale(0.854); } 45.83% { transform: translate(calc(var(--sz) * 0.130), calc(var(--sz) * -0.085)) scale(0.840); }
+  50% { transform: translate(calc(var(--sz) * 0.000), calc(var(--sz) * -0.087)) scale(0.835); } 54.17% { transform: translate(calc(var(--sz) * -0.130), calc(var(--sz) * -0.085)) scale(0.840); } 58.33% { transform: translate(calc(var(--sz) * -0.256), calc(var(--sz) * -0.077)) scale(0.854); }
+  62.5% { transform: translate(calc(var(--sz) * -0.372), calc(var(--sz) * -0.065)) scale(0.878); } 66.67% { transform: translate(calc(var(--sz) * -0.473), calc(var(--sz) * -0.047)) scale(0.910); } 70.83% { transform: translate(calc(var(--sz) * -0.551), calc(var(--sz) * -0.026)) scale(0.951); }
+  75% { transform: translate(calc(var(--sz) * -0.600), calc(var(--sz) * -0.000)) scale(1.000); } 79.17% { transform: translate(calc(var(--sz) * -0.611), calc(var(--sz) * 0.028)) scale(1.054); } 83.33% { transform: translate(calc(var(--sz) * -0.576), calc(var(--sz) * 0.058)) scale(1.109); }
+  87.5% { transform: translate(calc(var(--sz) * -0.493), calc(var(--sz) * 0.086)) scale(1.162); } 91.67% { transform: translate(calc(var(--sz) * -0.362), calc(var(--sz) * 0.109)) scale(1.206); } 95.83% { transform: translate(calc(var(--sz) * -0.192), calc(var(--sz) * 0.124)) scale(1.235); }
+  100% { transform: translate(calc(var(--sz) * -0.000), calc(var(--sz) * 0.130)) scale(1.245); }
 }
-.evo .orb { position: absolute; left: -14%; right: -14%; top: 56%; height: 24%; border-radius: 50%; border: calc(var(--sz) * .018) solid rgba(120,215,255,.85); box-shadow: 0 0 calc(var(--sz) * .06) rgba(90,200,255,.9); pointer-events: none; }
-.evo .orb.bk { z-index: 1; clip-path: inset(-20% -10% 50% -10%); } .evo .orb.ft { z-index: 4; clip-path: inset(50% -10% -20% -10%); }
+@keyframes khienz { 0%, 25% { z-index: 4; } 25.01%, 74.99% { z-index: 1; } 75%, 100% { z-index: 4; } }
+@keyframes khienx { to { transform: translateX(-100%); } }
+@keyframes khieny { to { translate: 0 -100%; } }
 /* c3: vòng nền xanh */
 .evo .au { position: absolute; z-index: 0; inset: -14%; border-radius: 50%; animation: aup 1.8s ease-in-out infinite;
   background: radial-gradient(circle, rgba(235,250,255,.95) 0%, rgba(40,175,255,.95) 30%, rgba(40,175,255,.7) 46%, rgba(90,205,255,.3) 60%, transparent 70%); }
