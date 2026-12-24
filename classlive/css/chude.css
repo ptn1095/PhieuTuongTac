@@ -1,0 +1,91 @@
+/* Chủ đề cho màn hình theo dõi cả lớp (học sinh tự chơi) – js/chude.js */
+.cdgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.cd { text-align: left; padding: 8px 8px 10px; border-radius: 16px; border: 2px solid #ECE6FF; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: .15s; }
+.cd img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 4px; background: #EEEAF8; }
+.cd b { font-size: 14.5px; } .cd span { font-size: 12.5px; color: var(--mute); line-height: 1.35; }
+.cd:hover { border-color: #FFC1DE; } .cd.on { border-color: #FF7AB6; background: linear-gradient(160deg, #FFF3F9, #F3F0FF); box-shadow: 0 0 0 4px rgba(255,122,182,.18); }
+
+.race.cochude { padding: 0; } .race.cochude .rhead, .race.cochude .rbody { display: none; }
+.race.cochude .rfeed { right: auto; left: 14px; bottom: 14px; z-index: 250; }
+.race.cochude:has(.td-duaxe) .rfeed { bottom: auto; top: 58px; }   /* đua xe: báo ở góc trên, không che xe chờ xuất phát */
+.tdua { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
+.tdua.hai { grid-template-columns: minmax(0, 1fr) 390px; }
+.tdua.hep { grid-template-columns: 1fr; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+.tcanh { position: relative; overflow: hidden; min-width: 0; min-height: 0; }
+.ttit { position: absolute; left: 14px; top: 12px; z-index: 200; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; border-radius: 999px; background: rgba(255,255,255,.88); box-shadow: 0 8px 20px rgba(50,50,120,.2); font-size: 19px; }
+.ttit span { font-size: 24px; line-height: 1; }
+.tbang { display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; background: rgba(255,255,255,.88); }
+.tchung > div:first-child { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; color: var(--mute); }
+.tchung b { font-size: 22px; color: #E0407F; }
+.tchung .tb { height: 12px; border-radius: 99px; background: #EAE5F8; overflow: hidden; } .tchung .tb i { display: block; height: 100%; border-radius: 99px; background: var(--sun); transition: width .8s; }
+.tds { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--dn, 1), var(--dh, 28px)); grid-auto-columns: minmax(0, 1fr); column-gap: 10px; }
+.tds .tr { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: clamp(14px, calc(var(--dh) * .42), 17px); }
+.tds .tr.off { opacity: .5; }
+.tdua.hai .tds .tr { gap: 4px; font-size: 13.5px; } .tdua.hai .tds img { width: 24px; }
+.tds .rk { width: 22px; height: 21px; border-radius: 7px; display: grid; place-items: center; flex: none; font-size: 12px; font-weight: 800; background: #EEEAF8; }
+.tds .rk.r1 { background: var(--sun); color: #fff; } .tds .rk.r2 { background: var(--sea); color: #fff; } .tds .rk.r3 { background: var(--grape); color: #fff; }
+.tds img { height: min(28px, calc(var(--dh) - 2px)); width: min(28px, calc(var(--dh) - 2px)); object-fit: contain; flex: none; }
+.tds b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tds i { font-style: normal; color: #12A262; font-size: 12px; font-weight: 800; } .tds em { font-style: normal; font-weight: 800; color: #0E8A53; min-width: 20px; text-align: right; }
+
+/* cả lớp làm xong: bục nhất nhì ba */
+.tfin { position: absolute; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden; background: rgba(50,40,120,.38); animation: fade .3s; }
+.tfin .conf i { position: absolute; top: -20px; left: var(--x); width: 10px; height: 16px; background: var(--c); border-radius: 3px; animation: cfall 2.6s var(--d) ease-in forwards; transform: rotate(var(--r)); }
+.tfb { position: relative; padding: 18px 28px; border-radius: 26px; background: rgba(255,255,255,.95); box-shadow: 0 24px 60px rgba(40,30,100,.35); text-align: center; }
+.tfb h2 { font-size: 24px; margin-bottom: 14px; }
+.buc { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.buc > div { width: 132px; display: flex; flex-direction: column; align-items: center; } .buc b { margin-top: 8px; font-size: 16px; } .buc small { color: var(--mute); font-weight: 600; margin-bottom: 6px; }
+.buc .bk { width: 100%; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 30px; border-radius: 14px 14px 6px 6px; box-shadow: inset 0 3px 0 rgba(255,255,255,.5); }
+.b1 .bk { height: 92px; background: linear-gradient(#FFD23F, #FF9A1F); } .b2 .bk { height: 66px; background: linear-gradient(#7CCBFF, #3B8BFF); } .b3 .bk { height: 48px; background: linear-gradient(#C9A2FF, #8E5BEE); }
+
+/* ---------- Leo lên đỉnh núi ---------- */
+.tcanh.nenanh { background: center / cover; } .tcanh.nenanh::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.tsvg { position: absolute; font-family: inherit; }
+.tsvg .sang { opacity: 0; transition: opacity .8s; mix-blend-mode: screen; } .tsvg .sang.len { opacity: .85; animation: sang 2.4s ease-in-out infinite; } @keyframes sang { 50% { opacity: .5; } }
+.tsvg .lap { animation: lap 3s ease-in-out infinite; } @keyframes lap { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: .95; } }
+.tlop { position: absolute; inset: 0; }
+.tpet { position: absolute; left: 0; top: 0; transition: transform 1.2s cubic-bezier(.4,.1,.3,1), opacity .4s; }
+.tpet.off { opacity: .55; } .tpet.an { opacity: 0; }
+.tpet.nhay > div { animation: buoc .4s ease-in-out 3; } @keyframes buoc { 50% { transform: translateY(-22%) rotate(6deg); } }
+.tpet.cothuyen > div { transform: translateY(-13%); }
+.thuyen { position: absolute; left: -11%; bottom: -8%; width: 122%; z-index: 2; animation: dapdenh 2.6s ease-in-out infinite; transform-origin: 50% 80%; } @keyframes dapdenh { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(4%); } }
+.tpet.cothuyen.nhay > div { animation: none; } .tpet.cothuyen.nhay .thuyen { animation-duration: .5s; }
+.tpet.cothuyen .xten { bottom: -3%; z-index: 3; }
+.tsvg .xu { opacity: 0; transition: opacity .6s; } .tsvg .xu.len { opacity: 1; } .tsvg .xu > g { animation: xu 2.4s ease-out infinite; } @keyframes xu { 0% { transform: translate(0, 0) ; opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(var(--x), var(--y)); opacity: 1; } 100% { transform: translate(calc(var(--x) * 1.5), 20px); opacity: 0; } }
+.tten { position: absolute; left: 0; top: 0; z-index: 150; transition: transform 1.2s cubic-bezier(.4,.1,.3,1); pointer-events: none; }
+.tten span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,.94); box-shadow: 0 3px 8px rgba(40,40,100,.28); font-size: var(--fs, 13px); line-height: 1.4; font-weight: 800; }
+
+/* ---------- Đua xe tốc độ ---------- */
+.dx { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: #8FA0F0; }
+.dxtren, .dxduoi { position: relative; flex: none; background-repeat: no-repeat; overflow: hidden; }
+.dxduong { position: relative; flex: 1; min-height: 0; background-size: 100% 100%; }
+.dxvach { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dxb, .dxcg { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 800; line-height: 1; color: #5A3312; }
+.dxcg { color: #fff; font-weight: 900; letter-spacing: .04em; text-shadow: 0 0 3px #A35A00, 0 2px 0 #B86A00, 0 0 8px #A35A00; }
+.dxtren.phat .dxcg { animation: phat .5s ease-in-out infinite alternate; } @keyframes phat { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.22); text-shadow: 0 0 3px #A35A00, 0 0 16px #FFF3B0, 0 0 24px #FFE27A; } }
+.xe { position: absolute; left: 0; top: 0; transition: transform 1.5s cubic-bezier(.45,.05,.25,1); }
+.xe > svg { display: block; width: 100%; position: relative; z-index: 2; }
+.xe .lai { position: absolute; left: 47%; bottom: 40%; transform: translateX(-50%); z-index: 1; }
+.xt { position: absolute; left: 0; top: 0; z-index: 90; pointer-events: none; transition: transform 1.5s cubic-bezier(.45,.05,.25,1); }
+.xten { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); white-space: nowrap; padding: 0 7px; border-radius: 99px; background: rgba(255,255,255,.95); line-height: 1.35; font-weight: 800; box-shadow: 0 2px 5px rgba(20,20,60,.35); }
+.xt.nhat .xten { background: #FFE169; } .xe.off { opacity: .6; }
+.xe .khoi { position: absolute; right: 96%; bottom: 12%; width: 60%; height: 40%; opacity: 0; } .xe.phong .khoi { opacity: 1; }
+.xe .khoi i { position: absolute; right: 0; bottom: 0; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff, rgba(225,228,245,.75)); }
+.xe.phong .khoi i { animation: khoi .6s linear infinite; } .xe .khoi i:nth-child(2) { animation-delay: -.2s; } .xe .khoi i:nth-child(3) { animation-delay: -.4s; }
+@keyframes khoi { from { transform: translate(0,0) scale(.4); opacity: .95; } to { transform: translate(-190%, -50%) scale(1.5); opacity: 0; } }
+.xe.phong .banh { animation: spin .3s linear infinite; }
+@media (max-width: 760px) { #dcd span { display: none; } .selfl .stagebox:has(.cochude:not(.hide)) { min-height: 560px; } }
+@media (prefers-reduced-motion: reduce) { .tsvg *, .tpet *, .xe * { animation: none !important; } }
+.xten:empty { display: none; }
+
+/* ---------- máy học sinh theo chủ đề ---------- */
+.hs.cochude { position: relative; isolation: isolate; }
+.hs.cochude::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)), var(--cd-mo) center / cover no-repeat; }
+.hs.cochude .ht { background: rgba(255,255,255,.82); }
+.hs.cochude .qpanel, .hs.cochude .res { background: rgba(255,255,255,.93); }
+.hs.cochude .scene .sbg { background: var(--cd-day) center bottom / cover no-repeat; }
+@media (max-width: 600px) { .hs.cochude .scene .sbg { background-position: 60% bottom; } }
+.hs.cochude .scard small strong { color: #E0407F; }
+.hsdich { width: 100%; max-width: 620px; aspect-ratio: 80 / 34; border-radius: 18px; background: center / cover no-repeat; display: grid; place-items: end; padding: 0 9% 8px; box-shadow: 0 10px 26px rgba(50,50,120,.22); overflow: hidden; }
+.hstram { font-size: 16.5px; line-height: 1.45; padding: 8px 14px; border-radius: 14px; background: #F3F0FF; text-wrap: balance; }
+.evocel .t.tram { font-size: 22px; line-height: 1.3; } .evocel .t.tram span { font-size: 32px; }

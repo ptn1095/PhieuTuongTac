@@ -8,6 +8,7 @@ import { fixedOrder } from './shuffle.js';
 import { pageCount } from './pdf.js';
 import { pickSlideBox, pickNganHang } from './chonnguon.js';
 import { anhTuNganHang } from './anh.js';
+import { theChuDe, ganChuDe } from './chude.js';
 
 const app = $('#app');
 let view = null;
@@ -442,12 +443,14 @@ export function startLive(lec) {
       <select class="inp" id="o5"><option value="30">30 giây</option><option value="60">60 giây</option><option value="0">Không giới hạn</option></select></div>
       <div class="sf"><label class="lb">Thời gian mỗi câu</label>
       <select class="inp" id="o7"><option value="q">Theo thời gian đã đặt ở từng câu</option><option value="0">Không giới hạn</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></div>
+      <div class="sf"><label class="lb">Chủ đề màn hình theo dõi cả lớp</label>${theChuDe('')}</div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-close>Huỷ</button><button class="btn pri lg" id="go">${ic('play', 20)} Tạo phòng</button></div>`);
   const setMode = v => { mode = v; m.el.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.m === v)); m.el.querySelector('.modal > .glass').classList.toggle('selfmode', v === 'self'); };
   m.el.querySelectorAll('.mode').forEach(b => b.onclick = () => setMode(b.dataset.m));
   m.$('#o7').value = localStorage.getItem('cl_selftime') || 'q';
   setMode(mode);
+  let theme = ''; ganChuDe(m.el, id => { theme = id; });
   m.$('#go').onclick = async () => {
     m.$('#go').disabled = true;
     const self = mode === 'self', st = m.$('#o7').value;
@@ -463,7 +466,7 @@ export function startLive(lec) {
     const dao = m.$('#o6').checked; localStorage.setItem('cl_dao', dao ? '1' : '0');
     if (!self) { localStorage.setItem('cl_autorv', m.$('#o8').checked ? '1' : '0'); localStorage.setItem('cl_autonx', m.$('#o9').checked ? '1' : '0'); }
     const settings = { autoOpen: m.$('#o1').checked, showAnswer: m.$('#o2').checked, showStats: m.$('#o3').checked, speed: m.$('#o4').checked, zoomTime: +m.$('#o5').value,
-      shuffle: dao, autoReveal: m.$('#o8').checked, autoNext: m.$('#o9').checked, ...(self ? { mode: 'self' } : {}) };
+      shuffle: dao, autoReveal: m.$('#o8').checked, autoNext: m.$('#o9').checked, ...(self ? { mode: 'self', theme } : {}) };
     let its = dao ? items.map(daoDapAn) : items;
     if (self) its = its.filter(i => i.type === 'quiz').map(i => st === 'q' ? i : { ...i, time: +st });
     const pubItems = its.map(({ a, why, ...r }) => r);

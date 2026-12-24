@@ -60,12 +60,13 @@ export function evoSound() {
 }
 
 // màn chúc mừng tiến hoá (pháo giấy, bạn đồng hành biến hình); tự đóng sau ms
-export function celebrateEvo(petId, from, to, ms, onClose) {
+// tram: { icon, ten } – tới trạm nào của chủ đề cô chọn (không có thì chỉ chúc mừng tiến hoá)
+export function celebrateEvo(petId, from, to, ms, onClose, tram) {
   evoSound();
   const conf = Array.from({ length: 36 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--d:${(Math.random() * 1.2).toFixed(2)}s;--c:${['#FFD23F', '#FF7EB3', '#5CC8FF', '#45E0BC', '#B58BFF', '#FFA62B'][i % 6]};--r:${Math.round(Math.random() * 360)}deg"></i>`).join('');
   const el = h(`<div class="evocel"><div class="rays"></div><div class="conf">${conf}</div>
     <div class="glass box">
-      <div class="t grad">Chúc mừng em!</div>
+      ${tram ? `<div class="t tram">${tram.icon} Em đã tới<br><span class="grad">${esc(tram.ten)}!</span></div>` : '<div class="t grad">Chúc mừng em!</div>'}
       <div class="swap"><div class="old">${evoHTML(petId, from, 170)}</div><div class="new">${evoHTML(petId, to, 170)}</div></div>
       <div class="n"><b>${esc((pet(petId) || {}).name || 'Bạn đồng hành')}</b> đã <b class="lv">${esc(EVO[to].n.toLowerCase())}</b></div>
       ${evoStars(to)}

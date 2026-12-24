@@ -41,8 +41,10 @@ export const errMsg = e => { const m = (e && (e.message || e.error_description))
 
 // Thu nhỏ chữ câu hỏi + đáp án (biến --k) cho vừa khung, không phải kéo xuống mới thấy đáp án
 export function fitPanel(box, root) {
+  const luc = performance.now();
   const run = () => {
     const pn = box && box.querySelector('.qpanel'); if (!pn || !box.clientHeight) return;
+    if (performance.now() - luc > 350) pn.classList.remove('pop');   // khung đã hiện xong: đo lại thì không chạy lại hiệu ứng (kẻo nháy)
     if (root) root.classList.toggle('tight', false), root.classList.toggle('tight2', false);
     const cs = getComputedStyle(box), room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(getComputedStyle(pn).marginBottom) - 4, fits = () => pn.offsetHeight <= room;
     pn.classList.add('fitting');   // tắt hiệu ứng chuyển động khi đo, kẻo đo nhầm lúc chữ đang to / nhỏ dần

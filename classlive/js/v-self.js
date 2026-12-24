@@ -3,6 +3,7 @@ import { Store } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, esc, h, toast, confirmBox, errMsg, joinLink } from './ui.js';
 import { Garden, shortName } from './pets.js';
+import { chuDe, hopChuDe, moChuDe, tiengTram, tatTieng } from './chude.js';
 import { EVO, MAXEVO, evoStage, evoHTML, need, evoSound } from './evo.js';
 
 export async function selfLiveView(app, sid, D) {
@@ -14,6 +15,8 @@ export async function selfLiveView(app, sid, D) {
       <span class="muted" style="font-size:13px" id="stt"></span></div>
       <div class="codebig" title="Mã phòng"><small>MÃ<br>PHÒNG</small>${esc(S.join_code.replace(/(\d{3})(\d{3})/, '$1 $2'))}</div>
       <span class="pill" id="ppl">${ic('users', 16)} 0</span>
+      <button class="btn sm" id="dcd" title="Đổi chủ đề màn hình theo dõi">🎨<span>Đổi chủ đề</span></button>
+      <button class="btn sm icon hide" id="tt"></button>
       <button class="btn sm icon" id="cp" title="Chép đường link vào lớp">${ic('copy', 18)}</button>
       <button class="btn sm icon" id="fs" title="Toàn màn hình">${ic('full', 18)}</button>
       <a class="btn sm icon" href="#/gv/phien" title="Về danh sách">${ic('x', 18)}</a>
@@ -54,7 +57,30 @@ export async function selfLiveView(app, sid, D) {
 
   // ----- đường đua -----
   const R = new Map();   // id → { el, k }
+  // chủ đề đang dùng ('' = đường đua mặc định)
+  let CD = null;
+  // máy học sinh biết chủ đề qua phần "slide" của phiên (chế độ tự chơi không dùng slide), nên không cần đổi mã máy chủ
+  const guiChuDe = () => { const chude = chuDe((S.settings || {}).theme).id; S.slide = { chude }; return { slide: S.slide }; };
+  function datChuDe() {
+    const id = chuDe((S.settings || {}).theme).id;
+    if ((CD ? CD.T.id : '') !== id) {
+      if (CD) CD.destroy();
+      CD = id ? moChuDe($('#rc'), id) : null; mocCap.clear(); known = null;
+      $('#rc').classList.toggle('cochude', !!CD);
+    }
+    const t = $('#tt'); t.classList.toggle('hide', !CD); t.textContent = tatTieng() ? '🔇' : '🔊'; t.title = tatTieng() ? 'Bật tiếng' : 'Tắt tiếng';
+  }
+  const mocCap = new Map();   // cấp lần vẽ trước của từng em, để báo khi qua trạm
+  function drawTheme() {
+    const total = D.questions.length, list = rows().map(r => ({ ...r, on: online(r.p) }));
+    CD.draw(list, total);
+    const ev = list.filter(r => mocCap.has(r.p.id) && r.k > mocCap.get(r.p.id));
+    list.forEach(r => mocCap.set(r.p.id, r.k));
+    if (ev.length) { tiengTram(CD.T.id); ev.slice(0, 4).forEach(r => feed(r)); }
+    soLieu(list, total);
+  }
   function drawRace() {
+    if (CD) return drawTheme();
     const total = D.questions.length, list = rows(), rb = $('#rb');
     const H = rb.clientHeight || 400, rh = Math.max(40, Math.min(66, Math.floor(H / Math.max(1, list.length))));
     rb.style.setProperty('--rh', rh + 'px');
@@ -94,14 +120,17 @@ export async function selfLiveView(app, sid, D) {
     if (!list.length) rb.append(h('<div class="rempty empty">Chưa có học sinh nào trong phòng</div>'));
     known = true;
     if (ev.length) { evoSound(); ev.slice(0, 4).forEach(r => feed(r)); }
-    // số liệu chung
+    soLieu(list, total);
+  }
+  // số liệu chung
+  function soLieu(list, total) {
     const done = list.filter(r => r.done).length, acc = list.length && total ? list.reduce((s, r) => s + r.nc, 0) / (list.length * total) : 0;
     $('#k1').innerHTML = `✅ Đã làm xong <b>${done}</b>/${list.length}`;
     $('#k2').innerHTML = `🎯 Tỉ lệ đúng <b>${Math.round(acc * 100)}%</b>`;
     $('#k3').innerHTML = `🎓 Đạt chứng nhận <b>${list.filter(r => r.nc >= need(4, total) && total).length}</b>`;
   }
   function feed(r) {
-    const f = h(`<div class="glass rfi">${evoHTML(r.p.pet, r.k, 44)}<div><b>${esc(shortName(r.p.name))}</b> đã<br><b class="grad">${esc(EVO[r.k].n.toLowerCase())}</b></div></div>`);
+    const f = h(`<div class="glass rfi">${evoHTML(r.p.pet, r.k, 44)}<div><b>${esc(shortName(r.p.name))}</b> ${CD ? 'đã tới' : 'đã'}<br><b class="grad">${esc(CD ? CD.T.tram[r.k] : EVO[r.k].n.toLowerCase())}</b></div></div>`);
     const fl = $('#rf'); fl.prepend(f); while (fl.children.length > 4) fl.lastChild.remove();
     setTimeout(() => { f.classList.add('out'); setTimeout(() => f.remove(), 500); }, 6000);
   }
@@ -132,7 +161,7 @@ export async function selfLiveView(app, sid, D) {
       }
       $('#lbn', lobby).textContent = D.participants.length;
       garden.update(D.participants.map(p => ({ key: p.id, name: p.name, pet: p.pet })));
-    } else drawRace();
+    } else { datChuDe(); drawRace(); }
   }
 
   $('#ps').onclick = () => push({ status: S.status === 'paused' ? 'live' : 'paused' });
@@ -147,10 +176,13 @@ export async function selfLiveView(app, sid, D) {
     catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); }
     toast('Đã chép link vào lớp – dán cho học sinh là vào thẳng phòng');
   }
+  $('#dcd').onclick = () => hopChuDe((S.settings || {}).theme, id => { S.settings = { ...S.settings, theme: id }; push({ settings: { theme: id }, ...guiChuDe() }); });
+  $('#tt').onclick = () => { tatTieng(!tatTieng()); datChuDe(); };
   $('#cp').onclick = copyLink;
   $('#fs').onclick = () => { const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.(); else d.exitFullscreen(); };
   const ro = new ResizeObserver(() => { if (S.status !== 'lobby') drawRace(); }); ro.observe($('#rb'));
 
   render();
-  return { destroy() { ro.disconnect(); ungw(); garden.destroy(); unwatch(); clearInterval(poll); clearTimeout(rt); } };
+  if (S.status !== 'ended' && ((S.slide || {}).chude || '') !== chuDe((S.settings || {}).theme).id) push(guiChuDe());
+  return { destroy() { ro.disconnect(); if (CD) CD.destroy(); ungw(); garden.destroy(); unwatch(); clearInterval(poll); clearTimeout(rt); } };
 }

@@ -5,18 +5,19 @@ import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
 import { pet } from './pets.js';
 import { EVO, MAXEVO, evoStage, evoNext, evoHTML, evoStars, celebrateEvo } from './evo.js';
 import { permFor } from './shuffle.js';
+import { chuDe, anhChuDe } from './chude.js';
 
 const PK = 'classlive:selfpend';
 
 export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
-  let shuf = false, cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null;
+  let shuf = false, cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null, CD = null;   // CD: chủ đề cô chọn (null = mặc định)
   const petId = me.pet, petName = (pet(petId) || {}).name || 'Bạn đồng hành';
   // bạn đồng hành đi lại trên bãi cỏ phía dưới + thẻ cấp tiến hoá
   function drawCorner() {
     const n = evoNext(nc, total), k = n.k;
     scene.setPet(sz => evoHTML(petId, k, sz), 'e' + k);
-    scene.setCard(`<b>${esc(EVO[k].n)}</b>${evoStars(k)}<div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div>
-      <small>${k >= MAXEVO ? 'Đã tiến hoá cao nhất!' : `Còn ${n.left} câu đúng để tiến hoá`}</small>`);
+    scene.setCard(`<b>${CD ? CD.icon + ' ' + esc(CD.tram[k]) : esc(EVO[k].n)}</b>${evoStars(k)}<div class="eb"><i style="width:${Math.round(n.pct * 100)}%"></i></div>
+      <small>${k >= MAXEVO ? (CD ? 'Em đã tới đích!' : 'Đã tiến hoá cao nhất!') : CD ? `Còn ${n.left} câu đúng tới <strong>${esc(CD.tram[k + 1])}</strong>` : `Còn ${n.left} câu đúng để tiến hoá`}</small>`);
     scene.show(true);
   }
 
@@ -82,13 +83,16 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
     if (phase === 'wait') { qp.innerHTML = `<div class="glass qpanel selfwait"><div class="muted">Đang tải câu hỏi…</div></div>`; return; }
     if (phase === 'done') {
       const k = evoStage(nc, total);
-      qp.innerHTML = `<div class="glass qpanel selfwait pop">${evoHTML(petId, k, 150)}
-        <h2>🎉 Em đã làm xong ${total} câu!</h2>
+      const dich = CD && k >= MAXEVO;
+      qp.innerHTML = `<div class="glass qpanel selfwait pop">${CD ? `<div class="hsdich" style="background-image:url('${anhChuDe(CD.id, 'dich')}')">${evoHTML(petId, k, 84)}</div>` : evoHTML(petId, k, 150)}
+        <h2>🎉 ${dich ? `Em đã tới ${esc(CD.tram[k])}!` : `Em đã làm xong ${total} câu!`}</h2>
+        ${CD && !dich ? `<div class="hstram">${CD.icon} Em đang ở <b>${esc(CD.tram[k])}</b>. Đúng hết các câu là tới <b>${esc(CD.tram[MAXEVO])}</b>!</div>` : ''}
         <div style="font-size:18px">Đúng <b class="c-ok">${nc}</b>/${total} câu • ${esc(petName)}: <b>${esc(EVO[k].n)}</b></div>
         <div class="muted">Chờ cô kết thúc phiên để xem điểm${nc / Math.max(1, total) >= .8 - 1e-9 ? ' và nhận giấy chứng nhận 🎓' : ''}.</div>
         ${gameButtons ? `<div class="gmrow" style="justify-content:center">🎮 Chơi trong lúc chờ:${gameButtons()}</div>` : ''}
         <button class="btn sea" data-again>↻ Chơi lại từ đầu</button>
         <small class="muted">Kết quả lần này vẫn được lưu; lần chơi mới mang tên “${esc((me.base || me.name) + ' ' + ((me.lan || 1) + 1))}”.</small></div>`;
+      fitPanel(qp, root);
       return;
     }
     const q = cur && cur.question; if (!q) return;
@@ -129,13 +133,15 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
   // màn chúc mừng tiến hoá
   function celebrate(from, to) {
     if (dead) return;
-    celeb = celebrateEvo(petId, from, to, 5200, () => { celeb = null; next(); });
+    celeb = celebrateEvo(petId, from, to, 5200, () => { celeb = null; next(); }, CD && { icon: CD.icon, ten: CD.tram[to] });
   }
 
   return {
     // trạng thái chung của phòng thay đổi (bắt đầu / tạm dừng / tiếp tục)
     update(st) {
       if (dead) return;
+      const cd = chuDe((st.slide || {}).chude), moi = cd.id ? cd : null;
+      if (moi !== CD) { CD = moi; if (cur) { drawCorner(); if (phase === 'done') draw(); } }   // cô chọn / đổi chủ đề
       if (!!st.shuffle !== shuf) { shuf = !!st.shuffle; if (phase === 'q') draw(); }
       if (st.status !== status) {
         status = st.status;
