@@ -226,7 +226,7 @@ textarea.inp { resize: vertical; min-height: 90px; line-height: 1.5; }
 
 /* ---------- báo cáo ---------- */
 table.tb { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
-table.tb th { text-align: left; color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1.5px solid #E6E1F7; position: sticky; top: 0; background: #FBFAFF; }
+table.tb th { text-align: left; color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1.5px solid #E6E1F7; position: sticky; top: 0; z-index: 3; background: #FBFAFF; }
 table.tb td { padding: 10px 12px; border-bottom: 1px solid #EEEAF8; }
 table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .rank { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; background: #EEEAF8; box-shadow: var(--b3d); }
@@ -446,14 +446,14 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .rrow .rpet { position: absolute; top: 50%; transform: translate(-50%, -54%); z-index: 2; transition: left .6s; }
 .rrow .rpet.flash { animation: rflash 1.4s; }
 @keyframes rflash { 0% { filter: brightness(1); } 25% { filter: brightness(2.4) drop-shadow(0 0 10px #FFE27A); transform: translate(-50%, -54%) scale(1.35); } 100% { filter: brightness(1); } }
-.rrow .rsc { width: 92px; flex: none; text-align: right; line-height: 1.1; }
+.rrow .rsc { width: 124px; flex: none; text-align: right; line-height: 1.1; }
 .rrow .rsc b { font-size: 22px; color: #12A262; display: block; }
-.rrow .rsc small { font-size: 11.5px; color: var(--mute); font-weight: 600; }
+.rrow .rsc small { display: block; font-size: 11.5px; line-height: 1.2; color: var(--mute); font-weight: 600; white-space: nowrap; }   /* luôn một dòng, không đè sang em bên dưới */
 .rempty { padding: 40px; text-align: center; }
 .rfeed { position: absolute; right: 14px; bottom: 14px; z-index: 6; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .rfi { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; font-size: 14px; line-height: 1.35; animation: up2 .4s; transition: opacity .5s; background: rgba(255,255,255,.92); }
 .rfi.out { opacity: 0; }
-@media (max-width: 700px) { .rrow .rnm { width: 96px; } .rrow .rsc { width: 70px; } }
+@media (max-width: 700px) { .rrow .rnm { width: 96px; } .rrow .rsc { width: 106px; } }
 
 .evocel .evd { width: 100%; font-size: 20px; line-height: 1.4; font-weight: 800; text-align: center; color: #5A4FB0; background: #F3F0FF; padding: 10px 16px; border-radius: 14px; text-wrap: balance; }
 
