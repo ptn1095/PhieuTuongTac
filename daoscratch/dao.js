@@ -24,7 +24,7 @@
     if (ngay) return go(); luuT = setTimeout(go, 400);
   }
   // ---------- mục 👀 Cho học sinh xem: danh sách công khai (học sinh mở link không cần đăng nhập) ----------
-  let hsDaGhi = null, hsT;
+  let hsDaGhi = null, hsT, hsLai = false;
   const dsHS = () => tatCa().filter(x => x.hs).map(x => ({ k: x.id, ten: x.ten, url: x.url, mota: x.mota || '' }));
   function dongBoHS() {
     clearTimeout(hsT);
@@ -63,6 +63,7 @@
     if (!USER) return;
     try {
       const m = await KHO.layCauHinh('daoscratch');
+      if (m && m.hsLai) hsLai = true;   // vừa lấy lại file từ Thùng rác: ghi lại mục Cho học sinh xem
       if (m && (m.sua || 0) >= (CH.sua || 0)) { CH = chuan(m); localStorage.setItem(LK, JSON.stringify(CH)); }
       else if (CH.sua) luu(true);   // máy này có thay đổi mới hơn
     } catch (e) { bao('Chưa đọc được đảo trên mạng: ' + e.message, 6000); }
@@ -148,16 +149,19 @@
     const ten = (prompt('Tên thư mục mới (ví dụ: Lớp 4 – Chủ đề 5, Trò chơi, Bài mẫu…):') || '').trim().slice(0, 60); if (!ten) return null;
     const f = { id: uid(), ten }; CH.thuMuc.push(f); luu(); return f;
   }
+  // xoá = chuyển vào Thùng rác chung (giữ 90 ngày); tệp vẫn nằm trên kho cho tới khi xoá hẳn
+  async function xoaNhieu(ids) {
+    const xs = ids.map(timX).filter(Boolean); if (!xs.length) return;
+    await ThungRac.them(xs.map(x => ({ loai: 'daoscratch', ten: x.ten, phu: x.cl ? 'Tham khảo' : '', du: x.cl ? { claude: [x.file] } : { tep: [CH.tep.find(t => t.id === x.id)] } })));
+    xs.filter(x => x.cl).forEach(x => { CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; });
+    CH.tep = CH.tep.filter(t => !xs.some(x => x.id === t.id));
+    await luu(true); ve(); bao('Đã chuyển ' + (xs.length > 1 ? xs.length + ' file' : '“' + xs[0].ten + '”') + ' vào 🗑 Thùng rác. ' + ThungRac.cau(), 5000);
+  }
   async function xoa(id) {
-    const x = timX(id); if (!x) return;
-    if (x.cl) {
-      if (!confirm('Bỏ “' + x.ten + '” khỏi đảo của cô?')) return;
-      CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; luu(); ve(); return bao('Đã bỏ file.');
-    }
-    if (!confirm('Xoá hẳn file “' + x.ten + '”?\nFile bị xoá khỏi mạng, không lấy lại được.')) return;
+    const x = timX(id); if (!x || !confirm('Chuyển “' + x.ten + '” vào Thùng rác?\n' + ThungRac.cau())) return;
     dangLam('Đang xoá…');
-    try { await KHO.xoaTep([x.url]); } catch (e) { dangLam(''); return bao('Chưa xoá được: ' + e.message, 6000); }
-    CH.tep = CH.tep.filter(t => t.id !== id); await luu(true); dangLam(''); ve(); bao('Đã xoá “' + x.ten + '”.');
+    try { await xoaNhieu([id]); } catch (e) { bao('Chưa xoá được: ' + e.message, 6000); }
+    dangLam('');
   }
   function doiTen(id) {
     const x = timX(id); if (!x) return;
@@ -167,23 +171,25 @@
   }
   function xoaThuMuc() {
     const f = CH.thuMuc.find(t => t.id === TMC); if (!f) return;
-    const trong = tatCa().filter(x => x.tm === f.id), coRieng = trong.filter(x => !x.cl).length;
+    const trong = tatCa().filter(x => x.tm === f.id);
     $('hopTrong').innerHTML = `<h2>✖ Xoá thư mục “${esc(f.ten)}”</h2><p>Thư mục có <b>${trong.length}</b> file.</p>
       <div class="hang"><button class="nut" data-x="giu">Xoá thư mục, giữ file<br>(file về mục Chưa xếp)</button>${trong.length ? '<button class="nut do" data-x="het">Xoá cả thư mục và file</button>' : ''}<button class="nut phu" data-x="">Thôi</button></div>
-      ${coRieng ? '<p class="nho">Xoá cả file thì file bị xoá hẳn khỏi mạng, không lấy lại được.</p>' : ''}`;
+      <p class="nho">${ThungRac.cau()}</p>`;
     $('hop').classList.remove('hidden');
     $('hopTrong').onclick = async e => {
       const b = e.target.closest('[data-x]'); if (!b) return; $('hop').classList.add('hidden');
       if (!b.dataset.x) return;
-      if (b.dataset.x === 'het') {
-        dangLam('Đang xoá…');
-        const rieng = trong.filter(x => !x.cl);
-        try { if (rieng.length) await KHO.xoaTep(rieng.map(x => x.url)); } catch (er) { dangLam(''); return bao('Chưa xoá được: ' + er.message, 6000); }
+      const het = b.dataset.x === 'het', rieng = trong.filter(x => !x.cl), cl = trong.filter(x => x.cl);
+      dangLam('Đang xoá…');
+      try {
+        await ThungRac.them({ loai: 'daoscratch', ten: 'Thư mục “' + f.ten + '”', phu: het ? trong.length + ' file' : 'giữ lại file',
+          du: het ? { tm: f, tep: CH.tep.filter(t => rieng.some(x => x.id === t.id)), claude: cl.map(x => x.file) } : { tm: f, xep: trong.map(x => x.id) } });
+      } catch (er) { dangLam(''); return bao('Chưa xoá được: ' + er.message, 6000); }
+      if (het) {
         CH.tep = CH.tep.filter(t => !rieng.some(x => x.id === t.id));
-        trong.filter(x => x.cl).forEach(x => { CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; });
-        dangLam('');
+        cl.forEach(x => { CH.claude[x.file] = { ...(CH.claude[x.file] || {}), an: 1 }; });
       } else trong.forEach(x => datTM(x, ''));
-      CH.thuMuc = CH.thuMuc.filter(t => t !== f); TMC = ''; await luu(true); ve(); bao('Đã xoá thư mục “' + f.ten + '”.');
+      CH.thuMuc = CH.thuMuc.filter(t => t !== f); TMC = ''; await luu(true); dangLam(''); ve(); bao('Đã chuyển thư mục “' + f.ten + '” vào 🗑 Thùng rác.');
     };
   }
   async function taiLen(files) {
@@ -326,6 +332,9 @@
   addEventListener('dragover', e => { if (laFile(e)) e.preventDefault(); });
   addEventListener('drop', e => { if (!laFile(e)) return; e.preventDefault(); demVao = 0; $('thaVao').classList.add('hidden'); taiLen(e.dataTransfer.files); });
 
+  // chọn nhiều thẻ → xoá một lần (thanh ở góc màn hình)
+  if (window.ThungRac) ThungRac.chon({ nut: document.querySelector('.loc'), hop: () => $('ds'), the: '.the', ma: t => t.dataset.id, nhan: 'file', mau: '#1279B8', nhom: 'tep', dieuKien: can, bao: t => bao(t, 6000), xoa: xoaNhieu });
+
   // ---------- đăng nhập ----------
   function veTK() {
     $('oDN').classList.toggle('hidden', !!USER);
@@ -345,6 +354,7 @@
     try { USER = KHO ? await Promise.race([KHO.user(), new Promise((_, no) => setTimeout(() => no(new Error('chậm')), 8000))]) : null; } catch (e) { USER = null; }
     if (!USER) CH = chuan(null);
     await Promise.all([pCl, taiMang()]);
+    if (USER && hsLai) luu(true);
     veTK(); ve();
   })();
 })();

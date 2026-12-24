@@ -64,7 +64,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 - **Kết thúc phiên** như thường: báo cáo, điểm gửi Google Sheet, giấy chứng nhận khi đúng từ 80% (câu chưa làm tính là chưa trả lời).
 - Khi có bản mới cần cập nhật máy chủ, trang sẽ báo cô chạy lại tệp `supabase.sql` (xem mục 2, bước 3).
 
-Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào. Mỗi phiên ghi rõ **lớp** (theo lớp học sinh nhập, kèm số em nếu có nhiều lớp) và có ô **📝 ghi chú** nhỏ: bấm vào để mở rộng và viết, bấm ra ngoài là tự lưu và thu gọn lại.
+Lịch sử các phiên nằm ở tab **Lịch sử phiên**, mở lại báo cáo bất cứ lúc nào. Mỗi phiên ghi rõ **lớp** (theo lớp học sinh nhập, kèm số em nếu có nhiều lớp) và có ô **📝 ghi chú** nhỏ: bấm vào để mở rộng và viết, bấm ra ngoài là tự lưu và thu gọn lại. Bấm hình **thùng rác** ở cuối dòng để xoá một phiên, hoặc **☑ Chọn để xoá** để xoá nhiều phiên; phiên nằm trong **Thùng rác** 90 ngày, lấy lại được.
 
 ## 5. Điểm, Google Sheet và giấy chứng nhận
 - Học sinh **chạm vào đáp án là gửi luôn** (không cần bấm Gửi). Chữ câu hỏi và đáp án trên máy học sinh tự thu nhỏ cho vừa màn hình (câu dài vẫn thấy đủ 4 đáp án, không phải kéo xuống), điện thoại xếp đáp án thành một cột; dưới câu hỏi có phong cảnh, bạn đồng hành của em đi qua đi lại (chế độ cô điều khiển thì bạn ấy không tiến hoá).

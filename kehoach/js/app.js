@@ -109,7 +109,15 @@ function trangChu() {
   $('#moi').onclick = () => hopKH();
   $('#tim').oninput = e => { LOC.tim = e.target.value; ghiLS(KEY_LOC, LOC); const p = e.target.selectionStart; trangChu(); const o = $('#tim'); o.focus(); o.setSelectionRange(p, p); };
   $$('.loc-nhom .chip').forEach(b => b.onclick = () => { LOC.nhom = b.dataset.n; ghiLS(KEY_LOC, LOC); trangChu(); });
+  if (window.ThungRac) ThungRac.chon({ nut: $('.thanh-cong-cu'), lopNut: 'nut', lopPhu: 'nut nho mo', lopXoa: 'nut nho tr-xoa', hop: () => $('.luoi-kh'), the: '.the-kh', ma: t => t.dataset.id, nhan: 'kế hoạch', mau: '#C99A3B', nhom: 'khac', bao,
+    dieuKien: () => !!$('.luoi-kh'), xoa: async ids => { await xoaKH(ids); trangChu(); } });
   $$('.the-kh').forEach(t => t.onclick = () => location.hash = '#/kh/' + t.dataset.id);
+}
+// xoá = cất vào Thùng rác chung (giữ 90 ngày) rồi mới gỡ
+async function xoaKH(ids) {
+  const ds = CO.kh.filter(k => ids.includes(k.id));
+  await ThungRac.them(ds.map(k => ({ loai: 'kehoach', ten: k.ten, phu: [tenNhom(k.nhom), k.lop].filter(Boolean).join(' · '), du: { kh: k } })));
+  CO.kh = CO.kh.filter(k => !ids.includes(k.id)); luu(); bao('Đã chuyển ' + (ds.length > 1 ? ds.length + ' kế hoạch' : 'kế hoạch') + ' vào 🗑 Thùng rác. ' + ThungRac.cau());
 }
 function theKH(k) {
   const dem = demMuc(k), tong = dem.reduce((s, x) => s + x.n, 0);
@@ -231,10 +239,10 @@ function veKH(kh) {
     CO.kh.unshift(b); luu(); location.hash = '#/kh/' + b.id; bao('Đã nhân bản kế hoạch.');
   };
   $('#xoa').onclick = () => {
-    const h = hop(`<h2>Xoá kế hoạch?</h2><p>Xoá kế hoạch <b>${esc(kh.ten)}</b>. Các trò chơi, slide, phiếu… vẫn còn nguyên ở chỗ của chúng; chỉ mất danh sách gắn và ghi chú.</p>
+    const h = hop(`<h2>Xoá kế hoạch?</h2><p>Xoá kế hoạch <b>${esc(kh.ten)}</b>. Các trò chơi, slide, phiếu… vẫn còn nguyên ở chỗ của chúng; kế hoạch nằm trong 🗑 Thùng rác 90 ngày, cô lấy lại được.</p>
       <div class="hang"><button class="nut chinh" id="ok">Xoá</button><button class="nut mo" id="huy">Không xoá</button></div>`, { rong: 460 });
     $('#huy', h.el).onclick = h.tat;
-    $('#ok', h.el).onclick = () => { CO.kh = CO.kh.filter(x => x !== kh); luu(); h.tat(); location.hash = '#/'; };
+    $('#ok', h.el).onclick = async () => { try { await xoaKH([kh.id]); h.tat(); location.hash = '#/'; } catch (e) { bao('Chưa xoá được: ' + e.message, 'loi'); } };
   };
   let hen;
   $('#ghichu').oninput = e => { kh.ghichu = e.target.value; kh.sua = Date.now(); clearTimeout(hen); $('#ghiLuu').textContent = 'Đang gõ…'; hen = setTimeout(() => { luu(); $('#ghiLuu').textContent = '✓ Đã lưu ghi chú.'; }, 700); };

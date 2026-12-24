@@ -916,7 +916,7 @@
     box.querySelectorAll('.bai').forEach(el => el.onclick = async e => {
       const a = e.target.dataset && e.target.dataset.a; if (!a) return;
       const id = el.dataset.id, b = ds.find(x => x.id === id);
-      if (a === 'xoa') { if (!confirm('Xoá bài "' + b.title + '"? Không lấy lại được.')) return; try { await KHO.xoa(id); if (deck && deck.id === id) delete deck.id; veKho(); } catch (er) { bao('Chưa xoá được: ' + er.message); } return; }
+      if (a === 'xoa') { if (!confirm('Chuyển bài "' + b.title + '" vào Thùng rác?\n' + ThungRac.cau())) return; try { await xoaNhieu([id]); } catch (er) { bao('Chưa xoá được: ' + er.message); } return; }
       if (a === 'ten') { const t = prompt('Tên mới cho bài:', b.title); if (!t || !t.trim()) return; try { await KHO.doiTen(id, t.trim()); veKho(); } catch (er) { bao('Chưa đổi được tên: ' + er.message); } return; }
       dangLam('Đang mở bài…');
       try {
@@ -928,6 +928,17 @@
       } catch (er) { dangLam(''); bao('Chưa mở được bài: ' + er.message); }
     });
   }
+  // xoá = cất nguyên bài vào Thùng rác chung (giữ 90 ngày) rồi mới gỡ khỏi Bài đang làm
+  async function xoaNhieu(ids) {
+    for (const id of ids) {
+      const r = await KHO.lay(id); if (!r) continue;
+      await ThungRac.them({ loai: 'slide', ten: r.title, phu: r.so_slide + ' slide', du: { dong: r } });
+      await KHO.xoa(id); if (deck && deck.id === id) delete deck.id;
+    }
+    veKho(); bao('Đã chuyển ' + (ids.length > 1 ? ids.length + ' bài' : 'bài') + ' vào 🗑 Thùng rác. ' + ThungRac.cau());
+  }
+  if (window.ThungRac) ThungRac.chon({ nut: document.querySelector('.kho-dau'), lopNut: 'nut phu nho-nut', hop: () => $('khoNoi'), the: '.bai', ma: t => t.dataset.id, nhan: 'bài', mau: '#7C3AED', nhom: 'slide', bao,
+    dieuKien: () => { if (nguoiDung) return true; bao('Cô đăng nhập ở mục Bài đang làm trước nhé.'); return false; }, xoa: xoaNhieu });
   $('khoXuat').onclick = async () => { await KHO.dangXuat(); nguoiDung = null; veKho(); };
   const moBaiQ = new URLSearchParams(location.search).get('bai');   // link từ Kế hoạch dạy học: ?bai=<id>
   veKho().then(() => { const b = moBaiQ && document.querySelector('#khoNoi .bai[data-id="' + CSS.escape(moBaiQ) + '"] [data-a="mo"]'); if (b) b.click(); else if (moBaiQ && !nguoiDung) bao('Cô đăng nhập (tài khoản ClassLive) ở mục Bài đang làm để mở bài này.'); });

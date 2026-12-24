@@ -181,7 +181,10 @@ export async function editorView(app, id) {
   });
   SL.addEventListener('dragend', () => { keoI = -1; boVach(); SL.querySelectorAll('.keo').forEach(x => x.classList.remove('keo')); });
   $('#dp').onclick = () => { const it = lec.items[sel]; if (it) insert({ ...JSON.parse(JSON.stringify(it)), id: rid() }); };
-  $('#rm').onclick = async () => { if (sel < 0) return; const gone = imagesOf([lec.items[sel]]); if (gone.length) setTimeout(() => saved && Store.cleanImages(gone).catch(() => {}), 2500); lec.items.splice(sel, 1); sel = Math.min(sel, lec.items.length - 1); drawList(); show(); dirty(); };
+  $('#rm').onclick = async () => { if (sel < 0) return; const it = lec.items[sel];
+    // cất slide vào Thùng rác chung (ảnh giữ lại tới khi xoá hẳn)
+    try { if (lec.id) await Store.trashSlide(lec, JSON.parse(JSON.stringify(it)), sel, String(it.q || it.title || it.name || 'Slide ' + (sel + 1)).slice(0, 150)); } catch (e) { return toast('Chưa xoá được: ' + errMsg(e), 4500); }
+    const vt = lec.items.indexOf(it); if (vt < 0) return; lec.items.splice(vt, 1); toast('Đã chuyển slide vào Thùng rác'); sel = Math.min(sel, lec.items.length - 1); drawList(); show(); dirty(); };
   $('#live').onclick = async () => {
     const bad = lec.items.findIndex(i => i.type === 'quiz' && (!i.q.trim() || i.o.some(o => !String(o).trim())));
     if (bad >= 0) { sel = bad; drawList(); show(); return toast('Câu hỏi này còn thiếu nội dung hoặc lựa chọn'); }

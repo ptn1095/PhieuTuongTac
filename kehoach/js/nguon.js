@@ -152,7 +152,8 @@ export const taiClassLive = () => mot('cl', async () => {
   const { data: ss } = await sb.from('sessions').select('lecture_id,created_at').order('created_at', { ascending: false }).limit(1000);
   const lan = {};
   (ss || []).forEach(s => { if (s.lecture_id) (lan[s.lecture_id] = lan[s.lecture_id] || []).push(s.created_at); });
-  return (ls || []).map(l => {
+  const an = window.ThungRac ? await window.ThungRac.idAn('cl-bai').catch(() => new Set()) : new Set();   // bài đang nằm trong Thùng rác
+  return (ls || []).filter(l => !an.has(l.id)).map(l => {
     const items = l.items || [], q = items.filter(i => i.type === 'quiz').length, sb = (items.find(i => i.sb) || {}).sb;
     // bài tạo từ SlideBox: xếp theo môn – lớp và tên bài SlideBox gốc để tự gắn đúng kế hoạch
     return { loai: 'classlive', ref: l.id, ten: sb && sb.ten ? sb.ten + ' ' + l.title : l.title, tenHien: l.title, sbRef: sb && sb.ref, nhom: sb && sb.nhom ? [sb.nhom] : [], url: '../classlive/#/gv/batdau/' + l.id, url2: '../classlive/#/gv/bai/' + l.id,
@@ -164,8 +165,8 @@ export const taiClassLive = () => mot('cl', async () => {
 export const taiSlide = () => mot('slide', async () => {
   const u = await nguoiDungCL(); if (!u) return null;
   const sb = await supabase();
-  let { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at,sb:deck->slidebox').eq('owner', u.id).not('nguon', 'in', '(cauhinh-thumuc,daoscratch-hs)').order('updated_at', { ascending: false }).limit(300);
-  if (error) ({ data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).not('nguon', 'in', '(cauhinh-thumuc,daoscratch-hs)').order('updated_at', { ascending: false }).limit(300));
+  let { data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at,sb:deck->slidebox').eq('owner', u.id).not('nguon', 'in', '(cauhinh-thumuc,daoscratch-hs,thungrac)').order('updated_at', { ascending: false }).limit(300);
+  if (error) ({ data, error } = await sb.from('ts_decks').select('id,title,so_slide,updated_at').eq('owner', u.id).not('nguon', 'in', '(cauhinh-thumuc,daoscratch-hs,thungrac)').order('updated_at', { ascending: false }).limit(300));
   if (error) return [];
   // bài đã "Lưu vào SlideBox": mở trong SlideBox, xếp đúng môn – lớp
   return (data || []).map(d => d.sb && d.sb.nhom

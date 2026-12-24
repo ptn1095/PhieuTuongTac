@@ -48,7 +48,7 @@
       return data.user;
     },
     async dangXuat() { await init(); await sb.auth.signOut(); },
-    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').not('nguon', 'in', '(' + CH + ',daoscratch-hs)'); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
+    async ds() { await init(); const { data: ss } = await sb.auth.getSession(); const uid = ss.session && ss.session.user.id; let q = sb.from('ts_decks').select('id,title,theme,so_slide,nguon,downloaded_at,updated_at,created_at').not('nguon', 'in', '(' + CH + ',daoscratch-hs,thungrac)'); if (uid) q = q.eq('owner', uid); return ok(await q.order('updated_at', { ascending: false }).limit(200)); },
     async lay(id) { await init(); return ok(await sb.from('ts_decks').select('*').eq('id', id).maybeSingle()); },
     async luu(deck, theme) {
       await init();

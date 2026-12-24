@@ -273,6 +273,7 @@ body.nhung header,body.nhung #btnNow,body.nhung #today,body.nhung #selLop,body.n
 
 <div id="toast"></div>
 
+<script src="../assets/js/thungrac.js"></script>
 <script src="../assets/js/dslop.js"></script>
 <script>
 /* =================== CẤU HÌNH =================== */
@@ -717,7 +718,7 @@ function bind() {
 
   $('btnAZ').onclick = () => arrange('az');
   $('btnRand').onclick = () => arrange('rand');
-  $('btnClear').onclick = () => { if (!LOP) return; if (!confirm('Xoá chỗ ngồi của lớp ' + LOP + ' ở phòng ' + ROOM + '? (Các em ngồi cố định 📌 cũng bị xoá chỗ.)')) return; const c = chart(); c.seats = {}; SEL = null; saveChart(c); render(); };
+  $('btnClear').onclick = async () => { if (!LOP) return; if (!confirm('Xoá chỗ ngồi của lớp ' + LOP + ' ở phòng ' + ROOM + '? (Các em ngồi cố định 📌 cũng bị xoá chỗ.)\nCô lấy lại được trong 90 ngày ở Thùng rác (trên máy này).')) return; const kh = 'sodo|' + ROOM + '|' + LOP; if (STORE[kh]) { try { await ThungRac.them({ loai: 'sodo', ten: 'Lớp ' + LOP + ' – phòng ' + ROOM, rieng: true, du: { khoaMay: LS, khoa: kh, sodo: JSON.parse(JSON.stringify(STORE[kh])) } }); } catch (er) { return toast('Chưa xoá được: ' + er.message); } } const c = chart(); c.seats = {}; SEL = null; saveChart(c); render(); };
   $('btnBroken').onclick = () => { MODE = MODE === 'broken' ? '' : 'broken'; SEL = null; $('btnBroken').classList.toggle('on', MODE === 'broken'); render(); };
   $('btnPresent').onclick = () => { $('present').classList.add('show'); renderPresent(); document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); };
   const closeP = () => { $('present').classList.remove('show'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };

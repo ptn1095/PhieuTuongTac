@@ -221,6 +221,7 @@
     if (!confirmXoa) { confirmXoa = Date.now(); $('#xoadl').textContent = '❓ Bấm lần nữa để xoá'; setTimeout(() => { confirmXoa = 0; const b = $('#xoadl'); if (b) b.textContent = '🧹 Xoá dữ liệu trên máy này'; }, 3000); return; }
     confirmXoa = 0;
     if (window.DSLop) DSLop.quenMay();
+    if (window.ThungRac) ThungRac.quen(['lop', 'sodo']);   // tên học sinh cất tạm trong thùng rác cũng xoá theo
     try { localStorage.removeItem(KHOA_CUATOI); } catch (e) {}
     D = null; lopCuaToi = new Set(); NHOM = window.DSLop ? DSLop.nhom() : [];
     $$('.tab').forEach((t) => (t.hidden = true));
@@ -374,6 +375,15 @@
     k.src = 'sodo.html?nhung=1&lop=' + encodeURIComponent(ten);
     hop.appendChild(k);
   }
+  // lớp tự tạo: xoá = cất vào Thùng rác trên máy này (không gửi lên mạng), giữ 90 ngày
+  async function xoaLop(cs) {
+    const ds = cs.map((i) => NHOM[i]).filter(Boolean);
+    await ThungRac.them(ds.map((n) => ({ loai: 'lop', ten: n.ten, phu: n.ma.length + ' học sinh', rieng: true, du: { lop: n } })));
+    ds.forEach((n) => { lopCuaToi.delete('nhom:' + n.ten); }); luuCuaToi();
+    NHOM = NHOM.filter((n) => !ds.includes(n)); luuNhom(); lopDangChon = ''; veLop(); bao('Đã chuyển vào 🗑 Thùng rác. ' + ThungRac.cau());
+  }
+  if (window.ThungRac && $('#hangXoaLop')) ThungRac.chon({ nut: $('#hangXoaLop'), lopNut: 'nut nut-trang nho', lopPhu: 'nut nut-trang nho', lopXoa: 'nut nut-hong nho', hop: () => $('#luoiLop'), the: '.olop[data-lop^="nhom:"]', ma: (t) => t.dataset.lop, nhan: 'lớp tự tạo', mau: '#FF7FAE', nhom: 'khac', bao,
+    dieuKien: () => { khoiDangChon = 'DT'; veLop(); if (NHOM.length) return true; bao('Chưa có lớp nào cô tự tạo.'); return false; }, xoa: (ids) => xoaLop(ids.map((x) => +x.slice(5))) });
   function veMotNhom(i) {
     const n = NHOM[i]; const hop = $('#inLop');
     if (!n) { lopDangChon = ''; hop.innerHTML = ''; return; }
@@ -394,7 +404,7 @@
     $('#doiTen').onclick = () => { const t = (prompt('Tên mới của lớp:', n.ten) || '').trim(); if (!t) return; if (lopCuaToi.delete('nhom:' + n.ten)) { lopCuaToi.add('nhom:' + t); luuCuaToi(); } n.ten = t; luuNhom(); veLop(); };
     $('#xoaNhom').onclick = (e) => {
       const b = e.currentTarget; if (!b.dataset.chac) { b.dataset.chac = 1; b.textContent = '❓ Bấm lần nữa để xoá'; return; }
-      NHOM.splice(i, 1); luuNhom(); lopDangChon = ''; veLop();
+      xoaLop([i]).catch((er) => bao('Chưa xoá được: ' + er.message));
     };
     $$('.xoahs', hop).forEach((b) => (b.onclick = () => { n.ma = n.ma.filter((m) => m !== b.dataset.ma); luuNhom(); veLop(); }));
     const o = $('#timThem'), gy = $('#goiYThem');
