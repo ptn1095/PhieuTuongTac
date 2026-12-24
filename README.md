@@ -82,6 +82,13 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTo
 - Nơi cất: mỗi mục một dòng `ts_decks` có `nguon = 'thungrac'`, không cần chạy thêm SQL. Chưa đăng nhập thì nằm ở `localStorage.ctt_thungrac`, đăng nhập xong tự đưa lên mạng. Mục `rieng: true` (lớp tự tạo, sơ đồ chỗ ngồi, việc cần làm, giấy nhớ) chỉ nằm trên máy. Phiên và bài giảng ClassLive vẫn ở bảng cũ, chỉ ẩn cho tới khi xoá hẳn.
 - Thử: `node tools/kiem_tra_thungrac.js <thư-mục-ảnh> [tên chức năng]`.
 
+## Môn – khối – bài cô tự thêm
+- Bộ dùng chung `assets/js/danhmuc.js` (`window.DanhMuc`): nút ＋ Thêm môn / khối / bài ở Ngân hàng câu hỏi, Tạo phiếu, SlideBox, Tạo slide, Kế hoạch dạy học, Góc trò chơi. Thêm một chỗ, mọi chỗ khác đều thấy; Góc trò chơi và ClassLive lấy câu hỏi được từ cả câu cô tự thêm (`DanhMuc.gopKho`).
+- Nơi lưu: `localStorage.ctt_danhmuc` và dòng `danhmuc-cua-co` ở trang tính NoiDungTroChoi (cần mật khẩu trang Giáo viên để ghi; ai có link nhận điểm cũng đọc được).
+- Trang mới có ô chọn môn / khối / bài: gắn `danhmuc.js` sau `thungrac.js`, lấy danh sách bằng `DanhMuc.dsMon()`, `dsKhoi(mon)`, `dsBai(mon, khoi)`, `nhom()`; nút thêm gọi `DanhMuc.mo({ loai, mon, khoi, xong })`; gọi `DanhMuc.tai()` khi mở trang. Không viết cứng danh sách môn, khối.
+- Trang học sinh tự có thêm ô khối mới khi khối đó có phiếu đã giao.
+- Thử: `node tools/kiem_tra_thungrac.js <thư-mục-ảnh> Môn`.
+
 ## Góc trò chơi
 Trang: **https://ptn1095.github.io/PhieuTuongTac/trochoi/** (có trong CoThuyTools).
 - Trang chủ có hai cách chọn: **🎮 Chọn theo trò chơi**, hoặc **📚 Chọn theo nội dung bài học** (Công nghệ 3–5, Tin học 3–9, chuyên đề Scratch, MakeCode Minecraft) → hiện các trò có sẵn bộ cho nội dung đó, kèm số bộ, và các trò dùng cho mọi khối.

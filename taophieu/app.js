@@ -15,8 +15,14 @@ let GV = docLS('coThuyTin_gv', null);
 const app = $('#app');
 
 // Khối có trên trang chủ kho phiếu (khối của ngân hàng câu hỏi → khối trên web)
-const KHOI = [['3', 'khoi-3', 'Khối 3'], ['4', 'khoi-4', 'Khối 4'], ['5', 'khoi-5', 'Khối 5'], ['9', 'khoi-9', 'Khối 9'], ['cd', 'doi-tuyen', 'Đội tuyển Tin học']];
-const MON = ['Tin học', 'Công nghệ'];
+// Có sẵn khối 3–9 + khối cô tự thêm (assets/js/danhmuc.js). Trang chủ tự hiện khối nào có phiếu.
+const DMUC = window.DanhMuc;
+const motKhoi = k => k === 'cd' ? ['cd', 'doi-tuyen', 'Đội tuyển Tin học'] : [k, 'khoi-' + k.replace(/ /g, '_'), DMUC.tenKhoi(k)];
+const dsKhoi = () => DMUC.xepKhoi(DMUC.dsKhoi().concat(TINH.khoi)).map(motKhoi);
+const dsMon = () => [...new Set(DMUC.dsMon().concat(TINH.mon))];
+const opMon = () => dsMon().map(m => `<option ${m === TINH.mon ? 'selected' : ''}>${esc(m)}</option>`).join('');
+const opKhoi = () => dsKhoi().map(([k, , t]) => `<option value="${esc(k)}" ${k === TINH.khoi ? 'selected' : ''}>${esc(t)}</option>`).join('');
+const tenKhoiWeb = x => x === 'doi-tuyen' ? 'Đội tuyển Tin học' : DMUC.tenKhoi(String(x || '').replace(/^khoi-/, '').replace(/_/g, ' '));
 let LOP = {}, VIEN = [], TINH = docLS('tp_chon', { mon: 'Tin học', khoi: '3', vien: 'mac-dinh', tron: true, xemDapAn: true, nganHang: false });
 let DS = [], anhHong = 0, DA_TAO = [], SLUG_KHO = new Set();
 
@@ -38,8 +44,8 @@ function ve() {
       <div class="ghi">Dùng chung mẫu với <a href="../nganhang/">Ngân hàng câu hỏi</a>: trắc nghiệm A/B/C/D, Đúng/Sai, Điền từ, Ghép cặp. PDF: soạn bằng mẫu Word rồi Lưu thành PDF (PDF ảnh chụp thì máy không đọc được chữ).</div></section>
 
     <section class="clay the-tp"><h2>② Chọn tệp Word / PDF / Excel / chữ – hoặc dán chữ</h2>
-      <div class="luoi2"><label class="nhan">Môn<select class="o-nhap" id="mon">${MON.map(m => `<option ${m === TINH.mon ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        <label class="nhan">Khối<select class="o-nhap" id="khoi">${KHOI.map(([k, , t]) => `<option value="${k}" ${k === TINH.khoi ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <div class="luoi2"><label class="nhan">Môn<span class="dm-kem"><select class="o-nhap" id="mon">${opMon()}</select>${DMUC.nutCong('mon', 'themMon')}</span></label>
+        <label class="nhan">Khối<span class="dm-kem"><select class="o-nhap" id="khoi">${opKhoi()}</select>${DMUC.nutCong('khoi', 'themKhoi')}</span></label></div>
       <label class="tha" id="tha"><input type="file" id="tep" accept=".docx,.pdf,.xlsx,.xls,.csv,.ods,.txt" hidden>📂 Bấm chọn tệp (Word .docx, PDF, Excel, .txt) hoặc kéo thả tệp vào đây</label>
       <textarea class="o-nhap" id="dan" rows="4" placeholder="Hoặc dán chữ vào đây:&#10;Câu 1. Bộ phận nào dùng để gõ chữ?&#10;A. Chuột&#10;*B. Bàn phím&#10;C. Loa&#10;D. Màn hình"></textarea>
       <div id="xt"></div></section>
@@ -52,14 +58,17 @@ function ve() {
   $('#hd').onclick = huongDan;
   $('#mon').onchange = e => { TINH.mon = e.target.value; ghiLS('tp_chon', TINH); docLai(); };
   $('#khoi').onchange = e => { TINH.khoi = e.target.value; TINH.lop = null; ghiLS('tp_chon', TINH); docLai(); veBuoc3(); };
+  [['#themMon', 'mon'], ['#themKhoi', 'khoi']].forEach(([s, loai]) => $(s).onclick = e => { e.preventDefault();
+    DMUC.mo({ loai, mon: TINH.mon, khoi: TINH.khoi, xong: r => { TINH.mon = r.mon; TINH.khoi = r.khoi; TINH.lop = null; ghiLS('tp_chon', TINH); $('#mon').innerHTML = opMon(); $('#khoi').innerHTML = opKhoi(); docLai(); } }); });
   const tha = $('#tha');
   $('#tep').onchange = e => { nguon = e.target.files[0]; docLai(); };
   tha.ondragover = e => { e.preventDefault(); tha.classList.add('on'); };
   tha.ondragleave = () => tha.classList.remove('on');
   tha.ondrop = e => { e.preventDefault(); tha.classList.remove('on'); nguon = e.dataTransfer.files[0]; docLai(); };
   let t; $('#dan').oninput = e => { clearTimeout(t); t = setTimeout(() => { nguon = e.target.value.trim() || null; docLai(); }, 350); };
-  veXem(); veBuoc3(); taiDaTao();
+  veXem(); veBuoc3(); taiDaTao(); DMUC.tai();
 }
+DMUC.nghe(() => { if ($('#mon')) { $('#mon').innerHTML = opMon(); $('#khoi').innerHTML = opKhoi(); } });
 
 /* ===================== Đăng nhập ===================== */
 function veDangNhap() {
@@ -133,7 +142,7 @@ function veXem() {
 }
 
 /* ===================== Thông tin phiếu + mẫu viền ===================== */
-const khoiWeb = () => (KHOI.find(k => k[0] === TINH.khoi) || KHOI[0])[1];
+const khoiWeb = () => motKhoi(TINH.khoi)[1];
 const anhVien = v => v === 'mac-dinh' ? '../assets/bg.jpg' : `../assets/vien/${v}/bg.svg`;
 function goiYTen() {
   const bai = DS.length && DS.every(c => c.bai === DS[0].bai) && DS[0].bai ? DS[0].bai.replace(/^(Bài \S+)\.\s*/, '$1: ') : '';
@@ -144,11 +153,12 @@ function goiYTen() {
 function veBuoc3() {
   const b = $('#buoc3'); if (!b) return;
   if (!DS.length) { b.innerHTML = `<h2>③ Tên phiếu, lớp, mẫu viền</h2><div class="ghi">Cô chọn tệp ở bước ② trước nhé.</div>`; return; }
-  const kw = khoiWeb(), lopKhoi = LOP[kw] || [], chon = new Set(TINH.lop && TINH.lop.k === kw ? TINH.lop.ds : lopKhoi);
+  const kw = khoiWeb(), lopKhoi = [...new Set((LOP[kw] || []).concat((TINH.lopThem || {})[kw] || []))], chon = new Set(TINH.lop && TINH.lop.k === kw ? TINH.lop.ds : lopKhoi);
   b.innerHTML = `<h2>③ Tên phiếu, lớp, mẫu viền</h2>
     <label class="nhan">Tên phiếu<input class="o-nhap" id="ten" value="${esc(goiYTen())}" placeholder="VD: Bài 3: Máy tính và em"></label>
-    <div class="nhan">Lớp làm phiếu <span class="ghi">(${esc((KHOI.find(k => k[0] === TINH.khoi) || [])[2] || '')})</span></div>
-    <div class="ds-lop">${lopKhoi.map(l => `<label class="chip-lop"><input type="checkbox" value="${esc(l)}" ${chon.has(l) ? 'checked' : ''}>${esc(l)}</label>`).join('') || '<span class="ghi">Khối này chưa có danh sách lớp.</span>'}</div>
+    <div class="nhan">Lớp làm phiếu <span class="ghi">(${esc(motKhoi(TINH.khoi)[2])})</span></div>
+    <div class="ds-lop">${lopKhoi.map(l => `<label class="chip-lop"><input type="checkbox" value="${esc(l)}" ${chon.has(l) ? 'checked' : ''}>${esc(l)}</label>`).join('') || '<span class="ghi">Khối này chưa có danh sách lớp, cô gõ tên lớp ở ô dưới nhé.</span>'}</div>
+    <div class="dm-kem" style="max-width:420px;margin-top:8px"><input class="o-nhap" id="lopMoi" placeholder="Thêm lớp khác, VD: 1A1, 1A2" aria-label="Thêm lớp khác"><button type="button" class="nut nho" id="themLop">＋ Thêm lớp</button></div>
     <div class="nhan" style="margin-top:12px">Mẫu viền</div>
     <div class="luoi-vien">${VIEN.map(v => `<button type="button" class="vien ${v.ma === TINH.vien ? 'chon' : ''}" data-v="${v.ma}" aria-pressed="${v.ma === TINH.vien}">
       <img src="${anhVien(v.ma)}" alt="" loading="lazy"><span>${esc(v.ten)}</span></button>`).join('')}</div>
@@ -164,6 +174,13 @@ function veBuoc3() {
   const luuChon = () => { TINH.tron = $('#tron').checked; TINH.xemDapAn = $('#xemDA').checked; TINH.nganHang = $('#nganHang').checked;
     TINH.lop = { k: kw, ds: $$('.ds-lop input:checked', b).map(i => i.value) }; ghiLS('tp_chon', TINH); };
   $$('input[type=checkbox]', b).forEach(i => i.onchange = luuChon);
+  const themLop = () => {
+    const moi = $('#lopMoi').value.split(/[,;]+/).map(sach).filter(Boolean); if (!moi.length) return $('#lopMoi').focus();
+    const ten = $('#ten').value; luuChon();
+    TINH.lopThem = { ...TINH.lopThem, [kw]: [...new Set(((TINH.lopThem || {})[kw] || []).concat(moi))].filter(l => !(LOP[kw] || []).includes(l)) };
+    TINH.lop.ds = [...new Set(TINH.lop.ds.concat(moi))]; ghiLS('tp_chon', TINH); veBuoc3(); $('#ten').value = ten;
+  };
+  $('#themLop').onclick = themLop; $('#lopMoi').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); themLop(); } };
   $('#tao').onclick = () => taoPhieu().catch(e => { $('#taoLoi').textContent = e.message; $('#tao').disabled = false; });
 }
 
@@ -180,7 +197,7 @@ async function taoPhieu() {
   if (TINH.vien && TINH.vien !== 'mac-dinh') cfg.vien = TINH.vien;
   cfg.web.taoTrenWeb = true;
   const daCo = new Set([...SLUG_KHO, ...DA_TAO.map(p => p.slug)]);
-  const slug = PCC.taoSlug(({ 'Tin học': 'tin', 'Công nghệ': 'cn' }[TINH.mon] || '') + (TINH.khoi === 'cd' ? '-dt' : TINH.khoi) + '-' + ten, daCo);
+  const slug = PCC.taoSlug(({ 'Tin học': 'tin', 'Công nghệ': 'cn' }[TINH.mon] || TINH.mon) + (TINH.khoi === 'cd' ? '-dt' : TINH.khoi) + '-' + ten, daCo);
   const link = await PCC.luu(slug, cfg);
   let nh = '';
   if (TINH.nganHang) nh = await themNganHang(ok).catch(e => '⚠ Chưa thêm được vào Ngân hàng câu hỏi: ' + e.message);
@@ -237,7 +254,7 @@ async function taiDaTao() {
   try { DA_TAO = await PCC.danhSach(); } catch (e) { el.innerHTML = '<div class="ghi">Không tải được danh sách. Cô kiểm tra mạng rồi tải lại trang.</div>'; return; }
   if (!$('#daTao')) return;
   if (!DA_TAO.length) { el.innerHTML = '<div class="ghi">Chưa có phiếu nào. Phiếu cô tạo ở trên sẽ hiện ở đây.</div>'; return; }
-  const tenK = k => (Array.isArray(k) ? k : [k]).map(x => (KHOI.find(y => y[1] === x) || [, , x])[2]).join(', ');
+  const tenK = k => (Array.isArray(k) ? k : [k]).map(tenKhoiWeb).join(', ');
   const tenV = v => (VIEN.find(x => x.ma === (v || 'mac-dinh')) || { ten: v }).ten;
   el.innerHTML = `<div class="ds-da-tao">${DA_TAO.map(p => `<div class="mot-pt">
     <img src="${anhVien(p.vien || 'mac-dinh')}" alt="">

@@ -49,18 +49,32 @@
   }
 
   // ---------- Trang kho ----------
-  const MON = ['Tin học', 'Công nghệ', 'Chuyên đề'];
-  const tenChip = n => n.khoi ? 'Lớp ' + n.khoi : (n.tenCo || n.ten);
+  // Môn – lớp cô tự thêm (assets/js/danhmuc.js): thành nhóm không có bài sẵn, chỉ chứa bài cô tự tạo / tải lên
+  const DMUC = window.DanhMuc; DMUC.ganCSS();
+  const cacMon = () => [...new Set(['Tin học', 'Công nghệ'].concat(DMUC.dsMon(), DS.nhom.filter(n => n.mon !== 'Chuyên đề').map(n => n.mon), 'Chuyên đề'))];
+  const laSo = k => /^\d+$/.test(k);
+  const tenChip = n => laSo(n.khoi) && +n.khoi ? 'Lớp ' + n.khoi : (n.tenCo || (n.them ? DMUC.tenKhoi(n.khoi) : n.ten));
+  function ganNhom(...giu) {   // giu: mã nhóm phải có (bài đang mở, link)
+    const can = new Set(giu.concat(nhom && nhom.id, CUACO.map(x => x.nhom)).filter(Boolean)), co = new Set(DMUC.nhom().map(g => g.id));
+    DS.nhom = DS.nhom.filter(n => !n.them || co.has(n.id) || can.has(n.id));
+    [...co, ...can].forEach(id => { const g = DMUC.docId(id); if (g && !DS.nhom.some(n => n.id === id)) DS.nhom.push({ id, ten: g.ten, tenCo: '', mon: g.mon, khoi: g.khoi, cap: +g.khoi > 5 ? 'thcs' : 'th', bai: [], them: true }); });
+    const so = n => laSo(n.khoi) ? +n.khoi || 50 : 60;
+    DS.nhom = DS.nhom.map((n, i) => [n, i]).sort((a, b) => a[0].mon === b[0].mon ? so(a[0]) - so(b[0]) || a[1] - b[1] : a[1] - b[1]).map(x => x[0]);
+  }
+  const themMuc = loai => DMUC.mo({ loai, nhom: loai !== 'mon' && nhom ? nhom.id : '', xong: r => { ganNhom(r.id); moCum = ''; TMC = ''; chonNhom(r.id); } });
   let moCum = '';   // môn đang xổ ra (bộ lọc thu gọn 1 dòng)
   function veNhom() {
-    $('dsNhom').innerHTML = MON.map(m => [m, DS.nhom.filter(n => n.mon === m)]).filter(x => x[1].length).map(([t, ds]) => {
+    $('dsNhom').innerHTML = cacMon().map(m => [m, DS.nhom.filter(n => n.mon === m)]).filter(x => x[1].length).map(([t, ds]) => {
       const dang = nhom && ds.some(n => n.id === nhom.id);
-      return `<div class="cum${dang ? ' dang' : ''}${moCum === t ? ' mo' : ''}"><button type="button" class="mo-cum" data-mon="${t}" aria-expanded="${moCum === t}">${t}${dang ? `<span class="dang-chon">${esc(tenChip(nhom))}</span>` : ''}<i>▾</i></button>`
-        + `<div class="xo">${ds.map(n => `<button type="button" class="chip${nhom && nhom.id === n.id ? ' chon' : ''}" data-id="${n.id}">${esc(tenChip(n))}</button>`).join('')}</div></div>`;
-    }).join('');
+      return `<div class="cum${dang ? ' dang' : ''}${moCum === t ? ' mo' : ''}"><button type="button" class="mo-cum" data-mon="${esc(t)}" aria-expanded="${moCum === t}">${esc(t)}${dang ? `<span class="dang-chon">${esc(tenChip(nhom))}</span>` : ''}<i>▾</i></button>`
+        + `<div class="xo">${ds.map(n => `<button type="button" class="chip${nhom && nhom.id === n.id ? ' chon' : ''}" data-id="${n.id}">${esc(tenChip(n))}</button>`).join('')}<button type="button" class="chip dm-nut" data-themlop="${esc(t)}">＋ ${t === 'Chuyên đề' ? 'Thêm chuyên đề' : 'Thêm lớp'}</button></div></div>`;
+    }).join('') + '<button type="button" class="mo-cum dm-nut" data-themmon="1">＋ Thêm môn</button>';
     { const x = $('dsNhom').querySelector('.cum.mo .xo'); if (x) { x.style.left = '0px'; const r = x.getBoundingClientRect(), du = r.right - (innerWidth - 12); if (du > 0) x.style.left = -Math.min(du, r.left - 12) + 'px'; } }
   }
   $('dsNhom').onclick = e => {
+    if (e.target.closest('[data-themmon]')) return themMuc('mon');
+    const tl = e.target.closest('[data-themlop]');
+    if (tl) return DMUC.mo({ loai: 'khoi', mon: tl.dataset.themlop, xong: r => { ganNhom(r.id); moCum = ''; TMC = ''; chonNhom(r.id); } });
     const m = e.target.closest('.mo-cum');
     if (m) { moCum = moCum === m.dataset.mon ? '' : m.dataset.mon; veNhom(); return; }
     const b = e.target.closest('.chip'); if (!b) return; moCum = ''; chonNhom(b.dataset.id);
@@ -73,17 +87,19 @@
     veNhom();
     const tg = nhom.bai.filter(b => b.co.zoom).length;
     if (TMC && TMC !== 'rac' && !CHD.thuMuc.some(f => f.id === TMC && f.nhom === nhom.id)) TMC = '';
+    if (nhom.them) $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – mục cô tự thêm. Cô đưa bài vào bằng nút ⬆ Tải bài / video có sẵn lên, hoặc 🪄 Tạo slide từ giáo án rồi bấm 📦 Lưu vào SlideBox.`; else
     if (nhom.bai.length && nhom.bai.every(b => b.pp)) $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – ${nhom.bai.length} bài PowerPoint của cô. Bấm vào bài để xem đúng bản gốc, trình chiếu, tải về hoặc đưa sang ClassLive.`; else
     $('ghiNhom').innerHTML = `<b>${esc(nhom.ten)}</b> – ${nhom.bai.length} bài${nhom.khoi ? '' : ' (chuyên đề)'}, mỗi bài: bìa (dòng Thứ… ngày… để cô điền), Nội dung chính, các mục kèm ghi nhớ, slide ${nhom.cap === 'th' ? '“Trước khi ra về”' : '“Kết thúc giờ học”'}. ${tg} bài có sẵn slide zoom của cô.`;
     await veBai();
   }
   async function veBai() {
-    const decks = await taiNhom(nhom.id), q = TH && $('tim').value.trim().toLowerCase();
+    const decks = nhom.them ? [] : await taiNhom(nhom.id), q = TH && $('tim').value.trim().toLowerCase();
     veThuMuc();
     const box = $('dsBai'), rac = TMC === 'rac';
     $('racBox').classList.toggle('hidden', !rac); $('cuaCo').classList.toggle('hidden', rac); box.classList.toggle('hidden', rac);
     if (rac) { veRac(); return; }
     veCuaCo(q);
+    if (nhom.them) { box.innerHTML = ''; return; }
     const ds = decks.filter(d => trongLoc(d.id) && (!q || window.TS_ICONS.boDau(d.title).includes(window.TS_ICONS.boDau(q))));
     if (!ds.length) { box.innerHTML = `<p class="nho">${TMC ? 'Thư mục này chưa có bài có sẵn nào. Cô kéo thẻ bài thả vào tên thư mục (hoặc bấm 📁 trên thẻ bài) để xếp vào.' : 'Không thấy bài nào.'}</p>`; return; }
     box.innerHTML = '';
@@ -104,6 +120,11 @@
     const box = $('cuaCo');
     const ds = CUACO.filter(x => x.nhom === nhom.id && trongLoc('cuaco-' + x.k) && (!q || window.TS_ICONS.boDau(x.title).includes(window.TS_ICONS.boDau(q))));
     box.innerHTML = `<h2>📂 Bài cô tự tạo – ${esc(nhom.ten)} <a href="../taoslide/">＋ Tạo từ giáo án rồi bấm “📦 Lưu vào SlideBox”</a> <a href="#" data-tailen="1">⬆ Tải PowerPoint / Google Slides / video có sẵn</a></h2>` + (ds.length ? '<div class="ds-bai"></div>' : '<p class="nho" style="margin:0">Chưa có bài nào. Cô bấm <b>⬆ Tải bài có sẵn lên</b> để đưa file PowerPoint / link Google Slides vào, hoặc ở “Tạo slide từ giáo án” bấm <b>📦 Lưu vào SlideBox</b> và chọn mục này.</p>');
+    // bài cô thêm tên trước, chưa có slide: bấm vào để tải slide lên cho bài đó
+    const g0 = DMUC.docId(nhom.id), cho = g0 ? DMUC.dsBai(g0.mon, g0.khoi).filter(t => !CUACO.some(x => x.nhom === nhom.id && DMUC.bo(x.title) === DMUC.bo(t))) : [];
+    box.insertAdjacentHTML('beforeend', `<div class="bai-cho">${cho.length ? '<span class="nho">Bài chưa có slide, bấm để tải lên:</span>' : ''}${cho.map(t => `<button type="button" data-cho="${esc(t)}">📖 ${esc(t)}</button>`).join('')}<button type="button" class="dm-nut" data-thembai="1">＋ Thêm bài</button></div>`);
+    box.querySelectorAll('[data-cho]').forEach(b => b.onclick = () => { moTaiLen(); $('tlTen').value = b.dataset.cho; });
+    box.querySelector('[data-thembai]').onclick = () => themMuc('bai');
     const tl = box.querySelector('[data-tailen]'); if (tl) tl.onclick = e => { e.preventDefault(); moTaiLen(); };
     box.classList.toggle('hidden', !!TMC && !ds.length);
     if (!ds.length) return;
@@ -385,14 +406,17 @@
 
   // ---------- Tải bài có sẵn lên (PowerPoint / Google Slides) → lưu lên mạng ----------
   const loaiTL = () => document.querySelector('input[name=tlLoai]:checked').value;
-  function veNhomTL() { const m = $('tlMon').value; $('tlNhom').innerHTML = DS.nhom.filter(n => n.mon === m).map(n => `<option value="${n.id}">${esc(n.ten)}</option>`).join(''); }
+  function veNhomTL() { const m = $('tlMon').value; $('tlNhom').innerHTML = DS.nhom.filter(n => n.mon === m).map(n => `<option value="${esc(n.id)}">${esc(n.ten)}</option>`).join(''); veBaiTL(); }
+  function veBaiTL() { const g = DMUC.docId($('tlNhom').value); $('tlDsBai').innerHTML = g ? DMUC.dsBai(g.mon, g.khoi).map(t => `<option value="${esc(t)}">`).join('') : ''; }
+  function chonTL(id) { const n = DS.nhom.find(x => x.id === id); if (!n) return; $('tlMon').innerHTML = cacMon().map(m => `<option>${esc(m)}</option>`).join(''); $('tlMon').value = n.mon; veNhomTL(); $('tlNhom').value = id; veBaiTL(); }
+  ['mon', 'khoi', 'bai'].forEach(loai => { $('tlThem-' + loai).onclick = e => { e.preventDefault(); DMUC.mo({ loai, ...(loai === 'mon' || !$('tlNhom').value ? { mon: $('tlMon').value } : { nhom: $('tlNhom').value }), xong: r => { ganNhom(r.id); veNhom(); chonTL(r.id); if (r.bai) $('tlTen').value = r.bai; } }); }; });
+  $('tlNhom').onchange = veBaiTL;
   async function kiemDN() {
     let u = null; try { u = KHO && await KHO.user(); } catch (e) { }
     $('tlDN').classList.toggle('hidden', !!u); return u;
   }
   function moTaiLen() {
-    $('tlMon').innerHTML = MON.map(m => `<option>${m}</option>`).join('');
-    $('tlMon').value = nhom ? nhom.mon : 'Tin học'; veNhomTL(); if (nhom) $('tlNhom').value = nhom.id;
+    chonTL(nhom ? nhom.id : 'tin3');
     $('tlKq').innerHTML = ''; $('tlTen').value = ''; $('tlFile').value = ''; $('tlLink').value = ''; $('tlVid').value = '';
     $('tlHop').classList.remove('hidden'); kiemDN();
   }
@@ -638,11 +662,12 @@
     danhSo();
     DS._v = DS.nhom.reduce((t, n) => t + n.bai.length, 0) + '-' + (DS.phienBan || '');
     const q = new URLSearchParams(location.search), id = location.hash.slice(1);
+    taiCuaCo(); ganNhom(q.get('nhom'), localStorage.getItem('slidebox_nhom'));
     const n0 = (id && DS.nhom.find(n => id.startsWith(n.id + '-'))) || DS.nhom.find(n => n.id === q.get('nhom')) || DS.nhom.find(n => n.id === localStorage.getItem('slidebox_nhom')) || DS.nhom[0];
-    taiCuaCo();
     const chXong = taiCH();
     await chonNhom(n0.id);
-    Promise.all([cuaCoXong, chXong]).then(() => { if (!deck) veBai(); if (id && id.startsWith('cuaco-')) moBai(id, true); donRac(); });
+    DMUC.nghe(() => { ganNhom(); veNhom(); if (!deck) veBai(); }); DMUC.tai();
+    Promise.all([cuaCoXong, chXong]).then(() => { ganNhom(); veNhom(); if (!deck) veBai(); if (id && id.startsWith('cuaco-')) moBai(id, true); donRac(); });
     if (id && !id.startsWith('cuaco-')) moBai(id, true);
   })().catch(e => { console.error(e); $('dsBai').innerHTML = '<p class="nho">Chưa tải được kho slide, cô tải lại trang nhé.</p>'; });
 })();

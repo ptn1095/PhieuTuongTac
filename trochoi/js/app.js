@@ -68,7 +68,7 @@ async function taiDanhSach() {
 async function taiBoCo(id) {
   try {
     const d = await fetch(URL_GS() + '?action=nddoc' + (id ? '&id=' + encodeURIComponent(id) : ''), { cache: 'no-store' }).then(r => r.json());
-    if (d.ok) { if (!id) { BO_CO = d.bo; if (napSao() && $('#xemTC') && !$('.man')) veXem(); } daTaiBo = true; return d.bo; }
+    if (d.ok) { if (!id) { BO_CO = d.bo; napDM(); if (napSao() && $('#xemTC') && !$('.man')) veXem(); } daTaiBo = true; return d.bo; }
   } catch (e) {}
   return [];
 }
@@ -93,6 +93,15 @@ async function napClassLive(b) {
 /* Thư viện mẫu theo khối lớp (trochoi/kho/*.json, dựng bằng tools/build_trochoi.mjs) */
 const NHOM_TEN = { cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5', tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5',
   tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', scratch: 'Scratch', minecraft: 'MakeCode Minecraft' };
+/* Môn, khối cô tự thêm (assets/js/danhmuc.js) */
+const DMUC = window.DanhMuc, NHOM_GOC = new Set(Object.keys(NHOM_TEN));
+function napDM() {   // + mã nhóm đang gắn trong các bộ của cô
+  const co = new Map(DMUC.nhom().map(g => [g.id, g.ten]));
+  BO_CO.concat(boRieng()).flatMap(b => (b.nd && b.nd._nhom) || []).forEach(n => { if (!NHOM_GOC.has(n) && DMUC.tenId(n)) co.set(n, DMUC.tenId(n)); });
+  Object.keys(NHOM_TEN).forEach(n => { if (!NHOM_GOC.has(n) && !co.has(n)) delete NHOM_TEN[n]; });
+  co.forEach((t, n) => { NHOM_TEN[n] = t; });
+}
+const capHoc = () => { const m = Object.keys(NHOM_TEN).filter(n => !NHOM_GOC.has(n)); return CAP_HOC.concat(m.length ? [['📗 Môn, khối cô thêm', m]] : []); };
 const CAP_HOC = [['👩‍🏫 Kho cô Thùy Tin', ['co', 'sao']], ['🌱 Tiểu học', ['cn3', 'cn4', 'cn5', 'tin3', 'tin4', 'tin5']], ['🎓 THCS', ['tin6', 'tin7', 'tin8', 'tin9']], ['🧩 Chuyên đề', ['scratch', 'minecraft']]];
 /* Kho cô Thùy Tin: các bộ cô tự soạn (co) và các bộ cô đánh dấu sao (sao) */
 const KHO_CO = { co: 'Bộ cô soạn', sao: '⭐ Bộ hay dùng' };
@@ -110,7 +119,7 @@ const tvDaTai = id => Array.isArray(TV[id + '_ds']) ? TV[id + '_ds'] : [];
 async function napTV(id) { TV[id + '_ds'] = await taiTV(id); return TV[id + '_ds']; }
 async function taiMuc() { if (!MUC_TV) MUC_TV = await fetch('kho/muc.json').then(r => r.json()).catch(() => ({ tro: {} })); return MUC_TV; }
 /** số bộ có sẵn (kho sẵn + thư viện) của trò cho một khối / chuyên đề */
-const demBo = (tro, n) => (KHO[tro.id] || []).filter(b => (b.nhom || []).includes(n)).length + ((((MUC_TV || {}).tro || {})[tro.id] || {})[n] || 0);
+const demBo = (tro, n) => !NHOM_GOC.has(n) ? cacBo(tro).filter(b => (b.nhom || []).includes(n)).length : (KHO[tro.id] || []).filter(b => (b.nhom || []).includes(n)).length + ((((MUC_TV || {}).tro || {})[tro.id] || {})[n] || 0);
 function cacBo(tro) {
   const san = (KHO[tro.id] || []).map(b => ({ ...b, loai: 'san' }));
   const tv = tvDaTai(tro.id).map(b => ({ ...b, loai: 'tv' }));
@@ -280,15 +289,16 @@ async function veXem() {
   });
   if (XEM.kieu !== 'nd') { el.innerHTML = `<div class="luoi">${xepTro(TRO).map(t => theTro(t)).join('')}</div>`; return ganThe(); }
   let moCap = '';   // nhóm đang xổ ra (bộ lọc thu gọn 1 dòng)
-  const veChon = () => { const c = $('.chon-nd', el); if (c) c.innerHTML = CAP_HOC.map(([ten, ds]) => {
+  const veChon = () => { const c = $('.chon-nd', el); if (c) c.innerHTML = capHoc().map(([ten, ds]) => {
     const dang = ds.includes(XEM.nhom);
     return `<div class="cap-hoc${dang ? ' dang' : ''}${moCap === ten ? ' mo' : ''}"><button type="button" class="chip mo-cap" data-cap="${esc(ten)}" aria-expanded="${moCap === ten}">${ten}${dang ? `<span class="dang-chon">${esc(tenMuc(XEM.nhom))}</span>` : ''}<i>▾</i></button>`
-      + `<div class="nhom-chip xo">${ds.map(n => `<button class="chip${KHO_CO[n] ? ' kho-co' : ''}" data-nhom="${n}" aria-pressed="${XEM.nhom === n}">${esc(tenMuc(n))}</button>`).join('')}</div></div>`;
-  }).join(''); const x = c && c.querySelector('.cap-hoc.mo .xo'); if (x) { x.style.left = '0px'; const r = x.getBoundingClientRect(), du = r.right - (innerWidth - 12); if (du > 0) x.style.left = -Math.min(du, r.left - 12) + 'px'; } };
+      + `<div class="nhom-chip xo">${ds.map(n => `<button class="chip${KHO_CO[n] ? ' kho-co' : ''}" data-nhom="${esc(n)}" aria-pressed="${XEM.nhom === n}">${esc(tenMuc(n))}</button>`).join('')}</div></div>`;
+  }).join('') + '<button type="button" class="chip dm-nut" data-themmuc="1">＋ Thêm môn, khối</button>'; const x = c && c.querySelector('.cap-hoc.mo .xo'); if (x) { x.style.left = '0px'; const r = x.getBoundingClientRect(), du = r.right - (innerWidth - 12); if (du > 0) x.style.left = -Math.min(du, r.left - 12) + 'px'; } };
   el.innerHTML = `<div class="khoi clay chon-nd"></div>
     <div id="ndTro"><div class="ghi" style="text-align:center;margin:18px">Cô chọn môn – khối lớp hoặc chuyên đề ở trên, máy sẽ hiện các trò chơi có sẵn nội dung phù hợp.</div></div>`;
   veChon();
   $('.chon-nd', el).onclick = e => {
+    if (e.target.closest('[data-themmuc]')) return DMUC.mo({ loai: 'mon', xong: r => { napDM(); XEM.nhom = r.id; ghiLS(KEY_XEM, XEM); veChon(); veNd(); } });
     const m = e.target.closest('.mo-cap');
     if (m) { am('bam'); moCap = m.parentNode.classList.contains('mo') ? '' : m.dataset.cap; return veChon(); }
     const b = e.target.closest('[data-nhom]'); if (!b) return;
@@ -299,7 +309,7 @@ async function veXem() {
     const n = XEM.nhom; if (!n || !tenMuc(n) || n === tenMuc(n)) return;
     $('#ndTro').innerHTML = '<div class="ghi" style="text-align:center;margin:18px">Đang tải thư viện…</div>';
     await taiMuc();
-    if (KHO_CO[n] && !daTaiBo) await taiBoCo();
+    if ((KHO_CO[n] || !NHOM_GOC.has(n)) && !daTaiBo) await taiBoCo();
     if (XEM.nhom !== n || !$('#ndTro')) return;
     if (KHO_CO[n]) {
       const co = xepTro(TRO.filter(t => t.coBo && demKhoCo(t, n) > 0));
@@ -310,7 +320,7 @@ async function veXem() {
     }
     const co = xepTro(TRO.filter(t => !moiKhoi(t) && demBo(t, n) > 0)), chung = xepTro(TRO.filter(moiKhoi));
     $('#ndTro').innerHTML = `<h3 class="tieu-nd">🎯 Trò chơi có sẵn nội dung <b>${esc(tenMuc(n))}</b></h3>
-      ${co.length ? `<div class="luoi">${co.map(t => theTro(t, demBo(t, n) + ' bộ')).join('')}</div>` : '<div class="ghi">Chưa có bộ nào cho mục này.</div>'}
+      ${co.length ? `<div class="luoi">${co.map(t => theTro(t, demBo(t, n) + ' bộ')).join('')}</div>` : `<div class="ghi">Chưa có bộ nào cho mục này.${NHOM_GOC.has(n) ? '' : ' Cô vào một trò, bấm <b>✏️ Soạn bộ mới</b> rồi tích <b>📂 Xếp bộ này vào kho</b> và chọn mục này.'}</div>`}
       <h3 class="tieu-nd">🌈 Trò dùng được cho mọi khối</h3><div class="luoi">${chung.map(t => theTro(t)).join('')}</div>`;
     ganThe();
   };
@@ -705,14 +715,19 @@ function soanBo(tro, bo, xong) {
     <div class="ghi">${S.huongDan}</div><div id="vung"></div><ul class="kiem-tra" id="kt"></ul>
     <div class="xep-kho"><label class="hang" style="cursor:pointer;font-weight:800"><input type="checkbox" id="coXep"> 📂 Xếp bộ này vào kho theo khối lớp / chủ đề để dễ tìm</label>
       <div class="ghi" id="xepGhi">Không tích thì bộ nằm ở mục <b>👩‍🏫 Của cô</b>.</div>
-      <div id="xepChon" class="an"><div class="ghi" style="margin-top:6px">Khối lớp / chuyên đề:</div><div class="nhom-chip" id="xepNhom">${Object.entries(NHOM_TEN).map(([k, t]) => `<button type="button" class="chip nho" data-n="${k}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
+      <div id="xepChon" class="an"><div class="ghi" style="margin-top:6px">Khối lớp / chuyên đề:</div><div class="nhom-chip" id="xepNhom"></div>
         <div class="ghi" style="margin-top:6px">Chủ đề:</div><div class="nhom-chip" id="xepCD">${CHU_DE.map(([k, t]) => `<button type="button" class="chip nho cd" data-c="${k}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div></div>
     <div class="hang"><button class="nut chinh" id="luu">💾 Lưu bộ</button>${moi ? '' : '<button class="nut" id="xoa">🗑️ Xoá bộ</button>'}<button class="nut mo" id="huy">Huỷ</button><span id="tt" class="ghi"></span></div></div>`, { rong: 760, dong: false });
   const vung = $('#vung', h.el);
   // khối / chủ đề sẵn có: bộ của cô đã gắn, hoặc bộ chép từ thư viện
   const nhomCu = (bo && bo.nd && bo.nd._nhom) || (bo && bo.nhom || []).filter(n => NHOM_TEN[n]);
   const cdCu = (bo && bo.nd && bo.nd._cd) || (bo && bo.cd) || [];
-  $$('#xepNhom .chip', h.el).forEach(b => { b.setAttribute('aria-pressed', nhomCu.includes(b.dataset.n)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+  const veNhomXep = dang => {
+    $('#xepNhom', h.el).innerHTML = Object.entries(NHOM_TEN).map(([k, t]) => `<button type="button" class="chip nho" data-n="${esc(k)}" aria-pressed="${dang.includes(k)}">${esc(t)}</button>`).join('') + '<button type="button" class="chip nho dm-nut" data-them>＋ Thêm môn, khối</button>';
+    $$('#xepNhom [data-n]', h.el).forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+    $('#xepNhom [data-them]', h.el).onclick = () => DMUC.mo({ loai: 'mon', xong: r => { napDM(); veNhomXep($$('#xepNhom .chip[aria-pressed=true]', h.el).map(b => b.dataset.n).concat(r.id)); } });
+  };
+  veNhomXep(nhomCu);
   $$('#xepCD .chip', h.el).forEach(b => { b.setAttribute('aria-pressed', cdCu.includes(b.dataset.c)); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
   $('#coXep', h.el).checked = !!(nhomCu.length || cdCu.length);
   const hienXep = () => { const co = $('#coXep', h.el).checked; $('#xepChon', h.el).classList.toggle('an', !co); $('#xepGhi', h.el).classList.toggle('an', co); };
@@ -887,6 +902,7 @@ function veLai() {
 }
 window.addEventListener('hashchange', veLai);
 (async function batDau() {
+  if (!CHE_DO_HS) { DMUC.ganCSS(); napDM(); DMUC.nghe(() => { napDM(); if (XEM.kieu === 'nd' && $('#xemTC')) veXem(); }); DMUC.tai(); }
   await taiLop();
   veLai();
 })();

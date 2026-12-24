@@ -177,6 +177,50 @@ const sheet = () => ({
     const con = () => page.evaluate(() => DSLop.nhom().map(n => n.ten).join()); bao(await con() === 'CLB' && !(await m.sb()).ts_decks.some(x => x.nguon === 'thungrac'), 'Xoá lớp tự tạo, danh sách chỉ nằm trên máy này');
     await layHet(m, 'khac', async () => (JSON.parse(await page.evaluate(() => localStorage.vuonlop_nhom))).length === 2);
   }, { ls: { vuonlop_nhom: '[{"ten":"Đội tuyển","ma":["a"]},{"ten":"CLB","ma":["b"]}]', vuonlop_dl: JSON.stringify({ capNhat: '1/1/2026', hs: [{ ma: 'a', ten: 'Em A', ns: { d: 1, m: 1, y: 2017 }, gt: 'Nam', khoi: '3', lop: '3A1' }, { ma: 'b', ten: 'Em B', ns: { d: 2, m: 1, y: 2017 }, gt: 'Nữ', khoi: '3', lop: '3A1' }], gv: [] }) } });
+  // Môn – khối – bài cô tự thêm (assets/js/danhmuc.js): thêm ở một trang, mọi trang khác đều có; xoá vào Thùng rác
+  const themMuc = async (page, { mon, khoi = [], khac, bai }) => {
+    await page.waitForSelector('.dm-hop[open]'); if (mon) await page.fill('#dmTen', mon); for (const k of khoi) await page.click(`.dm-hop [data-k="${k}"]`); if (khac) await page.fill('#dmKhac', khac); if (bai) await page.fill('#dmBai', bai);
+    await page.click('.dm-hop [type=submit]'); await page.waitForSelector('.dm-hop', { state: 'detached' }); await cho(700);
+  };
+  const chup = async (page, ten) => {
+    await page.screenshot({ path: path.join(OUT, 'dm-' + ten + '.png') }); await page.setViewportSize({ width: 390, height: 800 }); await cho(300);
+    bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), ten + ': vừa màn hình điện thoại'); await page.screenshot({ path: path.join(OUT, 'dm-' + ten + '-dt.png') }); await page.setViewportSize({ width: 1280, height: 860 }); await cho(200);
+  };
+  await viec('Môn khối bài cô tự thêm', async m => {
+    const { page, GS } = m, NH = 'dm-Toán-3', dm = () => (GS['danhmuc-cua-co'] || { nd: { lop: [], bai: [] } }).nd, chu = s => page.textContent(s);
+    await page.goto(base + 'nganhang/'); await page.waitForSelector('.cau'); await chup(page, 'nganhang-truoc');
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /＋ Thêm môn/.test(b.textContent)).click()); await page.waitForSelector('.dm-hop[open]'); await chup(page, 'hop-them');
+    await themMuc(page, { mon: 'Toán', khoi: [3, 4], khac: 'Câu lạc bộ' }); bao(dm().lop.length === 3, 'Ngân hàng: thêm môn Toán, 3 khối, đã lên Google Sheet'); await page.screenshot({ path: path.join(OUT, 'dm-nganhang.png') });
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /＋ Thêm bài/.test(b.textContent)).click()); await themMuc(page, { bai: 'Bài 1. Cộng trong phạm vi 1000\nBài 2. Hình tròn' }); bao(dm().bai.length === 2 && dm().bai[0].mon === 'Toán', 'Ngân hàng: thêm 2 bài');
+
+    await page.goto(base + 'slidebox/'); await page.waitForSelector('#dsNhom button'); await cho(900); await page.click('[data-mon="Toán"]'); await chup(page, 'slidebox-mon');
+    await page.click(`#dsNhom [data-id="${NH}"]`); await cho(500); bao((await chu('.bai-cho')).includes('Bài 2. Hình tròn'), 'SlideBox: có Toán 3 và tên bài'); await chup(page, 'slidebox');
+    await page.click('.bai-cho [data-cho]'); await cho(300); bao(await page.inputValue('#tlNhom') === NH && /^Bài 1/.test(await page.inputValue('#tlTen')), 'SlideBox: bấm tên bài thì hộp tải lên điền sẵn'); await chup(page, 'slidebox-tailen');
+    await page.click('#tlThem-khoi'); await page.waitForSelector('.dm-hop[open]'); await themMuc(page, { khoi: [5] }); bao(await page.inputValue('#tlNhom') === 'dm-Toán-5', 'SlideBox: thêm khối ngay trong hộp tải lên');
+
+    await page.goto(base + 'taoslide/'); await cho(900); bao(await page.evaluate(n => [...document.querySelectorAll('#sbNhom option')].some(o => o.value === n), NH), 'Tạo slide: ô Môn – lớp có Toán 3');
+    await page.goto(base + 'kehoach/'); await page.waitForSelector('.the-kh'); await cho(500); await page.evaluate(() => [...document.querySelectorAll('button')].find(b => /kế hoạch/i.test(b.textContent) && /＋|➕|Thêm|Tạo|mới/.test(b.textContent)).click()); await page.waitForSelector('#kNhom');
+    await page.selectOption('#kNhom', NH); await page.click('#kThemBai'); await themMuc(page, { bai: 'Bài 3. Đo độ dài' }); bao(await page.inputValue('#kTen') === 'Bài 3. Đo độ dài' && await page.inputValue('#kNhom') === NH, 'Kế hoạch: chọn Toán 3, thêm bài'); await chup(page, 'kehoach');
+
+    GS.tc1.nd._nhom = [NH]; await page.goto(base + 'trochoi/'); await page.waitForSelector('[data-id]'); const id = await page.evaluate(() => document.querySelector('[data-id]').dataset.id); GS.tc1.tro = id; await page.goto(base + 'trochoi/?x=1'); await page.click('[data-kieu=nd]'); await page.waitForSelector('[data-themmuc]'); await cho(900);
+    await page.evaluate(() => [...document.querySelectorAll('.mo-cap')].find(b => /cô thêm/.test(b.textContent)).click()); await page.click(`.chon-nd [data-nhom="${NH}"]`); await cho(900); bao((await chu('#ndTro')).includes('1 bộ'), 'Góc trò chơi: lọc theo Toán 3 thấy bộ của cô'); await chup(page, 'trochoi');
+    await page.goto(base + 'taophieu/'); await page.waitForSelector('#mon'); await cho(400); await page.selectOption('#mon', 'Toán'); bao(await page.$('#khoi option[value="Câu lạc bộ"]'), 'Tạo phiếu: chọn được Toán, Câu lạc bộ'); await chup(page, 'taophieu');
+
+    // máy khác thêm trong lúc máy này đang mở: hai bên gộp lại, không mất
+    GS['danhmuc-cua-co'].nd = { ...dm(), t: Date.now() + 5000, lop: dm().lop.concat({ mon: 'Âm nhạc', khoi: '4' }) };
+    await page.click('#themMon'); await themMuc(page, { mon: 'Mĩ thuật', khoi: [2] }); bao(['Âm nhạc', 'Mĩ thuật', 'Toán'].every(x => dm().lop.some(l => l.mon === x)), 'Hai máy cùng thêm: gộp đủ');
+
+    await page.click('#themMon'); await page.waitForSelector('.dm-hop[open]'); await page.click('.dm-co summary'); await cho(200); await page.screenshot({ path: path.join(OUT, 'dm-danhsach.png') });
+    await page.click('.dm-ds [aria-label="Xoá môn Toán"]'); await cho(900); bao(!dm().lop.some(l => l.mon === 'Toán') && !dm().bai.length && (await m.rac()).length === 1, 'Xoá môn Toán: vào Thùng rác');
+    await layHet(m, 'cauhoi', async () => { await cho(500); return dm().lop.filter(l => l.mon === 'Toán').length === 4 && dm().bai.length === 3; });
+  });
+  await viec('Môn khối mới – câu hỏi', async m => {
+    const { page, GS } = m; await page.goto(base + 'nganhang/'); await page.waitForSelector('.cau');
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button,.chip')].find(x => /Toán/.test(x.textContent)); b.click(); }); await cho(600); bao((await page.textContent('body')).includes('Mấy cộng mấy bằng bốn?'), 'Ngân hàng: lọc môn Toán thấy câu của cô');
+    const id = await page.evaluate(async b => { const k = await DanhMuc.gopKho((await fetch(b + 'nganhang/kho/danhsach.json').then(r => r.json())).kho); return k.find(x => x.mon === 'Toán'); }, base); bao(id && id.cau.length === 1 && id.ma === 'co:Toán|3', 'Trò chơi, ClassLive: kho Toán 3 có câu của cô');
+    await page.goto(base + 'classlive/#/gv/bai/l2'); await page.waitForSelector('#rm'); await page.evaluate(() => document.querySelector('#anh').click()); await page.waitForSelector('#nhm'); await cho(600);
+    const o = await page.evaluate(() => { const s = document.querySelector('#nhm'), i = [...s.options].findIndex(x => /Toán/.test(x.textContent)); if (i < 0) return ''; s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); return s.options[i].textContent; }); await cho(500); bao(o && (await page.textContent('body')).includes('Mấy cộng mấy bằng bốn?'), 'ClassLive: chọn ' + o + ' thấy câu của cô'); await page.screenshot({ path: path.join(OUT, 'dm-classlive.png') });
+  }, { ls: { ctt_danhmuc: '{"t":5,"lop":[{"mon":"Toán","khoi":"3"}],"bai":[]}', nh_cua_co: JSON.stringify({ t: Date.now(), cau: [{ ...cauQ('t1', 'Mấy cộng mấy bằng bốn?'), mon: 'Toán' }], sao: [], an: [] }) } });
   await viec('Xoá cả thư mục', async m => {
     const { page } = m; await page.goto(base + 'tailieu/'); await page.waitForSelector('#ds .the[data-id="t0"]'); await cho(500); await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /Khối 3/.test(x.textContent)).click()); await cho(300); await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /Xoá thư mục/.test(x.textContent)).click()); await page.click('[data-x="het"]'); await cho(700);
     let c = await ch(m, 'tailieu'); bao(!c.thuMuc.length && c.tep.length === 2, 'Thư mục và tệp bên trong vào thùng rác'); await layHet(m, 'tep', async () => { c = await ch(m, 'tailieu'); return c.thuMuc.length === 1 && c.tep.find(t => t.id === 't2').tm === 'tm1'; });

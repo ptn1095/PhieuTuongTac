@@ -71,8 +71,12 @@ export const coTheLay = tro => !!CHUYEN[tro.id];
 
 let DS_KHO = null;
 const KHO_FILE = {};
-async function taiDS() { if (!DS_KHO) DS_KHO = (await fetch('../nganhang/kho/danhsach.json').then(r => r.json())).kho; return DS_KHO; }
-async function taiFile(f) { if (!KHO_FILE[f]) KHO_FILE[f] = await fetch('../nganhang/kho/' + f).then(r => r.json()); return KHO_FILE[f]; }
+async function taiDS() { if (!DS_KHO) DS_KHO = await window.DanhMuc.gopKho((await fetch('../nganhang/kho/danhsach.json').then(r => r.json())).kho); return DS_KHO; }
+const maKho = k => k.file || k.ma;   // k.cau: câu cô tự thêm trong Ngân hàng (kho mới của môn, khối cô thêm thì chỉ có phần này)
+async function taiFile(f) {
+  if (!KHO_FILE[f]) { const k = DS_KHO.find(x => maKho(x) === f) || DS_KHO[0]; KHO_FILE[f] = (k.file ? await fetch('../nganhang/kho/' + k.file).then(r => r.json()) : []).concat((k.cau || []).map(c => ({ ...c, bai: c.bai || 'Chưa ghi bài' }))); }
+  return KHO_FILE[f];
+}
 
 /** Hộp chọn câu từ ngân hàng. xong({ten, nd}) */
 export async function layTuNganHang(tro, xong) {
@@ -88,7 +92,7 @@ export async function layTuNganHang(tro, xong) {
   let ds = [];
   try { ds = await taiDS(); } catch (e) { $('#nhBai', h.el).innerHTML = '<p class="loi">Chưa tải được ngân hàng câu hỏi. Cô kiểm tra mạng rồi thử lại.</p>'; return; }
   const goc = JSON.parse(localStorage.getItem('gtc_nh_kho') || '""') || 'tin-9.json';
-  $('#nhKho', h.el).innerHTML = ds.map(k => `<option value="${esc(k.file)}"${k.file === goc ? ' selected' : ''}>${esc(k.mon)} ${esc(k.khoi === 'cd' ? 'chuyên đề' : 'lớp ' + k.khoi)} (${k.so} câu)</option>`).join('');
+  $('#nhKho', h.el).innerHTML = ds.map(k => `<option value="${esc(maKho(k))}"${maKho(k) === goc ? ' selected' : ''}>${esc(k.mon)} ${esc(k.khoi === 'cd' ? 'chuyên đề' : /^\d+$/.test(k.khoi) ? 'lớp ' + k.khoi : '– ' + k.khoi)} (${k.so} câu)</option>`).join('');
   let cau = [];
   const capNhat = () => {
     const bai = new Set($$('#nhBai input:checked', h.el).map(i => i.value));

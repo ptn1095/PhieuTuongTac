@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="slidebox.css">
 <script src="../assets/js/menu-ctt.js" defer></script>
 <script src="../assets/js/thungrac.js"></script>
+<script src="../assets/js/danhmuc.js"></script>
 </head>
 <body>
 <header class="dau"><div class="trong">
@@ -120,9 +121,9 @@
     <div id="tlFileO"><input id="tlFile" type="file" accept=".pptx"><p class="nho">Máy đọc file thành slide của SlideBox (trình chiếu, Prezi, đổi phong cách, sang ClassLive được), đồng thời giữ nguyên file gốc để cô tải về.</p></div>
     <div id="tlGsO" class="hidden"><input id="tlLink" type="url" placeholder="Dán link Google Slides (docs.google.com/presentation/…)"><p class="nho">Trong Google Slides, cô bấm <b>Chia sẻ → Bất kỳ ai có đường liên kết → Người xem</b> thì SlideBox mới hiện được bài.</p></div>
     <div id="tlVidO" class="hidden"><input id="tlVid" type="url" placeholder="Dán link YouTube hoặc Google Drive"><p class="nho">Video không chiếm chỗ lưu, SlideBox chỉ giữ đường link. YouTube: cô để chế độ <b>Không công khai</b> là được. Google Drive: <b>Chia sẻ → Bất kỳ ai có đường liên kết → Người xem</b>.</p></div>
-    <label>Môn <select id="tlMon"></select></label>
-    <label>Lớp / chủ đề <select id="tlNhom"></select></label>
-    <label>Tên bài <input id="tlTen" type="text" placeholder="Tên bài (để trống thì lấy theo file)"></label>
+    <label>Môn <span class="dm-kem"><select id="tlMon"></select><button type="button" class="dm-cong" id="tlThem-mon" title="Thêm môn mới" aria-label="Thêm môn mới">＋</button></span></label>
+    <label>Lớp / chủ đề <span class="dm-kem"><select id="tlNhom"></select><button type="button" class="dm-cong" id="tlThem-khoi" title="Thêm lớp mới" aria-label="Thêm lớp mới">＋</button></span></label>
+    <label>Tên bài <span class="dm-kem"><input id="tlTen" type="text" list="tlDsBai" placeholder="Tên bài (để trống thì lấy theo file)"><button type="button" class="dm-cong" id="tlThem-bai" title="Thêm bài mới" aria-label="Thêm bài mới">＋</button></span></label><datalist id="tlDsBai"></datalist>
     <div id="tlKq"></div>
     <div class="hang"><button class="nut xanh" id="tlLuu" type="button">☁ Lưu lên SlideBox</button><button class="nut phu" id="tlDong" type="button">Đóng</button></div>
   </div>

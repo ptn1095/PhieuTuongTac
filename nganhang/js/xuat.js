@@ -292,10 +292,11 @@ export function sangTroChoi(ds, { GV, URL_GS }) {
 
 /* ===================== Thành phiếu bài tập ===================== */
 const GUI_B = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
+const KHOI_GITHUB = ['khoi-3', 'khoi-4', 'khoi-5', 'khoi-9', 'doi-tuyen'];
 export async function sangPhieu(ds) {
   const mon = ds[0].mon, khoi = ds[0].khoi;
   let LOP = {}; try { LOP = await fetch('../lop.json').then(r => r.json()); } catch (e) {}
-  const kKhoi = khoi === 'cd' ? 'doi-tuyen' : 'khoi-' + khoi, lop = LOP[kKhoi] || [];
+  const kKhoi = khoi === 'cd' ? 'doi-tuyen' : 'khoi-' + khoi.replace(/ /g, '_'), lop = LOP[kKhoi] || [];
   const goiY = ds.every(c => c.bai === ds[0].bai) && ds[0].bai ? ds[0].bai.replace(/^(Bài \S+)\.\s*/, '$1: ') : 'Ôn tập';
   const h = hop(`<h2>📝 Thành phiếu bài tập tương tác</h2>
     <div class="cot"><label class="nhan">Tên phiếu<input class="o-nhap" id="ten" value="${esc(goiY)}"></label>
@@ -304,10 +305,12 @@ export async function sangPhieu(ds) {
     <div class="ghi">Phiếu tự chấm điểm, gửi điểm về Google Sheet như các phiếu khác. Câu trắc nghiệm → bấm ô A/B/C/D; Đúng/Sai → 2 nút; Điền từ → ô gõ; Ghép cặp → nối chấm.</div>
     <div class="buoc"><b>Cách nhanh nhất</b><div class="ghi">Bấm <b>⚡ Tạo phiếu ngay</b>: phiếu lưu trên Google Sheet của cô, hiện ngay trong kho phiếu ở mục “Chưa giao” (đổi mẫu viền ở trang <a href="../taophieu/" target="_blank">Tạo phiếu mới</a>).</div>
       <div class="hang"><button class="nut chinh" id="ngay">⚡ Tạo phiếu ngay</button></div><div class="ghi" id="ttNgay"></div></div>
-    <div class="buoc"><b>Hoặc đăng vào kho GitHub (2 bước)</b><div class="ghi">① Bấm <b>Mở GitHub</b> (đăng nhập tài khoản GitHub của cô) – nội dung phiếu đã điền sẵn. ② Bấm nút xanh <b>Commit changes</b>. Khoảng 2 phút sau phiếu hiện trên trang chủ ở mục “Chưa giao”.</div></div>
+    <div class="buoc" id="quaGH"><b>Hoặc đăng vào kho GitHub (2 bước)</b><div class="ghi">① Bấm <b>Mở GitHub</b> (đăng nhập tài khoản GitHub của cô) – nội dung phiếu đã điền sẵn. ② Bấm nút xanh <b>Commit changes</b>. Khoảng 2 phút sau phiếu hiện trên trang chủ ở mục “Chưa giao”.</div></div>
     <div class="hang"><a class="nut" id="gh" target="_blank" rel="noopener">🚀 Mở GitHub tạo phiếu</a><button class="nut" id="tai">⬇ Tải config.json</button><button class="nut mo" id="huy">Đóng</button></div>
     <div class="ghi" id="tt"></div></div>`, { rong: 620 });
-  const ma = { 'Tin học': 'tin', 'Công nghệ': 'cn' }[mon] + (khoi === 'cd' ? '' : khoi);
+  const ma = { 'Tin học': 'tin', 'Công nghệ': 'cn' }[mon] ? { 'Tin học': 'tin', 'Công nghệ': 'cn' }[mon] + (khoi === 'cd' ? '' : khoi) : boDau(mon + khoi).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  // khối cô tự thêm: chỉ tạo phiếu trên web (bộ dựng phiếu GitHub chỉ nhận các khối có sẵn)
+  if (!KHOI_GITHUB.includes(kKhoi)) { $('#quaGH', h.el).remove(); $('#gh', h.el).style.display = 'none'; }
   const slugTu = t => ma + '-' + boDau(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
   $('#slug', h.el).value = slugTu(goiY);
   $('#ten', h.el).oninput = e => { $('#slug', h.el).value = slugTu(e.target.value); capNhat(); };
@@ -356,7 +359,7 @@ export function taoConfig(ds, { ten, lop, kKhoi }) {
   const monSo = tenMon(mon, khoi);
   return {
     web: { khoi: kKhoi, mon: monSo, ten, ngay: homNay(), chuaGiao: true },
-    ma: `${monSo} - ${ten}`.slice(0, 60), mon: `${monSo.toUpperCase()} – KẾT NỐI TRI THỨC`, tieuDe: 'Phiếu bài tập – ' + ten,
+    ma: `${monSo} - ${ten}`.slice(0, 60), mon: monSo.toUpperCase() + (/^(Tin học|Công nghệ)$/.test(mon) ? ' – KẾT NỐI TRI THỨC' : ''), tieuDe: 'Phiếu bài tập – ' + ten,
     lop: lop.length ? lop : ['Lớp'], tron: true, guiB: GUI_B, guiA: null, bai
   };
 }

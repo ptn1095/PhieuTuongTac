@@ -804,17 +804,31 @@
   };
   // ---------- Lưu vào SlideBox ----------
   const SB_TEN = { tin3: 'Tin học 3', tin4: 'Tin học 4', tin5: 'Tin học 5', tin6: 'Tin học 6', tin7: 'Tin học 7', tin8: 'Tin học 8', tin9: 'Tin học 9', cn3: 'Công nghệ 3', cn4: 'Công nghệ 4', cn5: 'Công nghệ 5', scratch: 'Lập trình Scratch', minecraft: 'MakeCode Minecraft', khac: 'Chuyên đề khác' };
+  // + môn, lớp, bài cô tự thêm (assets/js/danhmuc.js)
+  const DMUC = window.DanhMuc, sbTen = id => SB_TEN[id] || DMUC.tenId(id);
+  function veSbNhom(chon) {
+    const o = $('sbNhom'); o.querySelectorAll('[data-them]').forEach(x => x.remove());
+    const g = DMUC.nhom(); if (chon && !SB_TEN[chon] && !g.some(x => x.id === chon) && DMUC.docId(chon)) g.push(DMUC.docId(chon));
+    [...new Set(g.map(x => x.mon))].forEach(m => { const e = document.createElement('optgroup'); e.label = m === 'Tin học' || m === 'Công nghệ' || m === 'Chuyên đề' ? m + ' (cô thêm)' : m; e.dataset.them = 1; g.filter(x => x.mon === m).forEach(x => e.append(new Option(x.ten, x.id))); o.append(e); });
+    if (chon) o.value = chon; veSbBai();
+  }
+  function veSbBai() { const g = DMUC.docId($('sbNhom').value); $('sbDsBai').replaceChildren(...(g ? DMUC.dsBai(g.mon, g.khoi) : []).map(t => new Option('', t))); }
+  $('sbNhom').onchange = veSbBai;
+  const sbThem = loai => e => { e.preventDefault(); DMUC.mo({ loai, nhom: $('sbNhom').value, xong: r => { veSbNhom(r.id); if (r.bai) $('sbTen').value = r.bai; } }); };
+  $('sbThem').onclick = sbThem('mon'); $('sbThemBai').onclick = sbThem('bai'); DMUC.ganCSS();
+  DMUC.nghe(() => veSbNhom($('sbNhom').value)); veSbNhom($('sbNhom').value); DMUC.tai();
   function doanNhom(d) {
-    if (d.slidebox && SB_TEN[d.slidebox.nhom]) return d.slidebox.nhom;
+    if (d.slidebox && sbTen(d.slidebox.nhom)) return d.slidebox.nhom;
     const t = IC.boDau([d.nguon, d.title, d.md || '', ...(d.slides || []).slice(0, 3).map(s => [s.title, s.kicker, s.sub, s.lead].join(' '))].join(' ')).toLowerCase();
     if (/scratch/.test(t)) return 'scratch';
     if (/minecraft|makecode/.test(t)) return 'minecraft';
     let m = t.match(/cong nghe\s*(?:lop\s*)?([345])\b/); if (m) return 'cn' + m[1];
     m = t.match(/tin hoc\s*(?:lop\s*)?([3-9])\b/) || t.match(/\blop\s*([3-9])\b/); if (m) return (/cong nghe/.test(t) && +m[1] <= 5 ? 'cn' : 'tin') + m[1];
+    const moi = DMUC.nhom().find(g => t.includes(DMUC.bo(g.ten))); if (moi) return moi.id;
     return localStorage.getItem('slidebox_nhom') || 'tin3';
   }
   $('nutSlideBox').onclick = () => {
-    $('sbNhom').value = doanNhom(deck); $('sbTen').value = (deck.slidebox && deck.slidebox.ten) || deck.title; $('sbKq').innerHTML = '';
+    veSbNhom(doanNhom(deck)); $('sbTen').value = (deck.slidebox && deck.slidebox.ten) || deck.title; $('sbKq').innerHTML = '';
     $('sbHop').classList.remove('hidden');
   };
   $('sbDong').onclick = () => $('sbHop').classList.add('hidden');
@@ -841,7 +855,7 @@
     $('tenBai').textContent = deck.title + ' · ' + deck.slides.length + ' slide';
     if (!len && !mayOk) { $('sbKq').innerHTML = '<div class="nho" style="color:#C0392B;font-weight:700">Bài có nhiều ảnh nên máy không giữ được. Cô đăng nhập (tài khoản ClassLive) ở mục Bài đang làm rồi lưu lại để cất lên mạng nhé.</div>'; return; }
     const u = '../slidebox/?nhom=' + nhom + '#cuaco-' + (len ? deck.id : deck.sbKhoa);
-    $('sbKq').innerHTML = `<div class="ket"><b>✅ Đã lưu vào SlideBox – ${RD.esc(SB_TEN[nhom])}, mục “Bài cô tự tạo”.</b><span class="nho">${len ? '☁ Đã cất lên mạng: mở SlideBox ở máy nào (đã đăng nhập) cũng thấy.' : '💻 Đang lưu trên máy này. Đăng nhập tài khoản ClassLive ở mục Bài đang làm rồi lưu lại để mở được ở máy khác.'}</span><a class="nut xanh-ngoc" href="${u}" target="_blank" rel="noopener" style="align-self:flex-start">📦 Mở trong SlideBox</a></div>`;
+    $('sbKq').innerHTML = `<div class="ket"><b>✅ Đã lưu vào SlideBox – ${RD.esc(sbTen(nhom))}, mục “Bài cô tự tạo”.</b><span class="nho">${len ? '☁ Đã cất lên mạng: mở SlideBox ở máy nào (đã đăng nhập) cũng thấy.' : '💻 Đang lưu trên máy này. Đăng nhập tài khoản ClassLive ở mục Bài đang làm rồi lưu lại để mở được ở máy khác.'}</span><a class="nut xanh-ngoc" href="${u}" target="_blank" rel="noopener" style="align-self:flex-start">📦 Mở trong SlideBox</a></div>`;
   };
   $('cTruoc').onclick = e => { e.stopPropagation(); chieu(showIdx - 1); };
   $('cSau').onclick = e => { e.stopPropagation(); chieu(showIdx + 1); };

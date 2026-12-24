@@ -45,13 +45,23 @@ export function docLoai(s) {
   if (/trac nghiem|nhieu lua chon|abcd|^tn$/.test(b)) return 'tn';
   return null;
 }
+// Môn, khối cô tự thêm (assets/js/danhmuc.js) – công cụ dựng kho không có nên để trống
+const monThem = () => globalThis.DanhMuc ? globalThis.DanhMuc.dsMon().filter(m => !MON.includes(m)) : [];
+const khoiThem = () => globalThis.DanhMuc ? globalThis.DanhMuc.khoiThem() : [];
 export function docMon(s) {
   const b = bo(s);
+  if (!/^(tin hoc|cong nghe)( \d|$)/.test(b)) {
+    const m = monThem().sort((x, y) => y.length - x.length).find(x => b === bo(x) || b.startsWith(bo(x) + ' ')); if (m) return m;
+  }
   if (/cong nghe|^cn/.test(b)) return 'Công nghệ';
   if (/tin/.test(b)) return 'Tin học';
   return null;
 }
-export function docKhoi(s) { if (/chuyen de|doi tuyen|^cd$/.test(bo(s))) return 'cd'; const m = String(s ?? '').match(/[3-9]/); return m ? m[0] : null; }
+export function docKhoi(s) {
+  const k = bo(s).replace(/^(khoi|lop) /, ''), them = khoiThem().find(x => bo(x) === k || (/^\d+$/.test(x) && k.split(/\D+/).includes(x))); if (them) return them;
+  if (/chuyen de|doi tuyen|^cd$/.test(bo(s))) return 'cd';
+  const m = String(s ?? '').match(/[3-9]/); return m ? m[0] : null;
+}
 
 /** Đoán mức độ khi nguồn không ghi (câu gom từ bài giảng, phiếu) */
 export function doanMuc(q) {

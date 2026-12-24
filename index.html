@@ -16,7 +16,7 @@ body{margin:0;background:#EEF3F7;font-family:Arial,Helvetica,sans-serif;color:va
 h1{margin:4px 0 6px;font-size:32px;line-height:1.15;color:var(--bien)}
 .lead{margin:0;font-size:16px;color:#444}
 .wave{height:10px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--la) 6.5px 8px,transparent 8.5px) 0 0/24px 10px repeat-x;opacity:.8}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(var(--cot,5),1fr);gap:12px}
 .tab{--c:var(--bien);position:relative;border:3px solid var(--c);background:#fff;border-radius:18px;padding:14px 8px 12px;cursor:pointer;font-family:inherit;color:var(--c);
   display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,box-shadow .15s}
 .tab:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--c)}
@@ -133,6 +133,12 @@ const KHOI=[
   {id:'khoi-5',ten:'Khối 5',so:'5',c:'#F28C28',ic:'🚀'},
   {id:'khoi-9',ten:'Khối 9',so:'9',c:'#65B843',ic:'🧭'},
   {id:'doi-tuyen',ten:'Đội tuyển Tin học',so:'🏆',c:'#2457A6',ic:'🏆'}];
+// Khối khác (6, 7, 8 hoặc khối cô tự thêm): tự hiện khi có phiếu học sinh được thấy. Mã: khoi-6, khoi-Câu_lạc_bộ
+function themKhoi(){const mau=['#0E9F8E','#D6457A','#B7791F','#5B6CD9'];
+  [...new Set(DS.filter(hien).map(p=>p.khoi))].filter(id=>/^khoi-/.test(id)&&!KHOI.some(k=>k.id===id)).forEach((id,i)=>{const t=id.slice(5).replace(/_/g,' '),so=/^\d+$/.test(t);
+    KHOI.push({id,ten:so?'Khối '+t:esc(t),so:so?t:'⭐',c:mau[i%mau.length],ic:'📗'});});
+  const hang=k=>k.id==='doi-tuyen'?98:+k.id.slice(5)||99;KHOI.sort((a,b)=>hang(a)-hang(b));
+  document.querySelector('.tabs').style.setProperty('--cot',KHOI.length<=5?5:Math.min(5,Math.ceil(KHOI.length/2)));}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const bo=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
@@ -173,7 +179,7 @@ function veTabs(){
 function luuChon(){try{cur?sessionStorage.setItem('coThuyTin_chon',JSON.stringify({khoi:cur,lop:LOP})):sessionStorage.removeItem('coThuyTin_chon');}catch(e){}}
 $('chonLai').onclick=()=>{cur='';LOP='';MO=false;luuChon();datHash();veTabs();veLop();veList();window.scrollTo({top:0,behavior:'smooth'});};
 const cuonToi=()=>setTimeout(()=>{const e=$('chonLop').querySelector('.nut-lop');if(e)e.focus({preventScroll:true});},60);
-function datHash(){history.replaceState(null,'',cur?'#'+cur+(LOP?':'+(LOP==='*'?'tatca':encodeURIComponent(LOP)):''):location.pathname);}
+function datHash(){history.replaceState(null,'',cur?'#'+encodeURIComponent(cur)+(LOP?':'+(LOP==='*'?'tatca':encodeURIComponent(LOP)):''):location.pathname);}
 // Bảng chọn lớp xổ xuống dưới nút khối
 function veLop(){
   const b=$('chonLop'),k=KHOI.find(x=>x.id===cur);
@@ -226,7 +232,7 @@ function dongQR(){$('qrNen').hidden=true;$('qrNen').classList.add('hidden');if(q
 $('qrDong').onclick=dongQR;$('qrNen').addEventListener('click',e=>{if(e.target===$('qrNen'))dongQR();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qrNen').hidden)dongQR();});
 // Đường dẫn: #khoi-3 (mở bảng chọn lớp), #khoi-3:3A2 (lớp 3A2), #khoi-3:tatca (tất cả lớp)
-function route(){const [h,l]=location.hash.slice(1).split(':');
+function route(){let [h,l]=location.hash.slice(1).split(':');try{h=decodeURIComponent(h);}catch(e){}
   if(KHOI.some(k=>k.id===h)){cur=h;LOP=l?(l==='tatca'?'*':decodeURIComponent(l)):'';MO=!LOP;luuChon();}
   veTabs();veLop();veList();}
 $('tim').addEventListener('input',veList);
@@ -246,7 +252,7 @@ async function apLichGiao(d){const G=window.GiaoPhieu?await GiaoPhieu.tai(''):nu
     const q=GiaoPhieu.apDung(p,g,LOP_KHOI);(Array.isArray(q.khoi)?q.khoi:[q.khoi]).forEach(k=>ra.push({...q,khoi:k}));});
   return ra;}
 // + phiếu cô tạo trên web (lưu ở Google Sheet)
-Promise.all([fetch('phieu.json?v='+Date.now()).then(r=>r.json()),fetch('lop.json?v='+Date.now()).then(r=>r.json()).catch(()=>({})),window.PhieuCuaCo?PhieuCuaCo.taiDS():[]]).then(async([d,l,c])=>{LOP_KHOI=l;DS=await apLichGiao(d.concat(c));
+Promise.all([fetch('phieu.json?v='+Date.now()).then(r=>r.json()),fetch('lop.json?v='+Date.now()).then(r=>r.json()).catch(()=>({})),window.PhieuCuaCo?PhieuCuaCo.taiDS():[]]).then(async([d,l,c])=>{LOP_KHOI=l;DS=await apLichGiao(d.concat(c));themKhoi();
   if(!location.hash){// lần trước em đã chọn khối + lớp → mở lại đúng chỗ
     let c=null;try{c=JSON.parse(sessionStorage.getItem('coThuyTin_chon')||'null');}catch(e){}
     if(c&&KHOI.some(k=>k.id===c.khoi)&&(!c.lop||c.lop==='*'||lopCua(c.khoi).includes(c.lop))){cur=c.khoi;LOP=c.lop||'';datHash();}}

@@ -6,6 +6,8 @@ import { pageCount } from './pdf.js';
 
 const rid = () => Math.random().toString(36).slice(2, 10);
 const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+// Môn, khối cô tự thêm (dùng chung mọi trang CoThuyTools) – chỉ tải khi cô mở hộp chọn
+const danhMuc = async () => { if (!window.DanhMuc) await import('../../assets/js/danhmuc.js'); return window.DanhMuc; };
 const SB = '../slidebox/', NH = '../nganhang/kho/';
 
 /* ---------- đổi slide SlideBox → slide ClassLive ---------- */
@@ -54,6 +56,8 @@ export async function pickSlideBox(cb) {
   } catch (e) { console.warn(e); }
   const MAU = { 'Tin học': '#7FD3F7', 'Công nghệ': '#9BE7A0', 'Chuyên đề': '#FFC56B' };
   const open = new Set();
+  const DMUC = await danhMuc();   // bài cô lưu vào môn, lớp cô tự thêm
+  [...new Set(cua.map(x => x.sb.nhom))].forEach(id => { const g = DMUC.docId(id); if (g && !ds.nhom.some(n => n.id === id)) ds.nhom.push({ ...g, bai: [] }); });
   const nhoms = ds.nhom.map(n => ({ ...n, cua: cua.filter(x => x.sb.nhom === n.id) }));
   const draw = () => {
     const ns = norm(m.$('#sbs').value.trim());
@@ -115,16 +119,17 @@ export async function pickNganHang(cb, { nut = 'Tạo bài giảng' } = {}) {
     <div class="nhlist" id="nhl"><div class="empty">Đang tải…</div></div>
     <div class="row" style="justify-content:flex-end;margin-top:12px;gap:8px"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="nhok" disabled>${esc(nut)}</button></div>`);
   let kho;
-  try { kho = (await (await fetch(NH + 'danhsach.json', { cache: 'no-cache' })).json()).kho; }
+  try { kho = (await (await fetch(NH + 'danhsach.json', { cache: 'no-cache' })).json()).kho; kho = await (await danhMuc()).gopKho(kho); }
   catch (e) { m.$('#nhl').innerHTML = `<div class="empty">Không tải được Ngân hàng câu hỏi (${esc(e.message)})</div>`; return; }
-  const tenKho = k => k.mon === 'Tin học' && !/^\d+$/.test(k.khoi) ? 'Tin học – Chuyên đề (Scratch, Minecraft…)' : `${k.mon} ${k.khoi}`;
+  const tenKho = k => k.mon === 'Tin học' && !/^\d+$/.test(k.khoi) ? 'Tin học – Chuyên đề (Scratch, Minecraft…)' : window.DanhMuc.tenNhom(k.mon, k.khoi);
   m.$('#nhm').innerHTML = kho.map((k, i) => `<option value="${i}">${esc(tenKho(k))} (${k.so} câu)</option>`).join('');
   const nho = localStorage.getItem('classlive:nhkho'); if (nho && kho[+nho]) m.$('#nhm').value = nho;
   let ds = [], chon = new Set();
   const loaiDung = c => cauSangCL(c).length > 0;
   async function taiKho() {
     m.$('#nhl').innerHTML = '<div class="empty">Đang tải…</div>'; localStorage.setItem('classlive:nhkho', m.$('#nhm').value);
-    ds = (await (await fetch(NH + kho[+m.$('#nhm').value].file)).json()).filter(loaiDung); chon = new Set();
+    const k = kho[+m.$('#nhm').value];   // k.cau: câu cô tự thêm trong Ngân hàng
+    ds = (k.file ? await (await fetch(NH + k.file)).json() : []).concat(k.cau || []).filter(loaiDung); chon = new Set();
     const bais = [...new Set(ds.map(c => c.bai || 'Chưa xếp bài'))];
     m.$('#nhb').innerHTML = '<option value="">Tất cả các bài</option>' + bais.map(b => `<option>${esc(b)}</option>`).join('');
     ve();

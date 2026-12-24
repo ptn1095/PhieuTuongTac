@@ -25,7 +25,7 @@
     'slidebox': { ic: '📦', ten: 'SlideBox', nhom: 'slide' }, 'slide': { ic: '🪄', ten: 'Tạo slide', nhom: 'slide' },
     'daoscratch': { ic: '🐱', ten: 'Đảo Scratch', nhom: 'tep' }, 'nacthang': { ic: '🐍', ten: 'Nấc thang Python', nhom: 'tep' }, 'tailieu': { ic: '📚', ten: 'Tài liệu đọc', nhom: 'tep' },
     'sanpham': { ic: '🎁', ten: 'Sản phẩm học sinh', nhom: 'sanpham' }, 'sp-hop': { ic: '📝', ten: 'Bài giao / thư mục (Sản phẩm)', nhom: 'sanpham' },
-    'phieu': { ic: '📄', ten: 'Phiếu tương tác', nhom: 'cauhoi' }, 'cauhoi': { ic: '🏦', ten: 'Ngân hàng câu hỏi', nhom: 'cauhoi' }, 'trochoi': { ic: '🎮', ten: 'Góc trò chơi', nhom: 'cauhoi' },
+    'phieu': { ic: '📄', ten: 'Phiếu tương tác', nhom: 'cauhoi' }, 'cauhoi': { ic: '🏦', ten: 'Ngân hàng câu hỏi', nhom: 'cauhoi' }, 'trochoi': { ic: '🎮', ten: 'Góc trò chơi', nhom: 'cauhoi' }, 'danhmuc': { ic: '🏷️', ten: 'Môn, khối, bài cô thêm', nhom: 'cauhoi' },
     'kehoach': { ic: '🗓️', ten: 'Kế hoạch dạy học', nhom: 'khac' }, 'thumuc': { ic: '📁', ten: 'Thư mục', nhom: 'khac' },
     'lop': { ic: '🌷', ten: 'Khu vườn lớp học', nhom: 'khac' }, 'sodo': { ic: '🪑', ten: 'Sơ đồ chỗ ngồi', nhom: 'khac' },
     'viec': { ic: '✅', ten: 'Việc cần làm', nhom: 'khac' }, 'giay': { ic: '📌', ten: 'Giấy nhớ', nhom: 'khac' }
@@ -206,6 +206,7 @@
       const a = window.DSLop.nhom(); if (a.some(n => n.ten === d.lop.ten)) throw new Error('Đã có lớp tên “' + d.lop.ten + '”. Cô đổi tên lớp đó rồi lấy lại nhé.');
       window.DSLop.luuNhom(a.concat(d.lop));
     },
+    async danhmuc(d) { if (!window.DanhMuc) await napJS('assets/js/danhmuc.js'); await window.DanhMuc.layLai(d); },
     async sodo(d) { const s = docLS(d.khoaMay, {}); s[d.khoa] = d.sodo; localStorage.setItem(d.khoaMay, JSON.stringify(s)); },
     viec: async d => themMay('ctt_viec', d.muc), giay: async d => themMay('ctt_giay', d.muc)
   };

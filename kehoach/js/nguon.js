@@ -8,7 +8,10 @@ export const NHOM = [
   ['tin3', 'Tin học 3'], ['tin4', 'Tin học 4'], ['tin5', 'Tin học 5'], ['tin6', 'Tin học 6'], ['tin7', 'Tin học 7'], ['tin8', 'Tin học 8'], ['tin9', 'Tin học 9'],
   ['cn3', 'Công nghệ 3'], ['cn4', 'Công nghệ 4'], ['cn5', 'Công nghệ 5'],
   ['scratch', 'Lập trình Scratch'], ['minecraft', 'MakeCode Minecraft'], ['khac', 'Môn khác / chuyên đề khác']];
-export const tenNhom = id => (NHOM.find(n => n[0] === id) || [, ''])[1];
+// + môn, khối cô tự thêm (assets/js/danhmuc.js); giu: mã nhóm đang dùng, luôn có trong danh sách
+const DMUC = window.DanhMuc;
+export const dsNhom = (...giu) => { const r = NHOM.concat(DMUC.nhom().map(g => [g.id, g.ten])); giu.forEach(id => { if (id && !r.some(n => n[0] === id) && DMUC.tenId(id)) r.push([id, DMUC.tenId(id)]); }); return r; };
+export const tenNhom = id => (NHOM.find(n => n[0] === id) || [, DMUC.tenId(id)])[1];
 
 export const TRO = [
   { id: 'nghieng', ten: 'Nghiêng đầu chọn đáp án', icon: '🙆' }, { id: 'timtu', ten: 'Tìm từ khoá', icon: '🔎' },
@@ -25,6 +28,7 @@ export function nhomCua(mon) {
   if (k.includes('scratch')) r.add('scratch');
   if (k.includes('minecraft')) r.add('minecraft');
   const so = [...k.matchAll(/(\d)/g)].map(m => +m[1]).filter(n => n >= 3 && n <= 9);
+  DMUC.nhom().filter(g => k === boDau(g.ten).toLowerCase()).forEach(g => r.add(g.id));
   if (k.includes('cong nghe')) so.filter(n => n <= 5).forEach(n => r.add('cn' + n));
   else if (k.includes('tin hoc') || /scratch/.test(k)) so.forEach(n => r.add('tin' + n));
   if (k.includes('thcs') && !so.length) ['tin6', 'tin7', 'tin8', 'tin9'].forEach(n => r.add(n));

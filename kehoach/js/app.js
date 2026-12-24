@@ -3,7 +3,7 @@
 // Lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã "kehoach-cua-co") khi cô đăng nhập mật khẩu trang Giáo viên.
 // Tệp cô tải lên nằm trong kho tệp ClassLive (Supabase, thư mục riêng của cô) – cần đăng nhập tài khoản ClassLive.
 import { $, $$, esc, hop, bao, boDau } from '../../trochoi/js/chung.js';
-import { quenCache, NHOM, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
+import { quenCache, dsNhom, tenNhom, nhomCua, soBai, goiY, diemHop, taiZoom, taiPhieu, taiTroChoi, taiClassLive, taiSlide, taiSlideBox, taiTepLen, nguoiDungCL, dangNhapCL, dangXuatCL } from './nguon.js';
 const anEmail = e => { const s = String(e || ''), i = s.indexOf('@'); if (i < 1) return s; const t = s.slice(0, i); return (t.length <= 3 ? t[0] + '*' : t.slice(0, 2) + '*' + t.slice(-1)) + s.slice(i); };
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
@@ -17,7 +17,7 @@ const URL_GS = () => (GV && GV.url) || URL_MAC_DINH;
 let CO = { kh: [], t: 0 };
 let LOC = Object.assign({ nhom: '', tim: '' }, docLS(KEY_LOC, {}));
 let trangThai = '', CL = null;   // CL: người dùng ClassLive
-const app = $('#app');
+const app = $('#app'), DMUC = window.DanhMuc;   // môn, khối, bài cô tự thêm
 
 export const MUC = [
   { id: 'tro', ten: 'Trò chơi', than: 'Đấu trường Olympia', icon: '🏆', mau: '#C99A3B', goi: 'Khởi động / củng cố, 1–2 trò', kho: true },
@@ -99,7 +99,7 @@ function trangChu() {
       <button class="nut to chinh" id="moi">＋ Kế hoạch mới</button>
       <div class="tim-o"><input class="o-nhap" id="tim" placeholder="Tìm theo tên bài, lớp, ghi chú…" value="${esc(LOC.tim)}"></div>
     </div>
-    ${coNhom.length > 1 ? `<div class="nhom-chip loc-nhom"><button class="chip" data-n="" aria-pressed="${!LOC.nhom}">Tất cả</button>${NHOM.filter(n => coNhom.includes(n[0])).map(([id, t]) => `<button class="chip" data-n="${id}" aria-pressed="${LOC.nhom === id}">${esc(t)}</button>`).join('')}</div>` : ''}
+    ${coNhom.length > 1 ? `<div class="nhom-chip loc-nhom"><button class="chip" data-n="" aria-pressed="${!LOC.nhom}">Tất cả</button>${dsNhom(...coNhom).filter(n => coNhom.includes(n[0])).map(([id, t]) => `<button class="chip" data-n="${id}" aria-pressed="${LOC.nhom === id}">${esc(t)}</button>`).join('')}</div>` : ''}
     ${CO.kh.length ? (ds.length ? `<div class="luoi-kh">${ds.map(theKH).join('')}</div>` : '<div class="trong clay">Không có kế hoạch nào khớp.</div>')
       : `<div class="trong clay"><div class="emo" style="font-size:60px">🏛️</div><h2>Chưa có kế hoạch nào</h2>
         <p>Bấm <b>＋ Kế hoạch mới</b>, chọn môn – khối và gõ tên bài. Máy tự tìm và gắn sẵn trò chơi, slide zoom, phiếu tương tác, bài ClassLive, slide có sẵn cho bài đó.<br>
@@ -130,12 +130,13 @@ function theKH(k) {
 }
 
 /* ===================== Tạo / sửa thông tin kế hoạch ===================== */
+const opNhom = v => dsNhom(v).map(([id, t]) => `<option value="${esc(id)}" ${id === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
 async function hopKH(kh, san) {
   const sua = !!kh, k = kh || Object.assign({ nhom: LOC.nhom || (CO.kh[0] && CO.kh[0].nhom) || 'tin3', ten: '', ngay: '', lop: '' }, san || {});
   const h = hop(`<h2>${sua ? '✏️ Sửa thông tin bài' : '🗓️ Kế hoạch mới'}</h2>
     <form id="fKH" class="cot">
-      <label class="nhan">Môn – khối<select class="o-nhap" id="kNhom">${NHOM.map(([id, t]) => `<option value="${id}" ${id === k.nhom ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-      <label class="nhan">Tên bài<input class="o-nhap" id="kTen" list="dsBai" required value="${esc(k.ten)}" placeholder="VD: Bài 6. Sử dụng tủ lạnh" autocomplete="off"></label>
+      <label class="nhan">Môn – khối<span class="dm-kem"><select class="o-nhap" id="kNhom">${opNhom(k.nhom)}</select>${DMUC.nutCong('mon', 'kThemMon')}</span></label>
+      <label class="nhan">Tên bài<span class="dm-kem"><input class="o-nhap" id="kTen" list="dsBai" required value="${esc(k.ten)}" placeholder="VD: Bài 6. Sử dụng tủ lạnh" autocomplete="off">${DMUC.nutCong('bai', 'kThemBai')}</span></label>
       <datalist id="dsBai"></datalist>
       <div class="luoi2"><label class="nhan">Ngày dạy (nếu có)<input class="o-nhap" type="date" id="kNgay" value="${esc(k.ngay || '')}"></label>
         <label class="nhan">Lớp (nếu có)<input class="o-nhap" id="kLop" value="${esc(k.lop || '')}" placeholder="VD: 5A1, 5A2"></label></div>
@@ -144,12 +145,14 @@ async function hopKH(kh, san) {
     </form>`, { rong: 560 });
   $('#huy', h.el).onclick = h.tat;
   const capBai = async () => {
-    const n = $('#kNhom', h.el).value;
+    const n = $('#kNhom', h.el).value, g = DMUC.docId(n);
     const [z, p] = await Promise.all([napNguon('zoom'), napNguon('phieu')]);
-    const ten = [...new Set(z.concat(p).filter(x => x.nhom.includes(n)).map(x => x.ten))].sort((a, b) => (soBai(a)[0] || 99) - (soBai(b)[0] || 99) || a.localeCompare(b, 'vi'));
+    const ten = [...new Set((g ? DMUC.dsBai(g.mon, g.khoi) : []).concat(z.concat(p).filter(x => x.nhom.includes(n)).map(x => x.ten)))].sort((a, b) => (soBai(a)[0] || 99) - (soBai(b)[0] || 99) || a.localeCompare(b, 'vi'));
     const dl = $('#dsBai', h.el); if (dl) dl.innerHTML = ten.map(t => `<option value="${esc(t)}">`).join('');
   };
   capBai(); $('#kNhom', h.el).onchange = capBai;
+  [['#kThemMon', 'mon'], ['#kThemBai', 'bai']].forEach(([s, loai]) => $(s, h.el).onclick = e => { e.preventDefault();
+    DMUC.mo({ loai, nhom: $('#kNhom', h.el).value, xong: r => { $('#kNhom', h.el).innerHTML = opNhom(r.id); if (r.bai) $('#kTen', h.el).value = r.bai; capBai(); } }); });
   setTimeout(() => $('#kTen', h.el).focus(), 30);
   $('#fKH', h.el).onsubmit = async e => {
     e.preventDefault();
@@ -461,6 +464,7 @@ function veLai() {
 }
 window.addEventListener('hashchange', veLai);
 (async function batDau() {
+  DMUC.tai();
   await taiCuaCo();
   CL = await nguoiDungCL();
   veLai();

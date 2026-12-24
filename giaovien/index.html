@@ -475,7 +475,9 @@ const motPhieu=()=>{const gop=new Map(),G=GIAO();
   return [...gop.values()].map(p=>{const q=window.GiaoPhieu?GiaoPhieu.apDung(p,G[slugCua(p)],LOP_CHUAN):p;if(Array.isArray(q.khoi)&&q.khoi.length===1)q.khoi=q.khoi[0];return q;});};
 const PHIEU_GIAO=()=>motPhieu().filter(p=>!p.chuaGiao&&moCua(p)<=new Date()&&ngayTrongTG(isoNgay(moCua(p))));
 const TEN_KHOI={'khoi-3':'Khối 3','khoi-4':'Khối 4','khoi-5':'Khối 5','khoi-9':'Khối 9','doi-tuyen':'Đội tuyển Tin học'};
-const tenKhoi=k=>(Array.isArray(k)?k:[k]).map(x=>TEN_KHOI[x]||x).join(', ');
+// khối khác (6, 7, 8 hoặc khối cô tự thêm): mã khoi-6, khoi-Câu_lạc_bộ
+const tenKhoiMoi=x=>{const t=String(x||'').replace(/^khoi-/,'').replace(/_/g,' ');return esc(/^\d+$/.test(t)?'Khối '+t:t);};
+const tenKhoi=k=>(Array.isArray(k)?k:[k]).map(x=>TEN_KHOI[x]||tenKhoiMoi(x)).join(', ');
 let CO_CSV=true;fetch('../cauhinh.json?v='+Date.now()).then(r=>r.json()).then(c=>{CO_CSV=!!(c&&c.giaoCsv);if(XEM==='lich')veLich();}).catch(()=>{});
 // ===== Giao phiếu =====
 function trangThaiGiao(p){if(p.chuaGiao)return 'chuagiao';const bay=new Date(),m=moCua(p),d=dongCua(p);return bay<m?'chua':d&&bay>d?'dong':'mo';}
@@ -519,11 +521,12 @@ const giaTriLuc=d=>isoNgay(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+Strin
 const sangChu=v=>String(v||'').replace('T',' ');   // datetime-local → "YYYY-MM-DD HH:MM"
 function moHopGiao(links){
   const ds=links.map(l=>motPhieu().find(p=>p.link===l)).filter(Boolean);if(!ds.length)return;
+  DS_PHIEU.flatMap(p=>p.khoi||[]).forEach(k=>{if(!TEN_KHOI[k])TEN_KHOI[k]=tenKhoiMoi(k);});
   HG={links:ds.map(p=>p.link),khoi:(Array.isArray(ds[0].khoi)?ds[0].khoi:[ds[0].khoi||'khoi-9']).slice()};
   const loat=ds.length>1,p=ds[0];
   $('hgTieuDe').textContent=loat?'Giao hàng loạt '+ds.length+' phiếu':(p.chuaGiao?'Giao phiếu':'Sửa lịch giao');
   $('hgPhieu').textContent=loat?'Các phiếu được giao lần lượt theo lịch bên dưới, cho cùng một khối.':p.ten+' · '+p.mon;
-  $('hgKhoi').innerHTML=Object.keys(TEN_KHOI).map(k=>'<button type="button" class="chip-khoi" data-k="'+k+'" aria-pressed="'+HG.khoi.includes(k)+'">'+TEN_KHOI[k]+' <span style="font-weight:normal">('+((LOP_CHUAN[k]||[]).length)+' lớp)</span></button>').join('');
+  $('hgKhoi').innerHTML=Object.keys(TEN_KHOI).map(k=>'<button type="button" class="chip-khoi" data-k="'+k+'" aria-pressed="'+HG.khoi.includes(k)+'">'+TEN_KHOI[k]+(LOP_CHUAN[k]?' <span style="font-weight:normal">('+LOP_CHUAN[k].length+' lớp)</span>':'')+'</button>').join('');
   // bấm để chọn / bỏ chọn khối (chọn được nhiều khối, mỗi khối là giao cả khối)
   $('hgKhoi').querySelectorAll('.chip-khoi').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=HG.khoi.indexOf(k);if(i>=0)HG.khoi.splice(i,1);else HG.khoi.push(k);
     b.setAttribute('aria-pressed',HG.khoi.includes(k));});
