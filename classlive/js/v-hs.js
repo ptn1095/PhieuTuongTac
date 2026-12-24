@@ -169,7 +169,7 @@ export async function studentView(app) {
       paused.classList.add('hide');
       if (st.status === 'lobby') { $('#hs').classList.remove('hasq', 'qonly'); $('#qp').innerHTML = ''; scene.show(false); return; }
       if (stage.cur) stage.clear();
-      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet, scene, gameButtons);
+      if (!sp) sp = selfPlay($('#qp'), $('#hs'), { ...me, pet: (st.me && st.me.pet) || me.pet }, setNet, scene, gameButtons, { can: canKS, ve: drawSurvey });
       sp.update(st); return;
     }
     if (sp) { sp.destroy(); sp = null; }
@@ -228,24 +228,25 @@ export async function studentView(app) {
     if (rem <= 0 && st.qstatus === 'open' && mine[st.qid] == null && !pending()[st.qid]) $$('.ans').forEach(b => b.disabled = true);
   }
   const SVK = 'classlive:sv:' + me.token, SVP = 'classlive:svpend';
-  let svOn = false;
+  const SVB = `classlive:sv:${me.sid}:${me.base || me.name}`;   // em đã làm phiếu của phiên này: bấm Chơi lại thì không hỏi nữa
+  const canKS = () => !KV.getItem(SVK) && !(result && result.survey) && !(me.lan > 1 && KV.getItem(SVB));
   // câu viết đủ ý: từ 3 từ khác nhau trở lên, không gõ bừa kiểu "a", "aaa aaa", "...."
   const duY = s => { const tu = String(s).normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; return new Set(tu).size >= 3 && new Set(tu.join('')).size >= 4; };
-  // phiếu khảo sát cuối giờ: hiện trước phần tổng kết. Chọn Thất vọng / Bình thường thì phải nêu lý do và cách cải thiện mới nộp được
+  // phiếu khảo sát cuối giờ: làm xong mới hiện điểm và chứng nhận. Chọn Thất vọng thì phải nêu lý do và cách cải thiện mới nộp được
   function drawSurvey() {
-    if (svOn) return; svOn = true;
-    const qp = $('#qp'), ans = { fun: null, smooth: null };
-    const chuaVui = () => ['fun', 'smooth'].filter(k => ans[k] && ans[k] <= 2);
+    const qp = $('#qp'); if ($('.svy', qp)) return;   // đang làm dở: giữ nguyên chữ em đã viết
+    const ans = { fun: null, smooth: null };
+    const chuaVui = () => ['fun', 'smooth'].filter(k => ans[k] === 1);
     const row = (q, t) => `<div class="svq" data-q="${q}"><b>${t}</b><div class="svf">${LEVELS.map(l => `<button type="button" data-v="${l.k}" class="f${l.k}">${faceSVG(l.k, 66)}<span>${l.n}</span></button>`).join('')}</div></div>`;
     qp.innerHTML = `<div class="glass res svy">
-      <div class="svhd">${pet(me.pet) ? `<img src="${petImg(me.pet)}" alt="">` : ''}<div><h2>Buổi học kết thúc rồi! 🎉</h2><div class="muted">Em cho cô biết cảm nhận của em nhé</div></div></div>
+      <div class="svhd">${pet(me.pet) ? `<img src="${petImg(me.pet)}" alt="">` : ''}<div><h2>${st.status === 'ended' ? 'Buổi học kết thúc rồi! 🎉' : 'Em làm xong hết câu hỏi rồi! 🎉'}</h2><div class="muted">Em làm khảo sát xong là xem được điểm nhé</div></div></div>
       ${row('fun', '1. Em có hứng thú với buổi học hôm nay không?')}
       ${row('smooth', '2. Chương trình phần mềm chạy có mượt không?')}
       <div class="svq svly" id="svly" hidden><b id="svlt"></b>
         <label>Lý do của em<textarea class="inp" id="svr" maxlength="300" rows="2" placeholder="Ví dụ: Máy em bị đứng ở câu 5"></textarea><small role="alert"></small></label>
         <label>Theo em nên cải thiện thế nào?<textarea class="inp" id="svi" maxlength="300" rows="2" placeholder="Ví dụ: Cho thêm thời gian ở câu khó"></textarea><small role="alert"></small></label></div>
       <div class="svq"><b>3. Em muốn góp ý gì cho cô và chương trình?</b><textarea class="inp" id="svn" maxlength="350" rows="3" placeholder="Em viết góp ý ở đây (không bắt buộc)"></textarea></div>
-      <button class="btn pri lg" id="svgo">Xem kết quả tổng kết ▶</button></div>`;
+      <button class="btn pri lg" id="svgo">Gửi và xem điểm ▶</button></div>`;
     $$('.svq[data-q]', qp).forEach(r => $$('button', r).forEach(b => b.onclick = () => {
       ans[r.dataset.q] = +b.dataset.v; r.classList.remove('need');
       $$('button', r).forEach(x => x.classList.toggle('on', x === b));
@@ -269,8 +270,8 @@ export async function studentView(app) {
       const b = $('#svgo'); b.disabled = true; b.textContent = '⏳ Đang gửi…';
       const x = { token: me.token, fun: ans.fun, smooth: ans.smooth, note };
       try { await Store.survey(x.token, x.fun, x.smooth, x.note); } catch (e) { KV.setItem(SVP, JSON.stringify(x)); }   // mạng yếu: máy tự gửi lại sau
-      KV.setItem(SVK, '1'); toast('Cảm ơn em đã góp ý! 💜');
-      drawResult();
+      KV.setItem(SVK, '1'); KV.setItem(SVB, '1'); toast('Cảm ơn em đã góp ý! 💜');
+      if (sp) sp.draw(); else drawResult();
     };
   }
   async function flushSurvey() {
@@ -280,8 +281,8 @@ export async function studentView(app) {
   function drawResult() {
     stage.clear(); $('#hs').classList.remove('hasq'); box.style.display = 'none'; scene.show(false);
     const qp = $('#qp');
-    if (!result) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; return; }
-    if (!result.survey && !KV.getItem(SVK)) return drawSurvey();
+    if (!result && !(canKS() && $('.svy', qp))) { qp.innerHTML = `<div class="glass res"><div class="muted">Đang tính điểm…</div></div>`; return; }
+    if (canKS()) return drawSurvey();
     if (drawn) return; drawn = true;
     const R = result, T = R.details.length, ok = R.details.filter(d => d.correct).length, none = R.details.filter(d => d.choice == null).length, wrong = T - ok - none;
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);

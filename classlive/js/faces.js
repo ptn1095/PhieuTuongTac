@@ -1,4 +1,4 @@
-// Bốn mặt cảm xúc dễ thương cho phiếu khảo sát cuối giờ (1 thất vọng → 4 hứng thú)
+// Mặt cảm xúc dễ thương cho phiếu khảo sát cuối giờ: 3 mức (số k là số lưu trên máy chủ, xem demks.js)
 const EYE = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5.2" ry="6.4" fill="#3B2A55"/><circle cx="${x + 1.8}" cy="${y - 2.4}" r="2" fill="#fff"/>`;
 const STAR = (x, y) => `<path d="M${x} ${y - 10}l3 6.4 7 .9-5.1 4.8 1.3 6.9-6.2-3.4-6.2 3.4 1.3-6.9-5.1-4.8 7-.9z" fill="url(#fst)" stroke="#E08A00" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${x - 2}" cy="${y - 3}" r="1.6" fill="#fff"/>`;
 const BLUSH = '<ellipse cx="24" cy="62" rx="8" ry="4.6" fill="#FF8FB1" opacity=".55"/><ellipse cx="76" cy="62" rx="8" ry="4.6" fill="#FF8FB1" opacity=".55"/>';
@@ -13,7 +13,7 @@ const FACE = {
 };
 const BG = { 1: ['#D9E6FF', '#8FB2F2'], 2: ['#FFF6C9', '#F5D35A'], 3: ['#FFE9A8', '#FFB938'], 4: ['#FFE3F0', '#FF8FC6'] };
 export const LEVELS = [
-  { k: 1, n: 'Thất vọng' }, { k: 2, n: 'Bình thường' }, { k: 3, n: 'Vui vẻ' }, { k: 4, n: 'Hứng thú' }
+  { k: 1, n: 'Thất vọng' }, { k: 3, n: 'Vui' }, { k: 4, n: 'Tuyệt vời' }
 ];
 export const faceSVG = (k, size = 64) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
   <defs><radialGradient id="fg${k}" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="${BG[k][0]}"/><stop offset="1" stop-color="${BG[k][1]}"/></radialGradient>

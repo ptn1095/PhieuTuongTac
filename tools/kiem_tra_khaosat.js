@@ -16,6 +16,8 @@ const sessions = Array.from({ length: 16 }, (_, i) => ({ id: 's' + i, owner: 'co
 const participants = [];
 // s14 nằm trong thùng rác; s15 chưa em nào trả lời → cả hai không được tính
 sessions.forEach((s, i) => { for (let k = 0; k < 80; k++) { const tl = i !== 15 && k % 8 !== 7; participants.push({ id: 'p' + String(i * 80 + k).padStart(5, '0'), session_id: s.id, name: 'Học sinh ' + k, lop: k === 0 ? '' : LOP[i % 4], sv_fun: tl ? 1 + (k * 7 + i) % 4 : null, sv_smooth: tl ? 2 + (k + i) % 3 : null, sv_note: tl && k % 20 === 1 ? GY[(i + k) % 4] : null, sv_at: tl ? s.created_at : null }); } });
+// chơi lại: "Học sinh 1 2" chưa trả lời, "Học sinh 7 2" cũng vậy → không tính thêm; "Lan 2" không có "Lan" → vẫn là một em
+participants.push(...[['a', 'Học sinh 1 2', LOP[0]], ['b', 'Học sinh 7 2', LOP[0]], ['c', 'Lan 2', LOP[0]]].map(([i, name, lop]) => ({ id: 'z' + i, session_id: 's0', name, lop, sv_fun: null, sv_smooth: null, sv_note: null, sv_at: null })));
 const ts_decks = [{ id: 'r1', owner: 'co-1', nguon: 'thungrac', created_at: luc(1), updated_at: luc(1), deck: { slides: [], rac: { loai: 'cl-phien', ten: 'x', ids: ['s14'] } } }];
 const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks })},U={id:'co-1',email:'co@thu.vn'};
 const lay=(r,c)=>c.split(/->>?/).reduce((v,k)=>v==null?null:v[k]??null,r);
@@ -41,24 +43,25 @@ export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-tok
     await page.goto(base + 'khaosat/'); await page.waitForSelector('#dn:not([hidden])');
     bao(await page.isHidden('#loc'), 'Chưa đăng nhập: chỉ thấy ô đăng nhập');
     await page.fill('#em', 'co@thu.vn'); await page.fill('#mk', 'x'); await page.click('#fDN button'); await page.waitForSelector('.tomtat');
-    const dung = participants.filter(p => !['s14', 's15'].includes(p.session_id)), tl = dung.filter(p => p.sv_at);
-    bao((await tt()).includes(`${tl.length} lượt trả lời trên ${dung.length} lượt`) && (await tt()).includes('từ 14 buổi'), 'Đọc đủ dữ liệu hơn 1000 dòng, bỏ phiên ở Thùng rác và phiên chưa khảo sát: ' + await tt());
-    const tb = (tl.reduce((a, p) => a + p.sv_fun, 0) / tl.length).toFixed(1).replace('.', ',');
-    bao((await page.textContent('.cau .so')).startsWith(tb), 'Điểm trung bình đúng: ' + tb);
+    const dung = participants.filter(p => !['s14', 's15'].includes(p.session_id) && !['za', 'zb'].includes(p.id)), tl = dung.filter(p => p.sv_at);
+    bao((await tt()).includes(`${tl.length}/${dung.length} em đã trả lời`) && (await tt()).includes('từ 14 buổi'), 'Đọc đủ dữ liệu hơn 1000 dòng, bỏ phiên ở Thùng rác, phiên chưa khảo sát, lần chơi lại: ' + await tt());
+    const tb = Math.round(100 * tl.filter(p => p.sv_fun >= 2).length / tl.length) + '%';
+    bao((await page.textContent('.cau .so')).startsWith(tb), 'Tỉ lệ đúng, Bình thường tính vào Vui: ' + tb);
+    const ks = await page.textContent('.cau'); bao(ks.includes(tl.filter(p => p.sv_fun === 2 || p.sv_fun === 3).length + ' em') && !/Bình thường|phiếu cũ/.test(await page.textContent('#nd')) && ks.includes('Chưa trả lời'), 'Đủ 3 mức và dòng Chưa trả lời');
     bao((await page.$$eval('[data-lop]', b => b.map(x => x.textContent))).join() === '3A1,3A2,4A1,10A1,Chưa ghi lớp', 'Lớp xếp đúng thứ tự, 10A1 đứng sau 4A1');
     bao(!await page.evaluate(() => window.__hong), 'Góp ý có mã lạ chỉ hiện thành chữ');
     await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, 'khaosat.png') }); await page.screenshot({ path: path.join(OUT, 'khaosat-ca-trang.png'), fullPage: true });
     await page.locator('#bd svg').hover({ position: { x: 300, y: 80 } }); bao(await page.isVisible('.meo'), 'Rê chuột vào biểu đồ thấy số từng tuần'); await page.locator('.bd').screenshot({ path: path.join(OUT, 'bieu-do.png') });
-    await page.click('[data-lop="3A2"]'); const l = tl.filter(p => p.lop === '3A2').length; bao((await tt()).startsWith(l + ' '), 'Bấm lớp 3A2: chỉ còn ' + l + ' lượt');
+    await page.click('[data-lop="3A2"]'); const l = tl.filter(p => p.lop === '3A2').length; bao((await tt()).startsWith(l + '/'), 'Bấm lớp 3A2: chỉ còn ' + l + ' lượt');
     await page.selectOption('#tg', '7'); const h = new Date(); h.setHours(0, 0, 0, 0);
     const s7 = sessions.filter(s => Date.parse(s.created_at) >= h - 6 * 864e5).map(s => s.id), l7 = tl.filter(p => p.lop === '3A2' && s7.includes(p.session_id)).length;
-    bao((await tt()).startsWith(l7 + ' '), '7 ngày qua: ' + l7 + ' lượt');
+    bao((await tt()).startsWith(l7 + '/'), '7 ngày qua: ' + l7 + ' lượt');
     await page.selectOption('#lop', ''); await page.selectOption('#tg', ''); await page.check('#anTen');
     bao(!/Học sinh \d/.test(await page.textContent('#nd')), 'Ẩn tên: không còn tên em nào trên trang');
     await page.click('#xl'); await page.waitForFunction(() => window.__xl); const x = await page.evaluate(() => window.__xl);
-    bao(Object.keys(x.s).join() === 'Theo lớp,Theo buổi,Từng em' && x.s['Từng em'].length === tl.length + 1 && !JSON.stringify(x.s).includes('"Học sinh '), 'Excel đủ 3 trang, đang ẩn tên thì Excel cũng không có tên');
-    await page.uncheck('#anTen'); await page.check('#chuaVui'); await page.fill('#tim', 'may em'); await page.waitForTimeout(100);
-    const gy = tl.filter(p => p.sv_note === GY[1] && (p.sv_fun <= 2 || p.sv_smooth <= 2)).length; bao(+(await page.textContent('#gySo')) === gy, 'Tìm góp ý không dấu + chỉ em chưa vui: ' + gy);
+    bao(Object.keys(x.s).join() === 'Theo lớp,Theo buổi,Từng em' && x.s['Từng em'].length === dung.length + 1 && x.s['Từng em'].filter(d => d.includes('Chưa trả lời')).length === dung.length - tl.length && !JSON.stringify(x.s).includes('"Học sinh '), 'Excel đủ 3 trang, đang ẩn tên thì Excel cũng không có tên');
+    await page.uncheck('#anTen'); await page.check('#chuaVui'); await page.fill('#tim', 'CO CHO them'); await page.waitForTimeout(100);
+    const gy = tl.filter(p => p.sv_note === GY[2] && (p.sv_fun === 1 || p.sv_smooth === 1)).length; bao(+(await page.textContent('#gySo')) === gy && gy > 0, 'Tìm góp ý không dấu + chỉ em thất vọng: ' + gy);
     await page.selectOption('#tg', 'tu'); await page.fill('#tu', '2001-01-01'); await page.fill('#den', '2001-01-02'); await page.locator('#den').blur(); bao((await page.textContent('#nd')).includes('Không có kết quả'), 'Khoảng ngày trống: báo rõ');
     await page.setViewportSize({ width: 390, height: 844 }); await page.reload(); await page.waitForSelector('.tomtat'); await page.waitForTimeout(400);
     bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Điện thoại: không bị tràn ngang'); await page.screenshot({ path: path.join(OUT, 'khaosat-dien-thoai.png'), fullPage: true });

@@ -28,7 +28,8 @@ header p{margin:2px 0 0;color:var(--mo)}
 .muc{display:flex;align-items:center;gap:10px;margin-top:10px}.muc>div{flex:1;min-width:0}
 .muc .dg{display:flex;justify-content:space-between}
 .thanh{height:10px;border-radius:9px;background:#EEEAF8;overflow:hidden;margin-top:3px}.thanh i{display:block;height:100%;border-radius:0 4px 4px 0}
-.f1{background:#8FB2F2}.f2{background:#F5D35A}.f3{background:#FFB938}.f4{background:#FF8FC6}
+.f1{background:#8FB2F2}.f3{background:#FFB938}.f4{background:#FF8FC6}
+.muc.chua{color:var(--mo)}.o0{width:40px;height:40px;flex:none;border-radius:50%;background:#EEEAF8;display:grid;place-items:center;font-weight:900}
 .chuthich{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 4px;color:var(--mo);font-size:14px}
 .chuthich i{display:inline-block;width:20px;height:4px;border-radius:3px;vertical-align:middle;margin-right:6px}
 .bd{position:relative}.bd svg{display:block;width:100%;height:230px;touch-action:pan-y}

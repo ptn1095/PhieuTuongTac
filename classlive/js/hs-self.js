@@ -9,7 +9,7 @@ import { chuDe, anhChuDe } from './chude.js';
 
 const PK = 'classlive:selfpend';
 
-export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
+export function selfPlay(qp, root, me, setNet, scene, gameButtons, khaoSat) {
   let shuf = false, cur = null, skew = 0, phase = '', fb = null, nc = 0, total = 0, idx = 0, k0 = null, loading = false, sending = false, celeb = null, nextT = null, dead = false, status = '', retryT = null, CD = null;   // CD: chủ đề cô chọn (null = mặc định)
   const petId = me.pet, petName = (pet(petId) || {}).name || 'Bạn đồng hành';
   // bạn đồng hành đi lại trên bãi cỏ phía dưới + thẻ cấp tiến hoá
@@ -77,6 +77,9 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
 
   function draw() {
     if (dead) return;
+    if (phase === 'done' && khaoSat && khaoSat.can()) {   // làm khảo sát xong mới hiện kết quả
+      root.classList.remove('hasq', 'qonly', 'selfm'); scene.setCard(''); scene.show(false); khaoSat.ve(); return;
+    }
     root.classList.add('hasq', 'qonly', 'selfm'); root.classList.toggle('tight', false); root.classList.toggle('tight2', false);
     drawCorner();
     if (phase === 'paused') { qp.innerHTML = `<div class="glass qpanel selfwait"><div style="font-size:54px">⏸</div><h2>Cô đang tạm dừng</h2><div class="muted">Em chờ một chút nhé, câu hỏi sẽ tiếp tục ngay khi cô bấm Tiếp tục.</div></div>`; return; }
@@ -137,6 +140,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
   }
 
   return {
+    draw,
     // trạng thái chung của phòng thay đổi (bắt đầu / tạm dừng / tiếp tục)
     update(st) {
       if (dead) return;
@@ -145,6 +149,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons) {
       if (!!st.shuffle !== shuf) { shuf = !!st.shuffle; if (phase === 'q') draw(); }
       if (st.status !== status) {
         status = st.status;
+        if (phase === 'done' && $('.svy', qp)) return;   // đang làm khảo sát: tạm dừng không xoá phiếu đang viết
         if (status === 'paused') { clearTimeout(nextT); phase = 'paused'; draw(); }
         else if (status === 'live' && (phase === 'paused' || phase === 'wait' || phase === '')) load();
       } else if (!cur && !loading) load();

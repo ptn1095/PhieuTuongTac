@@ -1,10 +1,10 @@
 // Khảo sát học sinh: tổng hợp phiếu khảo sát cuối giờ của mọi phiên ClassLive (bảng participants, cột sv_*)
 import { LEVELS, faceSVG } from '../classlive/js/faces.js';
+import { muc, boChoiLai, CHUA } from '../classlive/js/demks.js';
 const $ = i => document.getElementById(i), KHO = window.TS_KHO, TR = window.ThungRac;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const boDau = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 const ngay = t => new Date(t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
-const so1 = x => x == null ? '–' : x.toFixed(1).replace('.', ',');
 const pt = x => x == null ? '–' : Math.round(x * 100) + '%';
 const tenMuc = k => (LEVELS.find(l => l.k === k) || {}).n || '';
 const soLop = (a, b) => a.localeCompare(b, 'vi', { numeric: true });
@@ -37,7 +37,7 @@ async function tai() {
     // chỉ tính phiên không nằm trong Thùng rác và có ít nhất một em trả lời (phiên trước khi có khảo sát thì bỏ qua)
     const co = new Set(em.filter(e => e.sv_at).map(e => e.session_id));
     PHIEN = Object.fromEntries(phien.filter(p => co.has(p.id) && !an.has(p.id)).map(p => [p.id, { ...p, luc: Date.parse(p.created_at) }]));
-    EM = em.filter(e => PHIEN[e.session_id]).map(e => ({ ...e, lop: e.lop || KHONG_LOP, luc: PHIEN[e.session_id].luc }));
+    EM = boChoiLai(em.filter(e => PHIEN[e.session_id]), e => e.sv_at).map(e => ({ ...e, sv_fun: muc(e.sv_fun), sv_smooth: muc(e.sv_smooth), lop: e.lop || KHONG_LOP, luc: PHIEN[e.session_id].luc }));
     const cu = $('lop').value, ds = [...new Set(EM.map(e => e.lop))].sort(soLop);
     $('lop').innerHTML = '<option value="">Tất cả các lớp</option>' + ds.map(l => `<option value="${esc(l)}">${l === KHONG_LOP ? l : 'Lớp ' + esc(l)}</option>`).join('');
     if (ds.includes(cu)) $('lop').value = cu;
@@ -60,22 +60,23 @@ function trongKhoang(luc) {
 }
 const dangLoc = () => EM.filter(e => trongKhoang(e.luc) && (!$('lop').value || e.lop === $('lop').value));
 function tinh(ds, k) {
-  const v = ds.map(e => e[k]).filter(x => x >= 1 && x <= 4), n = v.length;
-  return { n, tb: n ? v.reduce((a, b) => a + b, 0) / n : null, hl: n ? v.filter(x => x >= 3).length / n : null, dem: LEVELS.map(l => v.filter(x => x === l.k).length) };
+  const v = ds.map(e => e[k]).filter(Boolean), n = v.length;
+  return { n, hl: n ? v.filter(x => x >= 3).length / n : null, dem: LEVELS.map(l => v.filter(x => x === l.k).length) };
 }
 function gom(ds, khoa) { const m = new Map(); ds.forEach(e => { const k = khoa(e); m.has(k) ? m.get(k).push(e) : m.set(k, [e]); }); return m; }
 const dauTuan = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
 const tenEm = e => $('anTen').checked ? 'Một bạn' : e.name;
 
 // ---------- vẽ ----------
-function veCau(ds, c, i) {
+function veCau(ds, c, i, chua) {
   const t = tinh(ds, c.k);
   return `<section class="the cau"><h2>${i + 1}. ${c.n}</h2>
-    <div class="so">${so1(t.tb)}<small> / 4 · ${pt(t.hl)} vui vẻ hoặc hứng thú</small></div>
-    ${LEVELS.map((l, j) => `<div class="muc">${faceSVG(l.k, 40)}<div><div class="dg"><span>${l.n}</span><span><b>${t.dem[j]}</b> em (${pt(t.n ? t.dem[j] / t.n : 0)})</span></div><div class="thanh"><i class="f${l.k}" style="width:${t.n ? 100 * t.dem[j] / t.n : 0}%"></i></div></div></div>`).join('')}</section>`;
+    <div class="so">${pt(t.hl)}<small> vui hoặc tuyệt vời</small></div>
+    ${LEVELS.map((l, j) => `<div class="muc">${faceSVG(l.k, 40)}<div><div class="dg"><span>${l.n}</span><span><b>${t.dem[j]}</b> em (${pt(t.n ? t.dem[j] / t.n : 0)})</span></div><div class="thanh"><i class="f${l.k}" style="width:${t.n ? 100 * t.dem[j] / t.n : 0}%"></i></div></div></div>`).join('')}
+    <div class="muc chua"><span class="o0" aria-hidden="true">?</span><div class="dg"><span>${CHUA}, không tính vào tỉ lệ</span><b>${chua} em</b></div></div></section>`;
 }
-const cot = ds => CAU.map(c => { const t = tinh(ds, c.k); return `<td class="s"><b>${so1(t.tb)}</b></td><td class="s">${pt(t.hl)}</td>`; }).join('');
-const DAU_COT = '<th class="s">Hứng thú /4</th><th class="s">Hài lòng</th><th class="s">Chạy mượt /4</th><th class="s">Hài lòng</th>';
+const cot = ds => CAU.map(c => { const t = tinh(ds, c.k); return `<td class="s"><b>${pt(t.hl)}</b></td>`; }).join('');
+const DAU_COT = '<th class="s">Hứng thú</th><th class="s">Chạy mượt</th>';
 const traLoi = ds => ds.filter(e => e.sv_at);
 
 function veLop(ds) {
@@ -90,27 +91,27 @@ function veBuoi(ds) {
 }
 let TUAN = [];
 function veTuan(ds) {
-  TUAN = [...gom(ds, e => dauTuan(e.luc))].sort((a, b) => a[0] - b[0]).map(([t, a]) => ({ t, n: a.length, v: CAU.map(c => tinh(a, c.k).tb) }));
+  TUAN = [...gom(ds, e => dauTuan(e.luc))].sort((a, b) => a[0] - b[0]).map(([t, a]) => ({ t, n: a.length, v: CAU.map(c => tinh(a, c.k).hl) }));
   if (TUAN.length < 2) return '';   // mới có một tuần thì chưa có gì để so
-  return `<section class="the"><h2>Theo tuần</h2><div class="chuthich">${CAU.map(c => `<span><i style="background:${c.m}"></i>${c.n}</span>`).join('')}<span>Điểm trung bình: 1 thất vọng, 4 hứng thú</span></div><div class="bd" id="bd"></div></section>`;
+  return `<section class="the"><h2>Theo tuần</h2><div class="chuthich">${CAU.map(c => `<span><i style="background:${c.m}"></i>${c.n}</span>`).join('')}<span>Tỉ lệ em chọn Vui hoặc Tuyệt vời</span></div><div class="bd" id="bd"></div></section>`;
 }
 function veBieuDo() {
   const o = $('bd'); if (!o) return;
-  const W = Math.max(280, o.clientWidth), H = 230, L = 26, R = 40, T = 12, B = 30, n = TUAN.length;
-  const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (4 - v) / 3;
+  const W = Math.max(280, o.clientWidth), H = 230, L = 46, R = 50, T = 12, B = 30, n = TUAN.length;
+  const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v);
   const nhay = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 62))), nhan = t => new Date(t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
   const cuoi = CAU.map((c, j) => TUAN[n - 1].v[j]).map(v => v == null ? null : y(v));
   if (cuoi[0] != null && cuoi[1] != null && Math.abs(cuoi[0] - cuoi[1]) < 15) { const tren = cuoi[0] <= cuoi[1] ? 0 : 1, g = (cuoi[0] + cuoi[1]) / 2; cuoi[tren] = g - 8; cuoi[1 - tren] = g + 8; }
-  o.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Điểm trung bình theo tuần, dùng phím mũi tên trái phải để xem từng tuần">
-    ${[1, 2, 3, 4].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#EEE8FA"/><text x="${L - 9}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+  o.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Tỉ lệ vui hoặc tuyệt vời theo tuần, dùng phím mũi tên trái phải để xem từng tuần">
+    ${[0, .25, .5, .75, 1].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#EEE8FA"/><text x="${L - 9}" y="${y(v) + 4}" text-anchor="end">${pt(v)}</text>`).join('')}
     ${TUAN.map((w, i) => (n - 1 - i) % nhay ? '' : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${nhan(w.t)}</text>`).join('')}
     <line id="doc" y1="${T}" y2="${H - B}" stroke="#B9A8E0" visibility="hidden"/>
-    ${CAU.map((c, j) => { const p = TUAN.map((w, i) => [i, w.v[j]]).filter(q => q[1] != null); return `<polyline points="${p.map(([i, v]) => x(i) + ',' + y(v)).join(' ')}" fill="none" style="stroke:${c.m}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${p.map(([i, v]) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" style="fill:${c.m}" stroke="#fff" stroke-width="2"/>`).join('')}${cuoi[j] == null ? '' : `<text x="${W - R + 11}" y="${cuoi[j] + 4}" style="fill:var(--muc);font-weight:900">${so1(TUAN[n - 1].v[j])}</text>`}`; }).join('')}
+    ${CAU.map((c, j) => { const p = TUAN.map((w, i) => [i, w.v[j]]).filter(q => q[1] != null); return `<polyline points="${p.map(([i, v]) => x(i) + ',' + y(v)).join(' ')}" fill="none" style="stroke:${c.m}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${p.map(([i, v]) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" style="fill:${c.m}" stroke="#fff" stroke-width="2"/>`).join('')}${cuoi[j] == null ? '' : `<text x="${W - R + 11}" y="${cuoi[j] + 4}" style="fill:var(--muc);font-weight:900">${pt(TUAN[n - 1].v[j])}</text>`}`; }).join('')}
   </svg><div class="meo" hidden></div>`;
   const svg = o.firstElementChild, meo = o.lastElementChild, doc = svg.querySelector('#doc'); let dang = n - 1;
   const hien = i => {
     dang = i; const w = TUAN[i]; doc.setAttribute('x1', x(i)); doc.setAttribute('x2', x(i)); doc.setAttribute('visibility', 'visible');
-    meo.innerHTML = `Tuần từ ${ngay(w.t)}<br>${CAU.map((c, j) => `<i style="background:${c.m}"></i><b>${so1(w.v[j])}</b> ${j ? 'chạy mượt' : 'hứng thú'}`).join('<br>')}<br>${w.n} em trả lời`;
+    meo.innerHTML = `Tuần từ ${ngay(w.t)}<br>${CAU.map((c, j) => `<i style="background:${c.m}"></i><b>${pt(w.v[j])}</b> ${j ? 'chạy mượt' : 'hứng thú'}`).join('<br>')}<br>${w.n} em trả lời`;
     meo.hidden = false; const r = meo.offsetWidth; meo.style.left = Math.max(0, x(i) + 12 + r > W ? x(i) - r - 12 : x(i) + 12) + 'px';
   };
   const tat = () => { meo.hidden = true; doc.setAttribute('visibility', 'hidden'); };
@@ -121,7 +122,7 @@ function veBieuDo() {
 function veGopY() {
   const o = $('gyDs'); if (!o) return;
   const q = boDau(TIM.trim());
-  const ds = traLoi(dangLoc()).filter(e => e.sv_note && (!CHUA_VUI || CAU.some(c => e[c.k] <= 2 && e[c.k] >= 1)) && (!q || boDau([e.sv_note, $('anTen').checked ? '' : e.name, e.lop].join(' ')).includes(q)))
+  const ds = traLoi(dangLoc()).filter(e => e.sv_note && (!CHUA_VUI || CAU.some(c => e[c.k] === 1)) && (!q || boDau([e.sv_note, $('anTen').checked ? '' : e.name, e.lop].join(' ')).includes(q)))
     .sort((a, b) => Date.parse(b.sv_at) - Date.parse(a.sv_at));
   $('gySo').textContent = ds.length;
   o.innerHTML = ds.slice(0, SO_GY).map(e => `<div class="gy"><span class="mat">${CAU.map(c => e[c.k] ? `<span role="img" title="${c.n}: ${tenMuc(e[c.k])}" aria-label="${c.n}: ${tenMuc(e[c.k])}">${faceSVG(e[c.k], 32)}</span>` : '').join('')}</span><div><p>${esc(e.sv_note)}</p><small>${esc(tenEm(e))} · ${e.lop === KHONG_LOP ? e.lop.toLowerCase() : 'lớp ' + esc(e.lop)} · ${esc(PHIEN[e.session_id].title)} · ${ngay(e.luc)}</small></div></div>`).join('')
@@ -134,9 +135,9 @@ function ve() {
     $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>`; return;
   }
   // tỉ lệ trả lời chỉ tính trên các buổi có khảo sát trong phần đang lọc
-  $('nd').innerHTML = `<p class="tomtat"><b>${r.length}</b> lượt trả lời trên <b>${ds.length}</b> lượt học sinh tham gia (${pt(r.length / ds.length)}), từ <b>${new Set(r.map(e => e.session_id)).size}</b> buổi học.</p>
-    <div class="hai">${CAU.map((c, i) => veCau(r, c, i)).join('')}</div>${veTuan(r)}${veLop(ds)}
-    <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em chưa vui</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}`;
+  $('nd').innerHTML = `<p class="tomtat"><b>${r.length}/${ds.length}</b> em đã trả lời (${pt(r.length / ds.length)}), từ <b>${new Set(r.map(e => e.session_id)).size}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.</p>
+    <div class="hai">${CAU.map((c, i) => veCau(r, c, i, ds.length - r.length)).join('')}</div>${veTuan(r)}${veLop(ds)}
+    <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em thất vọng</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}`;
   veGopY(); veBieuDo();
 }
 
@@ -145,13 +146,12 @@ async function excel() {
   const b = $('xl'); b.disabled = true;
   try {
     const X = await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs'), wb = X.utils.book_new(), ds = dangLoc(), r = traLoi(ds);
-    const lam = x => x == null ? '' : Math.round(x * 100) / 100;
     const them = (ten, dau, dong, rong) => { const s = X.utils.aoa_to_sheet([dau, ...dong]); s['!cols'] = rong.map(wch => ({ wch })); X.utils.book_append_sheet(wb, s, ten); };
-    const so = a => CAU.flatMap(c => { const t = tinh(a, c.k); return [lam(t.tb), t.hl == null ? '' : Math.round(t.hl * 100)]; }), DAU = ['Hứng thú (1-4)', 'Hài lòng %', 'Chạy mượt (1-4)', 'Hài lòng %'];
-    them('Theo lớp', ['Lớp', 'Số buổi', 'Trả lời', 'Tham gia', ...DAU, 'Số góp ý'], [...gom(ds, e => e.lop)].filter(([, a]) => traLoi(a).length).sort((a, c) => soLop(a[0], c[0])).map(([l, a]) => { const t = traLoi(a); return [l, new Set(t.map(e => e.session_id)).size, t.length, a.length, ...so(t), t.filter(e => e.sv_note).length]; }), [14, 9, 9, 10, 14, 11, 15, 11, 10]);
-    them('Theo buổi', ['Ngày', 'Buổi học', 'Trả lời', 'Tham gia', ...DAU], [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).sort((a, c) => c[1][0].luc - a[1][0].luc).map(([id, a]) => { const t = traLoi(a); return [ngay(a[0].luc), PHIEN[id].title, t.length, a.length, ...so(t)]; }), [12, 44, 9, 10, 14, 11, 15, 11]);
+    const so = a => CAU.flatMap(c => { const t = tinh(a, c.k); return [...t.dem, t.hl == null ? '' : Math.round(t.hl * 100)]; }), DAU = ['Hứng thú', 'Chạy mượt'].flatMap(c => [...LEVELS.map(l => c + ': ' + l.n), c + ': % vui hoặc tuyệt vời']), RONG = [18, 14, 19, 30, 20, 14, 20, 31];
+    them('Theo lớp', ['Lớp', 'Số buổi', 'Trả lời', 'Tham gia', ...DAU, 'Số góp ý'], [...gom(ds, e => e.lop)].filter(([, a]) => traLoi(a).length).sort((a, c) => soLop(a[0], c[0])).map(([l, a]) => { const t = traLoi(a); return [l, new Set(t.map(e => e.session_id)).size, t.length, a.length, ...so(t), t.filter(e => e.sv_note).length]; }), [14, 9, 9, 10, ...RONG, 10]);
+    them('Theo buổi', ['Ngày', 'Buổi học', 'Trả lời', 'Tham gia', ...DAU], [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).sort((a, c) => c[1][0].luc - a[1][0].luc).map(([id, a]) => { const t = traLoi(a); return [ngay(a[0].luc), PHIEN[id].title, t.length, a.length, ...so(t)]; }), [12, 44, 9, 10, ...RONG]);
     const an = $('anTen').checked;
-    them('Từng em', ['Ngày', 'Buổi học', ...(an ? [] : ['Học sinh']), 'Lớp', 'Hứng thú', 'Chạy mượt', 'Góp ý'], r.sort((a, c) => c.luc - a.luc).map(e => [ngay(e.luc), PHIEN[e.session_id].title, ...(an ? [] : [e.name]), e.lop, tenMuc(e.sv_fun), tenMuc(e.sv_smooth), e.sv_note || '']), [12, 40, ...(an ? [] : [26]), 12, 12, 12, 60]);
+    them('Từng em', ['Ngày', 'Buổi học', ...(an ? [] : ['Học sinh']), 'Lớp', 'Hứng thú', 'Chạy mượt', 'Góp ý'], ds.sort((a, c) => c.luc - a.luc).map(e => [ngay(e.luc), PHIEN[e.session_id].title, ...(an ? [] : [e.name]), e.lop, ...(e.sv_at ? [tenMuc(e.sv_fun), tenMuc(e.sv_smooth), e.sv_note || ''] : [CHUA, CHUA, ''])]), [12, 40, ...(an ? [] : [26]), 12, 12, 12, 60]);
     X.writeFile(wb, 'Khao sat hoc sinh' + ($('lop').value ? ' - ' + $('lop').value.replace(/[\\/:*?"<>|]+/g, ' ') : '') + '.xlsx');
   } catch (e) { bao('Chưa tạo được Excel: ' + e.message); }
   b.disabled = false;
