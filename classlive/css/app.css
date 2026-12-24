@@ -524,6 +524,11 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .svf button.f1.on { border-color: #8FB2F2; background: #EEF4FF; } .svf button.f2.on { border-color: #F5D35A; background: #FFFBE6; }
 .svf button.f3.on { border-color: #FFB938; background: #FFF4DE; } .svf button.f4.on { border-color: #FF8FC6; background: #FFEEF7; }
 .svq textarea { resize: vertical; min-height: 84px; font-size: 16px; }
+.svly[hidden] { display: none; }
+.svly { background: #FFFBE6; border-color: #F5D35A; }
+.svly label { display: flex; flex-direction: column; gap: 5px; text-align: left; font-weight: 800; }
+.svq.svly textarea { min-height: 62px; font-weight: 500; } .svly textarea.sai { border-color: #E0457B; }
+.svly small { color: #B3261E; font-size: 14px; } .svly small:empty { display: none; }
 .svy #svgo { width: 100%; justify-content: center; font-size: 19px; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (max-width: 600px) { .svf button svg { width: 52px; height: 52px; } .svf button { font-size: 12.5px; padding: 8px 2px 6px; } .svq > b { font-size: 16px; } .svy .svhd h2 { font-size: 20px; } }

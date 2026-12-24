@@ -229,26 +229,45 @@ export async function studentView(app) {
   }
   const SVK = 'classlive:sv:' + me.token, SVP = 'classlive:svpend';
   let svOn = false;
-  // phiếu khảo sát cuối giờ: hiện trước phần tổng kết
+  // câu viết đủ ý: từ 3 từ khác nhau trở lên, không gõ bừa kiểu "a", "aaa aaa", "...."
+  const duY = s => { const tu = String(s).normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; return new Set(tu).size >= 3 && new Set(tu.join('')).size >= 4; };
+  // phiếu khảo sát cuối giờ: hiện trước phần tổng kết. Chọn Thất vọng / Bình thường thì phải nêu lý do và cách cải thiện mới nộp được
   function drawSurvey() {
     if (svOn) return; svOn = true;
     const qp = $('#qp'), ans = { fun: null, smooth: null };
+    const chuaVui = () => ['fun', 'smooth'].filter(k => ans[k] && ans[k] <= 2);
     const row = (q, t) => `<div class="svq" data-q="${q}"><b>${t}</b><div class="svf">${LEVELS.map(l => `<button type="button" data-v="${l.k}" class="f${l.k}">${faceSVG(l.k, 66)}<span>${l.n}</span></button>`).join('')}</div></div>`;
     qp.innerHTML = `<div class="glass res svy">
       <div class="svhd">${pet(me.pet) ? `<img src="${petImg(me.pet)}" alt="">` : ''}<div><h2>Buổi học kết thúc rồi! 🎉</h2><div class="muted">Em cho cô biết cảm nhận của em nhé</div></div></div>
       ${row('fun', '1. Em có hứng thú với buổi học hôm nay không?')}
       ${row('smooth', '2. Chương trình phần mềm chạy có mượt không?')}
-      <div class="svq"><b>3. Em muốn góp ý gì cho cô và chương trình?</b><textarea class="inp" id="svn" maxlength="1000" rows="3" placeholder="Em viết góp ý ở đây (không bắt buộc)"></textarea></div>
+      <div class="svq svly" id="svly" hidden><b id="svlt"></b>
+        <label>Lý do của em<textarea class="inp" id="svr" maxlength="300" rows="2" placeholder="Ví dụ: Máy em bị đứng ở câu 5"></textarea><small role="alert"></small></label>
+        <label>Theo em nên cải thiện thế nào?<textarea class="inp" id="svi" maxlength="300" rows="2" placeholder="Ví dụ: Cho thêm thời gian ở câu khó"></textarea><small role="alert"></small></label></div>
+      <div class="svq"><b>3. Em muốn góp ý gì cho cô và chương trình?</b><textarea class="inp" id="svn" maxlength="350" rows="3" placeholder="Em viết góp ý ở đây (không bắt buộc)"></textarea></div>
       <button class="btn pri lg" id="svgo">Xem kết quả tổng kết ▶</button></div>`;
     $$('.svq[data-q]', qp).forEach(r => $$('button', r).forEach(b => b.onclick = () => {
       ans[r.dataset.q] = +b.dataset.v; r.classList.remove('need');
       $$('button', r).forEach(x => x.classList.toggle('on', x === b));
+      const thap = chuaVui(); $('#svly').hidden = !thap.length;
+      $('#svlt').textContent = 'Em kể rõ hơn cho cô về câu ' + thap.map(k => `${k === 'fun' ? 1 : 2} (${LEVELS.find(l => l.k === ans[k]).n})`).join(' và câu ') + ' nhé';
     }));
+    const loiO = (o, t) => { o.classList.toggle('sai', !!t); o.nextElementSibling.textContent = t; };
+    ['#svr', '#svi'].forEach(i => { $(i).oninput = e => loiO(e.target, ''); });
     $('#svgo').onclick = async () => {
       const miss = ['fun', 'smooth'].filter(k => !ans[k]);
       if (miss.length) { miss.forEach(k => $(`.svq[data-q="${k}"]`).classList.add('need')); return toast('Em chọn một khuôn mặt cho câu ' + miss.map(k => k === 'fun' ? 1 : 2).join(' và ') + ' nhé'); }
+      const them = $('#svn').value.trim(); let note = them;
+      if (chuaVui().length) {
+        const r = $('#svr'), i = $('#svi'), lyDo = r.value.trim(), cach = i.value.trim();
+        loiO(r, duY(lyDo) ? '' : lyDo ? 'Em viết rõ hơn nhé, ít nhất 3 từ' : 'Em viết lý do nhé');
+        loiO(i, !cach ? 'Em viết cách cải thiện nhé' : !duY(cach) ? 'Em viết rõ hơn nhé, ít nhất 3 từ' : cach.toLowerCase() === lyDo.toLowerCase() ? 'Em viết cách cải thiện, đừng chép lại lý do nhé' : '');
+        const sai = [r, i].find(o => o.classList.contains('sai'));
+        if (sai) { sai.focus(); return toast('Em nêu lý do và cách cải thiện rồi mới nộp được nhé'); }
+        note = `Lý do: ${lyDo}\nCách cải thiện: ${cach}` + (them ? `\nGóp ý thêm: ${them}` : '');
+      }
       const b = $('#svgo'); b.disabled = true; b.textContent = '⏳ Đang gửi…';
-      const x = { token: me.token, fun: ans.fun, smooth: ans.smooth, note: $('#svn').value };
+      const x = { token: me.token, fun: ans.fun, smooth: ans.smooth, note };
       try { await Store.survey(x.token, x.fun, x.smooth, x.note); } catch (e) { KV.setItem(SVP, JSON.stringify(x)); }   // mạng yếu: máy tự gửi lại sau
       KV.setItem(SVK, '1'); toast('Cảm ơn em đã góp ý! 💜');
       drawResult();

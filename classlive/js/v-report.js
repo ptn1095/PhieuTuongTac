@@ -71,7 +71,7 @@ export async function reportView(app, sid) {
     <div class="svgrid">${svBlock('fun', '1. Hứng thú với buổi học')}${svBlock('smooth', '2. Chương trình phần mềm chạy mượt')}</div>
     <h3 style="margin:16px 0 8px">💬 Góp ý của học sinh</h3>
     <table class="tb"><tr><th>Học sinh</th><th>Lớp</th><th>Hứng thú</th><th>Chạy mượt</th><th>Góp ý</th></tr>
-    ${SV.map(r => `<tr><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td><td style="white-space:nowrap">${r.sv.fun ? faceSVG(r.sv.fun, 26) + ' ' + lvName(r.sv.fun) : '–'}</td><td style="white-space:nowrap">${r.sv.smooth ? faceSVG(r.sv.smooth, 26) + ' ' + lvName(r.sv.smooth) : '–'}</td><td>${r.sv.note ? esc(r.sv.note) : '<span class="dim">–</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Chưa có học sinh nào trả lời khảo sát</td></tr>'}</table></div>`;
+    ${SV.map(r => `<tr><td>${petTag(r.pet)}<b>${esc(r.name)}</b></td><td>${esc(r.lop)}</td><td style="white-space:nowrap">${r.sv.fun ? faceSVG(r.sv.fun, 26) + ' ' + lvName(r.sv.fun) : '–'}</td><td style="white-space:nowrap">${r.sv.smooth ? faceSVG(r.sv.smooth, 26) + ' ' + lvName(r.sv.smooth) : '–'}</td><td style="white-space:pre-line">${r.sv.note ? esc(r.sv.note) : '<span class="dim">–</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Chưa có học sinh nào trả lời khảo sát</td></tr>'}</table></div>`;
   const show = t => {
     $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#tb').innerHTML = T[t]();
     $$('[data-cert]').forEach(b => b.onclick = async () => {
