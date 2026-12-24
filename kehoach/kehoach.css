@@ -91,6 +91,8 @@
 body{font-family:Nunito,Arial,sans-serif;color:var(--muc);
   background:url(hinh/olympus.svg) center bottom/100% auto no-repeat fixed,linear-gradient(180deg,#BFD8F2 0%,#DCEAF6 35%,#F6EFE0 100%) fixed;
   background-color:#DCEAF6}
+/* Tấm che sau thanh đầu (xem trochoi.css): dùng đúng nền trời của trang này */
+header.dau::before{background:linear-gradient(180deg,#BFD8F2 0%,#DCEAF6 35%,#F6EFE0 100%) fixed}
 h1,h2,h3{font-family:var(--chu-than);font-weight:700;letter-spacing:.01em}
 ::selection{background:var(--vang);color:#fff}
 

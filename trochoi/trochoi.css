@@ -51,6 +51,10 @@ label.nhan{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:
 
 /* ===== Đầu trang ===== */
 header.dau{position:sticky;top:0;z-index:40;padding:14px 14px 6px}
+/* Tấm nền che kín sau thanh đầu: kéo trang lên thì nội dung không lộ ra phía trên và hai bên thanh */
+header.dau::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(#DFD3C6 2.5px,transparent 2.5px) 0 0/32px 32px,radial-gradient(#FFFDFB 2.5px,#F6EFE8 2.5px) 1px 1px/32px 32px;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 8px),transparent);mask-image:linear-gradient(#000 calc(100% - 8px),transparent)}
 .thanh{max-width:1240px;margin:0 auto;background:rgba(255,249,242,.95);backdrop-filter:blur(8px);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;--ledge:#E6D8CC}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .logo .bieu{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--tim),var(--dau));border:2px solid #fff;box-shadow:0 4px 8px rgba(61,49,74,.15)}
