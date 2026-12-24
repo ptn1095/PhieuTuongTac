@@ -25,9 +25,11 @@ header p{margin:2px 0 0;color:var(--mo)}
 .tomtat{margin:0 0 12px;color:var(--mo)}.tomtat b{color:var(--muc);font-weight:900}
 .hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .cau .so{font:800 34px/1 'Baloo 2',sans-serif;margin:10px 0 2px}.cau .so small{font:700 15px Nunito,sans-serif;color:var(--mo)}
-.muc{display:flex;align-items:center;gap:10px;margin-top:10px}.muc>div{flex:1;min-width:0}
+.muc{display:flex;align-items:center;gap:10px;margin:6px -8px 0;padding:5px 8px;width:calc(100% + 16px);border:0;border-radius:16px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.muc:hover:enabled{background:#F6F1FF}.muc:disabled{cursor:default}.muc .gi{flex:1;min-width:0}
+.mui{display:inline-block;width:8px;height:8px;margin:0 3px 3px 10px;border:solid var(--mo);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}[aria-expanded=true] .mui{transform:rotate(225deg);margin-bottom:-2px}
+.tenhs{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px 50px;padding:0;max-height:260px;overflow:auto}.tenhs li{background:#F6F1FF;border-radius:11px;padding:4px 10px;font-weight:700}.tenhs small{color:var(--mo);font-size:12.5px}
 .muc .dg{display:flex;justify-content:space-between}
-.thanh{height:10px;border-radius:9px;background:#EEEAF8;overflow:hidden;margin-top:3px}.thanh i{display:block;height:100%;border-radius:0 4px 4px 0}
+.thanh{display:block;height:10px;border-radius:9px;background:#EEEAF8;overflow:hidden;margin-top:3px}.thanh i{display:block;height:100%;border-radius:0 4px 4px 0}
 .f1{background:#8FB2F2}.f3{background:#FFB938}.f4{background:#FF8FC6}
 .muc.chua{color:var(--mo)}.o0{width:40px;height:40px;flex:none;border-radius:50%;background:#EEEAF8;display:grid;place-items:center;font-weight:900}
 .chuthich{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 4px;color:var(--mo);font-size:14px}
@@ -50,4 +52,4 @@ td a,.lk{color:var(--tim-d);font-weight:800}
 .rong{text-align:center;padding:34px 20px}.rong p{margin:4px 0;color:var(--mo)}
 .them{margin-top:10px}
 #bao{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#33264D;color:#fff;border-radius:16px;padding:12px 20px;font-weight:800;max-width:calc(100vw - 32px);z-index:50}
-@media (max-width:640px){h1{font-size:27px}.cuon table{min-width:680px}.the{padding:15px 14px}.loc .o{flex:1 1 140px}.loc #xl{margin-left:0}.gy{flex-direction:column;gap:5px}}
+@media (max-width:640px){h1{font-size:27px}.cuon table{min-width:680px}.the{padding:15px 14px}.loc .o{flex:1 1 140px}.loc #xl{margin-left:0}.gy{flex-direction:column;gap:5px}.tenhs{margin-left:0}}

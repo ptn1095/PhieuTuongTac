@@ -68,12 +68,26 @@ const dauTuan = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(
 const tenEm = e => $('anTen').checked ? 'Một bạn' : e.name;
 
 // ---------- vẽ ----------
-function veCau(ds, c, i, chua) {
-  const t = tinh(ds, c.k);
+// tên các em chọn từng mức: chọn lớp thì mở sẵn cả 3 mức, xem tất cả các lớp thì bấm vào khuôn mặt mới mở
+let MO = new Set();
+const moSan = () => { MO = new Set($('lop').value ? CAU.flatMap(c => LEVELS.map(l => c.k + l.k)) : []); };
+// một em chọn ở nhiều buổi thì đếm là nhiều lượt, để số không lệch với danh sách tên
+const donVi = ds => gom(ds, e => e.lop + '|' + e.name.toLowerCase()).size < ds.length ? 'lượt' : 'em';
+const tenCuoi = t => t.trim().split(/\s+/).pop();
+function veTen(ds) {
+  const m = [...gom(ds, e => e.lop + '|' + e.name.toLowerCase()).values()].sort((a, b) => soLop(a[0].lop, b[0].lop) || tenCuoi(a[0].name).localeCompare(tenCuoi(b[0].name), 'vi') || a[0].name.localeCompare(b[0].name, 'vi'));
+  return m.map(a => `<li>${esc(a[0].name)}${$('lop').value ? '' : ` <small>${esc(a[0].lop)}</small>`}${a.length > 1 ? ` <small>${a.length} buổi</small>` : ''}</li>`).join('');
+}
+function veMuc(khoa, hinh, chu, so, ds, thanh) {
+  const xem = ds.length && !$('anTen').checked, mo = xem && MO.has(khoa);
+  return `<button type="button" class="muc${thanh ? '' : ' chua'}" data-muc="${khoa}" aria-expanded="${!!mo}"${xem ? '' : ' disabled'}>${hinh}<span class="gi"><span class="dg"><span>${chu}</span><span>${so}${xem ? '<i class="mui" aria-hidden="true"></i>' : ''}</span></span>${thanh}</span></button>${mo ? `<ul class="tenhs">${veTen(ds)}</ul>` : ''}`;
+}
+function veCau(ds, c, i) {
+  const r = traLoi(ds), t = tinh(r, c.k), chua = ds.filter(e => !e.sv_at);
   return `<section class="the cau"><h2>${i + 1}. ${c.n}</h2>
     <div class="so">${pt(t.hl)}<small> vui hoặc tuyệt vời</small></div>
-    ${LEVELS.map((l, j) => `<div class="muc">${faceSVG(l.k, 40)}<div><div class="dg"><span>${l.n}</span><span><b>${t.dem[j]}</b> em (${pt(t.n ? t.dem[j] / t.n : 0)})</span></div><div class="thanh"><i class="f${l.k}" style="width:${t.n ? 100 * t.dem[j] / t.n : 0}%"></i></div></div></div>`).join('')}
-    <div class="muc chua"><span class="o0" aria-hidden="true">?</span><div class="dg"><span>${CHUA}, không tính vào tỉ lệ</span><b>${chua} em</b></div></div></section>`;
+    ${LEVELS.map((l, j) => { const a = r.filter(e => e[c.k] === l.k); return veMuc(c.k + l.k, faceSVG(l.k, 40), l.n, `<b>${a.length}</b> ${donVi(a)} (${pt(t.n ? a.length / t.n : 0)})`, a, `<span class="thanh"><i class="f${l.k}" style="width:${t.n ? 100 * t.dem[j] / t.n : 0}%"></i></span>`); }).join('')}
+    ${veMuc(c.k + 'chua', '<span class="o0" aria-hidden="true">?</span>', CHUA + ', không tính vào tỉ lệ', `<b>${chua.length}</b> ${donVi(chua)}`, chua, '')}</section>`;
 }
 const cot = ds => CAU.map(c => { const t = tinh(ds, c.k); return `<td class="s"><b>${pt(t.hl)}</b></td>`; }).join('');
 const DAU_COT = '<th class="s">Hứng thú</th><th class="s">Chạy mượt</th>';
@@ -135,8 +149,8 @@ function ve() {
     $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>`; return;
   }
   // tỉ lệ trả lời chỉ tính trên các buổi có khảo sát trong phần đang lọc
-  $('nd').innerHTML = `<p class="tomtat"><b>${r.length}/${ds.length}</b> em đã trả lời (${pt(r.length / ds.length)}), từ <b>${new Set(r.map(e => e.session_id)).size}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.</p>
-    <div class="hai">${CAU.map((c, i) => veCau(r, c, i, ds.length - r.length)).join('')}</div>${veTuan(r)}${veLop(ds)}
+  $('nd').innerHTML = `<p class="tomtat"><b>${r.length}/${ds.length}</b> ${donVi(ds)} đã trả lời (${pt(r.length / ds.length)}), từ <b>${new Set(r.map(e => e.session_id)).size}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.</p>
+    <div class="hai">${CAU.map((c, i) => veCau(ds, c, i)).join('')}</div>${veTuan(r)}${veLop(ds)}
     <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em thất vọng</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}`;
   veGopY(); veBieuDo();
 }
@@ -159,12 +173,19 @@ async function excel() {
 
 // ---------- nút bấm ----------
 $('tg').onchange = () => { $('tuChon').hidden = $('tg').value !== 'tu'; ve(); };
-['tu', 'den', 'lop', 'anTen'].forEach(i => { $(i).onchange = ve; });
+['tu', 'den', 'anTen'].forEach(i => { $(i).onchange = ve; });
+$('lop').onchange = () => { moSan(); ve(); };
 $('xl').onclick = excel;
 $('nd').onclick = e => {
   if (e.target.closest('[data-lai]')) return tai();
   if (e.target.closest('[data-them]')) { SO_GY += 30; return veGopY(); }
-  const l = e.target.closest('[data-lop]'); if (l) { $('lop').value = l.dataset.lop; ve(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  const mu = e.target.closest('[data-muc]');
+  if (mu) {   // mở / đóng danh sách tên của một mức
+    const k = mu.dataset.muc; MO.has(k) ? MO.delete(k) : MO.add(k);
+    const ds = dangLoc(); document.querySelectorAll('.cau').forEach((o, i) => { o.outerHTML = veCau(ds, CAU[i], i); });
+    return document.querySelector(`[data-muc="${k}"]`).focus({ preventScroll: true });
+  }
+  const l = e.target.closest('[data-lop]'); if (l) { $('lop').value = l.dataset.lop; moSan(); ve(); scrollTo({ top: 0, behavior: 'smooth' }); }
 };
 $('nd').addEventListener('input', e => { if (e.target.id === 'tim') TIM = e.target.value; else if (e.target.id === 'chuaVui') CHUA_VUI = e.target.checked; else return; SO_GY = 10; veGopY(); });
 $('fDN').onsubmit = async e => {
