@@ -117,7 +117,7 @@ def body(top):
     for o in set(bpy.data.objects)-before: o.matrix_world=K@o.matrix_world
     return g,lg
 if which=='huongduong':
-    body(0); cz=.82
+    cz=.82
     P1=mat('p1','FFA200',.80,.02,1.45,col2='FFD81A',emit=.12); P2=mat('p2','FF8200',.80,.02,1.45,col2='FFBE0A',emit=.08)
     for lay,(N,m,L,W,r0,y,tilt) in enumerate([(15,P2,.72,.235,.60,.16,4),(15,P1,.60,.215,.58,-.02,14)]):
         for i in range(N):
@@ -130,10 +130,10 @@ if which=='huongduong':
     for ring,(r,n,s) in enumerate([(.665,44,.040),(.60,38,.030)]):
         for i in range(n):
             a=2*math.pi*(i+.5*ring)/n; y=-.02-.34*math.sqrt(max(0,1-(r/.70)**2)); ball((r*math.sin(a),y-.01,cz+r*math.cos(a)),(s,s,s),seed)
-    C.view_layer.update(); face(d,cz+.05,1.02,.30); zc,sc=.55,3.6
+    C.view_layer.update(); face(d,cz+.05,1.02,.30); zc,sc=.82,2.8
 else:
-    body(0); cz=.80
-    cols=[('FB3A86','FF92BE'),('FA2F7E','FF8AB8'),('F01F70','FF6FA6'),('E01060','FF5A98')]
+    cz=.80
+    cols=[('F0206E','FF8DBB'),('E8125F','FF79AC'),('D80850','FF5F98'),('E01060','FF5A98')]
     M=[mat('r%d'%i,a,.80,.02,1.5,col2=b,emit=.09) for i,(a,b) in enumerate(cols)]
     def petal(ang,span,R,z0,H,flare,m,spiral=.05,drop=.22,th=.06):
         n,k=16,18; vs,fs,g=[],[],[]
@@ -149,19 +149,27 @@ else:
             for j in range(k):
                 a=i*(k+1)+j; fs.append((a,a+1,a+k+2,a+k+1))
         return obj('petal',vs,fs,m,g,sub=1,solid=th)
-    z0=cz-.80; R=.86; D=math.radians
-    for i in range(3): petal(D(180+(i-1)*75),D(48),R*1.10,z0+.02,1.50,.16,M[0])         # cánh ngoài phía sau
-    for q in (-1,1): petal(D(q*80),D(58),R*1.10,z0,1.30,.13,M[0],spiral=.03*q,drop=.3)
-    f=petal(0,D(80),R*1.16,z0-.04,1.36,.07,M[1],spiral=0,drop=.30,th=.10)
-    for i in range(4): petal(D(45+i*90),D(62),R*.90,z0+.15,1.48,.10,M[1])
-    for i in range(3): petal(D(20+i*120),D(80),R*.66,z0+.25,1.52,.08,M[2])
-    for i in range(2): petal(D(100+i*180),D(105),R*.42,z0+.3,1.56,.05,M[3])
-    petal(D(-40),D(170),R*.21,z0+.3,1.62,.03,M[2],spiral=.05)
-    ball((0,.05,cz-.1),(.62,.60,.62),M[3],name='core')
-    sg=mat('sepal','2FA512',.5,.05,1.4,col2='8FE03A',emit=.10)
-    for i in range(6):
-        o=leaf(sg,.52,.17,.3,.06); o.matrix_world=Matrix.Translation((0,0,z0+.02))@Matrix.Rotation(D(30+i*60),4,'Z')@Matrix.Translation((0,-.10,0))@Matrix.Rotation(D(72),4,'X')
-    C.view_layer.update(); face(f,cz-.10,1.08,.33); zc,sc=.50,3.5
+    D=math.radians
+    def canh(ang,r1,W,y0,m,tw=.16,cup=.24,th=.07,n=14,k=40):   # cánh tròn bản rộng, mép cong ra sau, xếp gối lên nhau
+        c=r1*.52; b=r1-c; vs,fs,g=[(0,0,0)],[],[0]; vs=[]; g=[]
+        def add(q,t):
+            x=q*math.sin(t); z=q*math.cos(t); lip=max(0,(q-.74)/.26)
+            top=1-.07*math.exp(-(t/.28)**2) if abs(t)<1.2 else 1          # khía nhẹ giữa mép cánh
+            z2=z*top if z>0 else z*1.25
+            vs.append((x*W,y0-cup*q*q+.30*lip*lip+tw*x,c+z2*b)); g.append(min(1,max(0,.05+.9*max(0,(z+.6)/1.6)*q)))
+        add(0,0)
+        for a in range(1,n+1):
+            for h in range(k): add(a/n,((h/k*2-1)*math.pi))
+        for h in range(k): fs.append((0,1+h,1+(h+1)%k))
+        for a in range(n-1):
+            for h in range(k): p=1+a*k+h;q=1+a*k+(h+1)%k; fs.append((p,p+k,q+k,q))
+        o=obj('canh',vs,fs,m,g,sub=1,solid=th)
+        o.matrix_world=Matrix.Translation((0,0,cz))@Matrix.Rotation(ang,4,'Y'); return o
+    for i in range(5): canh(D(36+72*i),1.36,.80,.34,M[0])
+    for i in range(5): canh(D(72*i),1.17,.68,.14,M[1])
+    for i in range(5): canh(D(36+72*i),.97,.56,-.06,M[2])
+    f=ball((0,-.10,cz),(.66,.40,.64),mat('nhuy','FF6FA8',.72,.02,1.5,emit=.12),name='nhuy')
+    C.view_layer.update(); face(f,cz+.05,.98,.30); zc,sc=.82,2.8
 # ---------------- ánh sáng, máy quay ----------------
 def area(loc,tgt,size,e,col='FFFFFF',sy=None):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=size; l.color=lin(col)[:3]
@@ -174,7 +182,7 @@ mr.inputs['From Min'].default_value=-1; nt.links.new(tc.outputs['Generated'],sp.
 rp.color_ramp.elements[0].color=(.7,.7,.74,1); rp.color_ramp.elements[1].color=(1,1,1,1); e=rp.color_ramp.elements.new(.47); e.color=(.10,.10,.13,1); e=rp.color_ramp.elements.new(.56); e.color=(.95,.95,1,1)
 bg.inputs[1].default_value=1.0
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); C.collection.objects.link(co); S.camera=co
-el=math.radians(5 if which=='huongduong' else 17); dist=12; tgt=Vector((0,0,zc)); co.location=tgt+Vector((0,-dist*math.cos(el),dist*math.sin(el))); co.rotation_euler=(tgt-co.location).to_track_quat('-Z','Y').to_euler()
+el=math.radians(5); dist=12; tgt=Vector((0,0,zc)); co.location=tgt+Vector((0,-dist*math.cos(el),dist*math.sin(el))); co.rotation_euler=(tgt-co.location).to_track_quat('-Z','Y').to_euler()
 cam.lens=85; cam.sensor_width=36; cam.lens=36*dist/sc
 S.render.engine='CYCLES'; S.cycles.samples=spp; S.cycles.use_denoising=True; S.cycles.max_bounces=14; S.cycles.transmission_bounces=12; S.cycles.caustics_refractive=True; S.cycles.sample_clamp_indirect=4
 S.render.film_transparent=True; S.render.resolution_x=S.render.resolution_y=res; S.render.image_settings.color_mode='RGBA'; S.view_settings.view_transform='Standard'
