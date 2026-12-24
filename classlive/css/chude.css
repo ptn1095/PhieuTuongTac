@@ -6,7 +6,8 @@
 .cd:hover { border-color: #FFC1DE; } .cd.on { border-color: #FF7AB6; background: linear-gradient(160deg, #FFF3F9, #F3F0FF); box-shadow: 0 0 0 4px rgba(255,122,182,.18); }
 
 .race.cochude { padding: 0; } .race.cochude .rhead, .race.cochude .rbody { display: none; }
-.race.cochude .rfeed { right: auto; left: 14px; bottom: 14px; }
+.race.cochude .rfeed { right: auto; left: 14px; bottom: 14px; z-index: 250; }
+.race.cochude:has(.td-duaxe) .rfeed { bottom: auto; top: 58px; }   /* đua xe: báo ở góc trên, không che xe chờ xuất phát */
 .tdua { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px; }
 .tdua.hai { grid-template-columns: minmax(0, 1fr) 390px; }
 .tdua.hep { grid-template-columns: 1fr; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
@@ -50,18 +51,13 @@
 .tten span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,.94); box-shadow: 0 3px 8px rgba(40,40,100,.28); font-size: var(--fs, 13px); line-height: 1.4; font-weight: 800; }
 
 /* ---------- Đua xe tốc độ ---------- */
-.dx { position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(#6BBDFF, #CFEBFF 22%); }
-.dxtroi { height: 54px; flex: none; }
-.dxkd { height: clamp(40px, 9%, 80px); flex: none; background-size: auto 100%; background-repeat: repeat-x; }
-.dxduong { position: relative; flex: 1; min-height: 0; background: linear-gradient(#5B5F83, #4A4D70); border: solid; border-width: 10px 0; border-image: repeating-linear-gradient(90deg, #fff 0 26px, #FF4F6E 26px 52px) 10; }
-.dxlan i { position: absolute; left: 0; right: 0; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.5) 0 26px, transparent 26px 52px); }
-.dxbd { position: absolute; top: 0; bottom: 0; width: 6px; background: #fff; }
-.dxcong { position: absolute; top: 0; bottom: 0; width: 0; border-left: 4px dotted rgba(255,214,90,.75); margin-left: -2px; }
-.dxcong span, .dxdich span { position: absolute; left: 0; bottom: calc(100% + 12px); transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 10px; font-size: 14px; font-weight: 800; background: linear-gradient(#FFE58A, #FFB931); color: #5A3500; box-shadow: 0 4px 0 #C67A10, 0 8px 14px rgba(40,40,90,.3); }
-.dxdich { position: absolute; top: 0; bottom: 0; width: 28px; background: conic-gradient(#fff 25%, #22203A 0 50%, #fff 0 75%, #22203A 0) 0 0 / 14px 14px; }
-.dxdich span { left: 14px; background: linear-gradient(#FF86A6, #F03E6C); color: #fff; box-shadow: 0 4px 0 #A81F45, 0 8px 14px rgba(40,40,90,.3); }
-.dxdich.phat span { animation: phat .5s ease-in-out infinite alternate; } @keyframes phat { from { rotate: -4deg; } to { rotate: 4deg; } }
-.dxco { height: 4%; flex: none; background: linear-gradient(#8ADB5E, #4FB548); }
+.dx { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: #8FA0F0; }
+.dxtren, .dxduoi { position: relative; flex: none; background-repeat: no-repeat; overflow: hidden; }
+.dxduong { position: relative; flex: 1; min-height: 0; background-size: 100% 100%; }
+.dxvach { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dxb, .dxcg { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 800; line-height: 1; color: #5A3312; }
+.dxcg { color: #fff; font-weight: 900; letter-spacing: .04em; text-shadow: 0 0 3px #A35A00, 0 2px 0 #B86A00, 0 0 8px #A35A00; }
+.dxtren.phat .dxcg { animation: phat .5s ease-in-out infinite alternate; } @keyframes phat { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.22); text-shadow: 0 0 3px #A35A00, 0 0 16px #FFF3B0, 0 0 24px #FFE27A; } }
 .xe { position: absolute; left: 0; top: 0; transition: transform 1.5s cubic-bezier(.45,.05,.25,1); }
 .xe > svg { display: block; width: 100%; position: relative; z-index: 2; }
 .xe .lai { position: absolute; left: 47%; bottom: 40%; transform: translateX(-50%); z-index: 1; }

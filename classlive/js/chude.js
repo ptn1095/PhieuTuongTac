@@ -184,31 +184,54 @@ function don(M, seen) { for (const [id, x] of M) if (!seen.has(id)) { x.el.remov
    ===================================================================== */
 const MAU = [['#FF6B8B', '#D92B5A'], ['#4FB4FF', '#1F6FE0'], ['#FFCB3D', '#F08A1C'], ['#4FDC9B', '#149B72'], ['#B98BFF', '#7643E0'], ['#FF9A5C', '#E0522A'], ['#5CE0E6', '#1793B8'], ['#FF8AD0', '#D43A9A']];
 const xeSVG = i => { const [a, b] = MAU[i % MAU.length], g = 'xe' + (i % MAU.length);
-  return `<svg viewBox="0 0 120 58"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
-  <ellipse cx="60" cy="54" rx="54" ry="4" fill="#1B1838" opacity=".35"/><path d="M3 12h20v6H3zM10 18h6v10h-6z" fill="${b}"/>
-  <path d="M4 40Q3 26 18 25L34 24Q40 34 58 34 74 34 78 24 104 26 115 36 119 41 115 45H8Q4 45 4 40z" fill="url(#${g})"/><path d="M12 30Q20 28 30 28.500M84 28.500Q98 30 107 36" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
-  <path d="M76 24 88 14" stroke="#CFE8FF" stroke-width="4" stroke-linecap="round"/><path d="M109 38h7v4h-8z" fill="#FFF3B0"/>
-  ${[27, 93].map(x => `<g class="banh" style="transform-origin:${x}px 45px"><circle cx="${x}" cy="45" r="10.500" fill="#26233F"/><circle cx="${x}" cy="45" r="5.500" fill="#E9ECFA"/><path d="M${x - 5} 45h10M${x} 40v10" stroke="#8E94BD" stroke-width="2"/></g>`).join('')}</svg>`; };
-function khanDai() {   // khán đài đầy khán giả
-  const mau = ['#FF7EA5', '#FFD23F', '#5CC8FF', '#8CE99A', '#C79BFF', '#FF9A5C', '#fff'], n = [];
-  for (let d = 0; d < 3; d++) for (let i = 0; i < 50; i++) { const x = i * 16 + (d % 2) * 8 + 8, y = 20 + d * 15; n.push(`<g class="kg" style="animation-delay:-${((i * 7 + d * 5) % 12) / 10}s"><path d="M${x - 6} ${y + 14}q0-9 6-9t6 9z" fill="${mau[(i * 5 + d * 3) % 7]}"/><circle cx="${x}" cy="${y}" r="4.600" fill="${['#FFD9B8', '#F2BE94', '#FFE3C9'][(i + d) % 3]}"/></g>`); }
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="80" viewBox="0 0 800 80"><rect width="800" height="80" fill="#8C95D6"/><path d="M0 34h800v15H0z" fill="#7D86CB"/><path d="M0 49h800v31H0z" fill="#6F78C0"/>${n.join('')}<rect y="66" width="800" height="14" fill="#fff"/>${Array.from({ length: 20 }, (_, i) => `<rect x="${i * 40}" y="66" width="20" height="14" fill="#FF5C7A"/>`).join('')}</svg>`)}`;
-}
+  return `<svg viewBox="0 0 120 58"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".92"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${g}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <ellipse cx="60" cy="54.500" rx="55" ry="3.500" fill="#3B3A8C" opacity=".35"/><path d="M3 11q0-2 2-2h18q2 0 2 2v4q0 2-2 2h-7l1 11h-7l-1-11H5q-2 0-2-2z" fill="url(#${g})" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+  <path d="M4 40Q3 26 18 25L34 24Q40 34 58 34 74 34 78 24 104 26 115 36 119 41 115 45H8Q4 45 4 40z" fill="url(#${g})" stroke="#fff" stroke-opacity=".85" stroke-width="1.600"/>
+  <path d="M8 36Q8 28 19 27.500L32 27Q38 36 58 36.500 76 36 80 27 100 28 111 36 90 32 76 37 56 43 34 36 18 31 8 36z" fill="url(#${g}s)"/><ellipse cx="17" cy="30.500" rx="5" ry="1.800" fill="#fff" opacity=".9"/><ellipse cx="95" cy="30" rx="6" ry="1.600" fill="#fff" opacity=".9" transform="rotate(12 95 30)"/>
+  <path d="M76 24 88 13" stroke="#E6F5FF" stroke-width="4.500" stroke-linecap="round"/><circle cx="113" cy="39.500" r="3" fill="#FFF3B0" stroke="#fff"/>
+  ${[27, 93].map(x => `<g class="banh" style="transform-origin:${x}px 45px"><circle cx="${x}" cy="45" r="10.500" fill="#34315E"/><circle cx="${x}" cy="45" r="8.500" fill="none" stroke="#8C88C9" stroke-width="1"/><circle cx="${x}" cy="45" r="5.500" fill="#FFE58A" stroke="#F0B429"/><path d="M${x - 4} 45h8M${x} 41v8" stroke="#D9921A" stroke-width="1.500"/></g>`).join('')}</svg>`; };
+
+// Cảnh nền là ảnh thuỷ tinh 3D của cô (1672 × 941) cắt ba phần: khán đài ở trên, thảm cỏ ở dưới giữ nguyên tỉ lệ;
+// mặt đường (duaxe-duong.webp, đã bỏ các vạch) kéo cao ra cho đủ làn, các vạch vẽ lại lên trên.
+const XW = 1672, XH = 941, XTREN = 520, XDUOI = 779;
+const XBIEN = [247, 590, 793, 997, 1200], CONG = [1458, 334];   // tâm các biển gỗ (Xuất phát, Trạm 1–4) và chữ trên cổng vàng
+const XDICH = [1443, 1480];   // vạch đích ở mép trên / mép dưới mặt đường (vạch nghiêng theo phối cảnh)
 
 function duaXe(host, T) {
-  const el = h(`<div class="dx"><div class="dxtroi"></div><div class="dxkd" style="background-image:url('${khanDai()}')"></div>
-    <div class="dxduong"><div class="dxlan"></div><div class="dxbd"></div>${[1, 2, 3, 4].map(k => `<div class="dxcong" data-k="${k}"><span>${T.tram[k]}</span></div>`).join('')}<div class="dxdich"><span>🏁 ĐÍCH</span></div></div><div class="dxco"></div></div>`);
+  const el = h(`<div class="dx"><div class="dxtren"></div><div class="dxduong"><svg class="dxvach" aria-hidden="true"></svg></div><div class="dxduoi"></div></div>`);
   host.append(el);
-  const duong = el.querySelector('.dxduong'), lan = el.querySelector('.dxlan'), bd = el.querySelector('.dxbd'), dich = el.querySelector('.dxdich');
-  const M = new Map(); let nl = 0;
+  const tren = el.querySelector('.dxtren'), duoi = el.querySelector('.dxduoi'), duong = el.querySelector('.dxduong'), vach = el.querySelector('.dxvach');
+  [tren, duoi].forEach(e => e.style.backgroundImage = `url("${BASE}duaxe-nen.webp")`); duong.style.backgroundImage = `url("${BASE}duaxe-duong.webp")`;
+  tren.innerHTML = XBIEN.map((x, i) => `<span class="dxb">${i ? T.tram[i] : 'Xuất phát'}</span>`).join('') + '<span class="dxcg">ĐÍCH</span>';
+  const M = new Map(); let nl = '';
   function draw(list, total) {
-    const W = duong.clientWidth, H = duong.clientHeight; if (!W || !H) return;
-    const n = Math.max(1, list.length), L = Math.max(4, Math.min(n, Math.floor(H / 48))), lh = H / L;
-    const cw = Math.round(Math.min(lh * 1.95, 150, W * .12)), cot = Math.ceil(n / L);
-    if (nl !== L) { lan.innerHTML = Array.from({ length: L - 1 }, (_, i) => `<i style="top:${(i + 1) / L * 100}%"></i>`).join(''); nl = L; }
-    const x0 = Math.round(Math.min(W * .26, cw * 1.08 * cot + 12)), x1 = W - Math.round(cw * 1.5) - 8, tai = p => x0 + (x1 - x0) * p;
-    bd.style.left = x0 + 'px'; dich.style.left = x1 + 'px'; dich.classList.toggle('phat', list.some(r => total && r.nc >= total));
-    el.querySelectorAll('.dxcong').forEach(c => c.style.left = tai(c.dataset.k / 5) + 'px');
+    const W = el.clientWidth, HH = el.clientHeight; if (!W || !HH) return;
+    const n = Math.max(1, list.length), dong = n > 14, z = W / XW;
+    // chia chiều cao: lớp ít em thì hiện nhiều bầu trời, lớp đông thì dành chỗ cho mặt đường
+    const ht = Math.round(dong ? Math.min(335 * z, HH * .4) : Math.min(XTREN * z, HH * .46)), hd = Math.round(75 * z), H = HH - ht - hd;
+    tren.style.height = ht + 'px'; duoi.style.height = hd + 'px';
+    [tren, duoi].forEach(e => e.style.backgroundSize = `${W}px ${XH * z}px`);
+    tren.style.backgroundPosition = `0 ${ht - XTREN * z}px`; duoi.style.backgroundPosition = `0 ${-XDUOI * z}px`;
+    tren.querySelectorAll('.dxb').forEach((e, i) => { e.style.left = XBIEN[i] * z + 'px'; e.style.top = ht - (XTREN - 427) * z + 'px'; e.style.fontSize = Math.max(9, 23 * z) + 'px'; });
+    const cg = tren.querySelector('.dxcg'); cg.style.left = CONG[0] * z + 'px'; cg.style.top = ht - (XTREN - CONG[1]) * z + 'px'; cg.style.fontSize = Math.max(10, 34 * z) + 'px';
+    const L = Math.max(4, Math.min(n, Math.floor(H / Math.max(n > 18 ? 40 : 48, H / 10)))), lh = H / L;
+    const cw = Math.round(Math.min(lh * (lh < 48 ? 1.95 : 2.4), 170, W * .12)), cot = Math.ceil(n / L);
+    // vạch xuất phát lùi vào cho lớp đông có chỗ xếp hàng; các vạch trạm thẳng với biển gỗ
+    const xp0 = dong ? [430, 345] : [347, 258], moc = [xp0[0], ...XBIEN.slice(1), XDICH[0]];
+    const nghieng = (x, f) => { const t = (x - xp0[0]) / (XDICH[0] - xp0[0]), d = xp0[1] + (XDICH[1] - xp0[1]) * t; return (x + (d - x) * f) * z; };
+    const tai = (p, f) => { const t = Math.min(4.99999, Math.max(0, p * 5)), i = Math.floor(t); return nghieng(moc[i] + (moc[i + 1] - moc[i]) * (t - i), f); };
+    const fl = k => (k + .82) / L;   // chiều sâu của bánh xe trong làn k
+    const kv = [W, H, L, dong].join();
+    if (nl !== kv) {
+      nl = kv; vach.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const r = 42 * z, ro = Math.max(6, Math.round(H / (r * .8))), o = [];
+      const xd = f => tai(1, f);
+      for (let i = 0; i < ro; i++) for (let j = 0; j < 2; j++) { const a = i / ro, b = (i + 1) / ro, q = (j - 1) * r; o.push(`<path d="M${xd(a) + q} ${a * H}h${r}L${xd(b) + q + r} ${b * H}h${-r}z" fill="${(i + j) % 2 ? '#fff' : '#2E2C52'}"/>`); }
+      vach.innerHTML = Array.from({ length: L - 1 }, (_, i) => `<path d="M0 ${(i + 1) * lh}H${W}" stroke="#fff" stroke-opacity=".6" stroke-width="${Math.max(2, 4 * z)}" stroke-dasharray="${34 * z} ${30 * z}" stroke-linecap="round"/>`).join('')
+        + [1, 2, 3, 4].map(k => `<path d="M${tai(k / 5, 0)} 0L${tai(k / 5, 1)} ${H}" stroke="#FFE27A" stroke-width="${Math.max(3, 6 * z)}" stroke-dasharray="1 ${16 * z}" stroke-linecap="round"/>`).join('')
+        + `<path d="M${tai(0, 0) - 16 * z} 0h${30 * z}L${tai(0, 1) + 17 * z} ${H}h${-34 * z}z" fill="#fff" opacity=".95"/>` + o.join('');
+    }
+    tren.classList.toggle('phat', list.some(r => total && r.nc >= total));
     // mỗi em cố giữ làn cũ; làn đã có xe ngay chỗ đó thì sang làn trống gần nhất, hết làn thì xếp nối đuôi
     const lanes = Array.from({ length: L }, () => []), seen = new Set(), kc = cw * 1.03;
     const dat = (r, x, k) => { lanes[k].push(x); return { x, k }; };
@@ -217,18 +240,18 @@ function duaXe(host, T) {
     list.forEach((r, i) => {
       seen.add(r.p.id);
       let m = M.get(r.p.id);
-      if (!m) { m = { el: h(`<div class="xe"><div class="khoi"><i></i><i></i><i></i></div><div class="lai"></div>${xeSVG(M.size)}</div>`), ten: h('<div class="xt"><span class="xten"></span></div>'), lan: M.size % L }; duong.append(m.el, m.ten); M.set(r.p.id, m); }
+      if (!m) { m = { el: h(`<div class="xe"><div class="khoi"><i></i><i></i><i></i></div><div class="lai"></div>${xeSVG(M.size)}</div>`), ten: h('<div class="xt"><span class="xten"></span></div>'), lan: M.size % L }; el.append(m.el, m.ten); M.set(r.p.id, m); }
       const p = pc(r, total); let q;
       if (p <= 0) {   // lưới xuất phát sau vạch
-        const c = Math.floor(xp / L), b = cot > 1 ? Math.min(kc, (x0 - cw - 6) / (cot - 1)) : 0;
-        q = { x: x0 - 6 - c * b, k: xp % L }; xp++;
+        const c = Math.floor(xp / L), k = xp % L, x0 = tai(0, fl(k)) - 20 * z, b = cot > 1 ? Math.min(kc, (x0 - cw - 4) / (cot - 1)) : 0;
+        q = { x: x0 - c * b, k }; xp++;
       } else {
-        const x = p >= 1 ? x1 + cw + 8 : tai(p), uu = Array.from({ length: L }, (_, k) => k).sort((a, b) => Math.abs(a - m.lan % L) - Math.abs(b - m.lan % L) || a - b);
-        let k = uu.find(k => lanes[k].every(v => Math.abs(v - x) >= kc));
-        if (k != null) q = dat(r, x, k);
+        const vt = k => p >= 1 ? Math.min(W - 6, tai(1, fl(k)) + 46 * z + cw) : tai(p, fl(k)), uu = Array.from({ length: L }, (_, k) => k).sort((a, b) => Math.abs(a - m.lan % L) - Math.abs(b - m.lan % L) || a - b);
+        let k = uu.find(k => lanes[k].every(v => Math.abs(v - vt(k)) >= kc));
+        if (k != null) q = dat(r, vt(k), k);
         else {
           let best = null;
-          for (const k of uu) { let y = x; for (const v of lanes[k].slice().sort((a, b) => b - a)) if (Math.abs(v - y) < kc) y = v - (p >= 1 ? cw * .3 : kc); if (!best || y > best.x + 1) best = { x: y, k }; }
+          for (const k of uu) { let y = vt(k); for (const v of lanes[k].slice().sort((a, b) => b - a)) if (Math.abs(v - y) < kc) y = v - (p >= 1 ? cw * .3 : kc); if (!best || y - vt(k) > best.l + 1) best = { x: y, l: y - vt(k), k }; }
           q = dat(r, Math.max(cw + 2, best.x), best.k);
         }
         m.lan = q.k;
@@ -238,7 +261,7 @@ function duaXe(host, T) {
       if (m.nc != null && r.nc > m.nc) nhay(m, 'phong', 1700);
       m.nc = r.nc;
       m.el.style.width = m.ten.style.width = cw + 'px'; m.ten.style.height = cw * .483 + 'px'; m.ten.style.fontSize = Math.max(12, Math.round(cw * .125)) + 'px'; m.el.style.zIndex = 10 + q.k * 2;
-      m.el.style.transform = m.ten.style.transform = `translate(${q.x - cw}px, ${(q.k + 1) * lh - cw * .483 - Math.max(2, lh * .06)}px)`;
+      m.el.style.transform = m.ten.style.transform = `translate(${q.x - cw}px, ${ht + (q.k + 1) * lh - cw * .483 - Math.max(2, lh * .06)}px)`;
       m.ten.firstChild.textContent = dem[mot(r)] > 1 ? shortName(r.p.name) : mot(r); m.el.title = r.p.name;
       m.el.classList.toggle('off', !r.on); m.ten.classList.toggle('nhat', i === 0 && r.nc > 0);
     });
