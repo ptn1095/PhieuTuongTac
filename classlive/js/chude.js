@@ -8,7 +8,11 @@ import { evoHTML, evoSound } from './evo.js';
 export const CHUDE = [
   { id: '', n: 'Đường đua tiến hoá', d: 'Mặc định: mỗi em một thanh chạy' },
   { id: 'leonui', n: 'Leo lên đỉnh núi', d: 'Cả lớp cùng leo một con đường lên đỉnh', icon: '⛰️',
-    tram: ['Chân núi', 'Đồi hoa', 'Rừng thông', 'Thác nước', 'Trại tuyết', 'Đỉnh núi'], chung: 'Cả lớp cùng leo', nhat: 'Người leo núi xuất sắc', make: leoNui },
+    tram: ['Chân núi', 'Đồi hoa', 'Rừng thông', 'Thác nước', 'Trại tuyết', 'Đỉnh núi'], chung: 'Cả lớp cùng leo', nhat: 'Người leo núi xuất sắc', make: banDo },
+  { id: 'daokhobau', n: 'Đảo kho báu', d: 'Mỗi em một chiếc thuyền, chèo tới rương vàng', icon: '🏝️',
+    tram: ['Bến cảng', 'Hải đăng', 'Rạn san hô', 'Đảo dừa', 'Vịnh cá heo', 'Đảo kho báu'], chung: 'Cả lớp cùng chèo', nhat: 'Thuyền trưởng xuất sắc', make: banDo },
+  { id: 'bangrung', n: 'Băng qua rừng', d: 'Cả lớp theo lối mòn tới làng trên cây', icon: '🌳',
+    tram: ['Bìa rừng', 'Cổng rừng', 'Cầu treo', 'Suối đá', 'Thác nước', 'Làng trên cây'], chung: 'Cả lớp cùng đi', nhat: 'Nhà thám hiểm xuất sắc', make: banDo },
   { id: 'duaxe', n: 'Đua xe tốc độ', d: 'Mỗi em một chiếc xe, về đích có bục nhất nhì ba', icon: '🏎️',
     tram: ['Vạch xuất phát', 'Trạm 1', 'Trạm 2', 'Trạm 3', 'Trạm 4', 'Vạch đích'], chung: 'Cả lớp cùng đua', nhat: 'Tay đua xuất sắc', make: duaXe }
 ];
@@ -88,33 +92,68 @@ function rumXe() {   // tiếng xe rú ga
 }
 
 /* =====================================================================
-   LEO LÊN ĐỈNH NÚI – cảnh nền là ảnh thuỷ tinh 3D của cô (img/chude/leonui-nen.webp, 1672 × 941);
-   DUONG là tim đường trong ảnh, năm mảng = năm chặng 20% (mỗi chặng hết ở gần một biển gỗ, chặng cuối ở chân cột cờ)
+   CÁC CHỦ ĐỀ CẢ LỚP ĐI CHUNG MỘT CON ĐƯỜNG – cảnh nền là ảnh thuỷ tinh 3D của cô (img/chude/<id>-nen.webp, 1672 × 941)
+   duong: tim đường trong ảnh, năm mảng = năm chặng 20% (hết chặng ở gần một biển gỗ, chặng cuối ở đích)
+   bien: tâm bốn biển gỗ [x, y, cỡ chữ]; sang: chỗ toả sáng khi có em tới đích [x, y, bán kính]; lap: các đốm lấp lánh
+   cho: chỗ đứng chờ xuất phát [x trái, x phải, y hàng dưới cùng (mặc định sát mép dưới)]; chuanBi: chữ ở chỗ chờ; thuyen: mỗi em ngồi một chiếc thuyền; xu: đồng vàng bay lên ở đích
    ===================================================================== */
 const VW = 1672, VH = 941;
-const DUONG = [
-  [[715, 897], [850, 862], [980, 840], [1090, 820], [1165, 795], [1120, 772], [1000, 757], [870, 745], [740, 728], [685, 700]],
-  [[685, 700], [740, 672], [880, 652], [1050, 640], [1200, 627], [1262, 604]],
-  [[1262, 604], [1190, 580], [1040, 556], [880, 532], [700, 508], [560, 482]],
-  [[560, 482], [640, 456], [800, 437], [960, 420], [1080, 398], [1092, 378], [1000, 355], [880, 338], [770, 322], [738, 298]],
-  [[738, 298], [800, 272], [890, 258], [950, 240], [930, 221], [885, 196]]];
-const BIEN = [[602, 657], [1278, 491], [262, 488], [433, 309]];   // tâm bốn biển gỗ
-const DAI = DUONG.map(c => c.slice(1).map((b, i) => Math.hypot(b[0] - c[i][0], b[1] - c[i][1])));
-function diem(p) {   // vị trí trên đường khi đã đúng p (0…1): trong mỗi chặng đi đều theo độ dài đường
-  const t = Math.min(4.99999, Math.max(0, p * 5)), k = Math.floor(t), c = DUONG[k], l = DAI[k];
-  let d = (t - k) * l.reduce((a, b) => a + b, 0), i = 0;
-  while (i < l.length - 1 && d > l[i]) d -= l[i++];
-  const f = Math.min(1, d / l[i]), a = c[i], b = c[i + 1];
-  return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f + 6 };
-}
+const BANDO = {
+  leonui: {
+    duong: [
+      [[715, 897], [850, 862], [980, 840], [1090, 820], [1165, 795], [1120, 772], [1000, 757], [870, 745], [740, 728], [685, 700]],
+      [[685, 700], [740, 672], [880, 652], [1050, 640], [1200, 627], [1262, 604]],
+      [[1262, 604], [1190, 580], [1040, 556], [880, 532], [700, 508], [560, 482]],
+      [[560, 482], [640, 456], [800, 437], [960, 420], [1080, 398], [1092, 378], [1000, 355], [880, 338], [770, 322], [738, 298]],
+      [[738, 298], [800, 272], [890, 258], [950, 240], [930, 221], [885, 196]]],
+    bien: [[602, 657, 20], [1278, 491, 20], [262, 488, 20], [433, 309, 20]], sang: [902, 150, 190],
+    lap: [[800, 58], [845, 80], [470, 470], [1100, 300], [385, 600], [330, 720], [1245, 690], [1000, 200]],
+    cho: [1215, VW], chuanBi: 'bạn chuẩn bị leo'   // bãi cỏ bên phải chân đường (bên trái là thỏ và mèo trong ảnh)
+  },
+  daokhobau: {
+    duong: [
+      [[900, 915], [760, 885], [640, 850], [580, 805], [640, 760], [780, 722], [930, 700], [1050, 672], [1095, 638]],
+      [[1095, 638], [1050, 600], [930, 580], [800, 568], [680, 548], [620, 518]],
+      [[620, 518], [680, 488], [800, 468], [920, 455], [1010, 435], [1030, 412]],
+      [[1030, 412], [980, 390], [860, 372], [740, 362], [650, 345], [625, 326]],
+      [[625, 326], [680, 302], [780, 290], [890, 276], [960, 258], [965, 240], [900, 222], [840, 205]]],
+    bien: [[1258, 735, 24], [457, 555, 21], [1142, 360, 21], [527, 277, 16]], sang: [848, 125, 200],
+    lap: [[1020, 520], [300, 760], [880, 660], [1300, 560], [480, 420], [1480, 470], [800, 60], [930, 80], [700, 830]],
+    cho: [870, 1190], chuanBi: 'bạn chuẩn bị chèo', thuyen: true, xu: [848, 120]
+  },
+  bangrung: {
+    duong: [
+      [[985, 925], [930, 880], [820, 842], [700, 805], [640, 755]],
+      [[640, 755], [700, 708], [830, 672], [980, 652], [1090, 625], [1112, 600], [1040, 565], [920, 542], [800, 528], [775, 508]],
+      [[775, 508], [840, 480], [930, 455], [1030, 432], [1055, 405]],
+      [[1055, 405], [990, 372], [860, 358], [720, 348], [655, 322]],
+      [[655, 322], [700, 295], [820, 282], [950, 268], [1032, 242], [990, 215], [910, 198]]],
+    bien: [[605, 612, 22], [477, 508, 20], [1160, 383, 20], [547, 241, 19]], sang: [922, 125, 190],
+    lap: [[1450, 290], [265, 512], [370, 330], [1340, 500], [700, 60], [1300, 770], [350, 700], [1130, 300], [560, 420]],
+    cho: [1130, 1600, 868], chuanBi: 'bạn chuẩn bị lên đường'   // bãi cỏ trống bên phải
+  }
+};
 const xaGan = y => .64 + .36 * Math.min(1, Math.max(0, (y - 200) / 640));   // càng lên cao càng nhỏ, giống con đường trong ảnh
+const thuyenSVG = i => { const [a, b] = MAU[i % MAU.length], g = 'th' + (i % MAU.length);
+  return `<svg class="thuyen" viewBox="0 0 120 46"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".95"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <ellipse cx="60" cy="40" rx="56" ry="5" fill="#fff" opacity=".6"/><path d="M4 9Q60 21 116 9 112 40 88 41H32Q8 40 4 9z" fill="url(#${g})" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+  <path d="M4 9Q60 21 116 9L114 16Q60 28 6 16z" fill="#FFE08A" stroke="#F0B429" stroke-width="1"/><path d="M17 25Q22 34 34 35" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/><ellipse cx="80" cy="29" rx="14" ry="2.500" fill="#fff" opacity=".4"/></svg>`; };
 
-function leoNui(host, T) {
-  const nen = `${BASE}leonui-nen.webp`;
+function banDo(host, T) {
+  const B = BANDO[T.id], BIEN = B.bien, dai = B.duong.map(c => c.slice(1).map((b, i) => Math.hypot(b[0] - c[i][0], b[1] - c[i][1])));
+  const diem = p => {   // vị trí trên đường khi đã đúng p (0…1): trong mỗi chặng đi đều theo độ dài đường
+    const t = Math.min(4.99999, Math.max(0, p * 5)), k = Math.floor(t), c = B.duong[k], l = dai[k];
+    let d = (t - k) * l.reduce((a, b) => a + b, 0), i = 0;
+    while (i < l.length - 1 && d > l[i]) d -= l[i++];
+    const f = Math.min(1, d / l[i]), a = c[i], b = c[i + 1];
+    return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f + 6 };
+  };
+  const nen = `${BASE}${T.id}-nen.webp`;
   const svg = h(`<svg class="tsvg" viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><defs><radialGradient id="nSang"><stop offset="0" stop-color="#FFF7C2"/><stop offset=".35" stop-color="#FFE98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE98A" stop-opacity="0"/></radialGradient></defs>
-    <image href="${nen}" width="${VW}" height="${VH}"/><circle class="sang" cx="902" cy="150" r="190" fill="url(#nSang)"/>
-    ${BIEN.map(([x, y], i) => `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="#5A3312">${T.tram[i + 1]}</text>`).join('')}
-    ${[[800, 58], [845, 80], [470, 470], [1100, 300], [385, 600], [330, 720], [1245, 690], [1000, 200]].map(([x, y], i) => `<path class="lap" style="animation-delay:-${i * .37}s;transform-origin:${x}px ${y}px" d="M${x} ${y - 14}q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14z" fill="#fff"/>`).join('')}</svg>`);
+    <image href="${nen}" width="${VW}" height="${VH}"/><g class="sang"><circle cx="${B.sang[0]}" cy="${B.sang[1]}" r="${B.sang[2]}" fill="url(#nSang)"/></g>
+    ${B.xu ? `<g class="xu">${Array.from({ length: 12 }, (_, i) => `<g style="--x:${Math.round((i - 5.5) * 24)}px;--y:${-70 - (i * 37) % 60}px;animation-delay:-${(i * .53) % 2.4}s"><circle cx="${B.xu[0]}" cy="${B.xu[1]}" r="11" fill="#FFD23F" stroke="#E59A00" stroke-width="3"/><circle cx="${B.xu[0] - 3}" cy="${B.xu[1] - 3}" r="3.500" fill="#FFF7C2"/></g>`).join('')}</g>` : ''}
+    ${BIEN.map(([x, y, c], i) => `<text x="${x}" y="${y + c * .36}" text-anchor="middle" font-size="${c}" font-weight="800" fill="#5A3312">${T.tram[i + 1]}</text>`).join('')}
+    ${B.lap.map(([x, y], i) => `<path class="lap" style="animation-delay:-${i * .37}s;transform-origin:${x}px ${y}px" d="M${x} ${y - 14}q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14z" fill="#fff"/>`).join('')}</svg>`);
   host.style.backgroundImage = `url("${nen}")`; host.classList.add('nenanh');
   const lop = h('<div class="tlop"></div>'); host.append(svg, lop);
   const M = new Map(), C = new Map();   // bạn đồng hành, nhãn nhóm
@@ -124,8 +163,8 @@ function leoNui(host, T) {
     const s = Math.min(Math.max(w / VW, hh / VH), Math.min(w / VW, hh / VH) * 1.22), ox = (w - VW * s) / 2, oy = (hh - VH * s) / 2;
     Object.assign(svg.style, { left: ox + 'px', top: oy + 'px', width: VW * s + 'px', height: VH * s + 'px' });
     const u = Math.max(list.length > 32 ? 70 : list.length > 18 ? 82 : 104, 34 / s);   // cỡ bạn đồng hành (đơn vị khung vẽ)
-    svg.querySelector('.sang').classList.toggle('len', list.some(r => total && r.nc >= total));
-    // gom các em đứng sát nhau thành nhóm; em chưa đúng câu nào đứng ở bãi cỏ xuất phát
+    const toi = list.some(r => total && r.nc >= total); svg.querySelectorAll('.sang, .xu').forEach(e => e.classList.toggle('len', toi));
+    // gom các em đứng sát nhau thành nhóm; em chưa đúng câu nào đứng ở chỗ chờ xuất phát
     const fs = Math.max(w < 600 ? 11 : 13, Math.round(17 * s)); lop.style.setProperty('--fs', fs + 'px');
     const o = list.filter(r => r.nc <= 0), G = [];
     list.filter(r => r.nc > 0).forEach(r => {
@@ -134,22 +173,22 @@ function leoNui(host, T) {
     });
     const cho = new Map(), nhan = []; let vungCho = null;
     if (o.length) {
-      // bãi cỏ bên phải chân đường (bên trái là thỏ và mèo trong ảnh), không đè lên đoạn đường đầu
-      const v = u * .92, day = Math.min(VH - 12, (hh - oy) / s - 10), X0 = 1215, X1 = Math.min(VW, (w - ox) / s) - v * .6;
+      const v = u * .92, day = Math.min(B.cho[2] || VH - 12, (hh - oy) / s - 10), X0 = B.cho[0], X1 = Math.min(B.cho[1], (w - ox) / s) - v * .6;
       const dong = o.length > 28 ? 4 : o.length > 12 ? 3 : o.length > 5 ? 2 : 1, cot = Math.ceil(o.length / dong), b = Math.min(v * .92, (X1 - X0) / cot);
       o.forEach((r, i) => { const c = i % cot, d = Math.floor(i / cot); cho.set(r.p.id, { x: X0 + (c + (d % 2) * .5) * b, y: day - (dong - 1 - d) * v * .5, z: 60 + d, u: v }); });
       vungCho = { x0: X0 - v * .5, x1: X0 + cot * b, y: day - v * (.9 + (dong - 1) * .5) };
-      nhan.push({ k: 'o', x: X0 + (Math.min(cot, o.length) - 1) * b / 2, y: day - v * (1.12 + (dong - 1) * .5), t: o.length > 1 ? `${o.length} bạn chuẩn bị leo` : shortName(o[0].p.name) });
+      nhan.push({ k: 'o', x: X0 + (Math.min(cot, o.length) - 1) * b / 2, y: day - v * (1.12 + (dong - 1) * .5), t: o.length > 1 ? `${o.length} ${B.chuanBi}` : shortName(o[0].p.name) });
     }
     // nhãn tránh các nhãn đã đặt; ưu tiên chỗ không che bạn đồng hành của nhóm khác
     const cu = [...BIEN.map(([x, y]) => ({ x, y, r: 130 })), ...nhan.map(q => ({ x: q.x, y: q.y, r: 230 }))], deNhan = (g, x, y, rong, cao) => cu.some(q => Math.abs(q.x - x) < (q.r + rong) / 2 && Math.abs(q.y - y) < cao),
       deBan = (g, x, y, rong, cao) => (vungCho && x + rong / 2 > vungCho.x0 && x - rong / 2 < vungCho.x1 && y + cao / 2 > vungCho.y) || G.some(q => q !== g && Math.abs(q.x - x) < (rong + q.u * .7 * Math.min(4, q.m.length)) / 2 && y + cao / 2 > q.y - q.u * (q.m.length > 4 ? 1.3 : .85) && y - cao / 2 < q.y);
     G.forEach(g => {
-      const u = g.u, m = g.m.slice(0, 7), n1 = m.length <= 4 ? m.length : 4, n2 = m.length - n1, b = u * .62;
+      const u = g.u, m = g.m.slice(0, 7), n1 = m.length <= 4 ? m.length : 4, n2 = m.length - n1, b = u * (B.thuyen ? .88 : .62);
       m.forEach((r, i) => { const tren = i >= n1, c = tren ? i - n1 - (n2 - 1) / 2 : i - (n1 - 1) / 2;
-        cho.set(r.p.id, { x: Math.min(VW - u / 2, Math.max(u / 2, g.x + c * b)), y: g.y + (tren ? -u * .42 : 4), z: Math.round(20 + g.y / 20) * 2 - (tren ? 1 : 0), u }); });
+        cho.set(r.p.id, { x: Math.min(VW - u / 2, Math.max(u / 2, g.x + c * b)), y: g.y + (tren ? -u * (B.thuyen ? .5 : .42) : 4), z: Math.round(20 + g.y / 20) * 2 - (tren ? 1 : 0), u }); });
       g.m.slice(7).forEach(r => cho.set(r.p.id, { x: g.x, y: g.y, z: 1, an: 1, u }));
-      const ten = g.m.length > 3 ? `${shortName(g.m[0].p.name)}, ${shortName(g.m[1].p.name)} +${g.m.length - 2}` : g.m.map(r => shortName(r.p.name)).join(', ');
+      if (B.thuyen && g.m.length <= 7) return;   // tên đã ghi trên thuyền
+      const ten = B.thuyen ? `+${g.m.length - 7} bạn` : g.m.length > 3 ? `${shortName(g.m[0].p.name)}, ${shortName(g.m[1].p.name)} +${g.m.length - 2}` : g.m.map(r => shortName(r.p.name)).join(', ');
       const rong = (ten.length * fs * .585 + 22) / s, cao = (fs * 1.4 + 6) / s, dinh = g.y - u * (n2 ? 1.42 : 1.02);
       const kep = x => Math.min(VW + ox / s - rong / 2, Math.max(rong / 2 - ox / s, x)), ben = u * .34 * n1 + rong / 2;
       const thu = [[0, dinh - cao / 2], [0, g.y + 14 + cao / 2], [-ben, g.y - u * .5], [ben, g.y - u * .5], [-rong * .4, dinh - cao / 2], [rong * .4, dinh - cao / 2], [-rong * .4, g.y + 14 + cao / 2], [rong * .4, g.y + 14 + cao / 2]].map(([a, y]) => [kep(g.x + a), y]);
@@ -157,15 +196,16 @@ function leoNui(host, T) {
       if (!at) return;   // chật quá thì bỏ nhãn, tên vẫn có ở bảng bên phải
       cu.push({ x: at[0], y: at[1], r: rong }); nhan.push({ k: g.m[0].p.id, x: at[0], y: at[1], t: ten });
     });
-    const seen = new Set();
+    const seen = new Set(), motTen = tenNgan(list);
     list.forEach(r => {
       const q = cho.get(r.p.id), co = Math.round(q.u * s); seen.add(r.p.id);
       let x = M.get(r.p.id);
-      if (!x) { x = { el: h('<div class="tpet"><div></div></div>') }; lop.append(x.el); M.set(r.p.id, x); }
+      if (!x) { x = { el: h(`<div class="tpet${B.thuyen ? ' cothuyen' : ''}"><div></div>${B.thuyen ? thuyenSVG(M.size) + '<span class="xten"></span>' : ''}</div>`) }; lop.append(x.el); M.set(r.p.id, x); }
       if (x.k !== r.k || x.co !== co || x.pet !== r.p.pet) { x.el.firstChild.innerHTML = evoHTML(r.p.pet, r.k, co); x.k = r.k; x.co = co; x.pet = r.p.pet; }
       if (x.nc != null && r.nc > x.nc) nhay(x, 'nhay', 1300);
       x.nc = r.nc;
       x.el.style.transform = `translate(${ox + q.x * s - co / 2}px, ${oy + q.y * s - co}px)`;
+      if (B.thuyen) { const e = x.el.lastChild; e.textContent = r.nc <= 0 && o.length > 5 ? '' : motTen(r); e.style.fontSize = Math.max(11, Math.round(co * .185)) + 'px'; x.el.style.width = x.el.style.height = co + 'px'; }
       x.el.style.zIndex = q.z; x.el.classList.toggle('off', !r.on); x.el.classList.toggle('an', !!q.an);
     });
     don(M, seen);
@@ -175,6 +215,12 @@ function leoNui(host, T) {
     don(C, kn);
   }
   return { draw };
+}
+// tên ghi trên xe / thuyền: một chữ (giữ số lần chơi lại, VD An 2), trùng tên thì ghi hai chữ
+function tenNgan(list) {
+  const mot = r => (/\S+( \d+)?$/.exec(r.p.name.trim()) || [r.p.name])[0].slice(0, 10), dem = {};
+  list.forEach(r => { dem[mot(r)] = (dem[mot(r)] || 0) + 1; });
+  return r => dem[mot(r)] > 1 ? shortName(r.p.name) : mot(r);
 }
 function nhay(x, c, ms) { x.el.classList.remove(c); void x.el.offsetWidth; x.el.classList.add(c); clearTimeout(x.t); x.t = setTimeout(() => x.el.classList.remove(c), ms); }
 function don(M, seen) { for (const [id, x] of M) if (!seen.has(id)) { x.el.remove(); if (x.ten) x.ten.remove(); M.delete(id); } }
@@ -236,7 +282,7 @@ function duaXe(host, T) {
     const lanes = Array.from({ length: L }, () => []), seen = new Set(), kc = cw * 1.03;
     const dat = (r, x, k) => { lanes[k].push(x); return { x, k }; };
     let xp = 0;
-    const dem = {}, mot = r => (/\S+( \d+)?$/.exec(r.p.name.trim()) || [r.p.name])[0].slice(0, 10); list.forEach(r => { dem[mot(r)] = (dem[mot(r)] || 0) + 1; });   // tên trên xe: một chữ (giữ số lần chơi lại, VD An 2), trùng tên thì ghi hai chữ
+    const mot = tenNgan(list);
     list.forEach((r, i) => {
       seen.add(r.p.id);
       let m = M.get(r.p.id);
@@ -262,7 +308,7 @@ function duaXe(host, T) {
       m.nc = r.nc;
       m.el.style.width = m.ten.style.width = cw + 'px'; m.ten.style.height = cw * .483 + 'px'; m.ten.style.fontSize = Math.max(12, Math.round(cw * .125)) + 'px'; m.el.style.zIndex = 10 + q.k * 2;
       m.el.style.transform = m.ten.style.transform = `translate(${q.x - cw}px, ${ht + (q.k + 1) * lh - cw * .483 - Math.max(2, lh * .06)}px)`;
-      m.ten.firstChild.textContent = dem[mot(r)] > 1 ? shortName(r.p.name) : mot(r); m.el.title = r.p.name;
+      m.ten.firstChild.textContent = mot(r); m.el.title = r.p.name;
       m.el.classList.toggle('off', !r.on); m.ten.classList.toggle('nhat', i === 0 && r.nc > 0);
     });
     don(M, seen);
