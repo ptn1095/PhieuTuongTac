@@ -9,6 +9,7 @@ import { selfPlay } from './hs-self.js';
 import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from './evo.js';
 import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
+import { chuDe, anhChuDe } from './chude.js';
 import { LEVELS, faceSVG } from './faces.js';
 import { openGame, gameButtons } from './games.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
@@ -38,6 +39,13 @@ export async function studentView(app) {
   const scene = new Scene($('#hs'));   // phong cảnh + bạn đồng hành đi lại dưới câu hỏi
   garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
   // trò chơi nhỏ: trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng), và sau khi em làm xong / có kết quả (mở thành khung nổi)
+  // chủ đề cô chọn (chế độ tự chơi): cảnh mờ phía sau câu hỏi, chân cảnh ở dải dưới
+  let maCD = '';
+  function datChuDe() {
+    const id = st.mode === 'self' ? chuDe((st.slide || {}).chude).id : ''; if (id === maCD) return; maCD = id;
+    const el = $('#hs'); el.classList.toggle('cochude', !!id);
+    ['mo', 'day'].forEach(k => id ? el.style.setProperty('--cd-' + k, `url("${anhChuDe(id, k)}")`) : el.style.removeProperty('--cd-' + k));
+  }
   let game = null, lbHtml = '';
   const myPet = () => (st && st.me && st.me.pet) || me.pet;
   const closeGame = () => { if (game) { game.destroy(); if (game.wrap) game.wrap.remove(); game = null; } };
@@ -142,6 +150,7 @@ export async function studentView(app) {
 
   function render() {
     if (!st) return;
+    datChuDe();
     $('#tt').textContent = st.title;
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');

@@ -26,6 +26,7 @@ export const chuDe = id => CHUDE.find(c => c.id === (id || '')) || CHUDE[0];
 
 /* ---------------- Ô chọn chủ đề ---------------- */
 const BASE = new URL('../img/chude/', import.meta.url).href;
+export const anhChuDe = (id, loai) => `${BASE}${id}-${loai}.webp`;   // ảnh cho máy học sinh (tools/tao_chude_hs.py): mo, day, dich
 export const theChuDe = cur => `<div class="cdgrid">${CHUDE.map(c => `<button type="button" class="cd${c.id === (cur || '') ? ' on' : ''}" data-cd="${c.id}"><img src="${BASE}${c.id || 'macdinh'}.webp" alt=""><b>${esc(c.n)}</b><span>${esc(c.d)}</span></button>`).join('')}</div>`;
 export function ganChuDe(root, onPick) {
   root.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-cd]').forEach(x => x.classList.toggle('on', x === b)); onPick(b.dataset.cd); });

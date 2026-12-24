@@ -77,3 +77,15 @@
 @media (max-width: 760px) { #dcd span { display: none; } .selfl .stagebox:has(.cochude:not(.hide)) { min-height: 560px; } }
 @media (prefers-reduced-motion: reduce) { .tsvg *, .tpet *, .xe * { animation: none !important; } }
 .xten:empty { display: none; }
+
+/* ---------- máy học sinh theo chủ đề ---------- */
+.hs.cochude { position: relative; isolation: isolate; }
+.hs.cochude::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)), var(--cd-mo) center / cover no-repeat; }
+.hs.cochude .ht { background: rgba(255,255,255,.82); }
+.hs.cochude .qpanel, .hs.cochude .res { background: rgba(255,255,255,.93); }
+.hs.cochude .scene .sbg { background: var(--cd-day) center bottom / cover no-repeat; }
+@media (max-width: 600px) { .hs.cochude .scene .sbg { background-position: 60% bottom; } }
+.hs.cochude .scard small strong { color: #E0407F; }
+.hsdich { width: 100%; max-width: 620px; aspect-ratio: 80 / 34; border-radius: 18px; background: center / cover no-repeat; display: grid; place-items: end; padding: 0 9% 8px; box-shadow: 0 10px 26px rgba(50,50,120,.22); overflow: hidden; }
+.hstram { font-size: 16.5px; line-height: 1.45; padding: 8px 14px; border-radius: 14px; background: #F3F0FF; text-wrap: balance; }
+.evocel .t.tram { font-size: 22px; line-height: 1.3; } .evocel .t.tram span { font-size: 32px; }

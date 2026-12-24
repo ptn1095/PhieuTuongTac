@@ -59,6 +59,8 @@ export async function selfLiveView(app, sid, D) {
   const R = new Map();   // id → { el, k }
   // chủ đề đang dùng ('' = đường đua mặc định)
   let CD = null;
+  // máy học sinh biết chủ đề qua phần "slide" của phiên (chế độ tự chơi không dùng slide), nên không cần đổi mã máy chủ
+  const guiChuDe = () => { const chude = chuDe((S.settings || {}).theme).id; S.slide = { chude }; return { slide: S.slide }; };
   function datChuDe() {
     const id = chuDe((S.settings || {}).theme).id;
     if ((CD ? CD.T.id : '') !== id) {
@@ -174,12 +176,13 @@ export async function selfLiveView(app, sid, D) {
     catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); }
     toast('Đã chép link vào lớp – dán cho học sinh là vào thẳng phòng');
   }
-  $('#dcd').onclick = () => hopChuDe((S.settings || {}).theme, id => { S.settings = { ...S.settings, theme: id }; push({ settings: { theme: id } }); });
+  $('#dcd').onclick = () => hopChuDe((S.settings || {}).theme, id => { S.settings = { ...S.settings, theme: id }; push({ settings: { theme: id }, ...guiChuDe() }); });
   $('#tt').onclick = () => { tatTieng(!tatTieng()); datChuDe(); };
   $('#cp').onclick = copyLink;
   $('#fs').onclick = () => { const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.(); else d.exitFullscreen(); };
   const ro = new ResizeObserver(() => { if (S.status !== 'lobby') drawRace(); }); ro.observe($('#rb'));
 
   render();
+  if (S.status !== 'ended' && ((S.slide || {}).chude || '') !== chuDe((S.settings || {}).theme).id) push(guiChuDe());
   return { destroy() { ro.disconnect(); if (CD) CD.destroy(); ungw(); garden.destroy(); unwatch(); clearInterval(poll); clearTimeout(rt); } };
 }
