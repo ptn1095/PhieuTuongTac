@@ -381,7 +381,7 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .evo .t5 { right: -18%; bottom: 16%; animation-delay: -.35s; } .evo .t6 { left: -14%; bottom: 14%; animation-delay: -.65s; color: #FF8AD0; font-size: calc(var(--sz) * .16); }
 .evo .t7 { left: 44%; bottom: -12%; animation-delay: -.9s; color: #7FD8FF; }
 /* c1+: tấm khiên 3D bay vòng quanh trục dọc nhân vật; z-index đổi để khiên khuất sau lưng ở nửa vòng sau */
-.evo .khien { position: absolute; left: 30%; top: 46%; width: 40%; height: 40%; z-index: 4; pointer-events: none; animation: khien 4s linear infinite, khienz 4s linear infinite; }
+.evo .khien { position: absolute; left: 32%; top: 58%; width: 36%; height: 36%; z-index: 4; pointer-events: none; animation: khien 4s linear infinite, khienz 4s linear infinite; }
 .evo .khien i { position: absolute; inset: 0; overflow: hidden; }
 .evo .khien img { position: absolute; left: 0; top: 0; width: 800%; height: 800%; max-width: none; animation: khienx .5s steps(8) infinite, khieny 4s steps(8) infinite; }
 @keyframes khien {
