@@ -102,14 +102,15 @@
     const bang = CD === 'lop';
     ['thuMuc', 'ds'].forEach(id => $(id).classList.toggle('hidden', bang)); $('bangLop').classList.toggle('hidden', !bang);
     $('canhBao').innerHTML = DSHS.length ? '' : '<div class="canh-bao">💡 Máy này chưa có danh sách học sinh nên em chưa tự sửa tên được. Cô mở <a href="../quanlylop/">🌷 Khu vườn lớp học</a> trên máy này, chọn file Excel danh sách một lần, rồi quay lại đây.</div>';
-    $('taiNhieu').classList.toggle('hidden', bang);
-    if (bang) return veBangLop();
+    const nutRac = window.ThungRac ? `<a class="nut phu" href="${ThungRac.link('sanpham')}" title="Xem, lấy lại bài đã xoá">${ThungRac.icon(22)} Thùng rác</a>` : '';
+    if (bang) { $('taiNhieu').innerHTML = `<button type="button" class="nut phu" data-tai="sangthe" title="Mở Thẻ bài để chọn nhiều bài rồi xoá">☑ Chọn để xoá</button>` + nutRac; return veBangLop(); }
     let a = locBai().filter(b => TMC === '' ? true : TMC === 'chua' ? !tenTM(b.thu_muc) : b.thu_muc === TMC);
     if (CD === 'cham') a = a.filter(b => !b.muc || b.cham_boi === 'claude' || DA_CHAM.has(nhomCua(b)));
     tinhLan();
     const dangHien = a.filter(b => b.path || b.link);
     $('taiNhieu').innerHTML = dangHien.length ? `<button type="button" class="nut phu" data-tai="hien">⬇ Tải ${LOPC ? 'lớp ' + esc(LOPC) : 'tất cả'}${BGC && tenGiao(BGC) ? ' · ' + esc(tenGiao(BGC)) : ''} (${dangHien.length} file)</button>`
-      + (CHON.size ? `<button type="button" class="nut" data-tai="chon">⬇ Tải ${CHON.size} bài đã chọn</button><button type="button" class="nut phu" data-tai="bo">✖ Bỏ chọn</button>` : `<button type="button" class="nut phu" data-tai="het">☑ Chọn hết</button>`) : '';
+      + (CHON.size ? `<button type="button" class="nut" data-tai="chon">⬇ Tải ${CHON.size} bài đã chọn</button><button type="button" class="nut do" data-tai="xoa">🗑 Xoá ${CHON.size} bài đã chọn</button><button type="button" class="nut phu" data-tai="bo">✖ Bỏ chọn</button>` : `<button type="button" class="nut phu" data-tai="het">☑ Chọn hết</button>`) : '';
+    $('taiNhieu').insertAdjacentHTML('beforeend', nutRac);
     a.sort($('sapXep').value === 'ten' ? (x, y) => tenHien(x).split(' ').pop().localeCompare(tenHien(y).split(' ').pop(), 'vi') || tenHien(x).localeCompare(tenHien(y), 'vi') || y.created_at.localeCompare(x.created_at) : (x, y) => y.created_at.localeCompare(x.created_at));
     if (!a.length) {
       if (CD === 'cham' && BAI.length) { $('ds').innerHTML = `<div class="trong-rong">${SP.HOP}<h3>🎉 Cô đã chấm hết rồi!</h3></div>`; return; }
@@ -126,7 +127,7 @@
       const goiY = !b.ten_sua && b._goiY && b._goiY.length ? `<div class="goi-ten">🤔 Có phải là: ${b._goiY.map(t => `<button type="button" data-chon="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
         : !b.ten_sua && DSHS.length && b._khong ? '<div class="goi-ten">🤔 Không thấy tên này trong danh sách lớp. Bấm ✏️ để chọn đúng tên.</div>' : '';
       return `<div class="the${CHON.has(b.id) ? ' duoc-chon' : ''}" draggable="true" data-id="${b.id}">
-        <div class="dau-the"><label class="chon-the" title="Chọn để tải về"><input type="checkbox" data-chonthe="1"${CHON.has(b.id) ? ' checked' : ''}></label><div class="ic" style="background:${l.mau}">${l.icon}</div><div><div class="ten">${esc(tenHien(b))}</div>${b.ten_sua && b.ten_sua !== b.ten ? `<div class="goc">Em gõ: “${esc(b.ten)}”${b._tuSua ? ' · đã tự sửa' : ''}</div>` : ''}</div></div>
+        <div class="dau-the"><label class="chon-the" title="Chọn để tải về hoặc xoá"><input type="checkbox" data-chonthe="1"${CHON.has(b.id) ? ' checked' : ''}></label><div class="ic" style="background:${l.mau}">${l.icon}</div><div><div class="ten">${esc(tenHien(b))}</div>${b.ten_sua && b.ten_sua !== b.ten ? `<div class="goc">Em gõ: “${esc(b.ten)}”${b._tuSua ? ' · đã tự sửa' : ''}</div>` : ''}</div></div>
         <div class="huy"><span class="lop">${esc(b.lop)}</span><span style="background:${l.mau}22;color:${l.mau}">${l.icon} ${l.ten}</span>${tenGiao(b.bai_id) ? `<span class="giao">📝 ${esc(tenGiao(b.bai_id))}</span>` : ''}${b._lan > 1 ? `<span class="lan">Lần ${b._lan}</span>` : ''}${tenTM(b.thu_muc) ? `<span class="tm">📁 ${esc(tenTM(b.thu_muc))}</span>` : ''}<span>${SP.gio(b.created_at)}</span>${b.path ? `<span>${b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + ' MB' : b.kb + ' KB'}</span>` : ''}</div>
         ${goiY}
         <div class="cham">${Object.entries(SP.MUC).map(([k, m]) => `<button type="button" class="m m-${k}${b.muc === k ? ' chon' : ''}" data-muc="${k}" title="${m.ten}">${m.ic} ${m.ten}</button>`).join('')}<button type="button" class="m nx" data-nx="1" title="Viết nhận xét">💬 Nhận xét</button></div>
@@ -412,14 +413,17 @@
     const f = { id: uid(), ten };
     try { await luuHop({ thu_muc: [...(HOP.thu_muc || []), f] }); return f; } catch (e) { bao('Chưa tạo được: ' + e.message, 6000); return null; }
   }
-  async function xoaBai(ids) {
+  // xoá = chuyển vào Thùng rác chung (giữ 90 ngày): cất nguyên dòng, file vẫn nằm trên kho cho tới khi xoá hẳn
+  async function xoaBai(ids, tm) {
     const ds = ids.map(timB).filter(Boolean); if (!ds.length) return;
     dangLam('Đang xoá…');
     try {
-      const ps = ds.map(b => b.path).filter(Boolean); if (ps.length) { const r = await sb.storage.from('sanpham').remove(ps); if (r.error) throw r.error; }
-      ok(await sb.from('sp_bai').delete().in('id', ds.map(b => b.id)));
-      BAI = BAI.filter(b => !ids.includes(b.id));
-    } catch (e) { bao('Chưa xoá được: ' + e.message, 6000); }
+      const goc = b => Object.fromEntries(Object.entries(b).filter(([k]) => k[0] !== '_')), mot = b => ({ loai: 'sanpham', ten: tenHien(b) + ' – lớp ' + b.lop, phu: [LB(b).ten, tenGiao(b.bai_id)].filter(Boolean).join(' · '), du: { bai: [goc(b)] } });
+      await ThungRac.them(tm ? { loai: 'sanpham', ten: 'Thư mục “' + tm.ten + '”', phu: ds.length + ' bài', du: { tm, bai: ds.map(goc) } } : ds.map(mot));
+      for (let i = 0; i < ds.length; i += 100) ok(await sb.from('sp_bai').delete().in('id', ds.slice(i, i + 100).map(b => b.id)));
+      BAI = BAI.filter(b => !ids.includes(b.id)); ids.forEach(i => CHON.delete(i));
+      bao('Đã chuyển ' + ds.length + ' bài vào 🗑 Thùng rác. ' + ThungRac.cau(), 5000);
+    } catch (e) { dangLam(''); ve(); throw e; }
     dangLam(''); ve();
   }
   function xoaThuMuc() {
@@ -427,14 +431,15 @@
     const trong = BAI.filter(b => b.thu_muc === f.id);
     $('hopTrong').innerHTML = `<h2>✖ Xoá thư mục “${esc(f.ten)}”</h2><p>Thư mục có <b>${trong.length}</b> bài.</p>
       <div class="hang"><button class="nut" data-x="giu">Xoá thư mục, giữ bài<br>(bài về mục Chưa xếp)</button>${trong.length ? '<button class="nut do" data-x="het">Xoá cả thư mục và bài</button>' : ''}<button class="nut phu" data-x="">Thôi</button></div>
-      ${trong.length ? '<p class="nho">Xoá cả bài thì file bị xoá hẳn, không lấy lại được.</p>' : ''}`;
+      <p class="nho">${ThungRac.cau()}</p>`;
     $('hop').classList.remove('hidden');
     $('hopTrong').onclick = async e => {
       const x = e.target.closest('[data-x]'); if (!x) return; $('hop').classList.add('hidden'); if (!x.dataset.x) return;
       try {
-        if (x.dataset.x === 'het') await xoaBai(trong.map(b => b.id));
-        else if (trong.length) { ok(await sb.from('sp_bai').update({ thu_muc: null }).eq('thu_muc', f.id).eq('owner', USER.id)); trong.forEach(b => { b.thu_muc = null; }); }
-        await luuHop({ thu_muc: HOP.thu_muc.filter(t => t.id !== f.id) }); TMC = ''; ve(); bao('Đã xoá thư mục “' + f.ten + '”.');
+        if (x.dataset.x === 'het' && trong.length) await xoaBai(trong.map(b => b.id), f);
+        else await ThungRac.them({ loai: 'sp-hop', ten: 'Thư mục “' + f.ten + '”', phu: 'giữ lại bài', du: { thu_muc: f, xep: trong.map(b => b.id) } });
+        if (x.dataset.x !== 'het' && trong.length) { ok(await sb.from('sp_bai').update({ thu_muc: null }).eq('thu_muc', f.id).eq('owner', USER.id)); trong.forEach(b => { b.thu_muc = null; }); }
+        await luuHop({ thu_muc: HOP.thu_muc.filter(t => t.id !== f.id) }); TMC = ''; ve(); bao('Đã chuyển thư mục “' + f.ten + '” vào 🗑 Thùng rác.');
       } catch (er) { bao('Chưa xoá được: ' + er.message, 6000); }
     };
   }
@@ -480,7 +485,8 @@
       if (b.dataset.xoabai && gc) {
         const n = BAI.filter(x => x.bai_id === gc.id).length;
         if (!confirm('Xoá bài “' + gc.ten + '” khỏi danh sách?' + (n ? '\n' + n + ' bài học sinh đã nộp vẫn giữ lại (về mục Chưa gắn bài).' : ''))) return;
-        await luuHop({ bai: dsGiao().filter(x => x.id !== gc.id) }); BGC = ''; ve(); return bao('Đã xoá bài “' + gc.ten + '”.');
+        await ThungRac.them({ loai: 'sp-hop', ten: gc.ten, phu: 'Bài giao', du: { bai: gc } });
+        await luuHop({ bai: dsGiao().filter(x => x.id !== gc.id) }); BGC = ''; ve(); return bao('Đã chuyển “' + gc.ten + '” vào 🗑 Thùng rác.');
       }
     } catch (er) { return bao('Chưa lưu được: ' + er.message, 6000); }
     if (b.dataset.giao == null) return;
@@ -550,8 +556,10 @@
   $('fileCham').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) nhapCham(f); };
   $('taiNhieu').onclick = e => {
     const b = e.target.closest('[data-tai]'); if (!b) return; const k = b.dataset.tai;
+    if (k === 'sangthe') { CD = 'the'; localStorage.setItem('sp_cd', CD); ve(); return bao('Cô tích vào ô ở góc từng bài, rồi bấm 🗑 Xoá.', 5000); }
     const hien = () => [...$('ds').querySelectorAll('.the')].map(t => timB(t.dataset.id)).filter(Boolean);
     if (k === 'het') { hien().forEach(x => CHON.add(x.id)); return ve(); }
+    if (k === 'xoa') { const ids = BAI.filter(x => CHON.has(x.id)).map(x => x.id); if (ids.length && confirm('Chuyển ' + ids.length + ' bài đã chọn vào Thùng rác?\n' + ThungRac.cau())) xoaBai(ids).catch(er => bao('Chưa xoá được: ' + er.message, 6000)); return; }
     if (k === 'bo') { CHON.clear(); return ve(); }
     if (k === 'chon') return taiZip(BAI.filter(x => CHON.has(x.id)), 'San pham da chon');
     taiZip(hien(), 'San pham ' + (LOPC ? 'lop ' + LOPC : 'tat ca') + (BGC && tenGiao(BGC) ? ' - ' + tenGiao(BGC) : ''));
@@ -588,7 +596,7 @@
     const n = e.target.closest('[data-tac]'); if (!n) return;
     ({
       chay: () => moXem(b), tm: () => moMenu(b.id, n), ten: () => suaTenHop(b), ph: () => moPH(b.lop, tenHien(b)),
-      xoa: () => { if (confirm('Xoá hẳn bài của ' + tenHien(b) + ' (' + b.lop + ')?\nFile bị xoá, không lấy lại được.')) xoaBai([b.id]); }
+      xoa: () => { if (confirm('Chuyển bài của ' + tenHien(b) + ' (' + b.lop + ') vào Thùng rác?\n' + ThungRac.cau())) xoaBai([b.id]).catch(e => bao('Chưa xoá được: ' + e.message, 6000)); }
     })[n.dataset.tac]();
   });
   document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-tac=tm]')) $('menu').classList.add('hidden'); });

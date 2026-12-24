@@ -248,9 +248,9 @@
     vaoRac(id, deck.title, deck.cuaco ? deck.cuaco.nhom : nhom.id); veKho();
   };
 
-  // ---------- Thư mục (cô tự tạo, kéo thả bài vào) + Thùng rác (60 ngày) ----------
+  // ---------- Thư mục (cô tự tạo, kéo thả bài vào) + Thùng rác (90 ngày, hiện chung ở trang thungrac/) ----------
   // lưu trên máy + lên mạng (cùng tài khoản ClassLive) để máy nào cũng thấy
-  const CHK = 'slidebox_cauhinh', NGAY = 864e5, HAN = 60;
+  const CHK = 'slidebox_cauhinh', NGAY = 864e5, HAN = window.ThungRac ? ThungRac.HAN : 90;
   const CH0 = () => ({ thuMuc: [], rac: {}, daXoa: [], sua: 0 });
   const docCH = () => { try { return Object.assign(CH0(), JSON.parse(localStorage.getItem(CHK) || '{}')); } catch (e) { return CH0(); } };
   let CHD = docCH(), TMC = localStorage.getItem('slidebox_thumuc') || '', chT;
@@ -294,11 +294,19 @@
     luuCH(); bao('Đã chuyển “' + ten + '” vào 🗑 Thùng rác. Cô lấy lại được trong ' + HAN + ' ngày.', 5000);
     if (!deck) veBai();
   }
+  async function xoaNhieu(ids) {
+    ids.forEach(id => {
+      const e = id.startsWith('cuaco-') && CUACO.find(x => 'cuaco-' + x.k === id), d = !e && nhom.bai.find(b => b.id === id), t = document.querySelector('#trangKho .bai[data-id="' + CSS.escape(id) + '"] > b');
+      CHD.rac[id] = { luc: Date.now(), ten: e ? e.title : t ? t.textContent : (d && d.ten) || id, nhom: e ? e.nhom : nhom.id, loai: e ? e.loai || 'tu' : '', may: e ? !!e.may : false };
+    });
+    luuCH(); veBai(); bao('Đã chuyển ' + ids.length + ' bài vào 🗑 Thùng rác. ' + ThungRac.cau(), 5000);
+  }
+  if (window.ThungRac) ThungRac.chon({ nut: document.querySelector('#trangKho .loc'), hop: () => $('trangKho'), the: '.bai', ma: t => t.dataset.id, nhan: 'bài', mau: '#0E7C86', nhom: 'slide', coRac: true, bao, xoa: xoaNhieu });
   $('thuMuc').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.moi) { const f = taoThuMuc(nhom.id); if (f) { TMC = f.id; luuCH(); veBai(); } return; }
     if (b.dataset.doiten) { const f = CHD.thuMuc.find(x => x.id === TMC); const t = f && (prompt('Tên mới cho thư mục:', f.ten) || '').trim(); if (t) { f.ten = t.slice(0, 60); luuCH(); veThuMuc(); } return; }
-    if (b.dataset.xoatm) { const f = CHD.thuMuc.find(x => x.id === TMC); if (f && confirm('Xoá thư mục “' + f.ten + '”?\nCác bài bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.')) { CHD.thuMuc = CHD.thuMuc.filter(x => x !== f); TMC = ''; luuCH(); veBai(); } return; }
+    if (b.dataset.xoatm) { const f = CHD.thuMuc.find(x => x.id === TMC); if (f && confirm('Xoá thư mục “' + f.ten + '”?\nCác bài bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.')) { ThungRac.them({ loai: 'thumuc', ten: f.ten, phu: 'SlideBox', du: { khoa: 'slidebox', tm: { ...f, bai: [...f.bai] } } }).catch(er => console.warn(er)); CHD.thuMuc = CHD.thuMuc.filter(x => x !== f); TMC = ''; luuCH(); veBai(); } return; }
     if (b.dataset.tm != null) { TMC = b.dataset.tm; localStorage.setItem('slidebox_thumuc', TMC); veBai(); }
   };
   // kéo thả: thẻ bài → tên thư mục / Tất cả / Thùng rác
@@ -334,7 +342,7 @@
   const conNgay = r => Math.max(0, HAN - Math.floor((Date.now() - r.luc) / NGAY));
   function veRac() {
     const ds = Object.entries(CHD.rac).sort((a, b) => b[1].luc - a[1].luc), tenN = id => (DS.nhom.find(n => n.id === id) || {}).ten || '';
-    $('racBox').innerHTML = `<div class="rac-dau"><h2>🗑 Thùng rác</h2><p class="nho">Bài xoá nằm ở đây ${HAN} ngày, cô bấm ↺ Khôi phục để lấy lại. Quá ${HAN} ngày máy tự xoá hẳn.</p>
+    $('racBox').innerHTML = `<div class="rac-dau"><h2>🗑 Thùng rác</h2><p class="nho">Bài xoá nằm ở đây ${HAN} ngày, cô bấm ↺ Khôi phục để lấy lại. Quá ${HAN} ngày máy tự xoá hẳn. Những thứ đã xoá ở các mục khác: <a href="${ThungRac.link()}">mở Thùng rác chung của CoThuyTools</a>.</p>
       <div class="hang">${ds.length ? '<button type="button" class="nut phu" data-don="1">🧹 Xoá hẳn tất cả</button>' : ''}${CHD.daXoa.length ? `<button type="button" class="nut phu" data-laicu="1">↺ Hiện lại ${CHD.daXoa.length} bài có sẵn đã xoá hẳn</button>` : ''}</div></div>`
       + (ds.length ? '<div class="rac-ds">' + ds.map(([id, r]) => `<div class="rac-dong"><span class="ic">${id.startsWith('cuaco-') ? ({ gs: '🟨', video: '🎬', pptx: '📊' }[r.loai] || '🪄') : '📦'}</span><div><b>${esc(r.ten)}</b><div class="nho">${esc(tenN(r.nhom))} · ${id.startsWith('cuaco-') ? 'Bài cô tự tạo' : 'Bài có sẵn'} · còn <b>${conNgay(r)}</b> ngày</div></div><button type="button" class="nut" data-kp="${id}">↺ Khôi phục</button><button type="button" class="nut phu" data-xh="${id}">Xoá hẳn</button></div>`).join('') + '</div>' : '<p class="nho">Thùng rác trống.</p>');
   }
@@ -347,30 +355,10 @@
   };
   async function xoaHan(id) {
     const r = CHD.rac[id] || {};
-    try {
-      if (!id.startsWith('cuaco-')) { if (!CHD.daXoa.includes(id)) CHD.daXoa.push(id); }
-      else {
-        const k = id.slice(6), e = CUACO.find(x => x.k === k), may = e ? e.may : r.may;
-        if (may) localStorage.setItem('slidebox_cuaco', JSON.stringify(docMay().filter(x => x.k !== k)));
-        else if (KHO) {
-          const row = await KHO.lay(k);
-          if (row) {
-            const d = row.deck || {}, sb = d.slidebox || {};
-            if (['pptx', 'gs', 'video'].includes(sb.loai)) {   // bài chỉ có trong SlideBox: xoá cả bài và file gốc, ảnh trên kho tệp
-              const tep = []; if (d.gocFile) tep.push(d.gocFile.url);
-              (function duyet(o) { if (!o || typeof o !== 'object') return; Object.values(o).forEach(v => { if (typeof v === 'string' && v.includes('/object/public/slides/')) tep.push(v); else duyet(v); }); })(d.slides);
-              try { await KHO.xoaTep(tep); } catch (er) { console.warn('Chưa xoá được tệp', er); }
-              await KHO.xoa(k);
-            } else await KHO.goSlideBox(k);   // bài làm ở Tạo slide: chỉ bỏ khỏi SlideBox, bài vẫn còn trong Bài đang làm
-          }
-        }
-        CUACO = CUACO.filter(x => x.k !== k);
-      }
-      delete CHD.rac[id];
-      CHD.thuMuc.forEach(f => { f.bai = f.bai.filter(i => i !== id); });
-    } catch (er) { console.warn('Chưa xoá hẳn được', id, er); bao('Chưa xoá hẳn được “' + (r.ten || '') + '”: ' + er.message); }
+    try { await ThungRac.sbXoaHan(CHD, id); if (id.startsWith('cuaco-')) CUACO = CUACO.filter(x => 'cuaco-' + x.k !== id); }
+    catch (er) { console.warn('Chưa xoá hẳn được', id, er); bao('Chưa xoá hẳn được “' + (r.ten || '') + '”: ' + er.message); }
   }
-  async function donRac() {   // quá 60 ngày → tự xoá hẳn
+  async function donRac() {   // quá 90 ngày → tự xoá hẳn
     const cu = Object.entries(CHD.rac).filter(([, r]) => Date.now() - r.luc > HAN * NGAY).map(([id]) => id);
     if (!cu.length) return;
     for (const id of cu) await xoaHan(id);

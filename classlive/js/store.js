@@ -63,6 +63,10 @@ function localStore() {
       }));
     },
     async deleteLecture(id) { tx(d => { d.lectures = d.lectures.filter(l => l.id !== id); }); },
+    // chế độ thử không có Thùng rác: xoá luôn
+    async trashSessions(ss) { const x = new Set(ss.map(s => s.id)); tx(d => { d.sessions = d.sessions.filter(s => !x.has(s.id)); for (const k of ['questions', 'participants', 'answers']) d[k] = d[k].filter(r => !x.has(r.session_id)); }); },
+    async trashLectures(gs) { for (const g of gs) for (const id of g.ids) await api.deleteLecture(id); },
+    async trashSlide() {}, async trashFolder() {},
     // chế độ thử: ảnh nằm ngay trong bài (dạng data:), không cần cất riêng
     async uploadImage(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); }); },
     async cleanImages() {},
@@ -316,6 +320,9 @@ async function cloudStore() {
     return chans[sid];
   };
   const toMs = t => t ? new Date(t).getTime() : null;
+  // Thùng rác chung (../assets/js/thungrac.js): phiên / bài đã xoá vẫn còn trong bảng, chỉ ẩn khỏi danh sách cho tới khi xoá hẳn
+  const TR = window.ThungRac; if (TR) TR.dungKhach(() => sb);
+  const anDi = loai => TR ? TR.idAn(loai).catch(() => new Set()) : Promise.resolve(new Set());
   const api = {
     mode: 'cloud', sb,
     async getUser() { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
@@ -323,7 +330,7 @@ async function cloudStore() {
     async signUp(email, pw) { const d = ok(await sb.auth.signUp({ email, password: pw })); if (!d.session) throw err('Đã tạo tài khoản. Hãy mở email để xác nhận rồi đăng nhập.'); return d.user; },
     async signOut() { await sb.auth.signOut(); },
 
-    async listLectures() { return ok(await sb.from('lectures').select('*').order('updated_at', { ascending: false })).map(l => ({ ...l, updated_at: toMs(l.updated_at) })); },
+    async listLectures() { const an = await anDi('cl-bai'); return ok(await sb.from('lectures').select('*').order('updated_at', { ascending: false })).filter(l => !an.has(l.id)).map(l => ({ ...l, updated_at: toMs(l.updated_at) })); },
     async getLecture(id) { const r = ok(await sb.from('lectures').select('*').eq('id', id).maybeSingle()); return r; },
     async saveLecture(l) {
       const row = { title: l.title, items: l.items };
@@ -335,6 +342,14 @@ async function cloudStore() {
       ok(await sb.from('lectures').delete().eq('id', id));
       if (l) await api.cleanImages((l.items || []).map(i => i && i.img).filter(Boolean)).catch(e => console.warn('Chưa xoá được ảnh', e));
     },
+    // vào Thùng rác chung (giữ 90 ngày)
+    async trashSessions(ss) {
+      for (const s of ss) if (s.status !== 'ended') await api.endSession(s.id);   // phiên đang mở: kết thúc trước
+      await TR.them(ss.map(s => ({ loai: 'cl-phien', ten: s.title, phu: s.phu || '', ids: [s.id] })));
+    },
+    async trashLectures(gs) { await TR.them(gs.map(g => ({ loai: 'cl-bai', ten: g.title, phu: g.phu || '', ids: g.ids }))); },
+    async trashSlide(bai, slide, vt, ten) { await TR.them({ loai: 'cl-slide', ten, phu: 'Trong bài: ' + bai.title, du: { bai: bai.id, slide, vt } }); },
+    async trashFolder(f) { await TR.them({ loai: 'thumuc', ten: f.ten, phu: 'ClassLive', du: { khoa: 'classlive', tm: f } }); },
     // ảnh câu hỏi / trang chữ: cất vào kho tệp (cùng chỗ với PDF), bài chỉ giữ đường link
     async uploadImage(blob) {
       const u = await api.getUser(), ext = blob.type === 'image/webp' ? 'webp' : 'jpg', path = `${u.id}/anh/${uid()}.${ext}`;
@@ -375,7 +390,8 @@ async function cloudStore() {
 
     async createSession(o) { return rpc('cl_create_session', { p_lecture: o.lecture_id || null, p_title: o.title, p_items: o.items, p_questions: o.questions, p_settings: o.settings }); },
     async listSessions() {
-      const ss = ok(await sb.from('sessions').select('id,title,join_code,status,created_at,ended_at,lecture_id,settings').order('created_at', { ascending: false }).limit(100));
+      const an = await anDi('cl-phien');
+      const ss = ok(await sb.from('sessions').select('id,title,join_code,status,created_at,ended_at,lecture_id,settings').order('created_at', { ascending: false }).limit(Math.min(1000, 100 + an.size))).filter(s => !an.has(s.id)).slice(0, 100);
       // lớp của học sinh trong từng phiên (đọc từng trang 1000 dòng)
       const cnt = {}, ids = ss.map(s => s.id);
       for (let i = 0; ids.length && i < 20000; i += 1000) {

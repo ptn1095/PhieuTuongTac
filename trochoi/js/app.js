@@ -331,7 +331,7 @@ async function manChuanBi(tro) {
         <div class="dau-tro"><div class="icon emo" style="background:${tro.mau}">${tro.icon}</div><div><h2>${esc(tro.ten)}</h2><div class="ghi">${esc(tro.mota)}</div></div></div>
         <div class="cach">${tro.cach}</div>
         ${tro.coBo ? `<h3>📚 Chọn bộ câu hỏi</h3><div class="loc-bo"><div class="nhom-chip" id="locBo"></div><div class="nhom-chip" id="locCD"></div><input class="o-nhap" id="timBo" placeholder="🔎 Tìm theo tên bài…"></div><div class="ds-bo" id="dsBo"></div>
-          <div class="hang"><button class="nut nho tim" id="soanMoi">✏️ Soạn bộ mới</button>${coTheLay(tro) ? '<button class="nut nho troi" id="layNH">📚 Lấy từ Ngân hàng câu hỏi</button>' : ''}<span class="ghi" id="ghiBo"></span></div>` : ''}
+          <div class="hang"><button class="nut nho tim" id="soanMoi">✏️ Soạn bộ mới</button>${coTheLay(tro) ? '<button class="nut nho troi" id="layNH">📚 Lấy từ Ngân hàng câu hỏi</button>' : ''}<span class="ghi" id="ghiBo"></span></div>${GV ? '<div class="hang" id="hangXoa"></div>' : ''}` : ''}
       </section>
       <section class="khoi clay cot">
         ${tro.khongMucDo ? '' : `<h3>🎚️ Mức độ</h3><div class="nhom-chip" id="mucDo">${MUC.map(([k, n]) => `<button class="chip" data-md="${k}" aria-pressed="${c.md === k}">${n}</button>`).join('')}</div>`}
@@ -373,6 +373,10 @@ async function manChuanBi(tro) {
   if ($('#lop')) { $('#lop').onchange = () => { c.lop = $('#lop').value; veNguoi(); }; $('#caLop').onchange = () => { c.caLop = $('#caLop').checked; veNguoi(); }; veNguoi(); }
   if (GV && !DS_LOP.length) taiDanhSach().then(() => { if ($('#lop')) { $('#lop').innerHTML = chonLopHTML(c.lop || ''); veNguoi(); } });
 
+  if (window.ThungRac && $('#hangXoa')) ThungRac.chon({ nut: $('#hangXoa'), lopNut: 'nut nho', lopPhu: 'nut nho mo', lopXoa: 'nut nho tr-xoa', hop: () => $('#dsBo'), the: '.bo', nhan: 'bộ của cô', mau: '#B388FF', nhom: 'cauhoi', bao,
+    ma: t => { const b = cacBo(tro).find(x => x.id === t.dataset.id); return b && (b.loai === 'co' || b.loai === 'may') ? b.id : null; },
+    dieuKien: () => { if (!cacBo(tro).some(b => b.loai === 'co' || b.loai === 'may')) { bao('Trò này chưa có bộ nào cô tự soạn.'); return false; } c.loc = 'co'; veBo(); return true; },
+    xoa: async ids => { await xoaBo(tro, ids); veBo(); } });
   // Danh sách bộ
   const veBo = () => {
     if (!tro.coBo) return;
@@ -682,6 +686,17 @@ async function luuBoNhanh(tro, ten, nd) {
 }
 
 /* ===== Soạn bộ câu hỏi ===== */
+// xoá bộ của cô = cất vào Thùng rác chung (giữ 90 ngày) rồi mới gỡ
+async function xoaBo(tro, ids) {
+  const ds = cacBo(tro).filter(b => ids.includes(b.id) && (b.loai === 'co' || b.loai === 'may'));
+  if (ds.some(b => b.loai === 'co') && !(GV && GV.mk)) throw new Error('Cô đăng nhập trước nhé.');
+  await ThungRac.them(ds.map(b => ({ loai: 'trochoi', ten: b.ten, phu: tro.ten, du: { id: b.id, tro: b.tro || tro.id, ten: b.ten, nd: b.nd, may: b.loai === 'may' } })));
+  for (const b of ds) {
+    if (b.loai === 'co') { const d = await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndxoa', mk: GV.mk, id: b.id }) }).then(r => r.json()); if (!d.ok) throw new Error(d.loi || 'chưa xoá được trên Google Sheet'); }
+    ghiLS(KEY_RIENG, boRieng().filter(x => x.id !== b.id)); BO_CO = BO_CO.filter(x => x.id !== b.id);
+  }
+  bao('Đã chuyển ' + (ds.length > 1 ? ds.length + ' bộ' : 'bộ “' + (ds[0] || {}).ten + '”') + ' vào 🗑 Thùng rác. ' + ThungRac.cau());
+}
 function soanBo(tro, bo, xong) {
   if (!GV) { dangNhap(() => soanBo(tro, bo, xong)); return; }
   const S = tro.soan, moi = !bo || !bo.id;
@@ -723,10 +738,9 @@ function soanBo(tro, bo, xong) {
   if (bo && bo.nd) kiemTra();
   $('#huy', h.el).onclick = h.tat;
   if ($('#xoa', h.el)) $('#xoa', h.el).onclick = async () => {
-    if (!confirm('Xoá bộ “' + bo.ten + '”? Link đã giao cho học sinh sẽ không mở được nữa.')) return;
-    ghiLS(KEY_RIENG, boRieng().filter(x => x.id !== bo.id)); BO_CO = BO_CO.filter(x => x.id !== bo.id);
-    try { await fetch(URL_GS(), { method: 'POST', body: new URLSearchParams({ action: 'ndxoa', mk: GV.mk, id: bo.id }) }); } catch (e) {}
-    h.tat(); bao('Đã xoá bộ.'); xong && xong();
+    if (!confirm('Chuyển bộ “' + bo.ten + '” vào Thùng rác? Link đã giao cho học sinh sẽ không mở được nữa.\n' + ThungRac.cau())) return;
+    try { await xoaBo(tro, [bo.id]); } catch (e) { $('#tt', h.el).textContent = 'Chưa xoá được: ' + e.message; return; }
+    h.tat(); xong && xong();
   };
   $('#luu', h.el).onclick = async () => {
     const ten = $('#tenBo', h.el).value.trim(), r = kiemTra();

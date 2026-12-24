@@ -651,3 +651,9 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .crb.big { gap: 1px; padding: 3px; }
 .crb.big .crc { border-radius: 4px; }
 .qpanel.fitting, .qpanel.fitting * { transition: none !important; }
+
+/* Thùng rác chung: nút Chọn để xoá, nút xoá phiên */
+.trbar { gap: 8px; margin: 0 0 12px; justify-content: flex-end; }
+.sitdel { padding: 4px 8px; }
+.sitdel:hover { background: #FFE8F0; }
+.tr-thanh.glass { background: rgba(255,255,255,.96); }

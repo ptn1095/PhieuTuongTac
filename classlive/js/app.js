@@ -179,6 +179,10 @@ function login() {
   const su = $('#su'); if (su) su.onclick = () => { if ($('#lf').reportValidity()) go(true); };
 }
 
+// Thùng rác chung của CoThuyTools: nút Chọn để xoá + nút mở thùng rác (giữ 90 ngày)
+const cauRac = () => MODE === 'cloud' && window.ThungRac ? ThungRac.cau() : '';
+const nutChon = (nut, hop, the, ma, nhan, xoa) => window.ThungRac && ThungRac.chon({ nut, hop: () => $(hop), the, ma, nhan, xoa, mau: '#FF4D7E', nhom: 'classlive', lopNut: 'btn sm', lopPhu: 'btn sm', lopXoa: 'btn sm danger', lopThanh: 'glass', bao: t => toast(t, 4500), hoi: t => confirmBox(t, 'Xoá', 'danger') });
+
 /* ---------------- Bảng điều khiển giáo viên ---------------- */
 async function dashboard(tab) {
   app.innerHTML = `${topbar(`<a class="btn sm ghost" href="../cothuytools/">🧰 CoThuyTools</a><button class="btn sm ghost" id="out">${ic('door', 18)} Đăng xuất</button>`)}
@@ -198,15 +202,25 @@ async function dashboard(tab) {
     const lb = { lobby: ['Chờ vào lớp', 'warn'], live: ['Đang dạy', ''], paused: ['Tạm dừng', 'warn'], ended: ['Đã kết thúc', 'off'] };
     // lớp của phiên: theo lớp học sinh đã nhập (lớp đông nhất đứng trước)
     const lops = s => Object.entries(s.lops || {}).sort((a, b) => b[1] - a[1]);
-    body.innerHTML = ss.length ? `<div class="list">${ss.map(s => { const L = lops(s), n = L.reduce((a, x) => a + x[1], 0); return `<div class="glass it sit">${glass(s.status === 'ended' ? 'chart' : 'live', s.status === 'ended' ? GR.lime : GR.sun, 46)}
+    body.innerHTML = `<div class="row trbar" id="trbar"></div>` + (ss.length ? `<div class="list" id="slist">${ss.map(s => { const L = lops(s), n = L.reduce((a, x) => a + x[1], 0); return `<div class="glass it sit" data-s="${s.id}">${glass(s.status === 'ended' ? 'chart' : 'live', s.status === 'ended' ? GR.lime : GR.sun, 46)}
       <div style="flex:1;min-width:0"><b>${esc(s.title)}</b>
         <div class="muted" style="font-size:13.5px">${fmtDate(s.created_at)} • mã ${esc(s.join_code)}${n ? ` • ${n} học sinh` : ''}</div>
         <div class="sitl">${L.length ? L.map(([l, c]) => `<span class="lopchip">Lớp ${esc(l)}${L.length > 1 ? ` <small>${c}</small>` : ''}</span>`).join('') : '<span class="dim" style="font-size:13px">Chưa có học sinh</span>'}
           <div class="note${s.note ? '' : ' empty'}" data-note="${s.id}" title="Bấm để ghi chú">📝 <span>${s.note ? esc(s.note) : 'Thêm ghi chú'}</span></div></div></div>
       <span class="pill"><span class="dot ${lb[s.status][1]}"></span>${lb[s.status][0]}</span>
       ${s.status !== 'ended' ? `<a class="btn sm pri" href="#/gv/live/${s.id}">${ic('play', 16)} Điều khiển</a>` : ''}
-      <a class="btn sm" href="#/gv/baocao/${s.id}">${ic('chart', 16)} Báo cáo</a></div>`; }).join('')}</div>`
-      : `<div class="glass empty">Chưa có phiên học nào. Mở một bài giảng và bấm <b>Bắt đầu Live</b>.</div>`;
+      <a class="btn sm" href="#/gv/baocao/${s.id}">${ic('chart', 16)} Báo cáo</a><button class="btn sm icon sitdel" data-xp="${s.id}" title="Xoá phiên (vào Thùng rác)" aria-label="Xoá phiên">${window.ThungRac ? ThungRac.icon(26) : ic('trash', 18)}</button></div>`; }).join('')}</div>`
+      : `<div class="glass empty">Chưa có phiên học nào. Mở một bài giảng và bấm <b>Bắt đầu Live</b>.</div>`);
+    const xoaPhien = async ids => {
+      await Store.trashSessions(ss.filter(s => ids.includes(s.id)).map(s => { const L = lops(s), n = L.reduce((a, x) => a + x[1], 0); return { ...s, phu: [fmtDate(s.created_at), ...L.map(x => 'Lớp ' + x[0]), n ? n + ' học sinh' : ''].filter(Boolean).join(' · ') }; }));
+      toast('Đã chuyển vào Thùng rác. ' + cauRac(), 4500); dashboard('phien');
+    };
+    $$('[data-xp]').forEach(b => b.onclick = async () => {
+      const s = ss.find(x => x.id === b.dataset.xp);
+      if (!await confirmBox(`Chuyển phiên “${s.title}” (${fmtDate(s.created_at)}) vào Thùng rác?${s.status !== 'ended' ? ' Phiên đang mở sẽ kết thúc luôn.' : ''} ${cauRac()}`, 'Xoá phiên', 'danger')) return;
+      b.disabled = true; try { await xoaPhien([s.id]); } catch (e) { b.disabled = false; toast('Chưa xoá được: ' + errMsg(e), 4500); }
+    });
+    nutChon($('#trbar'), '#slist', '.sit', t => t.dataset.s, 'phiên', xoaPhien);
     // ghi chú: thu nhỏ một dòng; bấm vào thì mở ô sửa, bấm ra ngoài là lưu
     $$('[data-note]').forEach(el => el.onclick = () => {
       if (el.classList.contains('open')) return;
@@ -252,6 +266,7 @@ async function dashboard(tab) {
     <div class="glass newcard" id="nnh">${glass('quiz', GR.sun, 64)}<div><h3>Từ Ngân hàng câu hỏi</h3><div class="muted" style="font-size:14px">Chọn môn – lớp – bài rồi tích những câu muốn hỏi</div></div></div>
   </div>
   <h2 class="sech">📚 Bài giảng đã tạo & trình chiếu <span class="muted" style="font-size:15px;font-weight:600">${groups.length} bài</span></h2>
+  <div class="row trbar" id="trbar"></div>
   <div class="glass tmbar" id="tmbar"></div>
   <div id="tmrong" class="glass empty hidden">Thư mục này chưa có bài nào. Cô kéo thẻ bài giảng thả vào tên thư mục (hoặc bấm 📁 trên thẻ) để xếp vào.</div>
   ${groups.length ? `<div class="grid" id="lecgrid">${groups.map((g, gi) => { const l = g.l, k = kinds(l); return `<div class="glass lec" draggable="true" data-g="${gi}">
@@ -309,10 +324,15 @@ async function dashboard(tab) {
       location.hash = '#/gv/bai/' + l.id; return;
     }
   } catch (e) { toast('Chưa tạo được bài gửi sang (Ngân hàng câu hỏi / SlideBox): ' + errMsg(e), 4500); }
+  const xoaBai = async cs => {
+    await Store.trashLectures(cs.map(c => { const ids = c.split(','), l = ls.find(x => x.id === ids[0]); return { ids, title: l.title, phu: (l.items || []).length + ' slide' }; }));
+    toast('Đã chuyển vào Thùng rác. ' + cauRac(), 4500); dashboard('bai');
+  };
   $$('[data-del]').forEach(b => b.onclick = async () => {
     const ids = b.dataset.del.split(',');
-    if (await confirmBox(ids.length > 1 ? `Xoá bài giảng này (gồm ${ids.length} bản đã mở)?` : 'Xoá bài giảng này?', 'Xoá', 'danger')) { for (const id of ids) await Store.deleteLecture(id); dashboard('bai'); }
+    if (await confirmBox(`Chuyển bài giảng này${ids.length > 1 ? ` (gồm ${ids.length} bản đã mở)` : ''} vào Thùng rác? ${cauRac()}`, 'Xoá', 'danger')) { try { await xoaBai([b.dataset.del]); } catch (e) { toast('Chưa xoá được: ' + errMsg(e), 4500); } }
   });
+  nutChon($('#trbar'), '#lecgrid', '.lec', t => t.querySelector('[data-del]').dataset.del, 'bài giảng', xoaBai);
   $$('[data-live]').forEach(b => b.onclick = async () => startLive(await Store.getLecture(b.dataset.live)));
   thuMucBai(groups);
 }
@@ -343,7 +363,7 @@ async function thuMucBai(groups) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.moi) { const f = tao(); if (f) { chon = f.id; luu(); ve(); } return; }
     if (b.dataset.dt) { const f = CH.thuMuc.find(x => x.id === chon); const t = f && (prompt('Tên mới cho thư mục:', f.ten) || '').trim(); if (t) { f.ten = t.slice(0, 60); luu(); ve(); } return; }
-    if (b.dataset.xt) { const f = CH.thuMuc.find(x => x.id === chon); if (f && confirm(`Xoá thư mục “${f.ten}”?\nBài giảng bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.`)) { CH.thuMuc = CH.thuMuc.filter(x => x !== f); chon = ''; luu(); ve(); } return; }
+    if (b.dataset.xt) { const f = CH.thuMuc.find(x => x.id === chon); if (f && confirm(`Xoá thư mục “${f.ten}”?\nBài giảng bên trong KHÔNG bị xoá, chỉ trở về mục Tất cả.`)) { Store.trashFolder({ ...f, bai: [...f.bai] }).catch(er => console.warn(er)); CH.thuMuc = CH.thuMuc.filter(x => x !== f); chon = ''; luu(); ve(); } return; }
     if (b.dataset.tm != null) { chon = b.dataset.tm; localStorage.setItem('classlive:thumuc', chon); ve(); }
   };
   let keo = null;

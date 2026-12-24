@@ -236,7 +236,7 @@ export async function studentView(app) {
     qp.innerHTML = `<div class="glass res svy">
       <div class="svhd">${pet(me.pet) ? `<img src="${petImg(me.pet)}" alt="">` : ''}<div><h2>Buổi học kết thúc rồi! 🎉</h2><div class="muted">Em cho cô biết cảm nhận của em nhé</div></div></div>
       ${row('fun', '1. Em có hứng thú với buổi học hôm nay không?')}
-      ${row('smooth', '2. Chương trình chạy có mượt không?')}
+      ${row('smooth', '2. Chương trình phần mềm chạy có mượt không?')}
       <div class="svq"><b>3. Em muốn góp ý gì cho cô và chương trình?</b><textarea class="inp" id="svn" maxlength="1000" rows="3" placeholder="Em viết góp ý ở đây (không bắt buộc)"></textarea></div>
       <button class="btn pri lg" id="svgo">Xem kết quả tổng kết ▶</button></div>`;
     $$('.svq[data-q]', qp).forEach(r => $$('button', r).forEach(b => b.onclick = () => {

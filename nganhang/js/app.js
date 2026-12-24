@@ -112,6 +112,7 @@ function ve() {
       <button class="nut chinh" id="nhap">📥 Nhập câu hỏi (Excel, Word, PDF)</button>
       <button class="nut xanh" id="them">➕ Thêm câu</button>
       <button class="nut tim" id="taoDe">📋 Tạo đề kiểm tra</button>
+      ${window.ThungRac ? `<a class="nut" href="${ThungRac.link('cauhoi')}" title="Xem, lấy lại câu đã xoá">${ThungRac.icon(24)} Thùng rác</a>` : ''}
     </div>
     <div class="bo-cuc">
       <aside class="loc clay" id="loc"></aside>
@@ -183,8 +184,8 @@ function veDS() {
     $('.o-chon', d).onchange = e => { e.target.checked ? CHON.add(id) : CHON.delete(id); d.classList.toggle('chon', e.target.checked); luuChon(); veDem(); };
     $('[data-sao]', d).onclick = () => { CO.sao = CO.sao.includes(id) ? CO.sao.filter(x => x !== id) : CO.sao.concat(id); luu(); veDS(); };
     $('[data-sua]', d).onclick = () => hopSua(c);
-    $('[data-xoa]', d).onclick = () => {
-      if (c.cuaCo) { if (!confirm('Xoá hẳn câu này?')) return; CO.cau = CO.cau.filter(x => x.id !== id); CHON.delete(id); bao('Đã xoá câu.'); }
+    $('[data-xoa]', d).onclick = async () => {
+      if (c.cuaCo) { if (!confirm('Chuyển câu này vào Thùng rác?\n' + ThungRac.cau()) || !await vaoRac([id])) return; CO.cau = CO.cau.filter(x => x.id !== id); CHON.delete(id); bao('Đã chuyển câu vào 🗑 Thùng rác.'); }
       else if (c.an) { CO.an = CO.an.filter(x => x !== id); bao('Đã hiện lại câu.'); }
       else { CO.an = CO.an.concat(id); CHON.delete(id); bao('Đã ẩn câu. Muốn xem lại: bấm “🙈 Câu đã ẩn”.'); }
       luu(); luuChon(); veLoc(); veDS();
@@ -195,12 +196,17 @@ function veDS() {
 }
 function luuChon() { sessionStorage.setItem('nh_chon', JSON.stringify([...CHON])); }
 const cauDaChon = () => TAT.filter(c => CHON.has(c.id));
-// Xoá các câu đã tích: câu cô thêm thì xoá hẳn; câu có sẵn trong kho thì ẩn đi (xem lại ở “🙈 Câu đã ẩn”)
-function xoaDaChon() {
+// Xoá các câu đã tích: câu cô thêm thì vào Thùng rác chung; câu có sẵn trong kho thì ẩn đi (xem lại ở “🙈 Câu đã ẩn”)
+async function vaoRac(ids) {   // cất câu cô thêm vào Thùng rác chung (giữ 90 ngày)
+  try { await ThungRac.them(CO.cau.filter(c => ids.includes(c.id)).map(c => ({ loai: 'cauhoi', ten: c.q.slice(0, 150), phu: [c.mon, c.khoi === 'cd' ? 'Chuyên đề' : c.khoi, c.bai].filter(Boolean).join(' · '), du: { cau: [c], sao: (CO.sao || []).includes(c.id) ? [c.id] : [] } }))); return true; }
+  catch (e) { bao('Chưa xoá được: ' + e.message, 'loi'); return false; }
+}
+async function xoaDaChon() {
   const ds = cauDaChon(), cua = ds.filter(c => c.cuaCo), kho = ds.filter(c => !c.cuaCo && !c.an);
   if (!cua.length && !kho.length) { CHON.clear(); luuChon(); veDS(); return; }
-  const loi = [cua.length ? `xoá hẳn ${cua.length} câu cô thêm` : '', kho.length ? `ẩn ${kho.length} câu có sẵn trong kho (xem lại ở “🙈 Câu đã ẩn”)` : ''].filter(Boolean).join(' và ');
+  const loi = [cua.length ? `chuyển ${cua.length} câu cô thêm vào 🗑 Thùng rác` : '', kho.length ? `ẩn ${kho.length} câu có sẵn trong kho (xem lại ở “🙈 Câu đã ẩn”)` : ''].filter(Boolean).join(' và ');
   if (!confirm(`Cô chắc chắn muốn ${loi}?`)) return;
+  if (cua.length && !await vaoRac(cua.map(c => c.id))) return;
   const bo = new Set(cua.map(c => c.id));
   CO.cau = CO.cau.filter(x => !bo.has(x.id)); CO.sao = (CO.sao || []).filter(x => !bo.has(x));
   CO.an = [...new Set(CO.an.concat(kho.map(c => c.id)))];

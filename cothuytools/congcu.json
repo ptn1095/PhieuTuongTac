@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach, hopqua (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach, hopqua, thungrac (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -217,6 +217,16 @@
    "link": "../",
    "dungcu": "kinhlup",
    "loi": "Tìm phiếu cho trò!"
+  },
+  {
+   "ten": "Thùng rác",
+   "mota": "Mọi thứ cô đã xoá ở CoThuyTools nằm ở đây 90 ngày, bấm Lấy lại là về chỗ cũ. Quá 90 ngày máy tự xoá hẳn.",
+   "icon": "🗑️",
+   "mau": "#9B7BFF",
+   "nhom": "quanly",
+   "link": "../thungrac/",
+   "dungcu": "thungrac",
+   "loi": "Lỡ xoá? Mình giữ giúp cô!"
   }
  ]
 }

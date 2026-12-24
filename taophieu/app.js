@@ -221,6 +221,17 @@ async function themNganHang(ds) {
 }
 
 /* ===================== Phiếu đã tạo ===================== */
+let nutChon = false;
+// xoá = cất nội dung phiếu vào Thùng rác chung (giữ 90 ngày) rồi mới gỡ khỏi kho phiếu
+async function xoaNhieu(slugs) {
+  for (const s of slugs) {
+    const p = DA_TAO.find(x => x.slug === s), P = await PCC.taiMot(s);
+    if (P) await ThungRac.them({ loai: 'phieu', ten: p.ten, phu: (p.mon || '') + ' · ' + p.soCau + ' câu', du: { slug: s, P } });
+    else if (!confirm('Máy không đọc được nội dung phiếu “' + p.ten + '” nên không cất vào Thùng rác được. Cô vẫn xoá hẳn phiếu này?')) continue;
+    await PCC.xoa(s);
+  }
+  bao('Đã chuyển vào 🗑 Thùng rác. ' + ThungRac.cau()); taiDaTao();
+}
 async function taiDaTao() {
   const el = $('#daTao'); if (!el) return;
   try { DA_TAO = await PCC.danhSach(); } catch (e) { el.innerHTML = '<div class="ghi">Không tải được danh sách. Cô kiểm tra mạng rồi tải lại trang.</div>'; return; }
@@ -234,16 +245,20 @@ async function taiDaTao() {
       <div class="ghi">Lớp: ${esc((p.lop || []).join(', '))}</div></div>
     <div class="hang"><a class="nut nho" href="../${esc(PCC.LINK + p.slug)}" target="_blank" rel="noopener">👀 Xem</a>
       <button class="nut nho mo" data-vien="${esc(p.slug)}">🖼️ Đổi viền</button><button class="nut nho do" data-xoa="${esc(p.slug)}">🗑 Xoá</button></div></div>`).join('')}</div>`;
+  if (window.ThungRac && !nutChon) {
+    nutChon = true; const h = document.createElement('div'); h.className = 'hang'; h.style.marginBottom = '10px'; el.before(h);
+    ThungRac.chon({ nut: h, lopNut: 'nut nho', lopPhu: 'nut nho mo', lopXoa: 'nut nho do', hop: () => $('#daTao'), the: '.mot-pt', ma: t => t.querySelector('[data-xoa]').dataset.xoa, nhan: 'phiếu', mau: '#FF7EB6', nhom: 'cauhoi', bao, xoa: xoaNhieu });
+  }
   $$('[data-xoa]', el).forEach(b => b.onclick = () => xoaPhieu(DA_TAO.find(p => p.slug === b.dataset.xoa)));
   $$('[data-vien]', el).forEach(b => b.onclick = () => doiVien(DA_TAO.find(p => p.slug === b.dataset.vien)));
 }
 function xoaPhieu(p) {
-  const h = hop(`<h2>🗑 Xoá phiếu?</h2><p>Xoá phiếu <b>${esc(p.ten)}</b>? Học sinh sẽ không mở được phiếu này nữa. <b>Điểm học sinh đã nộp vẫn giữ nguyên trên Google Sheet.</b></p>
+  const h = hop(`<h2>🗑 Xoá phiếu?</h2><p>Xoá phiếu <b>${esc(p.ten)}</b>? Học sinh sẽ không mở được phiếu này nữa. <b>Điểm học sinh đã nộp vẫn giữ nguyên trên Google Sheet.</b> Phiếu nằm trong 🗑 Thùng rác 90 ngày, cô lấy lại được.</p>
     <div class="hang"><button class="nut do" id="ok">Xoá phiếu</button><button class="nut mo" id="huy">Không xoá</button></div><div class="loi" id="l"></div>`, { rong: 460 });
   $('#huy', h.el).onclick = h.tat;
   $('#ok', h.el).onclick = async () => {
     $('#ok', h.el).disabled = true;
-    try { await PCC.xoa(p.slug); h.tat(); bao('Đã xoá phiếu.'); taiDaTao(); }
+    try { await xoaNhieu([p.slug]); h.tat(); }
     catch (e) { $('#l', h.el).textContent = e.message; $('#ok', h.el).disabled = false; }
   };
 }

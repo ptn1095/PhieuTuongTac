@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thùng rác – CoThuyTools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M13 23h38l-4 35H17z' fill='%23FF7EA8'/%3E%3Crect x='8' y='13' width='48' height='11' rx='5' fill='%239B7BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="../assets/js/menu-ctt.js" defer></script>
+<style>
+:root{--muc:#3D314A;--mo:#6F6382;--tim:#7B5BE6;--tim-d:#5B3FC4;--hong:#FF7EB6;--vien:#EBE1FF}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 15.5px/1.45 Nunito,system-ui,sans-serif;color:var(--muc);background:radial-gradient(700px 420px at 0 0,#FFE3F0,transparent 70%),radial-gradient(800px 480px at 100% 0,#DDF4FF,transparent 70%),radial-gradient(900px 600px at 50% 100%,#EFE6FF,transparent 70%),#FFFAF5}
+main,header{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:14px;padding-top:20px;padding-bottom:6px;flex-wrap:wrap}
+header .ten{flex:1;min-width:230px}
+h1{font:800 32px/1.1 'Baloo 2',sans-serif;margin:0}
+header p{margin:2px 0 0;color:var(--mo)}
+.the{background:#fff;border:2px solid var(--vien);border-radius:24px;box-shadow:0 8px 24px rgba(90,60,160,.09)}
+.nut{font:800 15px Nunito,sans-serif;border:1.5px solid var(--vien);border-radius:15px;padding:9px 15px;cursor:pointer;background:#fff;color:var(--muc);box-shadow:0 3px 0 #DDD0F5;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.nut:hover{filter:brightness(.97)}.nut:active{transform:translateY(2px);box-shadow:0 1px 0 #DDD0F5}
+.nut.chinh{background:var(--tim);border-color:var(--tim);color:#fff;box-shadow:0 3px 0 var(--tim-d)}
+.nut.nhe{color:#B3261E}
+.nut:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #B388FF;outline-offset:2px}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.chip{font:800 14px Nunito,sans-serif;border:2px solid var(--vien);background:#fff;border-radius:99px;padding:7px 13px;cursor:pointer;color:var(--muc)}
+.chip i{font-style:normal;color:var(--mo);margin-left:5px}
+.chip[aria-pressed=true]{background:var(--tim);border-color:var(--tim);color:#fff}.chip[aria-pressed=true] i{color:#fff}
+.tim{flex:1;min-width:190px;font:700 15px Nunito,sans-serif;border:2px solid var(--vien);border-radius:15px;padding:9px 14px;background:#fff;color:var(--muc)}
+.lam{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:44px;margin-bottom:10px}
+.lam label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:800}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--tim);flex:none;cursor:pointer}
+.dong{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:2px solid #F5EFFF}
+.dong:last-child{border:0}.dong.chon{background:#F6F1FF}
+#ds .dong:first-child{border-radius:22px 22px 0 0}#ds .dong:last-child{border-radius:0 0 22px 22px}#ds .dong:only-child{border-radius:22px}
+.dong .ic{width:44px;height:44px;flex:none;border-radius:14px;background:#F4EEFF;display:grid;place-items:center;font-size:23px}
+.dong .nd{flex:1;min-width:0}.dong b{overflow-wrap:anywhere;font-weight:900;font-size:16px}
+.dong small{display:block;color:var(--mo);font-size:13.5px}
+.con{flex:none;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 11px;background:#E6F8EA;color:#1F6B34;white-space:nowrap}
+.con.sap{background:#FFE9E3;color:#A3310F}
+.rong{text-align:center;padding:46px 20px}.rong h2{font:800 24px 'Baloo 2',sans-serif;margin:8px 0 2px}.rong p{margin:0;color:var(--mo)}
+#dn{padding:18px 20px;margin:12px 0}#dn h2{font:800 20px 'Baloo 2',sans-serif;margin:0 0 4px}#dn p{margin:0 0 10px;color:var(--mo)}
+#dn form{display:flex;gap:8px;flex-wrap:wrap}#dn .tim{flex:1 1 200px}#loi{color:#B3261E;font-weight:800}
+#bao{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#33264D;color:#fff;border-radius:16px;padding:12px 20px;font-weight:800;max-width:calc(100vw - 32px);z-index:50;box-shadow:0 10px 30px rgba(40,20,90,.35)}
+[hidden]{display:none!important}
+main{padding-bottom:90px}
+@media (max-width:640px){.dong{flex-wrap:wrap}.dong .nd{flex-basis:calc(100% - 100px)}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><span id="hinh"></span><div class="ten"><h1>Thùng rác</h1><p>Mọi thứ cô xoá ở CoThuyTools nằm ở đây 90 ngày. Quá 90 ngày máy tự xoá hẳn.</p></div><a class="nut" href="../cothuytools/">🧰 CoThuyTools</a></header>
+<main>
+  <section id="dn" class="the" hidden><h2>🔐 Cô đăng nhập để thấy đủ</h2><p>Dùng tài khoản ClassLive. Chưa đăng nhập thì chỉ thấy những thứ cất trên máy này.</p>
+    <form id="fDN"><input class="tim" id="em" type="email" placeholder="Email ClassLive" autocomplete="username" required aria-label="Email"><input class="tim" id="mk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required aria-label="Mật khẩu"><button class="nut chinh">Đăng nhập</button></form><div id="loi" role="alert"></div></section>
+  <div class="loc" id="loc"></div>
+  <div class="lam" id="lam"></div>
+  <section id="ds" class="the"><div class="rong"><p>Đang mở thùng rác…</p></div></section>
+</main>
+<div id="bao" role="status" hidden></div>
+<script src="../classlive/cauhinh.js"></script>
+<script src="../taoslide/js/kho.js"></script>
+<script src="../assets/js/thungrac.js"></script>
+<script>
+(function(){
+  'use strict';
+  const TR=ThungRac,$=i=>document.getElementById(i),esc=TR.esc;
+  let DS=[],NHOM=new URLSearchParams(location.search).get('nhom')||'',TIM='',CHON=new Set(),BAN=false;
+  $('hinh').innerHTML=TR.icon(76);
+  const loai=m=>TR.LOAI[m.loai]||{ic:'🗑️',ten:'Khác',nhom:'khac'};
+  const bao=(t,ms)=>{const b=$('bao');b.textContent=t;b.hidden=false;clearTimeout(bao.t);bao.t=setTimeout(()=>{b.hidden=true;},ms||4000);};
+  const boDau=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+  const gio=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+  const hien=()=>DS.filter(m=>(!NHOM||loai(m).nhom===NHOM)&&(!TIM||boDau(m.ten+' '+m.phu+' '+loai(m).ten).includes(boDau(TIM))));
+  function veLoc(){
+    if(NHOM&&!DS.some(m=>loai(m).nhom===NHOM))NHOM='';
+    const c=(k,t,n)=>'<button type="button" class="chip" data-n="'+k+'" aria-pressed="'+(NHOM===k)+'">'+t+'<i>'+n+'</i></button>';
+    $('loc').innerHTML=c('','Tất cả',DS.length)+TR.NHOM.map(([k,t])=>[k,t,DS.filter(m=>loai(m).nhom===k).length]).filter(x=>x[2]).map(x=>c(...x)).join('')+'<input class="tim" id="tim" type="search" placeholder="🔎 Tìm tên đã xoá…" aria-label="Tìm" value="'+esc(TIM)+'">';
+    $('tim').oninput=e=>{TIM=e.target.value;ve();};
+  }
+  function ve(){
+    const a=hien(),n=a.filter(m=>CHON.has(m.id)).length;
+    $('lam').innerHTML=a.length?'<label><input type="checkbox" id="het"'+(n===a.length?' checked':'')+'> '+(n?'Đã chọn '+n:'Chọn hết')+'</label>'+(n?'<button type="button" class="nut chinh" data-l="lay">↺ Lấy lại ('+n+')</button><button type="button" class="nut nhe" data-l="xoa">Xoá hẳn ('+n+')</button>':''):'';
+    if($('het'))$('het').indeterminate=n>0&&n<a.length;
+    $('ds').innerHTML=a.length?a.map(m=>{const l=loai(m),c=TR.conNgay(m);return '<div class="dong'+(CHON.has(m.id)?' chon':'')+'" data-id="'+esc(m.id)+'"><input type="checkbox" aria-label="Chọn '+esc(m.ten)+'"'+(CHON.has(m.id)?' checked':'')+'><span class="ic" aria-hidden="true">'+l.ic+'</span><div class="nd"><b>'+esc(m.ten)+'</b><small>'+esc([l.ten,m.phu,m.rieng?'chỉ trên máy này':m.o==='may'?'chưa đưa lên mạng':''].filter(Boolean).join(' · '))+'</small><small>Xoá lúc '+gio(m.luc)+'</small></div><span class="con'+(c<=7?' sap':'')+'">còn '+c+' ngày</span><button type="button" class="nut chinh" data-m="lay">↺ Lấy lại</button><button type="button" class="nut nhe" data-m="xoa">Xoá hẳn</button></div>';}).join('')
+      :'<div class="rong">'+TR.icon(110)+'<h2>'+(DS.length?'Không thấy mục nào khớp':'Thùng rác trống trơn!')+'</h2><p>'+(DS.length?'Cô thử bấm Tất cả hoặc xoá ô tìm.':'Thứ gì cô xoá sẽ nằm ở đây 90 ngày.')+'</p></div>';
+  }
+  async function tai(){
+    try{const r=await TR.ds();DS=r.ds;$('dn').hidden=r.dn;CHON=new Set([...CHON].filter(i=>DS.some(m=>m.id===i)));veLoc();ve();}
+    catch(e){$('ds').innerHTML='<div class="rong"><h2>Chưa mở được thùng rác</h2><p>'+esc(e.message)+'</p><p style="margin-top:12px"><button type="button" class="nut chinh" data-lai="1">Thử lại</button></p></div>';}
+  }
+  async function lam(ms,lay){
+    if(BAN||!ms.length)return;
+    if(!lay&&!confirm('Xoá hẳn '+(ms.length>1?ms.length+' mục':'“'+ms[0].ten+'”')+'? Không lấy lại được nữa.'))return;
+    BAN=true;document.querySelectorAll('.nut').forEach(b=>{b.disabled=true;});bao(lay?'Đang lấy lại…':'Đang xoá…',60000);
+    let n=0,loi='';
+    for(const m of ms){try{await(lay?TR.layLai(m):TR.xoaHan(m));n++;CHON.delete(m.id);}catch(e){loi=loi||'“'+m.ten+'”: '+e.message;}}
+    BAN=false;document.querySelectorAll('.nut').forEach(b=>{b.disabled=false;});await tai();
+    bao((n?(lay?'↺ Đã lấy lại ':'Đã xoá hẳn ')+(n===1&&ms.length===1?'“'+ms[0].ten+'”':n+' mục')+(lay?', về đúng chỗ cũ ở '+[...new Set(ms.map(m=>loai(m).ten))].slice(0,2).join(', ')+'.':'.'):'')+(loi?' Chưa làm được '+loi:''),loi?9000:4500);
+  }
+  $('loc').onclick=e=>{const b=e.target.closest('[data-n]');if(b){NHOM=b.dataset.n;veLoc();ve();}};
+  $('lam').onclick=e=>{
+    if(e.target.id==='het'){const a=hien();if(a.every(m=>CHON.has(m.id)))a.forEach(m=>CHON.delete(m.id));else a.forEach(m=>CHON.add(m.id));return ve();}
+    const b=e.target.closest('[data-l]');if(b)lam(hien().filter(m=>CHON.has(m.id)),b.dataset.l==='lay');};
+  $('ds').onclick=e=>{
+    if(e.target.closest('[data-lai]'))return tai();
+    const d=e.target.closest('.dong');if(!d)return;const m=DS.find(x=>x.id===d.dataset.id),b=e.target.closest('[data-m]');
+    if(b)return lam([m],b.dataset.m==='lay');
+    CHON.has(m.id)?CHON.delete(m.id):CHON.add(m.id);ve();};
+  $('fDN').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('loi').textContent='';
+    try{await TS_KHO.dangNhap($('em').value,$('mk').value);$('mk').value='';await tai();}catch(er){$('loi').textContent=er.message;}b.disabled=false;};
+  tai().then(()=>TR.donCu()).then(n=>{if(n)tai();}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
