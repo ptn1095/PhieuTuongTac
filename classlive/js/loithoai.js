@@ -32,6 +32,7 @@ export const LOI = {
   camtucau: { noi: ['Tớ là cả trăm bông hoa nhỏ đó! 💙', 'Đoàn kết là tụi tớ thành quả cầu!', 'Tớ tròn vo, lăn vào lớp nè!'], doi: 'Cả trăm bông đều dỗi rồi nha! 😤' },
   hoalan: { noi: ['Tớ là hoa mà giống con bướm ghê! 🦋', 'Nhẹ nhàng bay vào lớp nè!', 'Cánh tớ có vân đẹp chưa!'], doi: 'Bướm mỏi cánh, đậu lại nghỉ thôi! 😮‍💨' },
   boconganh: { noi: ['Thổi nhẹ một cái là tớ bay nè! 💨', 'Gửi điều ước theo gió cho bạn nha!', 'Tớ xù xù mềm mềm, dễ thương chưa!'], doi: 'Nhảy nữa là tớ bay hết tóc đó! 😤' },
+  hoatuyet: { noi: ['Tớ mát lạnh như que kem nè! ❄️', 'Không bông tuyết nào giống hệt tớ đâu!', 'Đừng thổi hơi nóng, tớ tan mất đó!'], doi: 'Tớ lạnh lùng với bạn luôn đây! 🥶' },
   // ---- con vật ----
   tho: { noi: ['Tai tớ dài để nghe cô giảng rõ hơn! 🐰', 'Tớ nhảy tưng tưng đi học nè!', 'Cà rốt là món tớ thích nhất!'], doi: 'Thỏ chạy về hang luôn đây! 💨' },
   capybara: { noi: ['Bình tĩnh nào, mọi chuyện đều ổn~', 'Tớ là bạn của tất cả mọi người!', 'Ngâm mình thư giãn rồi học tiếp nha!'], doi: 'Tớ chill lắm, nhưng cũng biết mệt đó! 😌' },

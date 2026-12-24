@@ -255,6 +255,21 @@ def hoalan():
     for q in (-1,1): canh(D(180+q*34),.86,.24,-.12,mo,tw=0,cup=.2,notch=0,day=1.1)
     canh(D(180),1.02,.27,-.20,mo,tw=0,cup=.2,notch=.12,day=1.1)
     xongmat(mattron('E43CC8',(.55,.38,.53),-.20),.05,.86)
+def hoatuyet():
+    A=mat('b1','7CC4FF',.80,.02,1.48,col2='C9EBFF',emit=.08); B=mat('b2','B4E0FF',.80,.02,1.48,emit=.10); T=mat('b3','D8F0FF',.6,.02,1.48,emit=.14)
+    def thanh(a,b,w,m,y=.06):   # thanh băng tròn đầu, dẹt nhẹ
+        a,b=Vector(a),Vector(b); d=b-a; o=ball((0,0,0),(1,1,1),m); L=d.length
+        for v in o.data.vertices: v.co=Vector((v.co.x*w,v.co.y*w*.8,v.co.z*w+(L/2 if v.co.z>0 else -L/2)))
+        o.matrix_world=Matrix.Translation((a+b)/2+Vector((0,y,0)))@d.to_track_quat('Z','Y').to_matrix().to_4x4()
+    P=lambda a,r:Vector((r*math.sin(a),0,cz+r*math.cos(a)))
+    for i in range(6):
+        a=D(60*i); thanh(P(a,.40),P(a,1.30),.125,B)
+        for r,l,w in ((.80,.38,.095),(1.07,.27,.080)):
+            for q in (-1,1):
+                b=P(a,r); e=b+Vector((l*math.sin(a+q*D(55)),0,l*math.cos(a+q*D(55)))); thanh(b,e,w,B,.05); ball(tuple(e+Vector((0,.02,0))),(w*1.25,)*3,T)
+        ball(tuple(P(a,1.36)+Vector((0,.03,0))),(.15,.12,.15),T)
+        canh(a+D(30),.80,.25,.12,A,tw=0,cup=.10,c=.55,notch=0,nhon=.2,day=1.2)
+    xongmat(mattron('9AD6FF',(.60,.40,.60),-.12,.72,.14),.04,.92)
 def boconganh():
     random.seed(2); cu=mat('cu','A9C6F0',.3,.05,1.4,emit=.10); bo=mat('bo','D6E6FF',.2,.05,1.45,emit=.10); hat=mat('hat','C98A4A',.3,.05,1.45,emit=.05)
     ball((0,.12,cz),(.90,.80,.90),mat('loi','B4D0F7',.2,.15,1.4,emit=.12))
