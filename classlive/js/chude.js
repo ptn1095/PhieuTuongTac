@@ -13,8 +13,14 @@ export const CHUDE = [
     tram: ['Bến cảng', 'Hải đăng', 'Rạn san hô', 'Đảo dừa', 'Vịnh cá heo', 'Đảo kho báu'], chung: 'Cả lớp cùng chèo', nhat: 'Thuyền trưởng xuất sắc', make: banDo },
   { id: 'bangrung', n: 'Băng qua rừng', d: 'Cả lớp theo lối mòn tới làng trên cây', icon: '🌳',
     tram: ['Bìa rừng', 'Cổng rừng', 'Cầu treo', 'Suối đá', 'Thác nước', 'Làng trên cây'], chung: 'Cả lớp cùng đi', nhat: 'Nhà thám hiểm xuất sắc', make: banDo },
+  { id: 'vutru', n: 'Khám phá vũ trụ', d: 'Cả lớp bay qua các hành tinh tới trạm vũ trụ', icon: '🚀',
+    tram: ['Bệ phóng', 'Mặt Trăng', 'Sao Hoả', 'Sao Mộc', 'Sao Thổ', 'Trạm vũ trụ'], chung: 'Cả lớp cùng bay', nhat: 'Phi hành gia xuất sắc', make: banDo },
   { id: 'duaxe', n: 'Đua xe tốc độ', d: 'Mỗi em một chiếc xe, về đích có bục nhất nhì ba', icon: '🏎️',
-    tram: ['Vạch xuất phát', 'Trạm 1', 'Trạm 2', 'Trạm 3', 'Trạm 4', 'Vạch đích'], chung: 'Cả lớp cùng đua', nhat: 'Tay đua xuất sắc', make: duaXe }
+    tram: ['Vạch xuất phát', 'Trạm 1', 'Trạm 2', 'Trạm 3', 'Trạm 4', 'Vạch đích'], chung: 'Cả lớp cùng đua', nhat: 'Tay đua xuất sắc', make: duaXe },
+  { id: 'lanbien', n: 'Lặn biển sâu', d: 'Cả lớp lặn qua rạn san hô tới cung điện biển', icon: '🐠',
+    tram: ['Bờ đá', 'Vùng sứa', 'Tàu đắm', 'Cá hề', 'Rạn san hô', 'Cung điện biển'], chung: 'Cả lớp cùng lặn', nhat: 'Thợ lặn xuất sắc', make: banDo },
+  { id: 'keongot', n: 'Xứ sở kẹo ngọt', d: 'Cả lớp theo con đường kẹo tới lâu đài bánh', icon: '🍭',
+    tram: ['Cổng kẹo', 'Rừng kẹo mút', 'Cầu kẹo dẻo', 'Suối sô-cô-la', 'Đồi kem', 'Lâu đài bánh'], chung: 'Cả lớp cùng đi', nhat: 'Nhà vô địch xứ kẹo', make: banDo }
 ];
 export const chuDe = id => CHUDE.find(c => c.id === (id || '')) || CHUDE[0];
 
@@ -95,7 +101,7 @@ function rumXe() {   // tiếng xe rú ga
    CÁC CHỦ ĐỀ CẢ LỚP ĐI CHUNG MỘT CON ĐƯỜNG – cảnh nền là ảnh thuỷ tinh 3D của cô (img/chude/<id>-nen.webp, 1672 × 941)
    duong: tim đường trong ảnh, năm mảng = năm chặng 20% (hết chặng ở gần một biển gỗ, chặng cuối ở đích)
    bien: tâm bốn biển gỗ [x, y, cỡ chữ]; sang: chỗ toả sáng khi có em tới đích [x, y, bán kính]; lap: các đốm lấp lánh
-   cho: chỗ đứng chờ xuất phát [x trái, x phải, y hàng dưới cùng (mặc định sát mép dưới)]; chuanBi: chữ ở chỗ chờ; thuyen: mỗi em ngồi một chiếc thuyền; xu: đồng vàng bay lên ở đích
+   cho: chỗ đứng chờ xuất phát [x trái, x phải, y hàng dưới cùng (mặc định sát mép dưới), x giữa nhóm (mặc định xếp từ trái)]; chuanBi: chữ ở chỗ chờ; thuyen: mỗi em ngồi một chiếc thuyền; xu: đồng vàng bay lên ở đích
    ===================================================================== */
 const VW = 1672, VH = 941;
 const BANDO = {
@@ -130,7 +136,40 @@ const BANDO = {
       [[655, 322], [700, 295], [820, 282], [950, 268], [1032, 242], [990, 215], [910, 198]]],
     bien: [[605, 612, 22], [477, 508, 20], [1160, 383, 20], [547, 241, 19]], sang: [922, 125, 190],
     lap: [[1450, 290], [265, 512], [370, 330], [1340, 500], [700, 60], [1300, 770], [350, 700], [1130, 300], [560, 420]],
-    cho: [1130, 1600, 868], chuanBi: 'bạn chuẩn bị lên đường'   // bãi cỏ trống bên phải
+    cho: [30, 660, 925, 365], chuanBi: 'bạn chuẩn bị đi'   // bên trái, chỗ cái cổng
+  },
+  vutru: {
+    duong: [
+      [[965, 925], [880, 890], [780, 850], [705, 805], [705, 775], [780, 745]],
+      [[780, 745], [900, 718], [1020, 690], [1120, 662], [1145, 635], [1100, 600], [960, 572], [820, 558], [700, 540], [630, 515]],
+      [[630, 515], [680, 485], [800, 455], [930, 437], [1020, 418], [1045, 400]],
+      [[1045, 400], [1000, 375], [880, 352], [760, 338], [655, 318]],
+      [[655, 318], [710, 295], [830, 278], [940, 265], [978, 250], [930, 232], [870, 214], [885, 200]]],
+    bien: [[547, 697, 24], [478, 460, 21], [1194, 370, 21], [606, 221, 18]], sang: [886, 150, 190],
+    lap: [[644, 48], [1295, 90], [146, 415], [1550, 432], [1327, 682], [250, 720], [1040, 480], [320, 300], [1600, 690]],
+    cho: [1260, VW, 925], chuanBi: 'bạn chuẩn bị bay'   // mặt trăng bên phải chân đường
+  },
+  lanbien: {
+    duong: [
+      [[880, 925], [1000, 895], [1070, 850], [1000, 805], [900, 782]],
+      [[900, 782], [800, 768], [700, 756], [590, 735], [550, 705], [610, 675]],
+      [[610, 675], [730, 650], [880, 632], [1040, 612], [1130, 590], [1150, 565], [1080, 535], [950, 515], [830, 498], [730, 480], [700, 460], [740, 435], [850, 410], [950, 390], [985, 362]],
+      [[985, 362], [930, 338], [800, 322], [680, 308], [580, 285]],
+      [[580, 285], [630, 262], [740, 245], [835, 230], [840, 212]]],
+    bien: [[1172, 691, 24], [545, 492, 21], [1119, 327, 20], [501, 199, 18]], sang: [838, 165, 190],
+    lap: [[1220, 140], [350, 172], [1460, 560], [1325, 680], [226, 730], [1510, 425], [580, 395], [1000, 60], [300, 560]],
+    cho: [1260, VW, 925], chuanBi: 'bạn chuẩn bị lặn'   // bãi đá bên phải chân đường
+  },
+  keongot: {
+    duong: [
+      [[1010, 925], [930, 875], [830, 835], [740, 800], [695, 765], [770, 725]],
+      [[770, 725], [890, 700], [1030, 675], [1115, 645], [1130, 618], [1080, 590], [950, 568], [820, 553], [725, 535]],
+      [[725, 535], [740, 508], [840, 480], [950, 455], [1025, 432], [1032, 410]],
+      [[1032, 410], [960, 382], [830, 362], [720, 350], [655, 330]],
+      [[655, 330], [730, 308], [850, 293], [960, 278], [997, 258], [950, 240], [880, 225]]],
+    bien: [[566, 641, 21], [288, 515, 18], [1170, 379, 17.5], [556, 236, 20]], sang: [888, 175, 190],
+    lap: [[250, 45], [120, 640], [290, 690], [1380, 120], [1590, 250], [220, 350], [1500, 650], [890, 40], [1240, 240]],
+    cho: [1215, VW], chuanBi: 'bạn chuẩn bị đi'   // bãi cỏ bên phải chân đường
   }
 };
 const xaGan = y => .64 + .36 * Math.min(1, Math.max(0, (y - 200) / 640));   // càng lên cao càng nhỏ, giống con đường trong ảnh
@@ -173,14 +212,15 @@ function banDo(host, T) {
     });
     const cho = new Map(), nhan = []; let vungCho = null;
     if (o.length) {
-      const v = u * .92, day = Math.min(B.cho[2] || VH - 12, (hh - oy) / s - 10), X0 = B.cho[0], X1 = Math.min(B.cho[1], (w - ox) / s) - v * .6;
-      const dong = o.length > 28 ? 4 : o.length > 12 ? 3 : o.length > 5 ? 2 : 1, cot = Math.ceil(o.length / dong), b = Math.min(v * .92, (X1 - X0) / cot);
+      const v = u * .92, day = Math.min(B.cho[2] || VH - 12, (hh - oy) / s - 10), trai = Math.max(B.cho[0], -ox / s) + (B.cho[3] ? v * .5 : 0), X1 = Math.min(B.cho[1], (w - ox) / s) - v * .6;
+      const dong = o.length > 28 ? 4 : o.length > 12 ? 3 : o.length > 5 ? 2 : 1, cot = Math.ceil(o.length / dong), b = Math.min(v * .92, (X1 - trai) / cot),
+        X0 = B.cho[3] ? Math.max(trai, B.cho[3] - (cot - (dong > 1 ? .5 : 1)) * b / 2) : trai;
       o.forEach((r, i) => { const c = i % cot, d = Math.floor(i / cot); cho.set(r.p.id, { x: X0 + (c + (d % 2) * .5) * b, y: day - (dong - 1 - d) * v * .5, z: 60 + d, u: v }); });
       vungCho = { x0: X0 - v * .5, x1: X0 + cot * b, y: day - v * (.9 + (dong - 1) * .5) };
       nhan.push({ k: 'o', x: X0 + (Math.min(cot, o.length) - 1) * b / 2, y: day - v * (1.12 + (dong - 1) * .5), t: o.length > 1 ? `${o.length} ${B.chuanBi}` : shortName(o[0].p.name) });
     }
     // nhãn tránh các nhãn đã đặt; ưu tiên chỗ không che bạn đồng hành của nhóm khác
-    const cu = [...BIEN.map(([x, y]) => ({ x, y, r: 130 })), ...nhan.map(q => ({ x: q.x, y: q.y, r: 230 }))], deNhan = (g, x, y, rong, cao) => cu.some(q => Math.abs(q.x - x) < (q.r + rong) / 2 && Math.abs(q.y - y) < cao),
+    const cu = [...BIEN.map(([x, y]) => ({ x, y, r: 130 })), ...nhan.map(q => ({ x: q.x, y: q.y, r: 230 }))], deNhan = (g, x, y, rong, cao) => y + cao / 2 > (hh - oy) / s || cu.some(q => Math.abs(q.x - x) < (q.r + rong) / 2 && Math.abs(q.y - y) < cao),
       deBan = (g, x, y, rong, cao) => (vungCho && x + rong / 2 > vungCho.x0 && x - rong / 2 < vungCho.x1 && y + cao / 2 > vungCho.y) || G.some(q => q !== g && Math.abs(q.x - x) < (rong + q.u * .7 * Math.min(4, q.m.length)) / 2 && y + cao / 2 > q.y - q.u * (q.m.length > 4 ? 1.3 : .85) && y - cao / 2 < q.y);
     G.forEach(g => {
       const u = g.u, m = g.m.slice(0, 7), n1 = m.length <= 4 ? m.length : 4, n2 = m.length - n1, b = u * (B.thuyen ? .88 : .62);
