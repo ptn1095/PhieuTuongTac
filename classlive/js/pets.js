@@ -1,4 +1,4 @@
-// Bạn đồng hành của học sinh (trái cây / con vật thuỷ tinh) và khu vườn chờ vào lớp
+// Bạn đồng hành của học sinh (trái cây / con vật / hoa thuỷ tinh) và khu vườn chờ vào lớp
 import { esc } from './ui.js';
 import { loiNoi, loiDoi, NHAY, pick } from './loithoai.js';
 
@@ -6,8 +6,9 @@ const BASE = new URL('../img/', import.meta.url).href;
 // z: nơi đi lại – land (trên cạn), water (dưới nước), both (cả hai)
 const FRUIT = 'tao Táo|chuoi Chuối|cam Cam|chanh Chanh vàng|dau Dâu tây|nho Nho|duahau Dưa hấu|dua Dứa|xoai Xoài|kiwi Kiwi|dao Đào|le Lê|anhdao Anh đào|bo Bơ|khe Khế|oi Ổi|mit Mít';
 const ANIMAL = 'cao Cáo|gau Gấu nâu|sutu Sư tử|ho Hổ|huoucaoco Hươu cao cổ|khi Khỉ|soc Sóc|nhim Nhím|tho Thỏ|capybara:both Capybara|vet Vẹt|chimcanhcut:both Chim cánh cụt|ech:both Ếch|rua:both Rùa|caheo:water Cá heo|caivoi:water Cá voi|bachtuoc:water Bạch tuộc';
+const FLOWER = 'huongduong Hoa hướng dương|hoahong Hoa hồng';
 const parse = (s, g, z) => s.split('|').map(x => { const i = x.indexOf(' '), [id, zz] = x.slice(0, i).split(':'); return { id, name: x.slice(i + 1), g, z: zz || z }; });
-export const PETS = [...parse(FRUIT, 'fruit', 'both'), ...parse(ANIMAL, 'animal', 'land')];
+export const PETS = [...parse(FRUIT, 'fruit', 'both'), ...parse(ANIMAL, 'animal', 'land'), ...parse(FLOWER, 'flower', 'land')];
 const BY = Object.fromEntries(PETS.map(p => [p.id, p]));
 export const pet = id => BY[id] || null;
 export const petImg = id => BASE + 'pets/' + (BY[id] ? id : 'tao') + '.webp';
@@ -21,7 +22,7 @@ export function petPicker(el, value, onPick) {
     const p = pet(cur);
     el.innerHTML = `<div class="pkhead">
         <div class="pkprev">${p ? `<img src="${petImg(p.id)}" alt=""><b>${esc(p.name)}</b>` : '<span>?</span><b class="dim">Chưa chọn</b>'}</div>
-        <div class="tabs pktabs"><button type="button" data-t="fruit" class="${tab === 'fruit' ? 'on' : ''}">🍓 Trái cây</button><button type="button" data-t="animal" class="${tab === 'animal' ? 'on' : ''}">🐼 Con vật</button></div></div>
+        <div class="tabs pktabs"><button type="button" data-t="fruit" class="${tab === 'fruit' ? 'on' : ''}">🍓 Trái cây</button><button type="button" data-t="animal" class="${tab === 'animal' ? 'on' : ''}">🐼 Con vật</button><button type="button" data-t="flower" class="${tab === 'flower' ? 'on' : ''}">🌷 Hoa</button></div></div>
       <div class="pkgrid">${PETS.filter(x => x.g === tab).map(x => `<button type="button" data-p="${x.id}" class="${x.id === cur ? 'on' : ''}" title="${esc(x.name)}"><img src="${petImg(x.id)}" alt="${esc(x.name)}" loading="lazy"></button>`).join('')}</div>`;
     el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
     el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { cur = b.dataset.p; draw(); onPick && onPick(cur); });

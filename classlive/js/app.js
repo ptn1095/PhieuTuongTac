@@ -137,7 +137,7 @@ function home(code) {
     const pb = nameProblem(jn.value, l);
     if (pb) { showErr(pb); jn.focus(); return toast(pb, 4500); }
     if (n.split(' ').length < 2) { jn.focus(); return toast('Em nhập đủ họ và tên nhé'); }
-    if (!pk.value) { $('#jp').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Em chọn một bạn trái cây hoặc con vật nhé'); }
+    if (!pk.value) { $('#jp').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Em chọn một bạn trái cây, con vật hoặc hoa nhé'); }
     localStorage.setItem('classlive:lop', l); localStorage.setItem('classlive:pet', pk.value);
     $('#jb').disabled = true;
     try {

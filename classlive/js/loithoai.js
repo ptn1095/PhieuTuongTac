@@ -19,6 +19,9 @@ export const LOI = {
   khe: { noi: ['Cắt tớ ra là thấy ngôi sao! ⭐', 'Tớ là ngôi sao của khu vườn!', 'Lấp lánh lấp lánh, học giỏi nhanh nhanh!'], doi: 'Ngôi sao cũng cần nghỉ ngơi nha! 😤' },
   oi: { noi: ['Ổi giòn giòn, học bài ròn rã! 🍏', 'Tớ xanh mát như sân trường mình!', 'Bên trong tớ hồng hồng bí mật đó!'], doi: 'Ổi ơi là ổi, mỏi chân quá à! 😵' },
   mit: { noi: ['Tớ to, tớ thơm, tớ có gai mềm nè!', 'Mít ướt hả? Không, tớ là mít vui vẻ!', 'Bụng tớ chứa toàn múi vàng ngọt lịm!'], doi: 'Mít dỗi rồi, đừng bấm nữa nha! 😤' },
+  // ---- hoa ----
+  huongduong: { noi: ['Tớ luôn quay về phía mặt trời! 🌻', 'Hôm nay tớ quay về phía cô giáo nè!', 'Cười tươi lên, nắng sẽ tới liền!'], doi: 'Tớ héo mất thôi, cho tớ nghỉ chút! 🥀' },
+  hoahong: { noi: ['Tớ là Hoa hồng, thơm ơi là thơm! 🌹', 'Tặng bạn một nụ cười xinh như hoa nè!', 'Chăm học mỗi ngày, hoa nở thật tươi!'], doi: 'Hoa hồng cũng biết dỗi đó nha! 😤' },
   // ---- con vật ----
   tho: { noi: ['Tai tớ dài để nghe cô giảng rõ hơn! 🐰', 'Tớ nhảy tưng tưng đi học nè!', 'Cà rốt là món tớ thích nhất!'], doi: 'Thỏ chạy về hang luôn đây! 💨' },
   capybara: { noi: ['Bình tĩnh nào, mọi chuyện đều ổn~', 'Tớ là bạn của tất cả mọi người!', 'Ngâm mình thư giãn rồi học tiếp nha!'], doi: 'Tớ chill lắm, nhưng cũng biết mệt đó! 😌' },
