@@ -38,7 +38,7 @@ export async function studentView(app) {
   const garden = new Garden(wait);
   const scene = new Scene($('#hs'));   // phong cảnh + bạn đồng hành đi lại dưới câu hỏi
   garden.control(wait, m => Store.gardenSend(me.sid, { p: (st && st.me && st.me.id) || me.pid, ...m }));
-  // trò chơi nhỏ: trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng), và sau khi em làm xong / có kết quả (mở thành khung nổi)
+  // trò chơi nhỏ: trong lúc chờ cô bắt đầu (cô bắt đầu thì tự đóng), và khi em làm xong sớm (khung nổi); cô kết thúc phiên thì mọi trò chơi tự đóng
   // chủ đề cô chọn (chế độ tự chơi): cảnh mờ phía sau câu hỏi, chân cảnh ở dải dưới
   let maCD = '';
   function datChuDe() {
@@ -58,6 +58,7 @@ export async function studentView(app) {
   });
   function floatGame(kind) {
     closeGame();
+    if (st && st.status === 'ended') return;
     const wrap = h(`<div class="mgfix${kind === 'caro' ? ' big' : ''}"></div>`); document.body.append(wrap);
     game = openGame(wrap, myPet(), kind, () => { wrap.remove(); game = null; });
     game.wrap = wrap;
@@ -155,7 +156,7 @@ export async function studentView(app) {
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
     garden.active(st.status === 'lobby');
-    if (game && game.lobby && st.status !== 'lobby') closeGame();
+    if (game && (st.status === 'ended' || (game.lobby && st.status !== 'lobby'))) closeGame();   // kết thúc phiên: đóng trò chơi, sang khảo sát và kết quả
     if (st.status === 'lobby') {
       const mp = (st.me && st.me.pet) || me.pet, ppl = st.people || [{ n: me.name, p: mp, m: true }];
       const lh = `${pet(mp) ? `<img src="${petImg(mp)}" alt="" style="width:54px;height:54px;object-fit:contain">` : glass('clock', GR.sky, 54, 'circle')}
@@ -267,7 +268,6 @@ export async function studentView(app) {
     const dat = T > 0 && ok / T >= PASS - 1e-9, d10 = T ? Math.round(ok / T * 100) / 10 : 0, ek = evoStage(ok, T);
     qp.innerHTML = `<div class="glass res">
       <a class="btn pri lg resbk" href="#/" id="bk">🏠 Về trang chủ</a>
-      <div class="gmrow resgm">🎮 Chơi trò chơi:${gameButtons()}</div>
       ${st.mode === 'self' || st.nq ? `<div style="display:grid;place-items:center;padding:34px 0 26px">${evoHTML(me.pet, ek, 130)}</div><div class="muted" style="font-weight:700">Bạn đồng hành: ${esc(EVO[ek].n)}</div>` : glass('trophy', GR.gold, 90, 'circle')}
       <h2 style="font-size:24px;margin-top:6px">${petTag(me.pet, 40)}${esc(R.name)}${R.lop ? ` – lớp ${esc(R.lop)}` : ''}</h2><div class="muted">${esc(R.title)}</div>
       <div class="sc grad">${String(d10).replace('.', ',')}</div><div class="muted" style="margin-top:-6px">điểm (thang 10) • ${R.total} điểm Live • hạng <b style="color:var(--ink)">${R.rank}</b>/${R.of}</div>

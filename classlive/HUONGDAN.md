@@ -50,7 +50,7 @@ Khi chưa kết nối Supabase, ClassLive chạy **chế độ thử trên một
 6. **Đóng câu hỏi** (hoặc hết giờ tự đóng) → hiện đáp án đúng và thống kê cho cả lớp. Khi có câu hỏi, máy học sinh chỉ hiện câu hỏi (ẩn slide). Trong bài zoom, khung đố vui không tự báo đúng / sai mà chờ cô đóng câu hỏi mới hiện đáp án, pháo hoa và số bạn trả lời đúng (mở bài zoom riêng ngoài ClassLive thì vẫn báo ngay như cũ).
    Trong giờ không xếp hạng học sinh; bảng xếp hạng chỉ có khi kết thúc phiên.
 7. **Tạm dừng**: màn hình học sinh giữ nguyên, cô có thể đi trước để chuẩn bị; **Tiếp tục** thì các em nhảy tới đúng slide của cô.
-8. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình. Trang kết quả của học sinh cũng có nút trò chơi (Bay qua rừng, Đỡ bạn, Cờ ca-rô).
+8. **Kết thúc phiên** → mở **Báo cáo**: xếp hạng, tổng điểm, số câu đúng / sai / chưa trả lời, tỉ lệ đúng, thời gian trả lời trung bình, chi tiết từng câu; **Tải Excel** hoặc **Tải CSV**. Học sinh thấy điểm và thứ hạng của mình. Em nào đang chơi trò chơi / cờ ca-rô thì trò chơi tự đóng, chuyển sang khảo sát rồi kết quả; sau khi kết thúc phiên không chơi trò chơi được nữa.
 
 ### Chế độ học sinh tự chơi (bài chỉ có câu hỏi, VD bài ôn tập)
 - **Bắt đầu Live** → chọn thẻ **🏃 Học sinh tự chơi** (chỉ hiện khi bài gồm câu hỏi và trang chữ, không có PDF / bài zoom). Máy nhớ lựa chọn cho lần sau.

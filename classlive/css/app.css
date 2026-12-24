@@ -554,7 +554,6 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 /* trò chơi mở thành khung nổi (sau khi làm xong / trang kết quả) */
 .mgfix { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; padding-top: 12px; background: rgba(60,40,120,.28); backdrop-filter: blur(3px); }
 .mgfix .mg { padding: 0 10px 12px; }
-.res .resgm { justify-content: center; margin: 8px 0 4px; }
 /* cờ ca-rô */
 .crbox { width: min(600px, 100%); max-height: 760px; }
 .crbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
