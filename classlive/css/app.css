@@ -296,7 +296,7 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .pkbox { margin-top: 4px; }
 .pkhead { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .pkprev { display: flex; align-items: center; gap: 8px; min-width: 150px; flex: 1; }
-.pkprev img { width: 84px; height: 84px; margin: -12px 0 -8px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(70,40,140,.25)); animation: pkpop .45s cubic-bezier(.3,1.6,.5,1); }
+.pkprev img { width: 80px; height: 80px; margin: 6px 0 -4px;   /* chừa chỗ phía trên để không che chữ tiêu đề, kể cả lúc nảy */ object-fit: contain; filter: drop-shadow(0 6px 8px rgba(70,40,140,.25)); animation: pkpop .45s cubic-bezier(.3,1.6,.5,1); }
 .pkprev span { flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: var(--mute); border: 2px dashed var(--line2); }
 .pkprev b { font-size: 18px; color: #E0407F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @keyframes pkpop { from { transform: scale(.3) rotate(-20deg); } }
