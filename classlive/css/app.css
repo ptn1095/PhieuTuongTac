@@ -374,6 +374,28 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .evo .wg .wl { fill: none; stroke: rgba(120,170,255,.75); stroke-width: 1.6; stroke-linecap: round; }
 @keyframes flap { 50% { transform: rotate(-14deg); } }
 @keyframes flapl { 50% { transform: rotate(14deg); } }
+/* c2+: lấp lánh dày hơn */
+.evo .t1, .evo .t2, .evo .t3, .evo .t4, .evo .t5, .evo .t6, .evo .t7 { font-size: calc(var(--sz) * .13); animation-duration: 1.2s; }
+.evo .t1 { left: 22%; top: -10%; animation-delay: -.2s; color: #FF8AD0; } .evo .t2 { right: 18%; top: -8%; animation-delay: -.8s; font-size: calc(var(--sz) * .17); }
+.evo .t3 { left: -20%; top: 42%; animation-delay: -.5s; color: #B58BFF; } .evo .t4 { right: -20%; top: 4%; animation-delay: -1s; color: #7FD8FF; font-size: calc(var(--sz) * .16); }
+.evo .t5 { right: -18%; bottom: 16%; animation-delay: -.35s; } .evo .t6 { left: -14%; bottom: 14%; animation-delay: -.65s; color: #FF8AD0; font-size: calc(var(--sz) * .16); }
+.evo .t7 { left: 44%; bottom: -12%; animation-delay: -.9s; color: #7FD8FF; }
+/* c2+: tấm khiên bay vòng quanh trục dọc nhân vật; z-index đổi để khiên khuất sau lưng ở nửa vòng sau */
+.evo .khien { position: absolute; left: 33.5%; top: 49%; width: 33%; z-index: 4; pointer-events: none; animation: khien 4s linear infinite; }
+.evo .khien svg { display: block; width: 100%; overflow: visible; }
+.evo .k1 { fill: #FFC83D; stroke: #E59A00; stroke-width: 2; stroke-linejoin: round; }
+.evo .k2 { fill: #2E9BFF; } .evo .k3 { fill: #5CC8FF; } .evo .k4 { fill: #FFE680; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; } .evo .k5 { fill: rgba(255,255,255,.55); }
+@keyframes khien {
+  0%   { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(0deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
+  25%  { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(90deg) translateZ(calc(var(--sz) * .62)) rotateY(-35deg); }
+  25.01% { z-index: 1; }
+  50%  { transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(180deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
+  74.99% { z-index: 1; }
+  75%  { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(270deg) translateZ(calc(var(--sz) * .62)) rotateY(35deg); }
+  100% { z-index: 4; transform: perspective(calc(var(--sz) * 3)) rotateX(-10deg) rotateY(360deg) translateZ(calc(var(--sz) * .62)) rotateY(0deg); }
+}
+.evo .orb { position: absolute; left: -14%; right: -14%; top: 56%; height: 24%; border-radius: 50%; border: calc(var(--sz) * .018) solid rgba(120,215,255,.85); box-shadow: 0 0 calc(var(--sz) * .06) rgba(90,200,255,.9); pointer-events: none; }
+.evo .orb.bk { z-index: 1; clip-path: inset(-20% -10% 50% -10%); } .evo .orb.ft { z-index: 4; clip-path: inset(50% -10% -20% -10%); }
 /* c3: vòng nền xanh */
 .evo .au { position: absolute; z-index: 0; inset: -14%; border-radius: 50%; animation: aup 1.8s ease-in-out infinite;
   background: radial-gradient(circle, rgba(235,250,255,.95) 0%, rgba(40,175,255,.95) 30%, rgba(40,175,255,.7) 46%, rgba(90,205,255,.3) 60%, transparent 70%); }
