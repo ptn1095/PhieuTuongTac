@@ -22,6 +22,16 @@ export const LOI = {
   // ---- hoa ----
   huongduong: { noi: ['Tớ luôn quay về phía mặt trời! 🌻', 'Hôm nay tớ quay về phía cô giáo nè!', 'Cười tươi lên, nắng sẽ tới liền!'], doi: 'Tớ héo mất thôi, cho tớ nghỉ chút! 🥀' },
   hoahong: { noi: ['Tớ là Hoa hồng, thơm ơi là thơm! 🌹', 'Tặng bạn một nụ cười xinh như hoa nè!', 'Chăm học mỗi ngày, hoa nở thật tươi!'], doi: 'Hoa hồng cũng biết dỗi đó nha! 😤' },
+  hoasen: { noi: ['Trong đầm gì đẹp bằng sen? Là tớ đó! 🪷', 'Tớ thơm nhẹ nhàng, học cũng nhẹ nhàng!', 'Ngồi thẳng lưng như bông sen nè!'], doi: 'Sen khép cánh nghỉ trưa đây! 😤' },
+  hoamai: { noi: ['Thấy tớ là sắp được lì xì đó! 🧧', 'Tớ vàng rực, chúc cả lớp học giỏi!', 'Mai nở đúng hẹn, tớ đi học đúng giờ!'], doi: 'Để mai nhảy tiếp nha, giờ mệt rồi! 😤' },
+  hoadao: { noi: ['Tớ mang mùa xuân tới lớp nè! 🌸', 'Má hồng tự nhiên, không cần tô đâu!', 'Gió nhẹ thôi kẻo rụng cánh tớ nha!'], doi: 'Rụng hết cánh bây giờ, tớ dỗi đó! 😤' },
+  hoaphuong: { noi: ['Tớ nở là sắp nghỉ hè rồi đó! ☀️', 'Tớ là bông hoa của tuổi học trò!', 'Ve ơi, vào học cùng tớ nào!'], doi: 'Phượng đỏ mặt vì giận rồi nha! 😤' },
+  hoasu: { noi: ['Tớ xoay như chong chóng nè! 🌀', 'Trắng ngoài vàng trong, thơm lắm luôn!', 'Hít thở sâu một cái rồi vào học nha!'], doi: 'Xoay nhiều chóng mặt quá rồi! 😵' },
+  cuchoami: { noi: ['Tớ nhỏ xinh mà tươi lắm nha! 🌼', 'Đếm thử xem tớ có bao nhiêu cánh?', 'Mùa đông tới rồi, tớ nở nè!'], doi: 'Cúc cụp cánh, không chơi nữa! 😤' },
+  hoatulip: { noi: ['Tớ giống chiếc cốc xinh không nè? 🌷', 'Tớ đựng đầy nắng và niềm vui!', 'Mỗi ngày nở thêm một chút nha!'], doi: 'Tulip khép cánh lại luôn đây! 😤' },
+  camtucau: { noi: ['Tớ là cả trăm bông hoa nhỏ đó! 💙', 'Đoàn kết là tụi tớ thành quả cầu!', 'Tớ tròn vo, lăn vào lớp nè!'], doi: 'Cả trăm bông đều dỗi rồi nha! 😤' },
+  hoalan: { noi: ['Tớ là hoa mà giống con bướm ghê! 🦋', 'Nhẹ nhàng bay vào lớp nè!', 'Cánh tớ có vân đẹp chưa!'], doi: 'Bướm mỏi cánh, đậu lại nghỉ thôi! 😮‍💨' },
+  boconganh: { noi: ['Thổi nhẹ một cái là tớ bay nè! 💨', 'Gửi điều ước theo gió cho bạn nha!', 'Tớ xù xù mềm mềm, dễ thương chưa!'], doi: 'Nhảy nữa là tớ bay hết tóc đó! 😤' },
   // ---- con vật ----
   tho: { noi: ['Tai tớ dài để nghe cô giảng rõ hơn! 🐰', 'Tớ nhảy tưng tưng đi học nè!', 'Cà rốt là món tớ thích nhất!'], doi: 'Thỏ chạy về hang luôn đây! 💨' },
   capybara: { noi: ['Bình tĩnh nào, mọi chuyện đều ổn~', 'Tớ là bạn của tất cả mọi người!', 'Ngâm mình thư giãn rồi học tiếp nha!'], doi: 'Tớ chill lắm, nhưng cũng biết mệt đó! 😌' },
