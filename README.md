@@ -75,6 +75,14 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTo
 - **🎬 Sang ClassLive**: bìa, Nội dung chính, mỗi mục một trang chữ, ngay sau là câu hỏi trắc nghiệm của mục (`cau`; bài không có thì lấy `cauNH` từ ngân hàng câu hỏi), cuối là slide kết thúc. Gửi qua `localStorage.nganhang_classlive` (`nguon: 'SlideBox'`), ClassLive tự tạo bài giảng mới.
 - Dựng lại: `node tools/build_slidebox.mjs`.
 
+## Khảo sát học sinh
+
+Trang: **https://ptn1095.github.io/PhieuTuongTac/khaosat/** (có trong CoThuyTools, mục Chấm điểm & nhận xét, biểu tượng bảng tích).
+
+- Chỉ đọc, không ghi: tổng hợp phiếu khảo sát cuối giờ của mọi phiên ClassLive (bảng `participants`, cột `sv_*`), không cần chạy thêm SQL. Bỏ qua phiên đang ở Thùng rác và phiên chưa có em nào trả lời.
+- Lọc theo lớp, thời gian; xem theo tuần, theo lớp, theo buổi; góp ý của các em; ẩn tên học sinh; tải Excel.
+- Thử: `node tools/kiem_tra_khaosat.js <thư-mục-ảnh>`.
+
 ## Thùng rác chung
 
 - Trang `thungrac/`: mọi thứ cô xoá ở CoThuyTools nằm đây 90 ngày, lấy lại được; quá 90 ngày tự xoá hẳn (dọn khi cô mở một trang CoThuyTools, không chạy ngầm).

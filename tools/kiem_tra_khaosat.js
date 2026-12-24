@@ -1,0 +1,70 @@
+// Thử trang Khảo sát học sinh trong trình duyệt ẩn: node tools/kiem_tra_khaosat.js [thư-mục-ảnh-chụp]
+// Không gửi gì lên mạng: Supabase được giả lập bằng dữ liệu bịa.
+const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
+const { chromium } = require('playwright');
+const GOC = path.resolve(__dirname, '..'), OUT = process.argv[2] || path.join(os.tmpdir(), 'kiem_tra_khaosat');
+fs.mkdirSync(OUT, { recursive: true });
+const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
+const server = http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(GOC, p); if (!f.startsWith(GOC) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+});
+const LOP = ['3A1', '3A2', '4A1', '10A1'], GY = ['Em thích trò đua xe lắm ạ', 'Máy em bị giật lúc trả lời câu 5', 'Cô cho thêm nhiều trò chơi nữa nhé', '<img src=x onerror=window.__hong=1>'];
+const luc = n => new Date(Date.now() - n * 864e5).toISOString();
+const sessions = Array.from({ length: 16 }, (_, i) => ({ id: 's' + i, owner: 'co-1', title: 'Buổi ' + (i + 1) + ': Ôn tập', created_at: luc(i * 4) }));
+const participants = [];
+// s14 nằm trong thùng rác; s15 chưa em nào trả lời → cả hai không được tính
+sessions.forEach((s, i) => { for (let k = 0; k < 80; k++) { const tl = i !== 15 && k % 8 !== 7; participants.push({ id: 'p' + String(i * 80 + k).padStart(5, '0'), session_id: s.id, name: 'Học sinh ' + k, lop: k === 0 ? '' : LOP[i % 4], sv_fun: tl ? 1 + (k * 7 + i) % 4 : null, sv_smooth: tl ? 2 + (k + i) % 3 : null, sv_note: tl && k % 20 === 1 ? GY[(i + k) % 4] : null, sv_at: tl ? s.created_at : null }); } });
+const ts_decks = [{ id: 'r1', owner: 'co-1', nguon: 'thungrac', created_at: luc(1), updated_at: luc(1), deck: { slides: [], rac: { loai: 'cl-phien', ten: 'x', ids: ['s14'] } } }];
+const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks })},U={id:'co-1',email:'co@thu.vn'};
+const lay=(r,c)=>c.split(/->>?/).reduce((v,k)=>v==null?null:v[k]??null,r);
+class Q{constructor(t){this.t=t;this.f=[];}select(c){this.c=c;return this;}eq(c,v){this.f.push(r=>lay(r,c)===v);return this;}in(){return this;}not(){return this;}lt(){return this;}gte(){return this;}order(c,o){this.o=c;this.h=o&&o.ascending===false?-1:1;return this;}limit(n){this.n=n;return this;}range(a,b){this.r=[a,b];return this;}
+delete(){throw Error('trang này không được xoá');}update(){throw Error('trang này không được ghi');}insert(){throw Error('trang này không được ghi');}
+then(a,b){let x=(D[this.t]||[]).filter(r=>this.f.every(f=>f(r)));if(this.o)x=x.slice().sort((p,q)=>(p[this.o]<q[this.o]?-1:1)*this.h);x=this.r?x.slice(this.r[0],Math.min(this.r[1]+1,this.r[0]+1000)):x.slice(0,this.n||1000);
+x=x.map(r=>Object.fromEntries(this.c.split(',').map(c=>{const m=c.match(/^(?:(\\w+):)?(.+)$/);return[m[1]||m[2].split(/->>?/).pop(),lay(r,m[2])];})));return Promise.resolve({data:x,error:null}).then(a,b);}}
+export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-token')?{user:U,access_token:'t'}:null;return{from:t=>new Q(t),auth:{getSession:async()=>({data:{session:s()}}),signInWithPassword:async()=>{localStorage.setItem('sb-thu-auth-token','1');return{data:{user:U},error:null};}}};}`;
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const base = 'http://localhost:' + server.address().port + '/', br = await chromium.launch(); let hong = 0;
+  const bao = (ok, t) => { console.log((ok ? '  ✓ ' : '  ✗ ') + t); if (!ok) hong++; };
+  const ctx = await br.newContext({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 2, acceptDownloads: true }), loi = [];
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => {
+    const u = r.request().url(), h = { 'access-control-allow-origin': '*' };
+    if (/supabase-js/.test(u)) return r.fulfill({ contentType: 'text/javascript', headers: h, body: SB });
+    if (/sheetjs/.test(u)) return r.fulfill({ contentType: 'text/javascript', headers: h, body: 'const B={};export const utils={book_new:()=>({s:{}}),aoa_to_sheet:a=>({a}),book_append_sheet:(w,s,n)=>{w.s[n]=s.a;}};export const writeFile=(w,f)=>{window.__xl={f,s:w.s};};' });
+    return process.env.PHONG && /fonts\./.test(u) ? r.continue() : r.fulfill({ status: 200, contentType: 'text/css', headers: h, body: '' });
+  });
+  const page = await ctx.newPage(); page.on('pageerror', e => loi.push(e.message)); page.setDefaultTimeout(8000);
+  const tt = () => page.textContent('.tomtat');
+  try {
+    await page.goto(base + 'khaosat/'); await page.waitForSelector('#dn:not([hidden])');
+    bao(await page.isHidden('#loc'), 'Chưa đăng nhập: chỉ thấy ô đăng nhập');
+    await page.fill('#em', 'co@thu.vn'); await page.fill('#mk', 'x'); await page.click('#fDN button'); await page.waitForSelector('.tomtat');
+    const dung = participants.filter(p => !['s14', 's15'].includes(p.session_id)), tl = dung.filter(p => p.sv_at);
+    bao((await tt()).includes(`${tl.length} lượt trả lời trên ${dung.length} lượt`) && (await tt()).includes('từ 14 buổi'), 'Đọc đủ dữ liệu hơn 1000 dòng, bỏ phiên ở Thùng rác và phiên chưa khảo sát: ' + await tt());
+    const tb = (tl.reduce((a, p) => a + p.sv_fun, 0) / tl.length).toFixed(1).replace('.', ',');
+    bao((await page.textContent('.cau .so')).startsWith(tb), 'Điểm trung bình đúng: ' + tb);
+    bao((await page.$$eval('[data-lop]', b => b.map(x => x.textContent))).join() === '3A1,3A2,4A1,10A1,Chưa ghi lớp', 'Lớp xếp đúng thứ tự, 10A1 đứng sau 4A1');
+    bao(!await page.evaluate(() => window.__hong), 'Góp ý có mã lạ chỉ hiện thành chữ');
+    await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, 'khaosat.png') }); await page.screenshot({ path: path.join(OUT, 'khaosat-ca-trang.png'), fullPage: true });
+    await page.locator('#bd svg').hover({ position: { x: 300, y: 80 } }); bao(await page.isVisible('.meo'), 'Rê chuột vào biểu đồ thấy số từng tuần'); await page.locator('.bd').screenshot({ path: path.join(OUT, 'bieu-do.png') });
+    await page.click('[data-lop="3A2"]'); const l = tl.filter(p => p.lop === '3A2').length; bao((await tt()).startsWith(l + ' '), 'Bấm lớp 3A2: chỉ còn ' + l + ' lượt');
+    await page.selectOption('#tg', '7'); const h = new Date(); h.setHours(0, 0, 0, 0);
+    const s7 = sessions.filter(s => Date.parse(s.created_at) >= h - 6 * 864e5).map(s => s.id), l7 = tl.filter(p => p.lop === '3A2' && s7.includes(p.session_id)).length;
+    bao((await tt()).startsWith(l7 + ' '), '7 ngày qua: ' + l7 + ' lượt');
+    await page.selectOption('#lop', ''); await page.selectOption('#tg', ''); await page.check('#anTen');
+    bao(!/Học sinh \d/.test(await page.textContent('#nd')), 'Ẩn tên: không còn tên em nào trên trang');
+    await page.click('#xl'); await page.waitForFunction(() => window.__xl); const x = await page.evaluate(() => window.__xl);
+    bao(Object.keys(x.s).join() === 'Theo lớp,Theo buổi,Từng em' && x.s['Từng em'].length === tl.length + 1 && !JSON.stringify(x.s).includes('"Học sinh '), 'Excel đủ 3 trang, đang ẩn tên thì Excel cũng không có tên');
+    await page.uncheck('#anTen'); await page.check('#chuaVui'); await page.fill('#tim', 'may em'); await page.waitForTimeout(100);
+    const gy = tl.filter(p => p.sv_note === GY[1] && (p.sv_fun <= 2 || p.sv_smooth <= 2)).length; bao(+(await page.textContent('#gySo')) === gy, 'Tìm góp ý không dấu + chỉ em chưa vui: ' + gy);
+    await page.selectOption('#tg', 'tu'); await page.fill('#tu', '2001-01-01'); await page.fill('#den', '2001-01-02'); await page.locator('#den').blur(); bao((await page.textContent('#nd')).includes('Không có kết quả'), 'Khoảng ngày trống: báo rõ');
+    await page.setViewportSize({ width: 390, height: 844 }); await page.reload(); await page.waitForSelector('.tomtat'); await page.waitForTimeout(400);
+    bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Điện thoại: không bị tràn ngang'); await page.screenshot({ path: path.join(OUT, 'khaosat-dien-thoai.png'), fullPage: true });
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await page.click('a[href="../cothuytools/"]'); await page.waitForSelector('.mctt .mctt-dang'); bao((await page.textContent('.mctt-dang')).includes('Khảo sát học sinh'), 'Có trong menu CoThuyTools');
+    bao(!loi.length, 'Trang không báo lỗi' + (loi.length ? ': ' + loi.join(' | ') : ''));
+  } catch (e) { bao(false, e.message + ' ' + loi.join(' | ')); await page.screenshot({ path: path.join(OUT, 'loi.png') }); }
+  await br.close(); server.close(); console.log(hong ? `✗ ${hong} chỗ chưa đạt` : '✓ Đạt hết'); process.exit(hong ? 1 : 0);
+})();

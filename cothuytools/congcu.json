@@ -1,5 +1,5 @@
 {
- "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach, hopqua, thungrac (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
+ "_huongdan": "Danh sách ứng dụng trên CoThuyTools. Thêm ứng dụng mới = thêm 1 mục vào 'congcu' (thêm 1 dụng cụ trên tấm thảm). nhom: id trong 'nhom'. dungcu: bua, khoan, kim, cole, tuavit, thuoc, co, cua, denpin, kinhlup, thuocthuy, butchi, eke, bangdinh, ocvit, binhtuoi, manhinh, thang, sach, hopqua, bangtich, thungrac (để trống thì tự chọn dụng cụ chưa dùng; mỗi ứng dụng nên một dụng cụ khác nhau). loi: câu dụng cụ nói. link để trống = 'Chưa gắn link'.",
  "nhom": [
   {
    "id": "day",
@@ -187,6 +187,16 @@
    "link": "https://ptn1095.github.io/xuat-phieu-nhan-xet/",
    "dungcu": "cua",
    "loi": "Cắt phiếu ra PDF!"
+  },
+  {
+   "ten": "Khảo sát học sinh",
+   "mota": "Gom kết quả khảo sát cuối giờ của mọi buổi ClassLive: mức hứng thú, phần mềm chạy mượt, góp ý của các em. Lọc theo lớp, theo thời gian; tải Excel.",
+   "icon": "📋",
+   "mau": "#8452E6",
+   "nhom": "cham",
+   "link": "../khaosat/",
+   "dungcu": "bangtich",
+   "loi": "Nghe các em góp ý nào!"
   },
   {
    "ten": "Khu vườn lớp học – Quản lí HS & GV",
