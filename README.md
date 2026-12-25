@@ -144,6 +144,7 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTo
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
 |---|---|---|---|---|---|---|
+| Đội tuyển Tin học | Tin học – Scratch | Giao diện, khung vẽ, sự kiện và tin nhắn (có ảnh) | ĐT Tin - K2, ĐT Tin - K3 | 25/12/2026 | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-giao-dien-su-kien-co-anh/) |
 | Đội tuyển Tin học | Tin học – Scratch | Tọa độ sân khấu và lệnh chuyển động | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-toa-do-san-khau-phieu/) |
 | Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Video Sensing (Cảm biến video) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-video-sensing-phieu/) |
 | Đội tuyển Tin học | Tin học – Scratch | Nhóm lệnh Sound (Âm thanh) | ĐT Tin - K2, ĐT Tin - K3 | Chưa giao | – | [Mở phiếu](https://ptn1095.github.io/PhieuTuongTac/phieu/scratch-nhom-lenh-sound-phieu/) |

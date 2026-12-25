@@ -2,6 +2,20 @@
   {
     "khoi": "doi-tuyen",
     "mon": "Tin học – Scratch",
+    "ten": "Giao diện, khung vẽ, sự kiện và tin nhắn (có ảnh)",
+    "lop": [
+      "ĐT Tin - K2",
+      "ĐT Tin - K3"
+    ],
+    "ngay": "2026-12-25",
+    "soCau": 16,
+    "phut": 10,
+    "link": "phieu/scratch-giao-dien-su-kien-co-anh/",
+    "ma": "Scratch - 16 câu có ảnh"
+  },
+  {
+    "khoi": "doi-tuyen",
+    "mon": "Tin học – Scratch",
     "ten": "Tọa độ sân khấu và lệnh chuyển động",
     "lop": [
       "ĐT Tin - K2",
