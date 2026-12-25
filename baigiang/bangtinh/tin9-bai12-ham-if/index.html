@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&subset=vietnamese&display=swap" rel="stylesheet">
 <script src="../../nopbai.js"></script>
+<script src="../../../assets/js/khaosat-cn.js"></script>
 <style>
 :root{--ink:#1D3557;--purple:#3D1A78;--pink:#FF006E;--yellow:#FFD60A}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -911,6 +912,7 @@ async function guiLai() {   // gửi lại các kết quả chưa gửi được
   try { localStorage.setItem(QKEY, JSON.stringify(con)); } catch (e) {}
 }
 async function tinhDiem() {
+  if (daNop || $('cMake').disabled) return;   // đang gửi hoặc đã gửi: không đổi tên gửi thêm cho bạn khác
   const name = nameCase($('cName').value), cls = tidy($('cClass').value).toUpperCase().replace(/\s+/g, '');
   if (name.split(' ').length < 2) { $('cErr').textContent = 'Em hãy điền đủ họ và tên nhé!'; $('cName').focus(); sfx.buzz(); return; }
   if (!cls) { $('cErr').textContent = 'Em hãy điền lớp nhé!'; $('cClass').focus(); sfx.buzz(); return; }
@@ -923,7 +925,7 @@ async function tinhDiem() {
   if (r && r.ok) { kq = { ...kq, ...r }; gui = '✅ Đã gửi kết quả cho cô.'; }
   else { choGui(q); gui = NOP_URL() ? '📶 Chưa gửi được (mạng yếu) – máy sẽ tự gửi lại cho cô sau.' : '💾 Đã lưu kết quả trên máy.'; }
   $('cMake').disabled = false; $('cErr').textContent = '';
-  daNop = { ten: name, lop: cls, sao, dat }; veKQ();
+  daNop = { ten: name, lop: cls, sao, dat, bai: q.bai, tenbai: q.tenbai, bo: q.bo }; veKQ();
   $('kqTen').textContent = name + ' – lớp ' + cls;
   $('kqDiem').textContent = String(kq.diem).replace('.', ',') + ' điểm';
   $('kqLoai').textContent = (dat ? '🌟 ' : '💪 ') + kq.loai + ` (${fmtSao(sao)}/${tong} ⭐)`;
@@ -992,7 +994,7 @@ $('kqCert').onclick = makeCert;
 $('kqRedo').onclick = () => { closeCert(); reset(); };
 $('kqClose').onclick = closeCert;
 $('cClose1').onclick = $('cClose2').onclick = closeCert;
-$('cSave').onclick = () => { const a = document.createElement('a'); a.href = certURL; a.download = 'ChungNhan_BangTinh_' + tidy(daNop ? daNop.ten : '').replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
+$('cSave').onclick = () => { const a = document.createElement('a'); a.href = certURL; a.download = 'ChungNhan_BangTinh_' + tidy(daNop ? daNop.ten : '').replace(/\s+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove(); if (daNop && window.KhaoSatCN) KhaoSatCN.mo(daNop); };   // tải xong thì hỏi cảm nhận
 $('cPrint').onclick = () => window.print();
 cBox.addEventListener('click', e => { if (e.target === cBox) closeCert(); });
 

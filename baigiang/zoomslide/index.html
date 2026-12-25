@@ -31,6 +31,7 @@
 <script src="../../taoslide/js/icons.js"></script>
 <script src="../../taoslide/js/render.js"></script>
 <script src="../../taoslide/js/prezi.js"></script>
+<script src="../../assets/js/khaosat-cn.js"></script>
 <script>
 (async function () {
   const $ = id => document.getElementById(id);
@@ -68,7 +69,7 @@
   $('nutBD').onclick = async () => {
     try { await document.fonts.ready; } catch (e) { }
     $('batdau').classList.add('an');
-    window.TS_PREZI.bat({ deck, theme, mkSlide, newCtx, RD, start: 0, tenBai: info.ten || deck.title, hoc: { cert: info.cert !== false, pass: info.pass || 75, khongThoat: true } });
+    window.TS_PREZI.bat({ deck, theme, mkSlide, newCtx, RD, start: 0, tenBai: info.ten || deck.title, hoc: { cert: info.cert !== false, pass: info.pass || 75, khongThoat: true, id, ten: info.ten || deck.title, mon: info.mon || 'Slide zoom' } });
   };
 })();
 </script>

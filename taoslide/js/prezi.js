@@ -146,9 +146,11 @@
     const sao = tong ? (d >= tong ? 3 : d >= tong * .7 ? 2 : d > 0 ? 1 : 0) : 3;
     tieng('xong'); if (dat) phao();
     const k = document.createElement('div'); k.className = 'pz-kq';
+    // mỗi lần làm bài chỉ cấp một giấy, đúng một tên: muốn giấy tên khác phải bấm Làm lại và làm lại từ đầu
+    const cn = h.cn;
     k.innerHTML = `<div class="hop"><div class="cup">🏆</div><h2>${dat ? 'Về đích rồi!' : 'Em đã học xong bài!'}</h2><div class="sao">${'★'.repeat(sao)}<span>${'★'.repeat(3 - sao)}</span></div>${tong ? `<p class="so">Em trả lời đúng <b>${d}/${tong}</b> câu.</p>` : '<p class="so">Em đã xem hết bài học.</p>'}${h.cert && tong && !dat ? `<p class="nho">Cần đúng ${Math.ceil(tong * h.pass / 100)} câu để nhận giấy chứng nhận. Em làm lại nhé!</p>` : ''}
-      <div class="nut-kq">${h.cert && dat ? '<button type="button" data-a="cert" class="chinh">🎓 Nhận chứng nhận</button>' : ''}<button type="button" data-a="lai">🔁 Làm lại</button><button type="button" data-a="xem">🗺 Xem lại bài</button></div>
-      <form class="cert-f hidden"><input name="ten" placeholder="Họ và tên" required maxlength="40" autocomplete="off"><input name="lop" placeholder="Lớp" required maxlength="10" autocomplete="off"><button type="submit" class="chinh">Tạo giấy chứng nhận</button></form><div class="cert-anh"></div></div>`;
+      <div class="nut-kq">${h.cert && dat && !cn ? '<button type="button" data-a="cert" class="chinh">🎓 Nhận chứng nhận</button>' : ''}<button type="button" data-a="lai">🔁 Làm lại</button><button type="button" data-a="xem">🗺 Xem lại bài</button></div>
+      <form class="cert-f hidden"><input name="ten" placeholder="Họ và tên" required maxlength="40" autocomplete="off"><input name="lop" placeholder="Lớp" required maxlength="10" autocomplete="off"><button type="submit" class="chinh">Tạo giấy chứng nhận</button><p class="nho">Em ghi đúng họ tên của mình nhé, tạo giấy xong là không đổi tên được.</p></form><div class="cert-anh"></div></div>`;
     st.root.appendChild(k);
     k.addEventListener('click', e => e.stopPropagation());
     k.querySelector('.nut-kq').onclick = e => {
@@ -157,14 +159,22 @@
       else if (a === 'lai') { const o = st.opt; tat(); bat(o); }
       else if (a === 'xem') { k.remove(); den(-1); }
     };
+    if (cn) hienGiay(k, cn);
     k.querySelector('.cert-f').onsubmit = async e => {
-      e.preventDefault();
+      e.preventDefault(); if (h.cn) return;
       const f = e.target, ten = f.ten.value.trim().replace(/\s+/g, ' ').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()), lop = f.lop.value.trim().toUpperCase();
-      const url = await giayCN(ten, lop, d, tong);
-      k.querySelector('.cert-anh').innerHTML = `<img src="${url}" alt="Giấy chứng nhận"><div class="nut-kq"><a class="chinh" download="giay-chung-nhan-${ten.replace(/\s+/g, '-')}.png" href="${url}">⬇ Tải ảnh</a><button type="button" data-in="1">🖨 In</button></div>`;
-      k.querySelector('[data-in]').onclick = () => { const w = open(''); w.document.write(`<title>Giấy chứng nhận</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`); w.document.close(); };
-      f.classList.add('hidden');
+      if (!ten || !lop) return;
+      h.cn = { ten, lop, url: '' };
+      f.classList.add('hidden'); k.querySelector('[data-a=cert]').remove();
+      h.cn.url = await giayCN(ten, lop, d, tong);
+      hienGiay(k, h.cn);
     };
+  }
+  function hienGiay(k, cn) {
+    const { ten, lop, url } = cn, h = st && st.hoc; if (!url) return;
+    k.querySelector('.cert-anh').innerHTML = `<img src="${url}" alt="Giấy chứng nhận"><div class="nut-kq"><a class="chinh" data-tai="1" download="giay-chung-nhan-${ten.replace(/[^\p{L}\p{N}]+/gu, '-')}.png" href="${url}">⬇ Tải ảnh</a><button type="button" data-in="1">🖨 In</button></div>`;
+    k.querySelector('[data-tai]').onclick = () => { if (h && h.id && window.KhaoSatCN) setTimeout(() => window.KhaoSatCN.mo({ ten, lop, bai: 'zoom-' + h.id, tenbai: h.ten, bo: h.mon, zoom: h.id }), 300); };   // tải xong thì hỏi cảm nhận (cô xem thử thì không hỏi)
+    k.querySelector('[data-in]').onclick = () => { const w = open(''); w.document.write(`<title>Giấy chứng nhận</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%}</style><img src="${url}" onload="print()">`); w.document.close(); };
   }
   async function giayCN(ten, lop, d, tong) {
     const th = st.opt.theme, W = 1600, H = 1130, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -239,7 +249,7 @@
   }
   function coLai() { if (!st) return; const i = st.idx; st.world.style.transform = i < 0 || i >= st.deck.slides.length ? camToanCanh() : camSlide(st.L.pos[i]); }
   function phim(e) {
-    if (!st) return;
+    if (!st || e.target.closest && e.target.closest('.pz-kq form,.kscn')) return;   // đang gõ tên hoặc làm khảo sát: phím không điều khiển slide
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); den(st.idx + 1); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); den(st.idx - 1); }
     else if (e.key === 'o' || e.key === 'O') den(-1);

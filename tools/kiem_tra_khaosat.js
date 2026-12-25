@@ -19,11 +19,13 @@ sessions.forEach((s, i) => { for (let k = 0; k < 80; k++) { const tl = i !== 15 
 // chơi lại: "Học sinh 1 2" chưa trả lời, "Học sinh 7 2" cũng vậy → không tính thêm; "Lan 2" không có "Lan" → vẫn là một em
 participants.push(...[['a', 'Học sinh 1 2', LOP[0]], ['b', 'Học sinh 7 2', LOP[0]], ['c', 'Lan 2', LOP[0]]].map(([i, name, lop]) => ({ id: 'z' + i, session_id: 's0', name, lop, sv_fun: null, sv_smooth: null, sv_note: null, sv_at: null })));
 const ts_decks = [{ id: 'r1', owner: 'co-1', nguon: 'thungrac', created_at: luc(1), updated_at: luc(1), deck: { slides: [], rac: { loai: 'cl-phien', ten: 'x', ids: ['s14'] } } }];
-const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks })},U={id:'co-1',email:'co@thu.vn'};
+// phiếu sau khi tải chứng nhận ở bài tự học
+const khaosat_cn = Array.from({ length: 30 }, (_, i) => ({ id: 'k' + String(i).padStart(3, '0'), owner: 'co-1', bai: 'tin5-bai' + i % 3, ten_bai: 'Bài ' + (i % 3 + 1) + '. Bài thử', bo: 'Tin học 5', ten: 'Em ' + i % 25, lop: i % 2 ? '5A1' : '5A2', muc: [1, 3, 4][i % 3], ghi_chu: i % 3 ? null : 'Lý do: Câu hỏi khó quá\nCách cải thiện: Cho thêm hình ảnh', created_at: luc(i) }));
+const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks, khaosat_cn })},U={id:'co-1',email:'co@thu.vn'};
 const lay=(r,c)=>c.split(/->>?/).reduce((v,k)=>v==null?null:v[k]??null,r);
 class Q{constructor(t){this.t=t;this.f=[];}select(c){this.c=c;return this;}eq(c,v){this.f.push(r=>lay(r,c)===v);return this;}in(){return this;}not(){return this;}lt(){return this;}gte(){return this;}order(c,o){this.o=c;this.h=o&&o.ascending===false?-1:1;return this;}limit(n){this.n=n;return this;}range(a,b){this.r=[a,b];return this;}
 delete(){throw Error('trang này không được xoá');}update(){throw Error('trang này không được ghi');}insert(){throw Error('trang này không được ghi');}
-then(a,b){let x=(D[this.t]||[]).filter(r=>this.f.every(f=>f(r)));if(this.o)x=x.slice().sort((p,q)=>(p[this.o]<q[this.o]?-1:1)*this.h);x=this.r?x.slice(this.r[0],Math.min(this.r[1]+1,this.r[0]+1000)):x.slice(0,this.n||1000);
+then(a,b){if(this.t==='khaosat_cn'&&window.__chuaBat)return Promise.resolve({data:null,error:{message:"Could not find the table 'public.khaosat_cn' in the schema cache"}}).then(a,b);let x=(D[this.t]||[]).filter(r=>this.f.every(f=>f(r)));if(this.o)x=x.slice().sort((p,q)=>(p[this.o]<q[this.o]?-1:1)*this.h);x=this.r?x.slice(this.r[0],Math.min(this.r[1]+1,this.r[0]+1000)):x.slice(0,this.n||1000);
 x=x.map(r=>Object.fromEntries(this.c.split(',').map(c=>{const m=c.match(/^(?:(\\w+):)?(.+)$/);return[m[1]||m[2].split(/->>?/).pop(),lay(r,m[2])];})));return Promise.resolve({data:x,error:null}).then(a,b);}}
 export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-token')?{user:U,access_token:'t'}:null;return{from:t=>new Q(t),auth:{getSession:async()=>({data:{session:s()}}),signInWithPassword:async()=>{localStorage.setItem('sb-thu-auth-token','1');return{data:{user:U},error:null};}}};}`;
 (async () => {
@@ -70,6 +72,15 @@ export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-tok
     await page.uncheck('#anTen'); await page.check('#chuaVui'); await page.fill('#tim', 'CO CHO them'); await page.waitForTimeout(100);
     const gy = tl.filter(p => p.sv_note === GY[2] && (p.sv_fun === 1 || p.sv_smooth === 1)).length; bao(+(await page.textContent('#gySo')) === gy && gy > 0, 'Tìm góp ý không dấu + chỉ em thất vọng: ' + gy);
     await page.selectOption('#tg', 'tu'); await page.fill('#tu', '2001-01-01'); await page.fill('#den', '2001-01-02'); await page.locator('#den').blur(); bao((await page.textContent('#nd')).includes('Không có kết quả'), 'Khoảng ngày trống: báo rõ');
+    // nguồn thứ hai: bài tự học có chứng nhận
+    await page.selectOption('#tg', ''); await page.click('[data-ng=bai]'); await page.selectOption('#lop', '');
+    bao(/30 phiếu từ 3 bài học/.test(await tt()) && await page.locator('.cau').count() === 1 && !/Chưa trả lời|Báo cáo/.test(await page.textContent('#nd')), 'Bài tự học: ' + await tt());
+    bao((await page.textContent('.cau .so')).startsWith('67%'), 'Bài tự học: đúng tỉ lệ vui hoặc tuyệt vời'); await page.click('[data-muc="sv_fun1"]'); bao((await tenO('sv_fun1')).length === 10, 'Bài tự học: thấy tên em chọn Thất vọng');
+    bao(await page.locator('.gy').count() === 10 && (await page.textContent('.gy')).includes('Tin học 5 – Bài 1'), 'Bài tự học: thấy lý do kèm tên bài');
+    await page.waitForTimeout(300); await page.screenshot({ path: path.join(OUT, 'bai-tu-hoc.png'), fullPage: true });
+    await page.evaluate(() => { window.__xl = null; }); await page.click('#xl'); await page.waitForFunction(() => window.__xl); const y = await page.evaluate(() => window.__xl); bao(Object.keys(y.s).join() === 'Theo lớp,Theo bài,Từng em' && y.s['Từng em'].length === 31, 'Bài tự học: Excel đủ 30 phiếu');
+    await page.selectOption('#lop', '5A1'); await page.click('[data-ng=cl]'); bao((await tt()).startsWith(tl.length + '/'), 'Quay lại ClassLive: số cũ không đổi');
+    await page.addInitScript(() => { window.__chuaBat = 1; }); await page.reload(); await page.waitForSelector('.tomtat'); await page.click('[data-ng=bai]'); bao(/Cần bật chỗ lưu phiếu/.test(await page.textContent('#nd')), 'Máy chủ chưa có bảng: ClassLive vẫn xem được, bài tự học có hướng dẫn');
     await page.setViewportSize({ width: 390, height: 844 }); await page.reload(); await page.waitForSelector('.tomtat'); await page.selectOption('#lop', '3A2'); await page.waitForTimeout(400);
     bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Điện thoại: không bị tràn ngang'); await page.screenshot({ path: path.join(OUT, 'khaosat-dien-thoai.png'), fullPage: true });
     await page.setViewportSize({ width: 1280, height: 860 });

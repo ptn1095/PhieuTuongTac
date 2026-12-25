@@ -79,7 +79,10 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTo
 
 Trang: **https://ptn1095.github.io/PhieuTuongTac/khaosat/** (có trong CoThuyTools, mục Chấm điểm & nhận xét, biểu tượng bảng tích).
 
-- Chỉ đọc, không ghi: tổng hợp phiếu khảo sát cuối giờ của mọi phiên ClassLive (bảng `participants`, cột `sv_*`), không cần chạy thêm SQL. Bỏ qua phiên đang ở Thùng rác và phiên chưa có em nào trả lời.
+- Hai nguồn, chọn ở đầu trang: **Buổi ClassLive** và **Bài tự học có chứng nhận**.
+- **Bài tự học có chứng nhận** (mọi bài ClickLearn, slide zoom, bài cô tự tạo): học sinh bấm ⬇ Tải ảnh giấy chứng nhận thì phiếu Thất vọng – Vui – Tuyệt vời hiện ra; Thất vọng phải nêu lý do và cách cải thiện. Bộ dùng chung `assets/js/khaosat-cn.js` (`KhaoSatCN.mo`), lưu ở bảng `khaosat_cn`: **cần chạy `khaosat/supabase.sql` một lần**. Chưa chạy hoặc mất mạng thì phiếu giữ trên máy học sinh, lần mở bài sau tự gửi lại.
+- **Mỗi lần làm bài chỉ cấp một giấy chứng nhận, đúng một tên**; muốn giấy tên khác phải làm lại từ đầu. Không thêm lại nút Sửa tên. Thử: `node tools/kiem_tra_chungnhan.js <thư-mục-ảnh>`.
+- ClassLive: chỉ đọc, không ghi, tổng hợp phiếu khảo sát cuối giờ của mọi phiên ClassLive (bảng `participants`, cột `sv_*`), không cần chạy thêm SQL. Bỏ qua phiên đang ở Thùng rác và phiên chưa có em nào trả lời.
 - Lọc theo lớp, thời gian; xem theo tuần, theo lớp, theo buổi; góp ý của các em; ẩn tên học sinh; tải Excel.
 - Thử: `node tools/kiem_tra_khaosat.js <thư-mục-ảnh>`.
 

@@ -1,4 +1,5 @@
-// Khảo sát học sinh: tổng hợp phiếu khảo sát cuối giờ của mọi phiên ClassLive (bảng participants, cột sv_*)
+// Khảo sát học sinh, hai nguồn: phiếu cuối giờ của mọi phiên ClassLive (bảng participants, cột sv_*)
+// và phiếu sau khi tải chứng nhận ở bài tự học (bảng khaosat_cn, xem khaosat/supabase.sql)
 import { LEVELS, faceSVG } from '../classlive/js/faces.js';
 import { muc, boChoiLai, CHUA } from '../classlive/js/demks.js';
 const $ = i => document.getElementById(i), KHO = window.TS_KHO, TR = window.ThungRac;
@@ -9,7 +10,10 @@ const pt = x => x == null ? '–' : Math.round(x * 100) + '%';
 const tenMuc = k => (LEVELS.find(l => l.k === k) || {}).n || '';
 const soLop = (a, b) => a.localeCompare(b, 'vi', { numeric: true });
 const KHONG_LOP = 'Chưa ghi lớp', NGAY = 864e5;
-const CAU = [{ k: 'sv_fun', n: 'Hứng thú với buổi học', m: 'var(--vui)' }, { k: 'sv_smooth', n: 'Chương trình phần mềm chạy mượt', m: 'var(--muot)' }];
+const CAU_CL = [{ k: 'sv_fun', n: 'Hứng thú với buổi học', c: 'Hứng thú', t: 'hứng thú', m: 'var(--vui)' }, { k: 'sv_smooth', n: 'Chương trình phần mềm chạy mượt', c: 'Chạy mượt', t: 'chạy mượt', m: 'var(--muot)' }];
+const CAU_BAI = [{ k: 'sv_fun', n: 'Cảm nhận về bài học', c: 'Cảm nhận', t: 'vui hoặc tuyệt vời', m: 'var(--vui)' }];
+let CAU = CAU_CL, BAI = false, CHUA_BAT = false;   // BAI: đang xem nguồn bài tự học
+const KHO_DL = { cl: { em: [], phien: {} }, bai: { em: [], phien: {} } };
 let EM = [], PHIEN = {}, TIM = '', CHUA_VUI = false, SO_GY = 10;
 
 const bao = (t, ms = 4500) => { const b = $('bao'); b.textContent = t; b.hidden = false; clearTimeout(bao.t); bao.t = setTimeout(() => { b.hidden = true; }, ms); };
@@ -30,21 +34,30 @@ async function tai() {
     $('dn').hidden = !!u; $('loc').hidden = !u;
     if (!u) { $('nd').innerHTML = ''; return; }
     const sb = await KHO.client();
-    const [phien, em, an] = await Promise.all([
+    const [phien, em, an, phieu] = await Promise.all([
       docHet(() => sb.from('sessions').select('id,title,created_at').eq('owner', u.id).order('id')),
       docHet(() => sb.from('participants').select('id,session_id,name,lop,sv_fun,sv_smooth,sv_note,sv_at').order('id')),
-      TR.idAn('cl-phien')]);
+      TR.idAn('cl-phien'),
+      docHet(() => sb.from('khaosat_cn').select('id,bai,ten_bai,bo,ten,lop,muc,ghi_chu,created_at').eq('owner', u.id).order('id')).then(d => { CHUA_BAT = false; return d; }, e => { CHUA_BAT = /khaosat_cn/.test(e.message); if (!CHUA_BAT) throw e; return []; })]);
     // chỉ tính phiên không nằm trong Thùng rác và có ít nhất một em trả lời (phiên trước khi có khảo sát thì bỏ qua)
     const co = new Set(em.filter(e => e.sv_at).map(e => e.session_id));
-    PHIEN = Object.fromEntries(phien.filter(p => co.has(p.id) && !an.has(p.id)).map(p => [p.id, { ...p, luc: Date.parse(p.created_at) }]));
-    EM = boChoiLai(em.filter(e => PHIEN[e.session_id]), e => e.sv_at).map(e => ({ ...e, sv_fun: muc(e.sv_fun), sv_smooth: muc(e.sv_smooth), lop: e.lop || KHONG_LOP, luc: PHIEN[e.session_id].luc }));
-    const cu = $('lop').value, ds = [...new Set(EM.map(e => e.lop))].sort(soLop);
-    $('lop').innerHTML = '<option value="">Tất cả các lớp</option>' + ds.map(l => `<option value="${esc(l)}">${l === KHONG_LOP ? l : 'Lớp ' + esc(l)}</option>`).join('');
-    if (ds.includes(cu)) $('lop').value = cu;
-    ve();
+    const phienCL = Object.fromEntries(phien.filter(p => co.has(p.id) && !an.has(p.id)).map(p => [p.id, { ...p, luc: Date.parse(p.created_at) }]));
+    KHO_DL.cl = { phien: phienCL, em: boChoiLai(em.filter(e => phienCL[e.session_id]), e => e.sv_at).map(e => ({ ...e, sv_fun: muc(e.sv_fun), sv_smooth: muc(e.sv_smooth), lop: e.lop || KHONG_LOP, luc: phienCL[e.session_id].luc })) };
+    // bài tự học: mỗi bài coi như một "buổi", mỗi phiếu có ngày riêng
+    KHO_DL.bai = { phien: Object.fromEntries(phieu.map(p => [p.bai, { id: p.bai, title: (p.bo && !p.ten_bai.includes(p.bo) ? p.bo + ' – ' : '') + (p.ten_bai || p.bai) }])),
+      em: phieu.map(p => ({ id: p.id, session_id: p.bai, name: p.ten, lop: p.lop || KHONG_LOP, sv_fun: p.muc, sv_note: p.ghi_chu, sv_at: p.created_at, luc: Date.parse(p.created_at) })) };
+    chonNguon();
   } catch (e) {
     $('nd').innerHTML = `<div class="the rong"><h2>Chưa mở được kết quả</h2><p>${esc(e.message)}</p><button type="button" class="nut chinh" data-lai>Thử lại</button></div>`;
   }
+}
+function chonNguon() {
+    ({ em: EM, phien: PHIEN } = KHO_DL[BAI ? 'bai' : 'cl']); CAU = BAI ? CAU_BAI : CAU_CL; MO = new Set();
+    document.querySelectorAll('#nguon button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ng === 'bai') === BAI));
+    const cu = $('lop').value, ds = [...new Set(EM.map(e => e.lop))].sort(soLop);
+    $('lop').innerHTML = '<option value="">Tất cả các lớp</option>' + ds.map(l => `<option value="${esc(l)}">${l === KHONG_LOP ? l : 'Lớp ' + esc(l)}</option>`).join('');
+    if (ds.includes(cu)) $('lop').value = cu;
+    moSan(); ve();
 }
 
 // ---------- lọc, tính ----------
@@ -76,7 +89,7 @@ const donVi = ds => gom(ds, e => e.lop + '|' + e.name.toLowerCase()).size < ds.l
 const tenCuoi = t => t.trim().split(/\s+/).pop();
 function veTen(ds) {
   const m = [...gom(ds, e => e.lop + '|' + e.name.toLowerCase()).values()].sort((a, b) => soLop(a[0].lop, b[0].lop) || tenCuoi(a[0].name).localeCompare(tenCuoi(b[0].name), 'vi') || a[0].name.localeCompare(b[0].name, 'vi'));
-  return m.map(a => `<li>${esc(a[0].name)}${$('lop').value ? '' : ` <small>${esc(a[0].lop)}</small>`}${a.length > 1 ? ` <small>${a.length} buổi</small>` : ''}</li>`).join('');
+  return m.map(a => `<li>${esc(a[0].name)}${$('lop').value ? '' : ` <small>${esc(a[0].lop)}</small>`}${a.length > 1 ? ` <small>${a.length} ${BAI ? 'phiếu' : 'buổi'}</small>` : ''}</li>`).join('');
 }
 function veMuc(khoa, hinh, chu, so, ds, thanh) {
   const xem = ds.length && !$('anTen').checked, mo = xem && MO.has(khoa);
@@ -84,24 +97,25 @@ function veMuc(khoa, hinh, chu, so, ds, thanh) {
 }
 function veCau(ds, c, i) {
   const r = traLoi(ds), t = tinh(r, c.k), chua = ds.filter(e => !e.sv_at);
-  return `<section class="the cau"><h2>${i + 1}. ${c.n}</h2>
+  return `<section class="the cau"><h2>${CAU.length > 1 ? i + 1 + '. ' : ''}${c.n}</h2>
     <div class="so">${pt(t.hl)}<small> vui hoặc tuyệt vời</small></div>
     ${LEVELS.map((l, j) => { const a = r.filter(e => e[c.k] === l.k); return veMuc(c.k + l.k, faceSVG(l.k, 40), l.n, `<b>${a.length}</b> ${donVi(a)} (${pt(t.n ? a.length / t.n : 0)})`, a, `<span class="thanh"><i class="f${l.k}" style="width:${t.n ? 100 * t.dem[j] / t.n : 0}%"></i></span>`); }).join('')}
-    ${veMuc(c.k + 'chua', '<span class="o0" aria-hidden="true">?</span>', CHUA + ', không tính vào tỉ lệ', `<b>${chua.length}</b> ${donVi(chua)}`, chua, '')}</section>`;
+    ${BAI ? '' : veMuc(c.k + 'chua', '<span class="o0" aria-hidden="true">?</span>', CHUA + ', không tính vào tỉ lệ', `<b>${chua.length}</b> ${donVi(chua)}`, chua, '')}</section>`;
 }
 const cot = ds => CAU.map(c => { const t = tinh(ds, c.k); return `<td class="s"><b>${pt(t.hl)}</b></td>`; }).join('');
-const DAU_COT = '<th class="s">Hứng thú</th><th class="s">Chạy mượt</th>';
+const dauCot = () => CAU.map(c => `<th class="s">${c.c}</th>`).join('');
 const traLoi = ds => ds.filter(e => e.sv_at);
 
+const dem = (r, a) => BAI ? r.length : `${r.length}/${a.length}`;
 function veLop(ds) {
   const m = [...gom(ds, e => e.lop)].filter(([, a]) => traLoi(a).length).sort((a, b) => soLop(a[0], b[0]));
-  return `<section class="the"><h2>Theo lớp</h2><div class="cuon"><table><tr><th>Lớp</th><th class="s">Số buổi</th><th class="s">Trả lời</th>${DAU_COT}<th class="s">Góp ý</th></tr>
-    ${m.map(([l, a]) => { const r = traLoi(a); return `<tr><td><button type="button" class="lk" data-lop="${esc(l)}">${esc(l)}</button></td><td class="s">${new Set(r.map(e => e.session_id)).size}</td><td class="s">${r.length}/${a.length}</td>${cot(r)}<td class="s">${r.filter(e => e.sv_note).length}</td></tr>`; }).join('')}</table></div></section>`;
+  return `<section class="the"><h2>Theo lớp</h2><div class="cuon"><table><tr><th>Lớp</th><th class="s">${BAI ? 'Số bài' : 'Số buổi'}</th><th class="s">Trả lời</th>${dauCot()}<th class="s">Góp ý</th></tr>
+    ${m.map(([l, a]) => { const r = traLoi(a); return `<tr><td><button type="button" class="lk" data-lop="${esc(l)}">${esc(l)}</button></td><td class="s">${new Set(r.map(e => e.session_id)).size}</td><td class="s">${dem(r, a)}</td>${cot(r)}<td class="s">${r.filter(e => e.sv_note).length}</td></tr>`; }).join('')}</table></div></section>`;
 }
 function veBuoi(ds) {
-  const m = [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).sort((a, b) => b[1][0].luc - a[1][0].luc);
-  return `<section class="the"><h2>Theo buổi</h2><div class="cuon"><table><tr><th>Ngày</th><th>Buổi học</th><th>Lớp</th><th class="s">Trả lời</th>${DAU_COT}<th></th></tr>
-    ${m.map(([id, a]) => { const r = traLoi(a); return `<tr><td>${ngay(a[0].luc)}</td><td>${esc(PHIEN[id].title)}</td><td>${esc([...new Set(a.map(e => e.lop))].sort(soLop).join(', '))}</td><td class="s">${r.length}/${a.length}</td>${cot(r)}<td class="s"><a href="../classlive/#/gv/baocao/${esc(id)}">Báo cáo</a></td></tr>`; }).join('')}</table></div></section>`;
+  const m = [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).map(([id, a]) => [id, a.sort((x, y) => y.luc - x.luc)]).sort((a, b) => b[1][0].luc - a[1][0].luc);
+  return `<section class="the"><h2>${BAI ? 'Theo bài học' : 'Theo buổi'}</h2><div class="cuon"><table><tr><th>${BAI ? 'Gần nhất' : 'Ngày'}</th><th>${BAI ? 'Bài học' : 'Buổi học'}</th><th>Lớp</th><th class="s">Trả lời</th>${dauCot()}${BAI ? '' : '<th></th>'}</tr>
+    ${m.map(([id, a]) => { const r = traLoi(a); return `<tr><td>${ngay(a[0].luc)}</td><td>${esc(PHIEN[id].title)}</td><td>${esc([...new Set(a.map(e => e.lop))].sort(soLop).join(', '))}</td><td class="s">${dem(r, a)}</td>${cot(r)}${BAI ? '' : `<td class="s"><a href="../classlive/#/gv/baocao/${esc(id)}">Báo cáo</a></td>`}</tr>`; }).join('')}</table></div></section>`;
 }
 let TUAN = [];
 function veTuan(ds) {
@@ -125,7 +139,7 @@ function veBieuDo() {
   const svg = o.firstElementChild, meo = o.lastElementChild, doc = svg.querySelector('#doc'); let dang = n - 1;
   const hien = i => {
     dang = i; const w = TUAN[i]; doc.setAttribute('x1', x(i)); doc.setAttribute('x2', x(i)); doc.setAttribute('visibility', 'visible');
-    meo.innerHTML = `Tuần từ ${ngay(w.t)}<br>${CAU.map((c, j) => `<i style="background:${c.m}"></i><b>${pt(w.v[j])}</b> ${j ? 'chạy mượt' : 'hứng thú'}`).join('<br>')}<br>${w.n} em trả lời`;
+    meo.innerHTML = `Tuần từ ${ngay(w.t)}<br>${CAU.map((c, j) => `<i style="background:${c.m}"></i><b>${pt(w.v[j])}</b> ${c.t}`).join('<br>')}<br>${w.n} em trả lời`;
     meo.hidden = false; const r = meo.offsetWidth; meo.style.left = Math.max(0, x(i) + 12 + r > W ? x(i) - r - 12 : x(i) + 12) + 'px';
   };
   const tat = () => { meo.hidden = true; doc.setAttribute('visibility', 'hidden'); };
@@ -145,11 +159,15 @@ function veGopY() {
 }
 function ve() {
   const ds = dangLoc(), r = traLoi(ds); SO_GY = 10; $('xl').disabled = !r.length;
+  if (BAI && CHUA_BAT) {
+    $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>Cần bật chỗ lưu phiếu một lần</h2><p>Cô mở Supabase, vào SQL Editor, dán toàn bộ <a href="supabase.sql" target="_blank" rel="noopener">tệp này</a> rồi bấm Run. Sau đó mở lại trang này.</p></div>`; return;
+  }
   if (!r.length) {
-    $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>`; return;
+    $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : BAI ? 'Khi các em tải giấy chứng nhận ở bài ClickLearn hoặc bài slide zoom, phiếu khảo sát hiện ra và kết quả về đây.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>`; return;
   }
   // tỉ lệ trả lời chỉ tính trên các buổi có khảo sát trong phần đang lọc
-  $('nd').innerHTML = `<p class="tomtat"><b>${r.length}/${ds.length}</b> ${donVi(ds)} đã trả lời (${pt(r.length / ds.length)}), từ <b>${new Set(r.map(e => e.session_id)).size}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.</p>
+  const soB = new Set(r.map(e => e.session_id)).size;
+  $('nd').innerHTML = `<p class="tomtat">${BAI ? `<b>${r.length}</b> phiếu từ <b>${soB}</b> bài học, các em gửi sau khi tải giấy chứng nhận.` : `<b>${r.length}/${ds.length}</b> ${donVi(ds)} đã trả lời (${pt(r.length / ds.length)}), từ <b>${soB}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.`}</p>
     <div class="hai">${CAU.map((c, i) => veCau(ds, c, i)).join('')}</div>${veTuan(r)}${veLop(ds)}
     <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em thất vọng</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}`;
   veGopY(); veBieuDo();
@@ -161,12 +179,12 @@ async function excel() {
   try {
     const X = await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs'), wb = X.utils.book_new(), ds = dangLoc(), r = traLoi(ds);
     const them = (ten, dau, dong, rong) => { const s = X.utils.aoa_to_sheet([dau, ...dong]); s['!cols'] = rong.map(wch => ({ wch })); X.utils.book_append_sheet(wb, s, ten); };
-    const so = a => CAU.flatMap(c => { const t = tinh(a, c.k); return [...t.dem, t.hl == null ? '' : Math.round(t.hl * 100)]; }), DAU = ['Hứng thú', 'Chạy mượt'].flatMap(c => [...LEVELS.map(l => c + ': ' + l.n), c + ': % vui hoặc tuyệt vời']), RONG = [18, 14, 19, 30, 20, 14, 20, 31];
-    them('Theo lớp', ['Lớp', 'Số buổi', 'Trả lời', 'Tham gia', ...DAU, 'Số góp ý'], [...gom(ds, e => e.lop)].filter(([, a]) => traLoi(a).length).sort((a, c) => soLop(a[0], c[0])).map(([l, a]) => { const t = traLoi(a); return [l, new Set(t.map(e => e.session_id)).size, t.length, a.length, ...so(t), t.filter(e => e.sv_note).length]; }), [14, 9, 9, 10, ...RONG, 10]);
-    them('Theo buổi', ['Ngày', 'Buổi học', 'Trả lời', 'Tham gia', ...DAU], [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).sort((a, c) => c[1][0].luc - a[1][0].luc).map(([id, a]) => { const t = traLoi(a); return [ngay(a[0].luc), PHIEN[id].title, t.length, a.length, ...so(t)]; }), [12, 44, 9, 10, ...RONG]);
+    const so = a => CAU.flatMap(c => { const t = tinh(a, c.k); return [...t.dem, t.hl == null ? '' : Math.round(t.hl * 100)]; }), DAU = CAU.flatMap(({ c }) => [...LEVELS.map(l => c + ': ' + l.n), c + ': % vui hoặc tuyệt vời']), BUOI = BAI ? 'Bài học' : 'Buổi học', RONG = [18, 14, 19, 30, 20, 14, 20, 31];
+    them('Theo lớp', ['Lớp', BAI ? 'Số bài' : 'Số buổi', 'Trả lời', 'Tham gia', ...DAU, 'Số góp ý'], [...gom(ds, e => e.lop)].filter(([, a]) => traLoi(a).length).sort((a, c) => soLop(a[0], c[0])).map(([l, a]) => { const t = traLoi(a); return [l, new Set(t.map(e => e.session_id)).size, t.length, a.length, ...so(t), t.filter(e => e.sv_note).length]; }), [14, 9, 9, 10, ...RONG, 10]);
+    them(BAI ? 'Theo bài' : 'Theo buổi', [BAI ? 'Gần nhất' : 'Ngày', BUOI, 'Trả lời', 'Tham gia', ...DAU], [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).sort((a, c) => c[1][0].luc - a[1][0].luc).map(([id, a]) => { const t = traLoi(a); return [ngay(Math.max(...a.map(e => e.luc))), PHIEN[id].title, t.length, a.length, ...so(t)]; }), [12, 44, 9, 10, ...RONG]);
     const an = $('anTen').checked;
-    them('Từng em', ['Ngày', 'Buổi học', ...(an ? [] : ['Học sinh']), 'Lớp', 'Hứng thú', 'Chạy mượt', 'Góp ý'], ds.sort((a, c) => c.luc - a.luc).map(e => [ngay(e.luc), PHIEN[e.session_id].title, ...(an ? [] : [e.name]), e.lop, ...(e.sv_at ? [tenMuc(e.sv_fun), tenMuc(e.sv_smooth), e.sv_note || ''] : [CHUA, CHUA, ''])]), [12, 40, ...(an ? [] : [26]), 12, 12, 12, 60]);
-    X.writeFile(wb, 'Khao sat hoc sinh' + ($('lop').value ? ' - ' + $('lop').value.replace(/[\\/:*?"<>|]+/g, ' ') : '') + '.xlsx');
+    them('Từng em', ['Ngày', BUOI, ...(an ? [] : ['Học sinh']), 'Lớp', ...CAU.map(c => c.c), 'Góp ý'], ds.sort((a, c) => c.luc - a.luc).map(e => [ngay(e.luc), PHIEN[e.session_id].title, ...(an ? [] : [e.name]), e.lop, ...(e.sv_at ? [...CAU.map(c => tenMuc(e[c.k])), e.sv_note || ''] : [...CAU.map(() => CHUA), ''])]), [12, 40, ...(an ? [] : [26]), 12, 12, 12, 60]);
+    X.writeFile(wb, (BAI ? 'Khao sat bai tu hoc' : 'Khao sat hoc sinh') + ($('lop').value ? ' - ' + $('lop').value.replace(/[\\/:*?"<>|]+/g, ' ') : '') + '.xlsx');
   } catch (e) { bao('Chưa tạo được Excel: ' + e.message); }
   b.disabled = false;
 }
@@ -176,6 +194,7 @@ $('tg').onchange = () => { $('tuChon').hidden = $('tg').value !== 'tu'; ve(); };
 ['tu', 'den', 'anTen'].forEach(i => { $(i).onchange = ve; });
 $('lop').onchange = () => { moSan(); ve(); };
 $('xl').onclick = excel;
+$('nguon').onclick = e => { const b = e.target.closest('[data-ng]'); if (b) { BAI = b.dataset.ng === 'bai'; TIM = ''; CHUA_VUI = false; chonNguon(); } };
 $('nd').onclick = e => {
   if (e.target.closest('[data-lai]')) return tai();
   if (e.target.closest('[data-them]')) { SO_GY += 30; return veGopY(); }
