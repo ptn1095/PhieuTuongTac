@@ -74,7 +74,7 @@ const KHO_FILE = {};
 async function taiDS() { if (!DS_KHO) DS_KHO = await window.DanhMuc.gopKho((await fetch('../nganhang/kho/danhsach.json').then(r => r.json())).kho); return DS_KHO; }
 const maKho = k => k.file || k.ma;   // k.cau: câu cô tự thêm trong Ngân hàng (kho mới của môn, khối cô thêm thì chỉ có phần này)
 async function taiFile(f) {
-  if (!KHO_FILE[f]) { const k = DS_KHO.find(x => maKho(x) === f) || DS_KHO[0]; KHO_FILE[f] = (k.file ? await fetch('../nganhang/kho/' + k.file).then(r => r.json()) : []).concat((k.cau || []).map(c => ({ ...c, bai: c.bai || 'Chưa ghi bài' }))); }
+  if (!KHO_FILE[f]) { const k = DS_KHO.find(x => maKho(x) === f) || DS_KHO[0]; KHO_FILE[f] = (k.file ? await fetch('../nganhang/kho/' + k.file).then(r => r.json()).then(a => a.filter(c => !c.hinh && !c.oh)) : []).concat((k.cau || []).map(c => ({ ...c, bai: c.bai || 'Chưa ghi bài' }))); }
   return KHO_FILE[f];
 }
 

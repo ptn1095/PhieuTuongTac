@@ -2,6 +2,7 @@
 import { renderInto } from './pdf.js';
 import { mountZoom } from './zoom.js';
 import { esc, LET, h } from './ui.js';
+import { ganNutLup } from './phongto.js';
 
 export function quizHtml(q, o = {}) {
   const tot = o.stats ? o.stats.reduce((a, b) => a + b, 0) : 0;
@@ -56,9 +57,10 @@ export class Stage {
     } else if (item.type === 'quiz') {
       this.el = h(`<div class="sl qslide">${quizHtml(item, extra)}</div>`); this.box.appendChild(this.el);
     }
+    if (item.img) ganNutLup(this.el);
     this.fit();
   }
-  updateQuiz(item, extra) { if (this.el && this.cur && this.cur.type === 'quiz') { this.el.innerHTML = quizHtml(item, extra); } }
+  updateQuiz(item, extra) { if (this.el && this.cur && this.cur.type === 'quiz') { this.el.innerHTML = quizHtml(item, extra); if (item.img) ganNutLup(this.el); } }
   fit() {
     const r = this.box.getBoundingClientRect(), w = r.width - 16, hh = r.height - 16;
     if (!this.cur || w < 20 || hh < 20) return;

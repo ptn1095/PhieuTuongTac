@@ -103,8 +103,10 @@ export async function pickSlideBox(cb) {
 }
 
 /* ---------- chọn câu hỏi từ Ngân hàng câu hỏi ---------- */
+// câu có sẵn kèm ảnh: hinhCL = ảnh (đã ghép Hình 1, 2… nếu lựa chọn là ảnh)
+const coAnhLC = c => !!(c.oh && c.oh.some(Boolean));
 function cauSangCL(c) {
-  if (c.loai === 'tn' && Array.isArray(c.o) && c.o.length >= 2 && c.a >= 0 && c.a < 4) return [{ id: rid(), type: 'quiz', q: c.q, o: c.o.slice(0, 4), a: c.a, why: c.why || '', points: 10, time: 30, from: 'nganhang' }];
+  if (c.loai === 'tn' && Array.isArray(c.o) && c.o.length >= 2 && c.a >= 0 && c.a < 4) return [{ id: rid(), type: 'quiz', q: c.q, o: c.o.slice(0, 4).map((t, i) => coAnhLC(c) ? `${t} (Hình ${i + 1})`.trim() : t), a: c.a, why: c.why || '', points: 10, time: c.hinhCL ? 45 : 30, from: 'nganhang', ...(c.hinhCL ? { img: new URL('../nganhang/' + c.hinhCL, location.href.split('#')[0]).href } : {}) }];
   if (c.loai === 'ds' && Array.isArray(c.y) && c.y.length) {
     if (c.y.length === 1 && !c.y[0].t) return [{ id: rid(), type: 'quiz', q: c.q, o: ['Đúng', 'Sai'], a: c.y[0].d ? 0 : 1, why: c.why || '', points: 10, time: 20, from: 'nganhang' }];
     return c.y.map(y => ({ id: rid(), type: 'quiz', q: `${c.q} – ${y.t}`, o: ['Đúng', 'Sai'], a: y.d ? 0 : 1, why: '', points: 10, time: 20, from: 'nganhang' }));
@@ -137,7 +139,7 @@ export async function pickNganHang(cb, { nut = 'Tạo bài giảng' } = {}) {
   function hien() { const b = m.$('#nhb').value, s = norm(m.$('#nhs').value.trim()); return ds.map((c, i) => ({ c, i })).filter(({ c }) => (!b || (c.bai || 'Chưa xếp bài') === b) && (!s || norm(c.q + ' ' + (c.o || []).join(' ')).includes(s))); }
   function ve() {
     const h = hien();
-    m.$('#nhl').innerHTML = h.slice(0, 300).map(({ c, i }) => `<label class="nhc${chon.has(i) ? ' on' : ''}"><input type="checkbox" data-i="${i}"${chon.has(i) ? ' checked' : ''}><span><b>${esc(c.q)}</b><small>${c.loai === 'ds' ? 'Đúng / Sai' : (c.o || []).map((o, k) => (k === c.a ? '✔ ' : '') + o).map(esc).join(' • ')}</small><em>${esc(c.bai || '')}${c.muc ? ' · Mức ' + esc(c.muc) : ''}</em></span></label>`).join('') + (h.length > 300 ? `<div class="empty">… còn ${h.length - 300} câu, cô tìm hoặc chọn bài để thu hẹp</div>` : '') || '<div class="empty">Không có câu trắc nghiệm / Đúng–Sai nào</div>';
+    m.$('#nhl').innerHTML = h.slice(0, 300).map(({ c, i }) => `<label class="nhc${chon.has(i) ? ' on' : ''}"><input type="checkbox" data-i="${i}"${chon.has(i) ? ' checked' : ''}><span><b>${c.hinhCL ? '🖼️ ' : ''}${esc(c.q)}</b><small>${c.loai === 'ds' ? 'Đúng / Sai' : (c.o || []).map((o, k) => (k === c.a ? '✔ ' : '') + o).map(esc).join(' • ')}</small><em>${esc(c.bai || '')}${c.muc ? ' · Mức ' + esc(c.muc) : ''}</em></span></label>`).join('') + (h.length > 300 ? `<div class="empty">… còn ${h.length - 300} câu, cô tìm hoặc chọn bài để thu hẹp</div>` : '') || '<div class="empty">Không có câu trắc nghiệm / Đúng–Sai nào</div>';
     $$('input[data-i]', m.el).forEach(x => x.onchange = () => { const i = +x.dataset.i; x.checked ? chon.add(i) : chon.delete(i); x.closest('.nhc').classList.toggle('on', x.checked); dem(); });
     m.$('#nhall').checked = h.length > 0 && h.every(({ i }) => chon.has(i));
     dem();

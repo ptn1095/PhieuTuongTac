@@ -287,7 +287,7 @@ async function dashboard(tab) {
   $('#nb').onclick = () => pickBo(async b => {
     try {
       const d = await (await fetch('bocauhoi/' + b.file, { cache: 'no-cache' })).json();
-      const l = await Store.saveLecture({ title: d.title, items: d.items.map(i => ({ ...i, id: rid() })) });
+      const l = await Store.saveLecture({ title: d.title, items: d.items.map(i => ({ ...i, id: rid(), ...(i.img ? { img: new URL(i.img, location.href.split('#')[0]).href } : {}) })) });
       location.hash = '#/gv/bai/' + l.id;
     } catch (e) { toast('Không tải được bộ câu hỏi: ' + errMsg(e), 4500); }
   });

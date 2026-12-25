@@ -1,0 +1,250 @@
+{
+ "title": "Scratch – Giao diện, sự kiện và tin nhắn (có ảnh)",
+ "items": [
+  {
+   "type": "text",
+   "title": "Scratch – Giao diện, sự kiện và tin nhắn (có ảnh)",
+   "body": "16 câu trắc nghiệm có ảnh • Bấm vào ảnh để phóng to"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 1: Hình dưới là thanh công cụ trên trang chủ Scratch (scratch.mit.edu). Muốn tạo một chương trình mới, em bấm vào mục nào?",
+   "o": [
+    "Explore",
+    "Create",
+    "Ideas",
+    "Join Scratch"
+   ],
+   "a": 1,
+   "why": "Create nghĩa là “tạo”. Bấm Create sẽ mở trang lập trình với một chương trình mới.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c01.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 2: Em đang ở trong trang lập trình Scratch và đã mở bảng chọn File. Muốn lưu bài về máy tính, em chọn mục nào?",
+   "o": [
+    "New",
+    "Load from your computer",
+    "Save to your computer",
+    "Edit"
+   ],
+   "a": 2,
+   "why": "Save to your computer nghĩa là “lưu về máy tính”. New để tạo chương trình mới, Load from your computer để mở bài đã lưu trên máy.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c02.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 3: Quan sát hình dưới. Muốn xoá nhân vật, em bấm vào nút số mấy?",
+   "o": [
+    "Nút số 1",
+    "Nút số 2",
+    "Nút số 3",
+    "Nút số 4"
+   ],
+   "a": 0,
+   "why": "Nút số 1 (hình thùng rác) dùng để xoá nhân vật. Nút số 2 thêm nhân vật, số 3 thêm hình nền, số 4 ẩn nhân vật.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c03.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 4: Nút nằm trong khung đỏ ở hình dưới có chức năng gì?",
+   "o": [
+    "Thêm nhân vật mới",
+    "Xoá nhân vật đang chọn",
+    "Lưu chương trình về máy tính",
+    "Thêm hình nền cho sân khấu"
+   ],
+   "a": 3,
+   "why": "Nút hình bức tranh có dấu + là Choose a Backdrop, dùng để thêm hình nền cho sân khấu.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c04.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 5: Bạn An muốn chương trình chạy khi bấm vào lá cờ xanh. An cần đặt khối lệnh nào ở trên cùng?",
+   "o": [
+    "when space key pressed (Hình 1)",
+    "when this sprite clicked (Hình 2)",
+    "when lá cờ xanh clicked (Hình 3)",
+    "when I receive bắt đầu (Hình 4)"
+   ],
+   "a": 2,
+   "why": "Khối “when lá cờ xanh clicked” chạy các lệnh bên dưới khi em bấm vào lá cờ xanh.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/cl05.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 6: Chương trình đang chạy. Muốn kết thúc (dừng) chương trình, em bấm vào nút số mấy?",
+   "o": [
+    "Nút số 1",
+    "Nút số 2",
+    "Nút số 3",
+    "Nút số 4"
+   ],
+   "a": 1,
+   "why": "Nút màu đỏ hình bát giác (số 2) dùng để dừng chương trình. Nút số 1 để bắt đầu, số 3 thu nhỏ sân khấu, số 4 phóng to toàn màn hình.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c06.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 7: Trong đoạn lệnh dưới đây, khối “broadcast bắt đầu” có tác dụng gì?",
+   "o": [
+    "Gửi đi tin nhắn “bắt đầu”",
+    "Nhận tin nhắn “bắt đầu”",
+    "Nói ra chữ “bắt đầu”",
+    "Phát ra âm thanh “bắt đầu”"
+   ],
+   "a": 0,
+   "why": "broadcast nghĩa là phát (gửi) tin nhắn. Tin nhắn được gửi đến tất cả nhân vật và sân khấu.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c07.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 8: Nút hình đầu mèo có dấu cộng được khoanh đỏ ở hình dưới có chức năng gì?",
+   "o": [
+    "Thêm hình nền",
+    "Xoá nhân vật",
+    "Thêm nhân vật",
+    "Đổi màu nhân vật"
+   ],
+   "a": 2,
+   "why": "Nút hình đầu mèo có dấu cộng là Choose a Sprite, dùng để thêm nhân vật mới vào chương trình.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c08.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 9: Bạn Bình muốn chọn một hình nền có sẵn trong thư viện của Scratch. Bình bấm vào nút số mấy?",
+   "o": [
+    "Nút số 1",
+    "Nút số 2",
+    "Nút số 3",
+    "Nút số 4"
+   ],
+   "a": 3,
+   "why": "Nút số 4 (kính lúp) mở thư viện hình nền có sẵn. Số 1 tải ảnh từ máy, số 2 lấy ngẫu nhiên, số 3 tự vẽ.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c09.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 10: Trong khung vẽ của Scratch, em muốn đổi màu tô bên trong hình vẽ. Em bấm vào vị trí số mấy?",
+   "o": [
+    "Vị trí số 1",
+    "Vị trí số 2",
+    "Vị trí số 3",
+    "Vị trí số 4"
+   ],
+   "a": 0,
+   "why": "Fill (số 1) là màu tô bên trong. Outline (số 2) là màu đường viền, số 3 là độ dày đường viền, số 4 là nút xoá.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c10.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 11: Màu tô đang là màu tím. Muốn đổi sang màu xanh lá cây, em kéo thanh trượt nào?",
+   "o": [
+    "Saturation",
+    "Brightness",
+    "Color",
+    "Outline"
+   ],
+   "a": 2,
+   "why": "Thanh Color dùng để chọn màu. Saturation chỉnh độ đậm nhạt, Brightness chỉnh độ sáng tối.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c11.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 12: Nhân vật Mèo có đoạn lệnh như hình dưới. Khi nào Mèo nói “Xin chào!”?",
+   "o": [
+    "Khi bấm vào lá cờ xanh",
+    "Khi nhấn phím cách",
+    "Khi đổi hình nền",
+    "Khi bấm chuột vào nhân vật Mèo"
+   ],
+   "a": 3,
+   "why": "“when this sprite clicked” nghĩa là “khi bấm vào nhân vật này”.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c12.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 13: Mèo có đoạn lệnh như hình dưới. Muốn Chó bắt đầu chạy ngay khi nhận được tin nhắn của Mèo, em đặt khối lệnh nào ở trên cùng đoạn lệnh của Chó?",
+   "o": [
+    "when I receive kết thúc (Hình 1)",
+    "broadcast bắt đầu (Hình 2)",
+    "when backdrop switches to Màn chơi (Hình 3)",
+    "when I receive bắt đầu (Hình 4)"
+   ],
+   "a": 3,
+   "why": "Mèo gửi tin nhắn “bắt đầu” nên Chó phải dùng khối nhận đúng tin nhắn đó: “when I receive bắt đầu”.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/cl13.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 14: Trò chơi có hai hình nền “Màn hình chờ” và “Màn chơi”. Khối lệnh nào đổi hình nền từ màn hình bên trái sang màn hình bên phải?",
+   "o": [
+    "switch backdrop to Màn chơi (Hình 1)",
+    "switch costume to costume2 (Hình 2)",
+    "next costume (Hình 3)",
+    "change color effect by 25 (Hình 4)"
+   ],
+   "a": 0,
+   "why": "“switch backdrop to Màn chơi” đổi hình nền sang “Màn chơi”. Khối costume đổi trang phục nhân vật, khối color effect đổi hiệu ứng màu.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/cl14.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 15: Quan sát hai đoạn lệnh dưới đây. Điều gì xảy ra khi em bấm vào Nút Bắt đầu?",
+   "o": [
+    "Nút ẩn đi, hình nền giữ nguyên",
+    "Nút ẩn đi, hình nền đổi sang “Màn chơi”",
+    "Nút vẫn hiện, hình nền đổi sang “Màn chơi”",
+    "Chương trình dừng lại"
+   ],
+   "a": 1,
+   "why": "Khi được bấm, nút ẩn đi rồi gửi tin nhắn “bắt đầu”. Sân khấu nhận tin nhắn và đổi hình nền sang “Màn chơi”.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c15.png"
+  },
+  {
+   "type": "quiz",
+   "q": "Câu 16: Em đang sửa hình nền trong thẻ Backdrops như hình dưới. Muốn thêm chữ vào hình nền, em bấm vào nút số mấy?",
+   "o": [
+    "Nút số 1",
+    "Nút số 2",
+    "Nút số 3",
+    "Nút số 4"
+   ],
+   "a": 1,
+   "why": "Nút số 2 (chữ T) là Text, dùng để thêm chữ. Nút số 1 đổ màu, số 3 vẽ đường thẳng, số 4 vẽ hình tròn.",
+   "points": 10,
+   "time": 45,
+   "img": "../nganhang/anh/scratch-co-anh/c16.png"
+  }
+ ]
+}

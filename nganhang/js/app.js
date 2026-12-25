@@ -3,7 +3,7 @@
 // Câu cô thêm / sửa / ẩn / đánh dấu ⭐ lưu trên máy và lên Google Sheet nhận điểm (trang tính NoiDungTroChoi, mã "nganhang-cua-co").
 import { $, $$, esc, hop, bao, the } from '../../trochoi/js/chung.js';
 import { MUC, MUC_TH, LOAI, KHOI, LET, bo, sach, maCau, loiCau, docTep, tuChu } from './doc.js';
-import { ANH, taiAnhMay, themAnh, doiAnhCau, anhHTML, anhCuaCau, dayAnh, taiGoi } from './anh.js';
+import { ANH, napAnhKho, taiAnhMay, themAnh, doiAnhCau, anhHTML, anhCuaCau, dayAnh, taiGoi } from './anh.js';
 import { taoDe, xuatWord, xuatExcel, sangClassLive, sangTroChoi, sangPhieu } from './xuat.js';
 
 const URL_MAC_DINH = 'https://script.google.com/macros/s/AKfycbypoQt_uqRBGqN9N-EfLDGdsMPrirkGAQLlFwRTlot7tpruG2jivFKT6U3pbA2LuQV00Q/exec';
@@ -33,6 +33,7 @@ async function taiKho() {
   const ds = await fetch('kho/danhsach.json', { cache: 'no-cache' }).then(r => r.json());
   const phan = await Promise.all(ds.kho.map(k => fetch('kho/' + k.file, { cache: 'no-cache' }).then(r => r.json()).then(a => a.map(c => ({ ...c, mon: k.mon, khoi: k.khoi })))));
   KHO = phan.flat();
+  napAnhKho(ds.anh);
 }
 async function taiCuaCo() {
   const may = docLS(KEY_CO, null);

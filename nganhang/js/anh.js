@@ -28,6 +28,19 @@ function doKich(id) {
   return new Promise(ok => { const i = new Image(); i.onload = () => { KICH[id] = { w: i.naturalWidth, h: i.naturalHeight }; ok(); }; i.onerror = () => ok(); i.src = ANH[id]; });
 }
 
+/** Ảnh của câu có sẵn trong kho (danhsach.json → anh: { mã: đường dẫn }): hiện ngay bằng đường dẫn, rồi đổi sang dataURL để tải Word / sang ClassLive dùng được. */
+export function napAnhKho(ds) {
+  const can = Object.entries(ds || {}).filter(([id]) => !ANH[id]);
+  can.forEach(([id, p]) => { ANH[id] = p; });
+  return Promise.all(can.map(async ([id, p]) => {
+    try {
+      const r = await fetch(p); if (!r.ok) return;
+      const b = await r.blob(); ANH[id] = await new Promise((ok, loi) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => loi(f.error); f.readAsDataURL(b); });
+      await doKich(id);
+    } catch (e) {}
+  }));
+}
+
 /* ----- Thu nhỏ ảnh: cạnh dài ≤ cd px; ảnh ít màu (sơ đồ, chụp màn hình) giữ PNG nếu nhẹ hơn ----- */
 export function nenAnh(src, cd = 960) {
   return new Promise((ok, loi) => {

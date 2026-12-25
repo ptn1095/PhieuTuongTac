@@ -24,7 +24,7 @@ const ds = JSON.parse(fs.readFileSync(path.join(GOC, 'nganhang/kho/danhsach.json
 const MACH = [];
 const themMach = (nhom, bai, cau) => { let m = MACH.find(x => x.nhom === nhom); if (!m) MACH.push(m = { nhom, bai: [] }); let b = m.bai.find(x => x.ten === bai); if (!b) m.bai.push(b = { ten: bai, cau: [] }); b.cau.push(...cau); };
 for (const k of ds) {
-  const cau = JSON.parse(fs.readFileSync(path.join(GOC, 'nganhang/kho', k.file), 'utf8'));
+  const cau = JSON.parse(fs.readFileSync(path.join(GOC, 'nganhang/kho', k.file), 'utf8')).filter(c => !c.hinh && !c.oh);   // trò chơi chưa hiện được ảnh câu hỏi
   const theoBai = new Map(); cau.forEach(c => { if (!theoBai.has(c.bai)) theoBai.set(c.bai, []); theoBai.get(c.bai).push(c); });
   for (const [bai, cs] of theoBai) {
     const nhom = /^scratch/i.test(bai) ? 'scratch' : /minecraft/i.test(bai) ? 'minecraft' : (k.mon === 'Công nghệ' ? 'cn' : 'tin') + k.khoi;

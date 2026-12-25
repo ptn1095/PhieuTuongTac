@@ -685,3 +685,19 @@ table.tb tr:hover td { background: rgba(255,255,255,.6); }
 .sitdel { padding: 4px 8px; }
 .sitdel:hover { background: #FFE8F0; }
 .tr-thanh.glass { background: rgba(255,255,255,.96); }
+
+/* phóng to ảnh câu hỏi (js/phongto.js) */
+.qpanel .qimgw { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.qpanel .qimgw.thap { display: flex; align-items: center; gap: 8px; } .qpanel .qimgw.thap .qimg { min-width: 0; flex: 1 1 auto; } .qpanel .qimgw.thap .anhlup { position: static; flex: none; }
+.qpanel .qimg, .qslide .qim, .tslide .tbody img { cursor: zoom-in; }
+.anhlup { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; padding: 8px; border: 2px solid #fff; border-radius: 12px; background: rgba(109,63,217,.88); color: #fff; cursor: zoom-in; box-shadow: 0 4px 12px rgba(40,20,90,.35); }
+.anhlup svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.anhlup.to { right: auto; width: 64px; height: 64px; padding: 13px; border-radius: 18px; }
+.anhlup[hidden] { display: none; }
+.xemanh { position: fixed; inset: 0; z-index: 9999; background: rgba(20,12,45,.88); }
+.xacuon { position: absolute; inset: 0 0 76px; overflow: auto; display: flex; }
+.xacuon img { margin: auto; flex: none; height: auto; border-radius: 12px; background: #fff; cursor: zoom-in; } .xacuon img.to { cursor: zoom-out; }
+.xanut { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 10px; }
+.xanut button { min-width: 50px; height: 50px; padding: 0 16px; border: 0; border-radius: 16px; background: #fff; color: #3B2475; font: 800 18px/1 inherit; font-family: inherit; cursor: pointer; } .xanut button:disabled { opacity: .45; cursor: default; }
+.xanut button:focus-visible, .anhlup:focus-visible { outline: 3px solid #FFC94D; outline-offset: 2px; }
+.xagio { position: absolute; top: 12px; right: 12px; padding: 8px 14px; border-radius: 14px; background: #fff; color: #3B2475; font-weight: 800; } .xagio.low { background: #E5484D; color: #fff; } .xagio[hidden] { display: none; }

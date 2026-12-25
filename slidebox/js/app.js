@@ -513,7 +513,7 @@
   const nhCache = {};
   function taiNH(id) {
     const f = NH_TEP(id); if (!f) return Promise.resolve([]);
-    if (!nhCache[f]) nhCache[f] = fetch('../nganhang/kho/' + f + '.json').then(r => r.json()).then(ds => ds.filter(c => c.loai === 'tn' && Array.isArray(c.o) && c.o.length > 1 && c.a >= 0 && c.a < Math.min(4, c.o.length))).catch(() => []);
+    if (!nhCache[f]) nhCache[f] = fetch('../nganhang/kho/' + f + '.json').then(r => r.json()).then(ds => ds.filter(c => !c.hinh && !c.oh && c.loai === 'tn' && Array.isArray(c.o) && c.o.length > 1 && c.a >= 0 && c.a < Math.min(4, c.o.length))).catch(() => []);
     return nhCache[f];
   }
   const TU_BO = new Set('cac cua cho khi nao duoc mot nhung trong voi khong the bai nay thi tra hay hoac theo nhu sau truoc day cung rat nhieu dung sai dau dong thuc hien chon nhat ket qua lay hai mot moi lan nhan vao ten cach dung gom biet sau'.split(' '));

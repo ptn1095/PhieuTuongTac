@@ -1,4 +1,5 @@
 // Màn hình học sinh: xem slide theo cô, trả lời câu hỏi, xem điểm cuối giờ
+import { anhCauHoi } from './phongto.js';
 import { Store, KV, TRONGPHONG, HETPHIEN } from './store.js';
 import { glass, ic, GR } from './icons.js';
 import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
@@ -213,7 +214,7 @@ export async function studentView(app) {
     const fresh = st.qid !== lastQid; lastKey = key; lastQid = st.qid;
     qp.innerHTML = `<div class="glass qpanel${fresh ? ' pop' : ''}">
       <div class="qbar"><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && st.qstatus === 'open' ? '' : 'hide'}" id="tm"></span></div>
-      <div class="qt">${esc(q.q)}</div>${qimg ? `<img class="qimg" src="${esc(qimg)}" alt="">` : ''}
+      <div class="qt">${esc(q.q)}</div>${qimg ? anhCauHoi(esc(qimg)) : ''}
       <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${chosen === i ? 'sel' : ''} ${locked ? 'lock' : ''} ${r && r.a != null ? (i === r.a ? 'okA' : 'badA') : ''}" data-i="${i}" ${locked ? 'disabled' : ''}>
         <b>${LET[di]}</b><span>${esc(q.o[i])}${r && r.stats ? ` <small style="opacity:.85">(${Math.round(100 * r.stats[i] / Math.max(1, tot))}%)</small>` : ''}</span></button>`).join('')}</div>
       ${!locked ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn – gửi ngay</div>` : ''}

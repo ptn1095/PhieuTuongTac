@@ -64,7 +64,36 @@
    "file": "tin-cd.json",
    "mon": "Tin học",
    "khoi": "cd",
-   "so": 972
+   "so": 988
   }
- ]
+ ],
+ "anh": {
+  "abc4c15b4e3b104": "anh/scratch-co-anh/c01.png",
+  "a1a85ff4f71267a": "anh/scratch-co-anh/c02.png",
+  "a790078f5a2b850": "anh/scratch-co-anh/c03.png",
+  "ae9fe8970821ac6": "anh/scratch-co-anh/c04.png",
+  "a7db5b132d4fb31": "anh/scratch-co-anh/c05.png",
+  "ae2afe976809b2e": "anh/scratch-co-anh/c05a.png",
+  "a6a79ba5879b145": "anh/scratch-co-anh/c05b.png",
+  "a1ff7e036093cd0": "anh/scratch-co-anh/c05c.png",
+  "a0da28128068586": "anh/scratch-co-anh/c13d.png",
+  "ac29a608b226926": "anh/scratch-co-anh/c06.png",
+  "a7f5bff886c7a01": "anh/scratch-co-anh/c07.png",
+  "ae96df6f4d234d0": "anh/scratch-co-anh/c08.png",
+  "abc1d06ab173c60": "anh/scratch-co-anh/c09.png",
+  "a42248daa72aab2": "anh/scratch-co-anh/c10.png",
+  "afc0814614da4e6": "anh/scratch-co-anh/c11.png",
+  "ad4465f2bc16155": "anh/scratch-co-anh/c12.png",
+  "ac11bf140d03f32": "anh/scratch-co-anh/c13.png",
+  "aed5a9a6904d4c2": "anh/scratch-co-anh/c13a.png",
+  "aee5edb99bcd5e1": "anh/scratch-co-anh/c13b.png",
+  "a6e34a9e345257b": "anh/scratch-co-anh/c13c.png",
+  "a6dec9dfc57d15c": "anh/scratch-co-anh/c14.png",
+  "af63a37c9110793": "anh/scratch-co-anh/c14a.png",
+  "a6118f9856d169f": "anh/scratch-co-anh/c14b.png",
+  "a850220d88ff55c": "anh/scratch-co-anh/c14c.png",
+  "a19a47804808df3": "anh/scratch-co-anh/c14d.png",
+  "a764aa307a4b782": "anh/scratch-co-anh/c15.png",
+  "acd22448f78d416": "anh/scratch-co-anh/c16.png"
+ }
 }

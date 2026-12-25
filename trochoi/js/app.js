@@ -76,7 +76,7 @@ const boRieng = () => docLS(KEY_RIENG, []);
 async function taiBoClassLive() {
   try {
     const ds = await fetch('../classlive/bocauhoi/danhsach.json').then(r => r.json());
-    BO_CL = ds.map(b => ({ id: 'cl-' + b.file.replace(/\.json$/, ''), file: b.file, ten: b.title, mota: b.mota, nd: null, tro: 'nghieng', loai: 'cl' }));
+    BO_CL = ds.filter(b => !b.anh).map(b => ({ id: 'cl-' + b.file.replace(/\.json$/, ''), file: b.file, ten: b.title, mota: b.mota, nd: null, tro: 'nghieng', loai: 'cl' }));
   } catch (e) { BO_CL = []; }
 }
 async function napClassLive(b) {

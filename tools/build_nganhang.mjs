@@ -4,6 +4,7 @@
 // Mức độ: câu soạn sẵn ghi rõ; câu gom từ bài giảng/phiếu được máy đoán (cô sửa lại được trên trang).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +18,20 @@ const soBai = t => { const m = String(t).match(/^\s*bài\s*(\d+\s*[a-z]?)\b/i); 
 const chuanBai = t => sach(String(t).replace(/^(\s*bài\s*\d+\s*[a-zA-Z]?)\s*[:.\-–]\s*/i, (m, a) => a.replace(/\s+/g, ' ').replace(/(\d)([a-z])$/i, (x, d, l) => d + l.toLowerCase()) + '. '));
 const MUCLUC = {};   // tên bài theo SGK: MUCLUC['Tin học|3']['6'] = 'Bài 6. Khám phá thông tin trên Internet'
 
+// Ảnh có sẵn trong kho: '[ảnh: anh/…png]' sau câu hỏi / lựa chọn, '[ảnh live: …]' = ảnh ghép sẵn cho ClassLive. Mã ảnh theo nội dung tệp.
+const ANH_KHO = {};
+function maAnh(p) {
+  if (!co('nganhang/' + p)) throw new Error('Không thấy ảnh nganhang/' + p);
+  const id = 'a' + createHash('sha1').update(fs.readFileSync(path.join(GOC, 'nganhang', p))).digest('hex').slice(0, 14);
+  ANH_KHO[id] = p; return id;
+}
+function tachAnh(c) {
+  const lay = (s, re, nhan) => String(s || '').replace(re, (m, p) => { nhan(p.trim()); return ''; }).trim();
+  c.q = lay(c.q, /\[ảnh live:([^\]]+)\]/g, p => { maAnh(p); c.hinhCL = p; });
+  c.q = lay(c.q, /\[ảnh:([^\]]+)\]/g, p => { c.hinh = maAnh(p); });
+  if (c.o) c.o = c.o.map((x, i) => lay(x, /\[ảnh:([^\]]+)\]/g, p => { (c.oh = c.oh || [])[i] = maAnh(p); }));
+  if (c.hinh && !c.hinhCL) c.hinhCL = ANH_KHO[c.hinh];
+}
 function them(c, nguon) {
   c.q = boThe(c.q); c.why = boThe(c.why || '');
   if (c.o) c.o = c.o.map(boThe);
@@ -38,7 +53,7 @@ function them(c, nguon) {
 let soSan = 0;
 if (co('nganhang/soansan')) for (const f of fs.readdirSync(path.join(GOC, 'nganhang/soansan')).filter(f => f.endsWith('.txt')).sort()) {
   const ds = tuChu(doc('nganhang/soansan/' + f));
-  ds.forEach(c => { delete c.dong; c.bai = chuanBai(c.bai); them(c, 'Soạn sẵn'); });
+  ds.forEach(c => { delete c.dong; c.bai = chuanBai(c.bai); tachAnh(c); them(c, 'Soạn sẵn'); });
   soSan += ds.length;
 }
 
@@ -128,6 +143,7 @@ if (co('classlive/bocauhoi/danhsach.json')) for (const b of JSON.parse(doc('clas
   let bai = b.title;
   for (const it of d.items || []) {
     if (it.type === 'text' && /^bài/i.test(it.title || '')) bai = tenTheoMucLuc(mon, khoi, it.title);
+    if (it.img) continue;   // câu có ảnh: đã có bản đủ ảnh trong nganhang/soansan
     if (it.type === 'quiz' && Array.isArray(it.o) && it.o[it.a] != null) {
       them({ mon, khoi, bai, muc: null, loai: 'tn', q: String(it.q).replace(/^Câu\s*\d+\s*[:.]\s*/i, ''), o: it.o.map(String), a: it.a, why: it.why || '' }, 'ClassLive');
       soCL++;
@@ -150,7 +166,7 @@ const ds = Object.entries(NHOM).sort().map(([f, cs]) => {
   fs.writeFileSync(path.join(thuMuc, f + '.json'), JSON.stringify(cs.map(({ mon, khoi, ...c }) => c)));
   return { file: f + '.json', mon: cs[0].mon, khoi: cs[0].khoi, so: cs.length };
 });
-fs.writeFileSync(path.join(thuMuc, 'danhsach.json'), JSON.stringify({ kho: ds }, null, 1));
+fs.writeFileSync(path.join(thuMuc, 'danhsach.json'), JSON.stringify({ kho: ds, anh: Object.fromEntries(Object.entries(ANH_KHO).filter(([id]) => kho.some(c => c.hinh === id || (c.oh || []).includes(id)))) }, null, 1));
 console.log(`Ngân hàng câu hỏi: ${kho.length} câu (soạn sẵn ${soSan}, bài zoom ${soZoom}, phiếu ${soPhieu}, ClassLive ${soCL}; trùng đã gộp)`);
 ds.forEach(x => console.log(`  ${x.mon} ${x.khoi}: ${x.so} câu`));
 if (loi.length) { console.log(`Bỏ qua ${loi.length} câu lỗi:`); loi.slice(0, 30).forEach(x => console.log('  - ' + x)); }

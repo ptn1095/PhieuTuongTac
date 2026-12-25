@@ -1,5 +1,6 @@
 // Màn hình học sinh – chế độ tự chơi: câu hỏi tự hiện, máy chủ chấm ngay, tự chuyển câu tiếp theo.
 // Bạn đồng hành tiến hoá sau mỗi chặng 20% số câu trả lời đúng (hiện ở góc màn hình, có màn chúc mừng).
+import { anhCauHoi } from './phongto.js';
 import { Store, KV } from './store.js';
 import { $, $$, esc, h, toast, errMsg, LET, fitPanel } from './ui.js';
 import { pet } from './pets.js';
@@ -113,7 +114,7 @@ export function selfPlay(qp, root, me, setNet, scene, gameButtons, khaoSat) {
     qp.innerHTML = `<div class="glass qpanel pop">
       <div class="qbar"><span class="pill">Câu ${Math.min(total, done ? idx : idx + 1)}/${total}</span><span class="pill">❓ ${q.points ?? ''} điểm</span><span class="sp"></span><span class="timer ${q.closes_at && phase === 'q' ? '' : 'hide'}" id="tm"></span></div>
       <div class="qprog"><i style="width:${Math.round(100 * idx / Math.max(1, total))}%"></i></div>
-      <div class="qt">${esc(q.q)}</div>${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="">` : ''}
+      <div class="qt">${esc(q.q)}</div>${q.img ? anhCauHoi(esc(q.img)) : ''}
       <div class="ansgrid">${P.map((i, di) => `<button class="ans L${LET[di]} ${mine === i ? 'sel' : ''} ${phase !== 'q' ? 'lock' : ''} ${done && a != null ? (i === a ? 'okA' : 'badA') : ''} ${done && a == null && mine === i ? (fb.correct ? 'okA' : 'badA') : ''}" data-i="${i}" ${phase !== 'q' ? 'disabled' : ''}>
         <b>${LET[di]}</b><span>${esc(q.o[i])}</span></button>`).join('')}</div>
       ${phase === 'q' ? `<div class="muted" style="text-align:center;font-weight:700">👆 Chạm vào đáp án em chọn</div>` : ''}
