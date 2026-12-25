@@ -11,7 +11,7 @@ import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
 import { chuDe, anhChuDe } from './chude.js';
 import { LEVELS, faceSVG } from './faces.js';
-import { duY } from './demks.js';
+import { duY, BAT_KHAO_SAT } from './demks.js';
 import { openGame, gameButtons } from './games.js';
 export const PASS = 0.8;   // đúng từ 80% số câu trở lên thì nhận giấy chứng nhận
 
@@ -230,7 +230,7 @@ export async function studentView(app) {
   }
   const SVK = 'classlive:sv:' + me.token, SVP = 'classlive:svpend';
   const SVB = `classlive:sv:${me.sid}:${me.base || me.name}`;   // em đã làm phiếu của phiên này: bấm Chơi lại thì không hỏi nữa
-  const canKS = () => !KV.getItem(SVK) && !(result && result.survey) && !(me.lan > 1 && KV.getItem(SVB));
+  const canKS = () => BAT_KHAO_SAT && !KV.getItem(SVK) && !(result && result.survey) && !(me.lan > 1 && KV.getItem(SVB));
   // phiếu khảo sát cuối giờ: làm xong mới hiện điểm và chứng nhận. Chọn Thất vọng thì phải nêu lý do và cách cải thiện mới nộp được
   function drawSurvey() {
     const qp = $('#qp'); if ($('.svy', qp)) return;   // đang làm dở: giữ nguyên chữ em đã viết

@@ -1,5 +1,7 @@
 // Đếm phiếu khảo sát: đổi về 3 mức và không tính lần "Chơi lại" là thêm một em chưa trả lời
 // Máy chủ lưu 1 thất vọng • 3 vui • 4 tuyệt vời; phiếu trước đây có thêm 2 (bình thường), khi xem thì tính là Vui.
+// Công tắc phiếu khảo sát cuối giờ của học sinh. Cô đang tạm tắt (25/12/2026): kết thúc là hiện điểm ngay. Bật lại: đổi thành true.
+export const BAT_KHAO_SAT = false;
 export const muc = k => k === 2 ? 3 : k >= 1 && k <= 4 ? k : null;
 export const CHUA = 'Chưa trả lời';
 // câu viết đủ ý: từ 3 từ khác nhau trở lên, không gõ bừa kiểu "a", "aaa aaa", "...."

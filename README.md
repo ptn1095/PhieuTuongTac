@@ -79,6 +79,7 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/slidebox/** (có trong CoThuyTo
 
 Trang: **https://ptn1095.github.io/PhieuTuongTac/khaosat/** (có trong CoThuyTools, mục Chấm điểm & nhận xét, biểu tượng bảng tích).
 
+- **Đang tạm tắt phiếu của học sinh** (từ 25/12/2026, theo ý cô): học sinh không gặp phiếu nào, điểm và chứng nhận hiện ngay; trang tổng hợp và kết quả cũ giữ nguyên. Bật lại: đổi `BAT_KHAO_SAT` thành `true` ở `classlive/js/demks.js` (ClassLive) và `assets/js/khaosat-cn.js` (sau giấy chứng nhận). Hai bài thử `kiem_tra_phieukhaosat.js`, `kiem_tra_chungnhan.js` thêm `BAT=1` phía trước để thử lúc bật. Các mục dưới đây mô tả lúc bật.
 - Hai nguồn, chọn ở đầu trang: **Buổi ClassLive** và **Bài tự học có chứng nhận**.
 - **Bài tự học có chứng nhận** (mọi bài ClickLearn, slide zoom, bài cô tự tạo): học sinh bấm ⬇ Tải ảnh giấy chứng nhận thì phiếu Thất vọng – Vui – Tuyệt vời hiện ra; Thất vọng phải nêu lý do và cách cải thiện. Bộ dùng chung `assets/js/khaosat-cn.js` (`KhaoSatCN.mo`), lưu ở bảng `khaosat_cn`: **cần chạy `khaosat/supabase.sql` một lần**. Chưa chạy hoặc mất mạng thì phiếu giữ trên máy học sinh, lần mở bài sau tự gửi lại.
 - **Mỗi lần làm bài chỉ cấp một giấy chứng nhận, đúng một tên**; muốn giấy tên khác phải làm lại từ đầu. Không thêm lại nút Sửa tên. Thử: `node tools/kiem_tra_chungnhan.js <thư-mục-ảnh>`.

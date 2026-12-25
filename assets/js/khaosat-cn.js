@@ -4,6 +4,7 @@
 // Phiếu gửi về Supabase (hàm ks_gui, xem khaosat/supabase.sql); chưa gửi được thì giữ trên máy, lần mở bài sau tự gửi lại.
 (function () {
   'use strict';
+  const BAT_KHAO_SAT = false;   // Cô đang tạm tắt (25/12/2026): tải giấy xong không hỏi gì. Bật lại: đổi thành true.
   const GOC = new URL('../../', document.currentScript.src).href, CHO = 'khaosatCNcho', XONG = 'khaosatCNxong';
   const doc = (k, kho) => { try { return JSON.parse(kho.getItem(k) || '[]'); } catch (e) { return []; } };
   const ghi = (k, v, kho) => { try { kho.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -43,6 +44,7 @@
 @media (max-width:480px){.kscn form{padding:16px 14px}.kscn h2{font-size:21px}.kscn-m svg{width:58px;height:58px}.kscn-m button{font-size:14px}}`;
 
   async function mo(tt) {
+    if (!BAT_KHAO_SAT) return;
     const khoa = [tt.bai, tt.ten, tt.lop].join('|').toLowerCase();
     if (document.querySelector('.kscn') || doc(XONG, sessionStorage).includes(khoa)) return;   // tải lại ảnh lần nữa thì không hỏi lại
     let F, D;

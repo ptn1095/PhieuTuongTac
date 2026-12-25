@@ -1,4 +1,5 @@
 // Thử phiếu khảo sát cuối giờ của ClassLive (chế độ thử trên một máy, không gửi gì lên mạng): node tools/kiem_tra_phieukhaosat.js [thư-mục-ảnh]
+// Phiếu đang tạm tắt nên mặc định thử lúc tắt (hiện điểm ngay); thêm BAT=1 phía trước để thử lúc bật.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
 const GOC = path.resolve(__dirname, '..'), OUT = process.argv[2] || path.join(os.tmpdir(), 'kiem_tra_phieukhaosat');
@@ -8,6 +9,7 @@ const server = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   if (p === '/classlive/cauhinh.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end('window.CLASSLIVE={url:"",anonKey:""};'); }
   const f = path.join(GOC, p); if (!f.startsWith(GOC) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  if (process.env.BAT && p === '/classlive/js/demks.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end(fs.readFileSync(f, 'utf8').replace('BAT_KHAO_SAT = false', 'BAT_KHAO_SAT = true')); }
   r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 (async () => {
@@ -34,7 +36,7 @@ const server = http.createServer((q, r) => {
       const ket = () => page.evaluate(async id => { await (await import('./js/store.js')).Store.endSession(id); }, sid);
       if (!tuChoi) await ket();
       else { await page.waitForSelector('.ans:not([disabled])'); await page.click('.ans[data-i="0"]'); await page.click('#nq').catch(() => {}); }
-      await page.waitForSelector('.svy', { timeout: 15000 });
+      await page.waitForSelector(process.env.BAT ? '.svy' : '.res .sc, [data-again]', { timeout: 15000 });
       const chon = (q, v) => page.click(`.svq[data-q="${q}"] [data-v="${v}"]`), nop = () => page.click('#svgo');
       const luu = () => page.evaluate(async id => (await (await import('./js/store.js')).Store.loadSession(id)).participants[0], sid);
       await f({ page, sid, ket, chon, nop, luu, chuaNop: async () => await page.isVisible('.svy') && !(await luu()).sv_at, xong: () => page.waitForSelector('.svy', { state: 'detached' }) });
@@ -43,7 +45,11 @@ const server = http.createServer((q, r) => {
     await ctx.close();
   }
   const MAY = { width: 1280, height: 860 }, DT = { width: 390, height: 844 };
-  await Promise.all([
+  if (!process.env.BAT) await Promise.all([
+    moi('Phiếu tắt: cô kết thúc phiên', DT, async ({ page }) => { bao(/thang 10/.test(await page.textContent('#qp')), 'Hiện điểm ngay'); await page.waitForTimeout(5000); bao(await page.locator('.svy').count() === 0, 'Không hỏi khảo sát'); await page.screenshot({ path: path.join(OUT, 'tat-diem.png') }); }),
+    moi('Phiếu tắt: tự chơi', DT, async ({ page, ket }) => { bao(/Đúng 1\/1/.test(await page.textContent('#qp')) && await page.locator('.svy').count() === 0, 'Xong câu cuối thấy số câu đúng ngay, không hỏi khảo sát'); await page.screenshot({ path: path.join(OUT, 'tat-tu-choi.png') }); await ket(); await page.waitForSelector('.res .sc', { timeout: 10000 }); bao(await page.locator('.svy').count() === 0, 'Cô kết thúc phiên: hiện điểm, không hỏi khảo sát'); }, true),
+  ]);
+  else await Promise.all([
     moi('Vui + Tuyệt vời', MAY, async m => { await m.chon('fun', 4); await m.chon('smooth', 3); bao(await m.page.isHidden('#svly') && await m.page.locator('[data-q=fun] button').count() === 3, 'Có 3 mức, không hỏi lý do'); bao(!/hạng|thang 10/.test(await m.page.textContent('#qp')), 'Chưa làm phiếu: chưa thấy điểm'); await m.nop(); await m.xong(); bao((await m.luu()).sv_note === null, 'Nộp được ngay, góp ý vẫn không bắt buộc'); bao(/thang 10/.test(await m.page.textContent('#qp')), 'Nộp xong mới hiện điểm'); }),
     moi('Thất vọng cả hai câu', DT, async m => {
       const { page } = m; await m.chon('fun', 1); await m.chon('smooth', 1); bao(/câu 1 \(Thất vọng\) và câu 2 \(Thất vọng\)/.test(await page.textContent('#svlt')), 'Hiện ô lý do, nêu đúng câu');
