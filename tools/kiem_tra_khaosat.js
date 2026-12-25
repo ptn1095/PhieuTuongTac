@@ -18,13 +18,17 @@ const participants = [];
 sessions.forEach((s, i) => { for (let k = 0; k < 80; k++) { const tl = i !== 15 && k % 8 !== 7; participants.push({ id: 'p' + String(i * 80 + k).padStart(5, '0'), session_id: s.id, name: 'Học sinh ' + k, lop: k === 0 ? '' : LOP[i % 4], sv_fun: tl ? 1 + (k * 7 + i) % 4 : null, sv_smooth: tl ? 2 + (k + i) % 3 : null, sv_note: tl && k % 20 === 1 ? GY[(i + k) % 4] : null, sv_at: tl ? s.created_at : null }); } });
 // chơi lại: "Học sinh 1 2" chưa trả lời, "Học sinh 7 2" cũng vậy → không tính thêm; "Lan 2" không có "Lan" → vẫn là một em
 participants.push(...[['a', 'Học sinh 1 2', LOP[0]], ['b', 'Học sinh 7 2', LOP[0]], ['c', 'Lan 2', LOP[0]]].map(([i, name, lop]) => ({ id: 'z' + i, session_id: 's0', name, lop, sv_fun: null, sv_smooth: null, sv_note: null, sv_at: null })));
+// buổi 9A6 ngày 25/12/2026 (giờ Việt Nam) đã loại sẵn; 9A6 ngày hôm trước và lớp khác cùng ngày vẫn tính
+const THU_LOAI = [['x1', '9A6', '2026-12-25T01:20:00Z'], ['x2', '9A6', '2026-12-24T16:59:00Z'], ['x3', '9A5', '2026-12-25T02:00:00Z']];
+const phienLoai = THU_LOAI.map(([id, , t]) => ({ id, owner: 'co-1', title: 'Buổi thử loại ' + id, created_at: t }));
+const emLoai = THU_LOAI.flatMap(([id, lop, t]) => Array.from({ length: 6 }, (_, k) => ({ id: 'y' + id + k, session_id: id, name: 'Bạn ' + k, lop: k === 5 ? 'abc' : k ? lop : lop.toLowerCase(), sv_fun: [1, 3, 4][k % 3], sv_smooth: 4, sv_note: k ? null : 'Góp ý ' + id, sv_at: t })));
 const ts_decks = [{ id: 'r1', owner: 'co-1', nguon: 'thungrac', created_at: luc(1), updated_at: luc(1), deck: { slides: [], rac: { loai: 'cl-phien', ten: 'x', ids: ['s14'] } } }];
 // phiếu sau khi tải chứng nhận ở bài tự học
 const khaosat_cn = Array.from({ length: 30 }, (_, i) => ({ id: 'k' + String(i).padStart(3, '0'), owner: 'co-1', bai: 'tin5-bai' + i % 3, ten_bai: 'Bài ' + (i % 3 + 1) + '. Bài thử', bo: 'Tin học 5', ten: 'Em ' + i % 25, lop: i % 2 ? '5A1' : '5A2', muc: [1, 3, 4][i % 3], ghi_chu: i % 3 ? null : 'Lý do: Câu hỏi khó quá\nCách cải thiện: Cho thêm hình ảnh', created_at: luc(i) }));
-const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks, khaosat_cn })},U={id:'co-1',email:'co@thu.vn'};
+const SB = `const D=${JSON.stringify({ sessions, participants, ts_decks, khaosat_cn })};if(localStorage.thuLoai){D.sessions=${JSON.stringify(phienLoai)};D.participants=${JSON.stringify(emLoai)};if(localStorage.ch)D.ts_decks.push(JSON.parse(localStorage.ch));}const LUU=x=>{localStorage.ch=JSON.stringify({id:'ch',owner:'co-1',nguon:'cauhinh-thumuc',created_at:'2026',...x});return Promise.resolve({data:null,error:null});};const Z=0,U={id:'co-1',email:'co@thu.vn'};
 const lay=(r,c)=>c.split(/->>?/).reduce((v,k)=>v==null?null:v[k]??null,r);
 class Q{constructor(t){this.t=t;this.f=[];}select(c){this.c=c;return this;}eq(c,v){this.f.push(r=>lay(r,c)===v);return this;}in(){return this;}not(){return this;}lt(){return this;}gte(){return this;}order(c,o){this.o=c;this.h=o&&o.ascending===false?-1:1;return this;}limit(n){this.n=n;return this;}range(a,b){this.r=[a,b];return this;}
-delete(){throw Error('trang này không được xoá');}update(){throw Error('trang này không được ghi');}insert(){throw Error('trang này không được ghi');}
+delete(){throw Error('trang này không được xoá');}update(x){if(this.t!=='ts_decks')throw Error('trang này không được ghi');D.ts_decks=D.ts_decks.filter(r=>r.id!=='ch');D.ts_decks.push({id:'ch',owner:'co-1',nguon:'cauhinh-thumuc',created_at:'2026',...x});return{eq:()=>LUU(x)};}insert(x){if(this.t!=='ts_decks')throw Error('trang này không được ghi');D.ts_decks.push({id:'ch',owner:'co-1',created_at:'2026',...x});return LUU(x);}
 then(a,b){if(this.t==='khaosat_cn'&&window.__chuaBat)return Promise.resolve({data:null,error:{message:"Could not find the table 'public.khaosat_cn' in the schema cache"}}).then(a,b);let x=(D[this.t]||[]).filter(r=>this.f.every(f=>f(r)));if(this.o)x=x.slice().sort((p,q)=>(p[this.o]<q[this.o]?-1:1)*this.h);x=this.r?x.slice(this.r[0],Math.min(this.r[1]+1,this.r[0]+1000)):x.slice(0,this.n||1000);
 x=x.map(r=>Object.fromEntries(this.c.split(',').map(c=>{const m=c.match(/^(?:(\\w+):)?(.+)$/);return[m[1]||m[2].split(/->>?/).pop(),lay(r,m[2])];})));return Promise.resolve({data:x,error:null}).then(a,b);}}
 export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-token')?{user:U,access_token:'t'}:null;return{from:t=>new Q(t),auth:{getSession:async()=>({data:{session:s()}}),signInWithPassword:async()=>{localStorage.setItem('sb-thu-auth-token','1');return{data:{user:U},error:null};}}};}`;
@@ -85,6 +89,16 @@ export function createClient(){const s=()=>localStorage.getItem('sb-thu-auth-tok
     bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Điện thoại: không bị tràn ngang'); await page.screenshot({ path: path.join(OUT, 'khaosat-dien-thoai.png'), fullPage: true });
     await page.setViewportSize({ width: 1280, height: 860 });
     await page.click('a[href="../cothuytools/"]'); await page.waitForSelector('.mctt .mctt-dang'); bao((await page.textContent('.mctt-dang')).includes('Khảo sát học sinh'), 'Có trong menu CoThuyTools');
+    // loại / lấy lại một buổi
+    await page.evaluate(() => { localStorage.thuLoai = 1; }); await page.goto(base + 'khaosat/'); await page.waitForSelector('#daLoai');
+    bao((await tt()).startsWith('12/12') && /Buổi đã loại \(1\)[^]*thử loại x1/.test(await page.textContent('#daLoai')) && !/Góp ý x1/.test(await page.textContent('#nd')) && await page.locator('[data-loai]').count() === 2, 'Buổi 9A6 ngày 25/12 loại sẵn cả buổi, buổi khác vẫn tính');
+    await page.evaluate(() => { window.__xl = null; }); await page.click('#xl'); await page.waitForFunction(() => window.__xl); bao(!(await page.evaluate(() => JSON.stringify(window.__xl.s))).includes('thử loại x1'), 'Excel cũng không có buổi đã loại');
+    await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, 'da-loai.png'), fullPage: true });
+    await page.click('[data-laylai=x1]'); await page.waitForSelector('#daLoai', { state: 'detached' }); bao((await tt()).startsWith('18/18'), 'Lấy lại: tính lại đủ 18 phiếu');
+    await page.reload(); await page.waitForSelector('.tomtat'); bao((await tt()).startsWith('18/18'), 'Tải lại trang vẫn nhớ buổi đã lấy lại');
+    for (const i of ['x1', 'x2', 'x3']) { await page.click(`[data-loai=${i}]`); await page.waitForSelector(`[data-laylai=${i}]`); }
+    bao(await page.locator('[data-laylai]').count() === 3 && await page.locator('.tomtat').count() === 1, 'Loại hết: vẫn thấy danh sách để lấy lại');
+    await page.setViewportSize({ width: 390, height: 844 }); bao(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Điện thoại: danh sách buổi đã loại không tràn ngang');
     bao(!loi.length, 'Trang không báo lỗi' + (loi.length ? ': ' + loi.join(' | ') : ''));
   } catch (e) { bao(false, e.message + ' ' + loi.join(' | ')); await page.screenshot({ path: path.join(OUT, 'loi.png') }); }
   await br.close(); server.close(); console.log(hong ? `✗ ${hong} chỗ chưa đạt` : '✓ Đạt hết'); process.exit(hong ? 1 : 0);

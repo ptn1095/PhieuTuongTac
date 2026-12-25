@@ -14,6 +14,10 @@ const CAU_CL = [{ k: 'sv_fun', n: 'Hứng thú với buổi học', c: 'Hứng t
 const CAU_BAI = [{ k: 'sv_fun', n: 'Cảm nhận về bài học', c: 'Cảm nhận', t: 'vui hoặc tuyệt vời', m: 'var(--vui)' }];
 let CAU = CAU_CL, BAI = false, CHUA_BAT = false;   // BAI: đang xem nguồn bài tự học
 const KHO_DL = { cl: { em: [], phien: {} }, bai: { em: [], phien: {} } };
+// Buổi cô loại khỏi bảng tổng hợp (cả buổi, mọi mức; phiếu gốc và báo cáo ClassLive giữ nguyên, lấy lại được).
+// LOAI: { mã phiên: true (loại) | false (lấy lại) }, lưu trong cấu hình 'khaosat' của cô. Buổi chưa có trong LOAI thì xét LOAI_SAN: buổi có đa số em trả lời ở lớp đó, trong ngày đó (giờ Việt Nam).
+const LOAI_SAN = [{ lop: '9A6', ngay: '2026-12-25' }];
+let CL_GOC = { em: [], phien: {} }, LOAI = {}, DA_LOAI = [];
 let EM = [], PHIEN = {}, TIM = '', CHUA_VUI = false, SO_GY = 10;
 
 const bao = (t, ms = 4500) => { const b = $('bao'); b.textContent = t; b.hidden = false; clearTimeout(bao.t); bao.t = setTimeout(() => { b.hidden = true; }, ms); };
@@ -34,15 +38,18 @@ async function tai() {
     $('dn').hidden = !!u; $('loc').hidden = !u;
     if (!u) { $('nd').innerHTML = ''; return; }
     const sb = await KHO.client();
-    const [phien, em, an, phieu] = await Promise.all([
+    const [phien, em, an, ch, phieu] = await Promise.all([
       docHet(() => sb.from('sessions').select('id,title,created_at').eq('owner', u.id).order('id')),
       docHet(() => sb.from('participants').select('id,session_id,name,lop,sv_fun,sv_smooth,sv_note,sv_at').order('id')),
       TR.idAn('cl-phien'),
+      KHO.layCauHinh('khaosat'),
       docHet(() => sb.from('khaosat_cn').select('id,bai,ten_bai,bo,ten,lop,muc,ghi_chu,created_at').eq('owner', u.id).order('id')).then(d => { CHUA_BAT = false; return d; }, e => { CHUA_BAT = /khaosat_cn/.test(e.message); if (!CHUA_BAT) throw e; return []; })]);
     // chỉ tính phiên không nằm trong Thùng rác và có ít nhất một em trả lời (phiên trước khi có khảo sát thì bỏ qua)
     const co = new Set(em.filter(e => e.sv_at).map(e => e.session_id));
     const phienCL = Object.fromEntries(phien.filter(p => co.has(p.id) && !an.has(p.id)).map(p => [p.id, { ...p, luc: Date.parse(p.created_at) }]));
-    KHO_DL.cl = { phien: phienCL, em: boChoiLai(em.filter(e => phienCL[e.session_id]), e => e.sv_at).map(e => ({ ...e, sv_fun: muc(e.sv_fun), sv_smooth: muc(e.sv_smooth), lop: e.lop || KHONG_LOP, luc: phienCL[e.session_id].luc })) };
+    LOAI = (ch && ch.loai) || {};
+    CL_GOC = { phien: phienCL, em: boChoiLai(em.filter(e => phienCL[e.session_id]), e => e.sv_at).map(e => ({ ...e, sv_fun: muc(e.sv_fun), sv_smooth: muc(e.sv_smooth), lop: e.lop || KHONG_LOP, luc: phienCL[e.session_id].luc })) };
+    boBuoiLoai();
     // bài tự học: mỗi bài coi như một "buổi", mỗi phiếu có ngày riêng
     KHO_DL.bai = { phien: Object.fromEntries(phieu.map(p => [p.bai, { id: p.bai, title: (p.bo && !p.ten_bai.includes(p.bo) ? p.bo + ' – ' : '') + (p.ten_bai || p.bai) }])),
       em: phieu.map(p => ({ id: p.id, session_id: p.bai, name: p.ten, lop: p.lop || KHONG_LOP, sv_fun: p.muc, sv_note: p.ghi_chu, sv_at: p.created_at, luc: Date.parse(p.created_at) })) };
@@ -50,6 +57,26 @@ async function tai() {
   } catch (e) {
     $('nd').innerHTML = `<div class="the rong"><h2>Chưa mở được kết quả</h2><p>${esc(e.message)}</p><button type="button" class="nut chinh" data-lai>Thử lại</button></div>`;
   }
+}
+const gonLop = l => l.replace(/[^\p{L}\d]/gu, '').toUpperCase().replace(/^LỚP/, '');
+const ngayVN = t => new Date(Date.parse(t) + 7 * 36e5).toISOString().slice(0, 10);
+function loaiSan(ds) {
+  const r = traLoi(ds), nhieu = [...gom(r, e => gonLop(e.lop))].sort((a, b) => b[1].length - a[1].length)[0];
+  return !!nhieu && LOAI_SAN.some(x => x.lop === nhieu[0] && nhieu[1].some(e => ngayVN(e.sv_at) === x.ngay));
+}
+function boBuoiLoai() {
+  DA_LOAI = [...gom(CL_GOC.em, e => e.session_id)].filter(([id, a]) => LOAI[id] ?? loaiSan(a)).sort((a, b) => b[1][0].luc - a[1][0].luc);
+  const bo = new Set(DA_LOAI.map(([id]) => id));
+  KHO_DL.cl = { phien: CL_GOC.phien, em: CL_GOC.em.filter(e => !bo.has(e.session_id)) };
+}
+async function datLoai(id, loai, nut) {
+  nut.disabled = true;
+  try {
+    const ch = await KHO.layCauHinh('khaosat') || {}, moi = { ...ch.loai, [id]: loai };   // đọc lại, lỡ cô vừa đổi ở máy khác
+    if (!await KHO.luuCauHinh('khaosat', { ...ch, loai: moi })) throw new Error('cô đăng nhập lại nhé');
+    LOAI = moi; const mo = MO; boBuoiLoai(); chonNguon(); MO = mo; ve();
+    bao(loai ? 'Đã loại buổi này khỏi bảng tổng hợp. Cô lấy lại được ở cuối trang.' : 'Đã tính lại buổi này.');
+  } catch (e) { nut.disabled = false; bao('Chưa lưu được: ' + e.message); }
 }
 function chonNguon() {
     ({ em: EM, phien: PHIEN } = KHO_DL[BAI ? 'bai' : 'cl']); CAU = BAI ? CAU_BAI : CAU_CL; MO = new Set();
@@ -115,7 +142,12 @@ function veLop(ds) {
 function veBuoi(ds) {
   const m = [...gom(ds, e => e.session_id)].filter(([, a]) => traLoi(a).length).map(([id, a]) => [id, a.sort((x, y) => y.luc - x.luc)]).sort((a, b) => b[1][0].luc - a[1][0].luc);
   return `<section class="the"><h2>${BAI ? 'Theo bài học' : 'Theo buổi'}</h2><div class="cuon"><table><tr><th>${BAI ? 'Gần nhất' : 'Ngày'}</th><th>${BAI ? 'Bài học' : 'Buổi học'}</th><th>Lớp</th><th class="s">Trả lời</th>${dauCot()}${BAI ? '' : '<th></th>'}</tr>
-    ${m.map(([id, a]) => { const r = traLoi(a); return `<tr><td>${ngay(a[0].luc)}</td><td>${esc(PHIEN[id].title)}</td><td>${esc([...new Set(a.map(e => e.lop))].sort(soLop).join(', '))}</td><td class="s">${dem(r, a)}</td>${cot(r)}${BAI ? '' : `<td class="s"><a href="../classlive/#/gv/baocao/${esc(id)}">Báo cáo</a></td>`}</tr>`; }).join('')}</table></div></section>`;
+    ${m.map(([id, a]) => { const r = traLoi(a); return `<tr><td>${ngay(a[0].luc)}</td><td>${esc(PHIEN[id].title)}</td><td>${esc([...new Set(a.map(e => e.lop))].sort(soLop).join(', '))}</td><td class="s">${dem(r, a)}</td>${cot(r)}${BAI ? '' : `<td class="s"><a href="../classlive/#/gv/baocao/${esc(id)}">Báo cáo</a> <button type="button" class="lk" data-loai="${esc(id)}" title="Không tính cả buổi này vào bảng tổng hợp">Loại</button></td>`}</tr>`; }).join('')}</table></div></section>`;
+}
+function veLoai() {
+  if (BAI || !DA_LOAI.length) return '';
+  return `<section class="the" id="daLoai"><h2>Buổi đã loại (${DA_LOAI.length})</h2><p class="tomtat">Không tính cả buổi, gồm mọi phiếu ở cả 3 mức. Phiếu gốc và báo cáo ClassLive vẫn giữ nguyên.</p><div class="cuon"><table><tr><th>Ngày</th><th>Buổi học</th><th>Lớp</th><th class="s">Trả lời</th><th></th></tr>
+    ${DA_LOAI.map(([id, a]) => `<tr><td>${ngay(a[0].luc)}</td><td>${esc(PHIEN[id].title)}</td><td>${esc([...new Set(a.map(e => e.lop))].sort(soLop).join(', '))}</td><td class="s">${dem(traLoi(a), a)}</td><td class="s"><a href="../classlive/#/gv/baocao/${esc(id)}">Báo cáo</a> <button type="button" class="lk" data-laylai="${esc(id)}">Lấy lại</button></td></tr>`).join('')}</table></div></section>`;
 }
 let TUAN = [];
 function veTuan(ds) {
@@ -163,13 +195,13 @@ function ve() {
     $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>Cần bật chỗ lưu phiếu một lần</h2><p>Cô mở Supabase, vào SQL Editor, dán toàn bộ <a href="supabase.sql" target="_blank" rel="noopener">tệp này</a> rồi bấm Run. Sau đó mở lại trang này.</p></div>`; return;
   }
   if (!r.length) {
-    $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : BAI ? 'Khi các em tải giấy chứng nhận ở bài ClickLearn hoặc bài slide zoom, phiếu khảo sát hiện ra và kết quả về đây.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>`; return;
+    $('nd').innerHTML = `<div class="the rong">${faceSVG(3, 80)}<h2>${EM.length ? 'Không có kết quả trong phần cô chọn' : 'Chưa có em nào trả lời khảo sát'}</h2><p>${EM.length ? 'Cô thử đổi lớp hoặc khoảng thời gian.' : BAI ? 'Khi các em tải giấy chứng nhận ở bài ClickLearn hoặc bài slide zoom, phiếu khảo sát hiện ra và kết quả về đây.' : 'Khi cô kết thúc một phiên ClassLive, các em sẽ thấy phiếu khảo sát và kết quả hiện ở đây.'}</p></div>${veLoai()}`; return;
   }
   // tỉ lệ trả lời chỉ tính trên các buổi có khảo sát trong phần đang lọc
   const soB = new Set(r.map(e => e.session_id)).size;
-  $('nd').innerHTML = `<p class="tomtat">${BAI ? `<b>${r.length}</b> phiếu từ <b>${soB}</b> bài học, các em gửi sau khi tải giấy chứng nhận.` : `<b>${r.length}/${ds.length}</b> ${donVi(ds)} đã trả lời (${pt(r.length / ds.length)}), từ <b>${soB}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.`}</p>
+  $('nd').innerHTML = `<p class="tomtat">${BAI ? `<b>${r.length}</b> phiếu từ <b>${soB}</b> bài học, các em gửi sau khi tải giấy chứng nhận.` : `<b>${r.length}/${ds.length}</b> ${donVi(ds)} đã trả lời (${pt(r.length / ds.length)}), từ <b>${soB}</b> buổi học. Một em học nhiều buổi thì tính theo từng buổi.${DA_LOAI.length ? ` Không tính ${DA_LOAI.length} buổi đã loại (xem ở cuối trang).` : ''}`}</p>
     <div class="hai">${CAU.map((c, i) => veCau(ds, c, i)).join('')}</div>${veTuan(r)}${veLop(ds)}
-    <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em thất vọng</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}`;
+    <section class="the"><div class="gydau"><h2>💬 Góp ý của học sinh (<span id="gySo"></span>)</h2><label class="tich"><input type="checkbox" id="chuaVui"${CHUA_VUI ? ' checked' : ''}> Chỉ em thất vọng</label><input class="o" id="tim" type="search" placeholder="🔎 Tìm trong góp ý…" aria-label="Tìm trong góp ý" value="${esc(TIM)}"></div><div id="gyDs"></div></section>${veBuoi(ds)}${veLoai()}`;
   veGopY(); veBieuDo();
 }
 
@@ -198,6 +230,7 @@ $('nguon').onclick = e => { const b = e.target.closest('[data-ng]'); if (b) { BA
 $('nd').onclick = e => {
   if (e.target.closest('[data-lai]')) return tai();
   if (e.target.closest('[data-them]')) { SO_GY += 30; return veGopY(); }
+  const lo = e.target.closest('[data-loai],[data-laylai]'); if (lo) return datLoai(lo.dataset.loai || lo.dataset.laylai, !!lo.dataset.loai, lo);
   const mu = e.target.closest('[data-muc]');
   if (mu) {   // mở / đóng danh sách tên của một mức
     const k = mu.dataset.muc; MO.has(k) ? MO.delete(k) : MO.add(k);
