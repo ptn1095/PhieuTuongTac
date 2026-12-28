@@ -6,7 +6,7 @@ export class Scene {
     this.el = h('<div class="scene hide"><div class="sbg"></div><div class="spet"><div class="sbody"></div></div><div class="scard hide"></div></div>');
     host.append(this.el);
     this.pe = this.el.querySelector('.spet'); this.body = this.el.querySelector('.sbody'); this.card = this.el.querySelector('.scard');
-    this.x = null; this.to = null; this.wait = 800; this.dir = 1; this.ph = 0; this.on = false; this.key = ''; this.size = 0; this.jt = -1;
+    this.x = null; this.to = null; this.wait = 800; this.dir = 1; this.ph = 0; this.on = false; this.key = ''; this.size = 0; this.jt = -1; this.mood = '';
     this.ro = new ResizeObserver(() => this.measure()); this.ro.observe(this.el);
     this.loop = this.loop.bind(this);
   }
@@ -22,6 +22,9 @@ export class Scene {
   draw() { if (this.fn && this.size) { this.body.innerHTML = this.fn(this.size); this.pe.style.width = this.size + 'px'; this.pe.style.height = this.size + 'px'; } }
   setCard(html) { this.card.classList.toggle('hide', !html); if (html) this.card.innerHTML = html; }
   hop() { this.jt = 0; }
+  // sau khi cô công bố đáp án: 'vui' nhảy liên tục, 'buon' đứng xìu một chỗ, '' trở lại đi dạo
+  setMood(m) { if (m === this.mood) return; this.mood = m; this.to = null; this.wait = 800; }
+  hide(on) { this.el.classList.toggle('an', on); }   // tạm giấu bạn ấy khi đang nhảy ra giữa màn hình
   show(on) {
     on = !!on; this.el.classList.toggle('hide', !on);
     if (on === this.on) return; this.on = on;
@@ -32,7 +35,8 @@ export class Scene {
     const dt = Math.min(.1, (t - this.t) / 1000); this.t = t;
     const s = this.size, W = this.W || 0;
     let moving = false;
-    if (this.to == null) {
+    if (this.mood) { if (this.mood === 'vui' && this.jt < 0) this.hop(); }
+    else if (this.to == null) {
       this.wait -= dt * 1000;
       if (this.wait <= 0) {   // chọn chỗ mới, có khi chỉ nhún nhảy tại chỗ
         if (Math.random() < .25) { this.hop(); this.wait = 1200 + Math.random() * 2000; }
@@ -48,7 +52,7 @@ export class Scene {
     if (this.jt >= 0) { this.jt += dt; const k = this.jt / .55; if (k >= 1) this.jt = -1; else jump = Math.sin(Math.PI * k) * s * .35; }
     const bob = moving ? Math.abs(Math.sin(this.ph)) * s * .07 : Math.abs(Math.sin(this.ph)) * 2;
     this.pe.style.transform = `translate(${this.x}px, ${-bob - jump}px)`;
-    this.body.style.transform = `scaleX(${this.dir}) rotate(${moving ? Math.sin(this.ph) * 5 : 0}deg)`;
+    this.body.style.transform = `scaleX(${this.dir}) rotate(${moving ? Math.sin(this.ph) * 5 : 0}deg)${this.mood === 'buon' ? ' scale(1.05, .86)' : ''}`;
     this.raf = requestAnimationFrame(this.loop);
   }
   destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.el.remove(); }

@@ -10,6 +10,7 @@ import { selfPlay } from './hs-self.js';
 import { evoHTML, evoStage, evoNext, evoStars, celebrateEvo, EVO, MAXEVO } from './evo.js';
 import { permFor } from './shuffle.js';
 import { Scene } from './scene.js';
+import { phanUng } from './phanung.js';
 import { chuDe, anhChuDe } from './chude.js';
 import { LEVELS, faceSVG } from './faces.js';
 import { duY, BAT_KHAO_SAT } from './demks.js';
@@ -21,7 +22,7 @@ export async function studentView(app) {
   const me = JSON.parse(KV.getItem('classlive:me') || 'null');
   if (!me) { location.hash = '#/'; return; }
   let lastKey = '', lastQid = null;
-  let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null, sp = null, k0 = null, celeb = null;
+  let st = null, skew = 0, pick = null, result = null, net = true, drawn = false, cert = null, sp = null, k0 = null, celeb = null, pu = null, puQid = null, choTienHoa = null;
   const mine = {};                                   // qid -> lựa chọn đã được máy chủ ghi nhận
   const pending = () => JSON.parse(KV.getItem(PKEY) || '{}');
   const setPending = p => KV.setItem(PKEY, JSON.stringify(p));
@@ -106,16 +107,36 @@ export async function studentView(app) {
     if (s.now && fromServer) skew = s.now - Date.now();
     if (s.me) Object.assign(mine, s.me.answers || {});
     const prevQ = st && st.qid, prevStatus = st && st.status;
+    if (!st && s.reveal) puQid = s.reveal.qid;   // vừa mở lại trang: đáp án đã công bố từ trước thì không diễn lại
     st = { ...st, ...s };
     if (st.slide && st.slide.type === 'zoom' && st.slide.url) KV.setItem('classlive:zurl', st.slide.url);   // khuôn giấy chứng nhận theo bài zoom vừa học
     if (st.qid !== prevQ) { pick = null; if (celeb && st.qstatus === 'open') celeb.close(); }   // câu mới mở: đóng màn chúc mừng
+    dienDungSai();   // trước phần tiến hoá: nhảy mừng xong mới tới màn tiến hoá
     if (st.mode !== 'self' && st.nq && st.me && st.me.nc != null) {   // tiến hoá: mỗi chặng 20% số câu đúng
       const k = evoStage(st.me.nc, st.nq), pid = (st.me && st.me.pet) || me.pet;
       if (k0 == null) k0 = k;
-      else if (k > k0 && st.status !== 'ended') { const from = k0; k0 = k; if (celeb) celeb.close(); celeb = celebrateEvo(pid, from, k, 3500, () => { celeb = null; }); }
+      else if (k > k0 && st.status !== 'ended') {
+        const from = k0; k0 = k; if (celeb) celeb.close();
+        const dien = () => { celeb = celebrateEvo(pid, from, k, 3500, () => { celeb = null; dienDungSai(); }); };
+        if (pu) choTienHoa = dien; else dien();
+      }
     }
     if (st.status === 'ended' && prevStatus !== 'ended') loadResult();
     render();
+  }
+  // cô công bố đáp án: bạn đồng hành nhảy mừng (đúng) hoặc xìu xuống (sai), mỗi câu một lần
+  function dienDungSai() {
+    if (!st || st.mode === 'self') return;
+    const r = st.reveal, lo = r && r.a != null && r.qid === st.qid && st.status !== 'ended';
+    if (!lo) { puQid = null; scene.setMood(''); if (pu) pu.close(); return; }
+    if (celeb || puQid === r.qid || mine[r.qid] == null) return;   // đang tiến hoá thì chờ; em chưa trả lời thì thôi
+    puQid = r.qid;
+    const dung = mine[r.qid] === r.a;   // k0: cấp trước khi tiến hoá
+    scene.setMood(dung ? 'vui' : 'buon'); scene.hide(true);
+    pu = phanUng(myPet(), k0 || 0, dung, () => {
+      pu = null; scene.hide(false);
+      const f = choTienHoa; choTienHoa = null; if (f && st.status !== 'ended') f();
+    });
   }
   async function refresh() {
     try { apply(await Store.state(me.token), true); setNet(true); }
@@ -153,7 +174,7 @@ export async function studentView(app) {
 
   function render() {
     if (!st) return;
-    datChuDe();
+    datChuDe(); dienDungSai();
     $('#tt').textContent = st.title;
     document.title = 'ClassLive • ' + st.title;
     wait.classList.toggle('hide', st.status !== 'lobby');
@@ -318,5 +339,5 @@ export async function studentView(app) {
   addEventListener('online', onl);
   document.addEventListener('visibilitychange', onl);
   await refresh(); flush();
-  return { destroy() { closeGame(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); removeEventListener('resize', onRs); document.removeEventListener('visibilitychange', onl); } };
+  return { destroy() { closeGame(); choTienHoa = null; if (pu) pu.close(); if (celeb) celeb.close(); if (sp) sp.destroy(); scene.destroy(); garden.destroy(); stage.destroy(); unlisten(); clearInterval(t1); clearInterval(t2); removeEventListener('online', onl); removeEventListener('resize', onRs); document.removeEventListener('visibilitychange', onl); } };
 }
