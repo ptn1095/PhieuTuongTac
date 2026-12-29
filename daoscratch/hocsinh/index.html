@@ -15,7 +15,8 @@
 html{min-height:100%;background:#3F7440}
 html,body{margin:0}
 body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:#1F2A30;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;background:#2F5A2C}
-body::before{content:"";position:fixed;inset:-40px;z-index:0;background:url(nen-nho.jpg) center/cover;filter:blur(16px) brightness(.78) saturate(1.1)}
+body::before{content:"";position:fixed;inset:-40px;z-index:0;background:url(nen-nho.jpg) center/cover;filter:blur(14px) brightness(1.04) saturate(1.05)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(240,250,235,.18) 0%,rgba(240,250,235,.42) 60%,rgba(245,252,240,.62) 100%)}
 button{font:inherit}
 .hidden{display:none!important}
 /* biển tên gỗ phủ rêu */
@@ -35,7 +36,7 @@ button{font:inherit}
 .cay{position:relative;z-index:2;flex:1 0 auto;width:100%;padding:22px 10px 34px;overflow-x:auto}
 .canh-anh{position:relative;container-type:inline-size;width:min(100%,calc((100vh - 30px)*4/3),1500px);min-width:700px;aspect-ratio:4/3;margin:0 auto 26px}
 .canh-anh .anh{position:absolute;inset:0;border-radius:3cqw;border:1cqw solid #8A5529;box-shadow:0 0 0 .4cqw #5A3214,0 2cqw 4cqw rgba(0,0,0,.45);overflow:hidden}
-.canh-anh .anh::before{content:"";position:absolute;inset:-6px;background:url(nen.jpg) center/100% 100%;filter:blur(1.3px) brightness(.97)}
+.canh-anh .anh::before{content:"";position:absolute;inset:0;background:url(nen.jpg) center/100% 100%}
 .canh-anh.lat .anh::before{transform:scaleX(-1)}
 .qua{position:absolute;width:11cqw;margin-left:-5.5cqw;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:inherit;-webkit-tap-highlight-color:transparent;z-index:1}
 .qua:hover,.qua:focus-visible{z-index:3}
