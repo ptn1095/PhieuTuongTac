@@ -1,0 +1,39 @@
+# Giữ kho dữ liệu Supabase (gói miễn phí) không bị tạm dừng khi cô nghỉ dài ngày.
+# Supabase tạm dừng dự án ít truy vấn trong 7 ngày; "vài truy vấn mỗi ngày" thường là đủ:
+# https://supabase.com/docs/guides/platform/free-project-pausing
+# Chỉ ĐỌC bằng khoá công khai trong classlive/cauhinh.js, không thêm hay sửa dữ liệu.
+# Lưu ý: GitHub tự tắt lịch này nếu kho không có thay đổi nào trong 60 ngày
+# (bật lại: tab Actions → "Giữ kho Supabase hoạt động" → Enable workflow).
+name: Giữ kho Supabase hoạt động
+
+on:
+  schedule:
+    # Giờ Việt Nam: 6:17, 12:17, 20:17 mỗi ngày
+    - cron: "17 23,5,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  doc-nhe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lấy kho
+        uses: actions/checkout@v4
+
+      - name: Đọc nhẹ kho dữ liệu
+        run: |
+          set -euo pipefail
+          url=$(grep -oE "https://[a-z0-9]+\.supabase\.co" classlive/cauhinh.js | head -1)
+          key=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" classlive/cauhinh.js | head -1)
+          doc() {
+            curl -sS --fail --retry 4 --retry-delay 20 --retry-all-errors --max-time 30 \
+              -o /dev/null -w "$1: HTTP %{http_code}\n" -H "apikey: $key" "$url/rest/v1/$1"
+          }
+          doc "ts_decks?select=id&limit=1"
+          sleep 5
+          doc "rpc/cl_version"
+          sleep 5
+          doc "ts_decks?select=id&order=id.desc&limit=1"

@@ -140,6 +140,10 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTo
 2. Trên GitHub: **Add file → Create new file**, tên file `phieu/<tên-phiếu>/config.json`, dán nội dung → **Commit changes**.
 3. Bộ tự động (thẻ **Actions**) tự dựng và đăng phiếu sau khoảng 2 phút. ✓ xanh là xong; ✗ đỏ thì bấm vào đọc dòng "LỖI…" và gửi cho Claude.
 
+## Giữ kho Supabase không tạm dừng
+
+`.github/workflows/giu-kho-supabase.yml` tự đọc nhẹ kho Supabase 3 lần mỗi ngày (chỉ đọc, không sửa dữ liệu) để gói miễn phí không bị tạm dừng khi nghỉ dài ngày. GitHub tự tắt lịch nếu kho này không có thay đổi nào trong 60 ngày; bật lại ở tab Actions.
+
 ## Danh sách phiếu
 <!-- DS_PHIEU -->
 | Khối | Môn | Tên phiếu | Lớp | Ngày mở | Hạn nộp | Link |
