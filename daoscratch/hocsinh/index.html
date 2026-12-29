@@ -14,22 +14,10 @@
 *{box-sizing:border-box}
 html{min-height:100%;background:#3F7440}
 html,body{margin:0}
-body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:#1F2A30;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;
-  background:radial-gradient(ellipse at 82% 4%,rgba(255,244,190,.85),rgba(255,244,190,0) 38%),
-    radial-gradient(circle at 12% 30%,rgba(214,240,170,.55),rgba(214,240,170,0) 22%),
-    radial-gradient(circle at 70% 60%,rgba(190,230,150,.4),rgba(190,230,150,0) 25%),
-    linear-gradient(180deg,#D7EDB4 0%,#9CCB7A 38%,#5E9A52 78%,#3F7440 100%)}
+body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:#1F2A30;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;background:#2F5A2C}
+body::before{content:"";position:fixed;inset:-40px;z-index:0;background:url(nen-nho.jpg) center/cover;filter:blur(16px) brightness(.78) saturate(1.1)}
 button{font:inherit}
 .hidden{display:none!important}
-/* đốm nắng mờ phía sau */
-.nang{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.nang i{position:absolute;border-radius:50%;background:rgba(255,255,220,.35);filter:blur(2px)}
-.nang i:nth-child(1){width:90px;height:90px;left:8%;top:14%}.nang i:nth-child(2){width:46px;height:46px;left:88%;top:34%}
-.nang i:nth-child(3){width:130px;height:130px;left:62%;top:8%;background:rgba(255,255,220,.22)}.nang i:nth-child(4){width:60px;height:60px;left:28%;top:70%}
-.nang i:nth-child(5){width:38px;height:38px;left:80%;top:78%}.nang i:nth-child(6){width:70px;height:70px;left:46%;top:44%;background:rgba(255,255,220,.18)}
-.bay{position:fixed;z-index:1;font-size:24px;pointer-events:none;animation:bay 14s ease-in-out infinite}
-.bay.b1{left:72%;top:20%}.bay.b2{left:14%;top:58%;font-size:20px;animation-duration:18s;animation-delay:-6s}.bay.b3{left:90%;top:66%;font-size:18px;animation-duration:22s;animation-delay:-3s}
-@keyframes bay{0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(-40px,-18px) rotate(4deg)}50%{transform:translate(-10px,-34px) rotate(-3deg)}75%{transform:translate(30px,-10px) rotate(6deg)}}
 /* biển tên gỗ phủ rêu */
 .dau{position:relative;z-index:4;text-align:center;padding:30px 16px 6px}
 .bien-go{position:relative;display:inline-block;padding:16px clamp(26px,5vw,56px) 18px;border-radius:30px 34px 28px 32px;
@@ -43,33 +31,25 @@ button{font:inherit}
 .trangtri{position:absolute;pointer-events:none}
 .trangtri.tt1{left:-34px;top:-30px;width:clamp(58px,9vw,84px)}.trangtri.tt2{right:-30px;bottom:-26px;width:clamp(52px,8vw,74px)}
 .loi{display:inline-block;margin:26px 0 0;padding:8px 18px;border-radius:999px;background:rgba(255,252,236,.9);color:#3D5A1E;font-weight:700;font-size:clamp(14px,2.2vw,17px);box-shadow:0 4px 0 rgba(60,90,30,.35)}
-/* cái cây */
-.cay{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:1180px;margin:30px auto 40px;padding:10px 12px 0 74px}
-.than-cay{position:absolute;left:14px;top:-30px;bottom:-60px;width:58px;border-radius:30px 26px 0 0;
-  background:repeating-linear-gradient(92deg,rgba(0,0,0,0) 0 7px,rgba(40,20,5,.18) 7px 9px,rgba(0,0,0,0) 9px 15px),linear-gradient(90deg,#5E3A1C,#8A5A2E 40%,#7A4A22 70%,#4E2E14);box-shadow:inset -6px 0 0 rgba(0,0,0,.18),4px 0 12px rgba(30,40,10,.3)}
-.than-cay::before,.than-cay::after{content:"";position:absolute;left:-6px;width:34px;border-radius:20px;background:radial-gradient(circle at 30% 40%,#8DBE52 0 9px,transparent 10px),radial-gradient(circle at 65% 60%,#6FA23F 0 11px,transparent 12px),radial-gradient(circle at 40% 85%,#7FB04A 0 8px,transparent 9px)}
-.than-cay::before{top:18%;height:70px}
-.tan{position:absolute;left:-30px;top:-56px;width:130px;height:90px;pointer-events:none;background:radial-gradient(circle at 30% 60%,#6FB24A 0 30px,transparent 31px),radial-gradient(circle at 62% 40%,#82C25A 0 34px,transparent 35px),radial-gradient(circle at 80% 72%,#5E9F3E 0 26px,transparent 27px),radial-gradient(circle at 45% 80%,#76B84F 0 28px,transparent 29px);filter:drop-shadow(0 4px 6px rgba(30,60,10,.3))}.than-cay::after{top:62%;height:60px;left:22px}
-.canh{position:relative;margin-bottom:22px;padding-top:30px}
-.canh .go{position:absolute;left:-66px;right:-4px;top:-6px;height:54px;width:calc(100% + 70px)}
-.canh .la{position:absolute;top:-16px;width:46px;height:30px;pointer-events:none;transform-origin:0 50%}
-.hang-qua{display:flex;justify-content:space-around;align-items:flex-start;gap:6px}
-.qua{flex:0 0 150px;max-width:150px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:inherit;-webkit-tap-highlight-color:transparent}
+/* cái cây: ảnh nền của cô, quả 3D treo đúng trên cành */
+.cay{position:relative;z-index:2;flex:1 0 auto;width:100%;padding:22px 10px 34px;overflow-x:auto}
+.canh-anh{position:relative;container-type:inline-size;width:min(100%,calc((100vh - 30px)*4/3),1500px);min-width:700px;aspect-ratio:4/3;margin:0 auto 26px}
+.canh-anh .anh{position:absolute;inset:0;border-radius:3cqw;border:1cqw solid #8A5529;box-shadow:0 0 0 .4cqw #5A3214,0 2cqw 4cqw rgba(0,0,0,.45);overflow:hidden}
+.canh-anh .anh::before{content:"";position:absolute;inset:-6px;background:url(nen.jpg) center/100% 100%;filter:blur(1.3px) brightness(.97)}
+.canh-anh.lat .anh::before{transform:scaleX(-1)}
+.qua{position:absolute;width:11cqw;margin-left:-5.5cqw;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:inherit;-webkit-tap-highlight-color:transparent;z-index:1}
+.qua:hover,.qua:focus-visible{z-index:3}
 .treo{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:dua 4.2s ease-in-out infinite alternate;animation-delay:var(--tre,0s)}
-@keyframes dua{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
-.cuong{display:block;width:30px;height:var(--cao,34px);overflow:visible}
-.hinh{width:96px;height:96px;display:block;filter:drop-shadow(0 6px 5px rgba(30,50,10,.35));transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
-.qua:hover .hinh,.qua:focus-visible .hinh{transform:scale(1.12)}
-.qua:active .hinh{transform:scale(.95)}
-.nhan{margin-top:6px;max-width:146px;padding:5px 10px 6px;display:block;border-radius:14px;background:#FFF9E6;border:2px solid #C79A5B;box-shadow:0 3px 0 #8A5A2E;font-weight:800;font-size:13.5px;line-height:1.28;color:#4A2E14;text-align:center;overflow-wrap:anywhere}
-.nhan span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes dua{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cuong{display:block;width:3cqw;height:var(--cao);overflow:visible}
+.hinh{width:8cqw;height:8cqw;margin-top:-.6cqw;display:block;filter:drop-shadow(0 1.1cqw .9cqw rgba(10,25,5,.55)) drop-shadow(0 0 .25cqw rgba(0,0,0,.25));transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.qua:hover .hinh,.qua:focus-visible .hinh{transform:scale(1.15)}
+.qua:active .hinh{transform:scale(.94)}
+.nhan{margin-top:.4cqw;max-width:9.8cqw;padding:.35cqw .7cqw .45cqw;display:block;border-radius:1cqw;background:rgba(255,249,230,.95);border:.18cqw solid #C79A5B;box-shadow:0 .3cqw 0 #8A5A2E,0 .6cqw 1.2cqw rgba(0,0,0,.3);font-weight:800;font-size:max(10.5px,1.15cqw);line-height:1.25;color:#4A2E14;text-align:center;overflow-wrap:anywhere}
+.nhan span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .qua:hover .nhan,.qua:focus-visible .nhan{background:#FFE9A8}
 .qua:focus-visible{outline:none}.qua:focus-visible .nhan{outline:3px solid #FBBF24;outline-offset:3px}
-.choi-nho{position:absolute;margin-top:60px;margin-left:66px;width:30px;height:30px;border-radius:50%;background:#22C55E;color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 #15803D;border:2px solid #fff;opacity:0;transform:scale(.6);transition:.2s}
-.qua:hover .choi-nho,.qua:focus-visible .choi-nho{opacity:1;transform:scale(1)}
-.co{position:relative;z-index:3;flex:none;height:96px;margin-top:-56px;background:linear-gradient(0deg,#3F7440 0 34px,transparent 34px),radial-gradient(circle at 4% 100%,#467F3A 0 50px,transparent 51px),radial-gradient(circle at 20% 100%,#3F7A36 0 58px,transparent 59px),radial-gradient(circle at 40% 100%,#4A843D 0 50px,transparent 51px),radial-gradient(circle at 62% 100%,#3F7A36 0 60px,transparent 61px),radial-gradient(circle at 84% 100%,#4A843D 0 52px,transparent 53px),radial-gradient(circle at 100% 100%,#3F7A36 0 56px,transparent 57px),radial-gradient(circle at 10% 100%,#4E8A3E 0 40px,transparent 41px),radial-gradient(circle at 30% 100%,#5E9A48 0 52px,transparent 53px),radial-gradient(circle at 52% 100%,#4E8A3E 0 44px,transparent 45px),radial-gradient(circle at 74% 100%,#5E9A48 0 56px,transparent 57px),radial-gradient(circle at 93% 100%,#4E8A3E 0 42px,transparent 43px)}
-@media (max-width:520px){.qua{flex-basis:130px}.hinh{width:84px;height:84px}.cay{padding-left:56px}.than-cay{width:44px;left:8px}.canh .go{left:-50px;width:calc(100% + 54px)}.trangtri.tt1{left:-22px}.trangtri.tt2{right:-18px}}
-@media (prefers-reduced-motion:reduce){.treo,.bay{animation:none}}
+@media (prefers-reduced-motion:reduce){.treo{animation:none}}
 .bao{position:relative;z-index:2;max-width:560px;margin:50px auto;padding:26px;background:#FFF9E6;border:3px solid #C79A5B;border-radius:22px;text-align:center;box-shadow:0 6px 0 #8A5A2E;font-weight:600;color:#4A2E14}
 .bao .to{font-size:52px}
 /* khung chơi: to hết màn hình */
@@ -94,18 +74,15 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
   <radialGradient id="gTao" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE8A0"/><stop offset=".5" stop-color="#FF8A70"/><stop offset="1" stop-color="#D93B48"/></radialGradient>
   <radialGradient id="gNhuy" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F2A516"/></radialGradient>
 </defs></svg>
-<div class="nang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<span class="bay b1" aria-hidden="true">🐝</span><span class="bay b2" aria-hidden="true">🐞</span><span class="bay b3" aria-hidden="true">🦋</span>
 <header class="dau" id="dau">
   <div class="bien-go">
     <svg class="trangtri tt1" viewBox="0 0 90 90" aria-hidden="true"><path d="M44 6 C40 22 30 34 24 46 M44 6 C50 24 58 36 64 50" stroke="#5B7F2A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M44 6 C56 0 72 4 78 14 C66 16 54 14 44 6Z" fill="url(#gLa)"/><circle cx="24" cy="60" r="17" fill="url(#gDo)"/><circle cx="64" cy="64" r="17" fill="url(#gDo)"/><g fill="#3B1F1F"><circle cx="19" cy="60" r="2.2"/><circle cx="29" cy="60" r="2.2"/><circle cx="59" cy="64" r="2.2"/><circle cx="69" cy="64" r="2.2"/></g><g fill="none" stroke="#3B1F1F" stroke-width="1.8" stroke-linecap="round"><path d="M21 65 Q24 68 27 65"/><path d="M61 69 Q64 72 67 69"/></g><ellipse cx="18" cy="52" rx="5" ry="3" fill="#fff" opacity=".55"/><ellipse cx="58" cy="56" rx="5" ry="3" fill="#fff" opacity=".55"/></svg>
     <h1>Cây Scratch <em>Cô Thùy</em></h1>
     <svg class="trangtri tt2" viewBox="0 0 80 80" aria-hidden="true"><g transform="translate(40 40)"><g fill="#FFB3C7" stroke="#F27BA0" stroke-width="1.5"><ellipse rx="13" ry="20" transform="rotate(0) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(72) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(144) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(216) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(288) translate(0 -17)"/></g><circle r="11" fill="url(#gNhuy)"/></g></svg>
   </div>
-  <div><p class="loi">🍒 Mỗi quả, mỗi bông hoa là một bài. Bấm vào để chơi, bấm cờ xanh 🏁 để bắt đầu!</p></div>
+  <div><p class="loi">🍒 Mỗi quả trên cây là một bài. Bấm vào quả để chơi, bấm cờ xanh 🏁 để bắt đầu!</p></div>
 </header>
-<main class="cay hidden" id="cay"><div class="than-cay" aria-hidden="true"><div class="tan"></div></div><div id="ds"></div></main>
-<div class="co" aria-hidden="true"></div>
+<main class="cay hidden" id="cay"><div id="ds"></div></main>
 <div class="bao hidden" id="bao"></div>
 <div class="choi-khung hidden" id="choi">
   <div class="thanh">
@@ -128,46 +105,35 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
   let DS = [];
   const hopLe = u => { try { const h = new URL(u, location.href); return h.protocol === 'https:' && (/\.supabase\.co$/.test(h.hostname) || h.href.startsWith(new URL('../claude/', location.href).href)); } catch (e) { return false; } };
   function bao(to, chu) { $('ds').innerHTML = ''; $('cay').classList.add('hidden'); $('bao').innerHTML = `<div class="to">${to}</div><p>${chu}</p>`; $('bao').classList.remove('hidden'); }
-  // ---- vẽ cây: mỗi bài là một quả hoặc bông hoa treo trên cành; thêm bài thì cây mọc thêm quả, thêm cành ----
-  const MAT = '<g fill="#3B1F1F"><circle cx="-7" cy="2" r="2.6"/><circle cx="7" cy="2" r="2.6"/></g><circle cx="-6" cy="0.8" r=".9" fill="#fff"/><circle cx="8" cy="0.8" r=".9" fill="#fff"/><g fill="#FF7A8A" opacity=".55"><ellipse cx="-13" cy="8" rx="4" ry="2.6"/><ellipse cx="13" cy="8" rx="4" ry="2.6"/></g><path d="M-4 8 Q0 12 4 8" fill="none" stroke="#3B1F1F" stroke-width="2" stroke-linecap="round"/>';
-  const qua = (g, dau) => `<svg class="hinh" viewBox="-40 -40 80 80" aria-hidden="true">${dau}<circle r="29" cy="4" fill="url(#${g})"/><ellipse cx="-11" cy="-10" rx="9" ry="5.5" fill="#fff" opacity=".5" transform="rotate(-25 -11 -10)"/><g transform="translate(0 6)">${MAT}</g></svg>`;
-  const hoa = (canh, vien) => `<svg class="hinh" viewBox="-40 -40 80 80" aria-hidden="true"><g fill="${canh}" stroke="${vien}" stroke-width="1.6">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="14" ry="21" transform="rotate(${r}) translate(0 -18)"/>`).join('')}</g><g fill="#fff" opacity=".35">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="5" ry="10" transform="rotate(${r}) translate(-3 -22)"/>`).join('')}</g><circle r="15" fill="url(#gNhuy)"/><g transform="scale(.72) translate(0 -2)">${MAT}</g></svg>`;
-  const LOAI = [
-    qua('gDo', '<path d="M-6 -24 Q0 -30 6 -24" fill="none" stroke="#8A1C2A" stroke-width="2.5" stroke-linecap="round"/>'),
-    hoa('#FFC2D3', '#F27BA0'),
-    qua('gDao', '<path d="M0 -25 Q-3 -6 0 10" fill="none" stroke="#E8613F" stroke-width="1.5" opacity=".5"/>'),
-    hoa('#E0C6FF', '#A675F0'),
-    qua('gTao', '<path d="M-5 -24 Q0 -28 5 -24" fill="none" stroke="#9C2A30" stroke-width="2.5" stroke-linecap="round"/>'),
-    hoa('#FFE9A6', '#F2B53A'),
-    qua('gDo', '<path d="M-6 -24 Q0 -30 6 -24" fill="none" stroke="#8A1C2A" stroke-width="2.5" stroke-linecap="round"/>'),
-    hoa('#FFD6BF', '#F59A6E'),
-  ];
-  const LA = '<svg class="la" viewBox="0 0 46 30" aria-hidden="true"><path d="M2 15 C12 0 34 0 44 15 C34 30 12 30 2 15Z" fill="url(#gLa)"/><path d="M4 15 L42 15" stroke="#2F6E2C" stroke-width="1.3" opacity=".6"/></svg>';
-  const GO = [
-    'M0 8 C220 0 520 20 1000 24 L1000 32 C600 36 280 52 0 52 Z',
-    'M0 8 C300 18 600 6 1000 22 L1000 30 C640 26 320 50 0 52 Z',
-  ];
-  function veGo(i) {
-    return `<svg class="go" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><path d="${GO[i % 2]}" fill="url(#gVo)"/><path d="${GO[i % 2].split(' L')[0]} L1000 27 C700 ${i % 2 ? 14 : 28} 300 ${i % 2 ? 30 : 14} 0 22 Z" fill="url(#gReu)" opacity=".9"/></svg>`;
-  }
-  let soCot = 0;
+  // ---- vẽ cây: ảnh nền của cô; mỗi bài là một quả 3D treo ở một chỗ trên cành (toạ độ theo ảnh 1152×864).
+  // Hết 11 chỗ thì thêm một khung cây nữa (ảnh lật ngược trái phải) – thêm bài là cây có thêm quả.
+  const CHO = [[560, 268], [380, 690], [800, 246], [510, 700], [680, 280], [980, 586], [440, 266], [640, 690], [905, 190], [1080, 584], [1040, 96]];
+  const MAT = '<g fill="#2B1414"><ellipse cx="-7" cy="2" rx="2.6" ry="3.1"/><ellipse cx="7" cy="2" rx="2.6" ry="3.1"/></g><circle cx="-6" cy=".6" r="1" fill="#fff"/><circle cx="8" cy=".6" r="1" fill="#fff"/><g fill="#FF6F86" opacity=".55"><ellipse cx="-13" cy="8.5" rx="4.2" ry="2.6"/><ellipse cx="13" cy="8.5" rx="4.2" ry="2.6"/></g><path d="M-4 8 Q0 12.5 4 8" fill="none" stroke="#2B1414" stroke-width="2" stroke-linecap="round"/>';
+  // màu quả: [sáng, giữa, tối]
+  const MAU = [['#FFB3A6', '#F0384A', '#8E1225'], ['#FFE6B0', '#FF9A5A', '#C24A1E'], ['#FFF0A0', '#FF7A5C', '#B3263A'], ['#F3C9FF', '#A15BE0', '#4F1F86'], ['#FFF4B8', '#F7C431', '#B5740D'], ['#D9F7A8', '#7CC243', '#2F7A1E']];
+  const QUA = MAU.map((m, k) => `<svg class="hinh" viewBox="-40 -40 80 80" aria-hidden="true"><defs>
+    <radialGradient id="q${k}" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></radialGradient>
+    <radialGradient id="v${k}" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+    <filter id="m${k}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+    <path d="M0 -22 C-2 -30 2 -34 6 -37" stroke="#5B3A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M3 -33 C12 -42 26 -38 30 -30 C20 -26 10 -27 3 -33Z" fill="#5FB548" stroke="#2F7A1E" stroke-width="1"/><path d="M5 -32 C14 -34 22 -32 28 -30" stroke="#2F7A1E" stroke-width=".8" fill="none"/>
+    <path d="M0 -21 C-18 -27 -32 -14 -31 3 C-30 22 -15 32 0 31 C15 32 30 22 31 3 C32 -14 18 -27 0 -21Z" fill="url(#q${k})"/>
+    <path d="M0 -21 C-18 -27 -32 -14 -31 3 C-30 22 -15 32 0 31 C15 32 30 22 31 3 C32 -14 18 -27 0 -21Z" fill="url(#v${k})"/>
+    <ellipse cx="9" cy="22" rx="14" ry="5" fill="#000" opacity=".16" filter="url(#m${k})"/>
+    <ellipse cx="-13" cy="-9" rx="8" ry="5" fill="#fff" opacity=".75" transform="rotate(-32 -13 -9)" filter="url(#m${k})"/>
+    <ellipse cx="-14" cy="-10" rx="3.2" ry="2" fill="#fff" transform="rotate(-32 -14 -10)"/>
+    <g transform="translate(0 7)">${MAT}</g></svg>`);
   function veDS() {
-    const rong = $('cay').clientWidth || innerWidth, nho = innerWidth <= 520;
-    soCot = Math.max(2, Math.min(6, Math.floor((rong - (nho ? 56 : 74)) / (nho ? 140 : 168))));
-    const hang = [];
-    for (let i = 0; i < DS.length; i += soCot) hang.push(DS.slice(i, i + soCot).map((x, j) => [x, i + j]));
-    $('ds').innerHTML = hang.map((h, r) => {
-      const la = Array.from({ length: soCot + 1 }, (_, k) => `<span style="position:absolute;left:${(k + .5) / (soCot + 1) * 100 + (r % 2 ? 4 : -3)}%;top:0">${LA.replace('class="la"', `class="la" style="transform:rotate(${(k + r) % 2 ? -28 : 22}deg) scale(${.8 + ((k * 7 + r * 3) % 5) / 10})"`)}</span>`).join('');
-      return `<div class="canh">${veGo(r)}${la}<div class="hang-qua">${h.map(([x, i]) => {
-        const cao = 22 + ((i * 37) % 4) * 9;
-        return `<button type="button" class="qua" data-i="${i}" title="${esc(x.ten)}${x.mota ? ' – ' + esc(x.mota) : ''}" style="--tre:${-((i * 1.3) % 4).toFixed(1)}s">
-          <span class="treo"><svg class="cuong" style="--cao:${cao}px" viewBox="0 0 30 ${cao}" aria-hidden="true"><path d="M15 0 Q${i % 2 ? 9 : 21} ${cao / 2} 15 ${cao}" stroke="#6B8E23" stroke-width="3" fill="none" stroke-linecap="round"/></svg>${LOAI[i % LOAI.length]}<span class="choi-nho" aria-hidden="true">▶</span></span>
-          <span class="nhan"><span>${esc(x.ten)}</span></span></button>`;
-      }).join('')}</div></div>`;
-    }).join('');
+    const khung = [];
+    for (let i = 0; i < DS.length; i += CHO.length) khung.push(DS.slice(i, i + CHO.length).map((x, j) => [x, i + j, j]));
+    $('ds').innerHTML = khung.map((h, r) => `<div class="canh-anh${r % 2 ? ' lat' : ''}"><div class="anh" aria-hidden="true"></div>${h.map(([x, i, j]) => {
+      const [cx, cy] = CHO[j], X = (r % 2 ? 1152 - cx : cx) / 1152 * 100, Y = cy / 864 * 100, cao = (2.2 + (i * 37 % 3) * .9).toFixed(1);
+      return `<button type="button" class="qua" data-i="${i}" title="${esc(x.ten)}${x.mota ? ' – ' + esc(x.mota) : ''}" style="left:${X.toFixed(2)}%;top:${Y.toFixed(2)}%;--tre:${-((i * 1.3) % 4).toFixed(1)}s">
+        <span class="treo"><svg class="cuong" style="--cao:${cao}cqw" viewBox="0 0 30 30" preserveAspectRatio="none" aria-hidden="true"><path d="M15 0 Q${i % 2 ? 10 : 20} 15 15 30" stroke="#5B3A1A" stroke-width="3.2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${QUA[i % QUA.length].replace(/id="([qvm])(\d)"/g, `id="$1$2_${i}"`).replace(/url\(#([qvm])(\d)\)/g, `url(#$1$2_${i})`)}</span>
+        <span class="nhan"><span>${esc(x.ten)}</span></span></button>`;
+    }).join('')}</div>`).join('');
     $('cay').classList.remove('hidden');
   }
-  let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!DS.length || $('cay').classList.contains('hidden')) return; const c = soCot; const rong = $('cay').clientWidth; const n = Math.max(2, Math.min(6, Math.floor((rong - (innerWidth <= 520 ? 56 : 74)) / (innerWidth <= 520 ? 140 : 168)))); if (n !== c) veDS(); }, 150); });
   function choi(x, coDS) {
     $('ten').textContent = x.ten; document.title = x.ten + ' – Cây Scratch Cô Thùy';
     $('ve').classList.toggle('hidden', !coDS);
