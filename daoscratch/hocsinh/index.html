@@ -81,7 +81,7 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
     <h1>Cây Scratch <em>Cô Thùy</em></h1>
     <svg class="trangtri tt2" viewBox="0 0 80 80" aria-hidden="true"><g transform="translate(40 40)"><g fill="#FFB3C7" stroke="#F27BA0" stroke-width="1.5"><ellipse rx="13" ry="20" transform="rotate(0) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(72) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(144) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(216) translate(0 -17)"/><ellipse rx="13" ry="20" transform="rotate(288) translate(0 -17)"/></g><circle r="11" fill="url(#gNhuy)"/></g></svg>
   </div>
-  <div><p class="loi">🍒 Mỗi quả trên cây là một bài. Bấm vào quả để chơi, bấm cờ xanh 🏁 để bắt đầu!</p></div>
+  <div><p class="loi" id="loi">🍒 Trên cây có các quả Scratch, em hãy tìm xem nhé!</p></div>
 </header>
 <main class="cay hidden" id="cay"><div id="ds"></div></main>
 <div class="bao hidden" id="bao"></div>
@@ -133,6 +133,7 @@ iframe{flex:1;width:100%;border:0;display:block;background:#101828}
         <span class="treo"><svg class="cuong" style="--cao:${cao}cqw" viewBox="0 0 30 30" preserveAspectRatio="none" aria-hidden="true"><path d="M15 0 Q${i % 2 ? 10 : 20} 15 15 30" stroke="#5B3A1A" stroke-width="3.2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${QUA[i % QUA.length].replace(/id="([qvm])(\d)"/g, `id="$1$2_${i}"`).replace(/url\(#([qvm])(\d)\)/g, `url(#$1$2_${i})`)}</span>
         <span class="nhan"><span>${esc(x.ten)}</span></span></button>`;
     }).join('')}</div>`).join('');
+    $('loi').textContent = '🍒 Trên cây hiện có ' + DS.length + ' quả Scratch, em hãy tìm xem nhé!';
     $('cay').classList.remove('hidden');
   }
   function choi(x, coDS) {
