@@ -157,7 +157,7 @@
       const o = ten.map(t => {
         const x = nop[chuan(t)], la = x && !ds.some(d => chuan(d) === chuan(t)) && ds.length;
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
-          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la">ngoài DS</i>' : ''}</button>`;
+          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la" data-themds="1" title="Thêm bạn này vào danh sách lớp chính thức">ngoài DS ＋</i>' : ''}</button>`;
       }).join('');
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span><span class="nut-lop"><button type="button" class="nut phu nut-phlop" data-tailop="${esc(l)}" title="Tải các file của lớp về máy (một file .zip)">⬇ Tải cả lớp</button><button type="button" class="nut phu nut-phlop" data-phlop="${esc(l)}" title="Một link cho phụ huynh cả lớp: chọn tên con để xem sản phẩm">👪 Link phụ huynh lớp ${esc(l)}</button></span></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
@@ -274,6 +274,30 @@
     const lk = new URL('../daoscratch/?mo=' + encodeURIComponent(SP.urlFile(CFG, XEM.path)) + '&ten=' + encodeURIComponent(tenHien(XEM) + ' - ' + XEM.lop), location.href).href;
     try { await navigator.clipboard.writeText(lk); bao('Đã chép link bài của ' + tenHien(XEM) + '. Mở ra là thấy bài hiện to, chỉ để xem và chạy.', 6000); } catch (e) { prompt('Cô chép link này để gửi:', lk); }
   };
+
+  // ---------- thêm học sinh chính thức vào danh sách lớp (danh sách chung của Khu vườn lớp học, lưu trên máy cô) ----------
+  function moThemHS(lop, ten, ma) {
+    $('hopTrong').innerHTML = `<h2>＋ Thêm học sinh vào danh sách lớp</h2>
+      <label class="o-nhan">Họ và tên<input id="thTen" class="o-ten" maxlength="60" value="${esc(SP.chuanTen(ten))}"></label>
+      <label class="o-nhan">Mã học sinh<input id="thMa" class="o-ten" maxlength="20" value="${esc(ma || '')}" placeholder="FCG…"></label>
+      <label class="o-nhan">Lớp<select id="thLop" class="o-ten">${HOP.lop.map(l => `<option${l === lop ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <div class="hang"><button class="nut" data-x="luu">Lưu</button><button class="nut phu" data-x="">Thôi</button></div>`;
+    $('hop').classList.remove('hidden'); $('thTen').focus();
+    $('hopTrong').onclick = e => {
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      if (!x.dataset.x) return $('hop').classList.add('hidden');
+      const t = SP.chuanTen($('thTen').value), m = $('thMa').value.trim().toUpperCase(), l = $('thLop').value;
+      if (!SP.tenHopLe(t)) return bao('Tên chỉ có chữ cái và dấu cách nhé.');
+      if (!window.DSLop) return bao('Chưa mở được danh sách lớp.');
+      const d = DSLop.tai() || { hs: [], gv: [] }, cu = m && d.hs.find(h => h.ma === m);
+      if (cu) Object.assign(cu, { ten: t, lop: l, khoi: parseInt(l, 10) || cu.khoi });
+      else if (d.hs.some(h => h.lop === l && chuan(h.ten) === chuan(t))) { $('hop').classList.add('hidden'); return bao(t + ' đã có trong danh sách lớp ' + l + '.'); }
+      else d.hs.push({ ma: m, ten: t, ns: null, gt: '', khoi: parseInt(l, 10) || '', lop: l });
+      if (!DSLop.luu(d)) return bao('Chưa lưu được danh sách lớp trên máy này.', 6000);
+      sessionStorage.setItem('sp_bao', 'Đã thêm ' + t + ' (' + (m || 'chưa có mã') + ') vào danh sách lớp ' + l + '.');
+      location.replace(location.pathname);   // tải lại để tự sửa tên bài đã nộp theo danh sách mới
+    };
+  }
 
   // ---------- chấm bài (điểm thường xuyên Tiểu học) ----------
   async function cham(b, gt) {
@@ -574,6 +598,7 @@
   $('bangLop').onclick = e => {
     const pl = e.target.closest('[data-phlop]'); if (pl) return moPHLop(pl.dataset.phlop);
     const tl = e.target.closest('[data-tailop]'); if (tl) { tinhLan(); return taiZip(locBai().filter(b => b.lop === tl.dataset.tailop), 'San pham lop ' + tl.dataset.tailop + (BGC && tenGiao(BGC) ? ' - ' + tenGiao(BGC) : '')); }
+    const td = e.target.closest('[data-themds]'); if (td) { const o = td.closest('.o-hs'); return moThemHS(o.dataset.l, o.dataset.hs, ''); }
     const b = e.target.closest('.o-hs.co'); if (!b) return;
     CD = 'the'; LOPC = b.dataset.l; TMC = ''; $('tim').value = b.dataset.hs; ve(); scrollTo({ top: $('ds').offsetTop - 120, behavior: 'smooth' });
   };
@@ -616,7 +641,9 @@
   // ---------- đăng nhập ----------
   async function moHop() {
     dangLam('Đang mở hộp…');
-    try { sb = await KHO.client(); await taiHop(); await taiBai(); $('khuCo').classList.remove('hidden'); $('nutThuGon').classList.remove('hidden'); if (!MO_GON && LOAIC) LOAIC = ''; veGon(); veHop(); ve(); }
+    try { sb = await KHO.client(); await taiHop(); await taiBai(); $('khuCo').classList.remove('hidden'); $('nutThuGon').classList.remove('hidden');
+      setTimeout(() => { const sb0 = sessionStorage.getItem('sp_bao'); if (sb0) { sessionStorage.removeItem('sp_bao'); bao(sb0, 6000); }
+        const th = new URLSearchParams(location.search).get('themhs'); if (th) { const [m, l, ...t] = th.split('|'); moThemHS(l, t.join('|'), m); } }, 300); if (!MO_GON && LOAIC) LOAIC = ''; veGon(); veHop(); ve(); }
     catch (e) {
       $('khuCo').classList.add('hidden');
       $('oDN').classList.remove('hidden');
