@@ -1,4 +1,4 @@
-// Robot Bít cho trang học sinh Thư viện Scratch Cô Thuỳ – KHÔNG dùng AI.
+// Robot Bít cho trang học sinh Cây Scratch Cô Thùy – KHÔNG dùng AI.
 // Bít tự đọc file .sb3/.sb2 của bài để: (1) nói cách chơi (cờ xanh, phím, chuột, câu hỏi…),
 // (2) gợi ý theo bậc khi em thắc mắc "làm sao bài này làm được…": 4 gợi ý gợi mở, lần thứ 5 Bít chỉ khối lệnh liên quan.
 // Dùng: BIT.moBai({ ten, url, mota }) khi mở bài; BIT.dong() khi đóng.
