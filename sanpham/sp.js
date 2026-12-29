@@ -45,11 +45,16 @@
     await suaTen();
   }
   // tự sửa tên theo danh sách lớp của cô (nếu máy có danh sách)
+  // tên gọi riêng cô đặt cho từng lớp (em gõ tên này → tự đổi thành tên trong danh sách)
+  const BI_DANH = {
+    '3A4': { 'thien an a': 'Trần Thiên An', 'thien an b': 'Nguyễn Vũ Thiên An' }
+  };
   async function suaTen() {
-    if (!DSHS.length) return;
     const can = [];
     BAI.forEach(b => {
-      if (b.ten_sua) return;
+      const bd = (BI_DANH[b.lop] || {})[chuan(b.ten)];
+      if (bd && b.ten_sua !== bd) { b.ten_sua = bd; b._tuSua = true; can.push(b); return; }
+      if (b.ten_sua || !DSHS.length) return;
       const r = khopTen(b.ten, b.lop, DSHS, []);
       if (r.ten) { if (r.ten !== b.ten) can.push(b); b.ten_sua = r.ten; b._tuSua = r.ten !== b.ten; }
       else { b._goiY = r.goiY; b._khong = r.muc === 'khong'; }
