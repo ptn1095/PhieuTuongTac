@@ -142,7 +142,7 @@ Trang: **https://ptn1095.github.io/PhieuTuongTac/nganhang/** (có trong CoThuyTo
 
 ## Giữ kho Supabase không tạm dừng
 
-`.github/workflows/giu-kho-supabase.yml` tự đọc nhẹ kho Supabase 3 lần mỗi ngày (chỉ đọc, không sửa dữ liệu) để gói miễn phí không bị tạm dừng khi nghỉ dài ngày. GitHub tự tắt lịch nếu kho này không có thay đổi nào trong 60 ngày; bật lại ở tab Actions.
+`.github/workflows/giu-kho-supabase.yml` 4 tiếng một lần tự đọc nhẹ kho Supabase và ghi giờ vào bảng riêng `giu_kho` (luôn 1 dòng, tạo bằng `tools/supabase/giu-kho.sql`, không đụng dữ liệu khác) để gói miễn phí không bị tạm dừng khi nghỉ dài ngày. GitHub tự tắt lịch nếu kho này không có thay đổi nào trong 60 ngày; bật lại ở tab Actions.
 
 ## Danh sách phiếu
 <!-- DS_PHIEU -->
