@@ -270,3 +270,5 @@ body.dang-xem .nut-thu-gon{display:none}
 @media (max-width:640px){#xemTai{display:none}.xem-ten{font-size:15px}}
 .o-nhan{display:block;font-weight:700;font-size:14px;margin:8px 0}.o-nhan .o-ten{display:block;width:100%;margin-top:4px;font-size:16px}
 .o-hs i.la[data-themds]{cursor:pointer;text-decoration:underline dotted}
+.o-hs i.xoa-ngoai{cursor:pointer;background:#FDECEC}
+.o-hs i.xoa-ngoai:hover{background:#F9C9C9}

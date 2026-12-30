@@ -162,7 +162,7 @@
       const o = ten.map(t => {
         const x = nop[chuan(t)], la = x && !ds.some(d => chuan(d) === chuan(t)) && ds.length;
         return `<button type="button" class="o-hs${x ? ' co' : ''}" data-hs="${esc(t)}" data-l="${esc(l)}" title="${x ? 'Bấm để xem bài' : 'Chưa nộp'}">
-          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la" data-themds="1" title="Thêm bạn này vào danh sách lớp chính thức">ngoài DS ＋</i>' : ''}</button>`;
+          <span class="sao">${x ? '⭐' : '☆'}</span><b>${esc(t)}</b>${x && new Set(x.ds.map(b => b.nhom || b.id)).size > 1 ? `<i>${new Set(x.ds.map(b => b.nhom || b.id)).size} lần</i>` : ''}${la ? '<i class="la" data-themds="1" title="Thêm bạn này vào danh sách lớp chính thức">ngoài DS ＋</i><i class="la xoa-ngoai" data-xoangoai="1" title="Xoá bài của bạn này (vào Thùng rác)">🗑</i>' : ''}</button>`;
       }).join('');
       return `<section class="o bang"><h3>🎒 Lớp ${esc(l)}${tb ? ' · 📝 ' + esc(tb) : ''} <span class="dem">${soNop}${ds.length ? '/' + ds.length : ''} bạn đã nộp</span><span class="nut-lop"><button type="button" class="nut phu nut-phlop" data-tailop="${esc(l)}" title="Tải các file của lớp về máy (một file .zip)">⬇ Tải cả lớp</button><button type="button" class="nut phu nut-phlop" data-phlop="${esc(l)}" title="Một link cho phụ huynh cả lớp: chọn tên con để xem sản phẩm">👪 Link phụ huynh lớp ${esc(l)}</button></span></h3>
         ${ds.length ? `<div class="thanh-lop"><i style="width:${Math.round(soNop / ds.length * 100)}%"></i></div>` : ''}
@@ -603,6 +603,12 @@
   $('bangLop').onclick = e => {
     const pl = e.target.closest('[data-phlop]'); if (pl) return moPHLop(pl.dataset.phlop);
     const tl = e.target.closest('[data-tailop]'); if (tl) { tinhLan(); return taiZip(locBai().filter(b => b.lop === tl.dataset.tailop), 'San pham lop ' + tl.dataset.tailop + (BGC && tenGiao(BGC) ? ' - ' + tenGiao(BGC) : '')); }
+    const xn = e.target.closest('[data-xoangoai]');
+    if (xn) {
+      const o = xn.closest('.o-hs'), ds = locBai().filter(b => b.lop === o.dataset.l && chuan(tenHien(b)) === chuan(o.dataset.hs));
+      if (ds.length && confirm('Xoá ' + ds.length + ' bài của “' + o.dataset.hs + '” (' + o.dataset.l + ', ngoài danh sách)?\nBài vào Thùng rác. ' + ThungRac.cau())) xoaBai(ds.map(b => b.id)).catch(er => bao('Chưa xoá được: ' + er.message, 6000));
+      return;
+    }
     const td = e.target.closest('[data-themds]'); if (td) { const o = td.closest('.o-hs'); return moThemHS(o.dataset.l, o.dataset.hs, ''); }
     const b = e.target.closest('.o-hs.co'); if (!b) return;
     CD = 'the'; LOPC = b.dataset.l; TMC = ''; $('tim').value = b.dataset.hs; ve(); scrollTo({ top: $('ds').offsetTop - 120, behavior: 'smooth' });
